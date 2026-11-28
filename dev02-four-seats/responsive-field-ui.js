@@ -68,7 +68,14 @@ const CSS = `
  #v18-field-dock > #shop button[aria-pressed=true] small{color:HighlightText}
 }
 #v18-field-actions button small{flex:none;white-space:nowrap;color:#d6dfe5;font-size:.87em;font-variant-numeric:tabular-nums}
-#v18-field-dock[data-dock-minerals] > #shop button{touch-action:manipulation}
+/* The selected style is owned by aria-pressed. A touch must not leave an
+   extra OS highlight, while a real keyboard focus still has its outline. */
+#v18-field-dock[data-dock-minerals] > #shop button {
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#v18-field-dock[data-dock-minerals] > #shop button[aria-pressed=false]:not(:focus-visible) {
+ border-color:#4c5a63;box-shadow:none;outline:none;
+}
 #v18-field-dock #v18-core-minerals{
  position:static;transform:none;justify-self:start;width:auto;min-width:calc(82px * var(--field-ui));
  max-width:100%;padding:0 calc(8px * var(--field-ui));

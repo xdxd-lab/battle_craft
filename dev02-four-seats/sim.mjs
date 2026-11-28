@@ -18,6 +18,7 @@ import { WARBRINGER_CAPACITY } from './expansion-weapons.mjs';
 export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
 export const LONG_SHOP_VERSION = 20;
+export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
 export const VERSION = 10; // 1、2：單一突擊機；3：BC01 三兵種；4：同 3，可通行道路加寬 10%；5：同 4，開場金幣×4、收入×2、陸戰隊售價×1.5；6：同 5，加刺蛇、破壞能、死靈式戰機，每席六座信標；7：同 6，加戰鬥巡洋艦、斥候、自殺蟲，九座信標、每次收入×3、基礎護甲生效；8：戰鬥巡洋艦每次 3 艘、收入 4.5 金／0.625 秒、核心耐久×3；9：佔位、空軍慢慢散開、起手；10：九兵種發射和命中（舊版保留供重播）
 // 以下皆為原型數值。標 v5 者沿用 v5，其餘為本輪暫定。
 export const RULES = {
@@ -114,6 +115,7 @@ GEOMETRY[LONG_SHOP_VERSION]={
     -LONG_SHOP_DIM.shopDepth/2+.6,LONG_SHOP_DIM.shopDepth/2-.6,
   ],
 };
+GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -206,13 +208,13 @@ function defenseOrder(state, s, b, dim, emit) {
       }
     } else if(b.defense || (!plan && hasDefenseThreat({core:{x,z},threats,radius}))) {
       b.defense=false;b.pad=-1;b.defenseRest=b.until=now+10;
-      const [x,z]=toWorld(s.id,0,2.4,dim);return {seat:s.id,type:'goal',x,z};
+      const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
     }
   }
   if(!b.defense)return null;
   if(s.buys-b.seen<b.left)return false;
   b.defense=false;b.pad=-1;b.defenseRest=b.until=now+12;b.checkDefense=b.defenseRest;
-  const [x,z]=toWorld(s.id,0,2.4,dim);return {seat:s.id,type:'goal',x,z};
+  const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
 }
 
 function botCommands(state, dim, emit) {
@@ -289,7 +291,10 @@ function checkBeacon(state, s, emit, dim) {
   let i = s.shopChoice === -1 ? -1 : padAt(s, PADS, dim, padRadiusFor(state.version));
   // With the longer court, an explicit shop button can cross several older
   // circles. Buy only at the chosen destination; free movement is unchanged.
-  if(state.version>=LONG_SHOP_VERSION && s.shopChoice>=0 && s.shopChoice!==i)i=-1;
+  // null means free movement (also used by NPCs), not an order for pad 0.
+  // v20 is kept exactly as recorded for existing replays.
+  const restrictToChoice=state.version>=SHOP_FIX_VERSION ? Number.isInteger(s.shopChoice) && s.shopChoice>=0 : s.shopChoice>=0;
+  if(state.version>=LONG_SHOP_VERSION && restrictToChoice && s.shopChoice!==i)i=-1;
   if (i !== s.pad) {
     if (s.pad >= 0) emit('leave', s.id, { label: PADS[s.pad].label });
     s.pad = i; s.nextBuy = state.tick; s.waiting = false;
