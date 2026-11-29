@@ -37,6 +37,11 @@ npm test
 
 建置會重新產生 v3、v4、v5 的獨立 HTML。測試檢查 v5 信標持續購兵規則。v1、v2 和 v5-2 是歷史快照，直接開啟 HTML 即可。
 
+## 致謝
+
+- 原版《BattleCraft》地圖：**Spikes10012、BlackLabel（Darkstar）**；SPEED 附件的修改與平衡署名：**Milbauer、Lights-Out**。
+- 感謝 **williamchong007** 在鐵之狂傲留下 [2009 年 SCMDraft2 教學、截圖與原圖附件](https://www.gamez.com.tw/t/topic/374947#post_11)。[來源、原作說明與查證筆記](research/BC-SPEED-2009-SOURCE-NOTES.md)分列地圖作者、修改者與論壇分享者。
+
 ## 資料來源與素材授權
 
 - [SC1 SPEED／FastBlack 與 SC2 歷史版本、外部資源與現況](research/battle_craft-research.md)
