@@ -6,7 +6,9 @@ export const FRAME_MS = 42;        // 暫定：以 Fastest 的 42 ms／frame 換
 export const framesAt = tick => Math.floor(tick * 1000 / (30 * FRAME_MS));
 export const SHIELD_REGEN = 7;     // 引擎：每 frame 回 7/256 點，受擊不中斷
 export const BOUNCE_RADIUS = 1.5;  // 暫定：下一跳搜尋半徑
-export const CORE = { hp: 900, armor: 'heavy', overtimeDamage: 8 }; // 暫定
+export const CORE = { hp: 900, armor: 'heavy', overtimeDamage: 8 }; // 歷史規則
+export const PYLON_CORE_FROM = 30;
+export const PYLON_CORE = Object.freeze({hp:9999, shield:9999, plate:100, armor:'heavy'});
 
 // 三種攻擊標籤。B（彈跳）的倍率暫定同 N；E 對輕／中／重本體為 50／75／100%（定案）
 export const ATTACKS = {
