@@ -100,3 +100,10 @@ print(f'{expansion} ({expansion.stat().st_size:,} bytes)')
 expansion_release = ROOT / 'battle_craft-v6-4.html'
 expansion_release.write_text(expansion.read_text().replace('BaattleCraft v6-4 新兵種試玩','BaattleCraft v6-4'))
 print(f'{expansion_release} ({expansion_release.stat().st_size:,} bytes)')
+
+# v6-5 price/quantity update; existing URLs retain their match version.
+speed_release = ROOT / 'battle_craft-v6-5.html'
+speed_release.write_text(expansion_release.read_text()
+                         .replace('BaattleCraft v6-4','BaattleCraft v6-5')
+                         .replace('data-match="20"','data-match="22"'))
+print(f'{speed_release} ({speed_release.stat().st_size:,} bytes)')
