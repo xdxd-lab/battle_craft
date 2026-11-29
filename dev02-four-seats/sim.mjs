@@ -3,7 +3,7 @@
 import { SPEED_OFFERS } from './speed-offers.mjs';
 import * as L from '../dev05-layout/layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
-import { KINDS, CORE, unitStats, rosterFor, EXPANSION_VERSION } from './roster.mjs';
+import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, unitStats, rosterFor, EXPANSION_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
@@ -96,7 +96,9 @@ const PADS_V20=place(rosterFor(LONG_SHOP_VERSION).map(kind=>rosterPad(LONG_SHOP_
 const PADS_V22=place(rosterFor(SPEED_SHOP_VERSION).map(kind=>rosterPad(SPEED_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
 export const padsFor = version => version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
 export const PADS = padsFor(VERSION); // 新對局使用
-export const coreMax = version => version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
+export { PYLON_CORE_FROM };
+export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.shield : 0;
+export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
 const homeFor = version => version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
 const GEOMETRY = {
@@ -136,6 +138,7 @@ GEOMETRY[BONUS_INCOME_VERSION] = GEOMETRY[BOT_TACTICS_VERSION] = GEOMETRY[SPEED_
 GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
   dim:{...GEOMETRY[BONUS_INCOME_VERSION].dim,dragoonLaneClearance:false,speedRoadRatio:true,speedAirCrowd:true}};
 GEOMETRY[ROAD_WEAPON_SCALE_FROM] = GEOMETRY[OCCUPANCY_VERSION];
+GEOMETRY[PYLON_CORE_FROM] = {...GEOMETRY[ROAD_WEAPON_SCALE_FROM],dim:{...GEOMETRY[ROAD_WEAPON_SCALE_FROM].dim,pylonCore:true}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -165,6 +168,7 @@ export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {})
   for (const s of L.SEATS) {
     const home = homeFor(version), [x, z] = toWorld(s.id, home.x, home.z, dim);
     state.seats[s.id] = { id: s.id, team: s.team, alive: true, gold: economyFor(version).startGold, hp: coreMax(version), commander: { x, z, dx: 0, dz: 0 }, goal: null, dir: null, pad: -1, nextBuy: 0, waiting: false, buys: 0, spent: 0, deployed: 0, lost: 0, kills: 0 };
+    if (version>=PYLON_CORE_FROM) state.seats[s.id].sh=coreShieldMax(version);
     if (version >= FIELD_CONTROLS_VERSION) Object.assign(state.seats[s.id],{shopChoice:null,shopPath:null});
   }
   if (version >= 3) Object.assign(state, { shots: [], shotSerial: 0 });
@@ -426,7 +430,7 @@ function stepUnits(state, emit, dim) {
   stepCores(state, coreDamage, emit);
 }
 function stepCores(state, coreDamage, emit) {
-  const fallen = [], overtime = state.tick - RULES.overtimeAt;
+  const fallen = [], overtime = state.version>=PYLON_CORE_FROM ? -1 : state.tick - RULES.overtimeAt;
   if (overtime === 0) emit('overtime', null, {});
   for (const id of SEAT_IDS) {
     const s = state.seats[id], hit = (coreDamage[id] || 0) + (overtime > 0 && overtime % RULES.overtimeEvery === 0 ? state.version >= 3 ? CORE.overtimeDamage : 1 : 0);
