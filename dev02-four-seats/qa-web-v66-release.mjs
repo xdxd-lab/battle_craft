@@ -42,7 +42,7 @@ const own='__dev02.snapshot().seats.N';
 let browser;
 try{
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
- const entry=process.env.BC_PAGES_URL??`http://127.0.0.1:${server.address().port}/dev02-four-seats/battle_craft-v6-${expectedVersion===24?7:6}.html`;
+ const entry=process.env.BC_PAGES_URL??`http://127.0.0.1:${server.address().port}/dev02-four-seats/battle_craft-v6-${expectedVersion===25?8:expectedVersion===24?7:6}.html`;
  browser=await launch();
  for(const [w,h,mobile] of [[390,844,true],[844,390,true],[1280,800,false]]){
   const p=await browser.open(entry+'#seed=3&quality=std',{stepped:true,w,h});
@@ -58,6 +58,7 @@ try{
   await p.eval('__step(2)');
   assert.equal(await p.eval(own+'.gold'),35);
   assert.match(await p.eval("document.querySelector('#gold-label').title"),/35 礦.*1\.302/);
+  if(expectedVersion===25)assert.match(await p.eval("document.querySelector('#gold-label').title"),/45\.5 秒首發額外 75 礦.*46\.7 秒追加/);
   assert.equal(await p.eval('__dev02.snapshot().version'),expectedVersion);
   assert.equal(await p.eval("document.querySelectorAll('#shop [data-pad]').length"),12);
   const geom=await p.eval(`(()=>{

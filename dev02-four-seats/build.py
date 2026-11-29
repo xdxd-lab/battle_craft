@@ -121,3 +121,10 @@ tactics_release.write_text(income_release.read_text()
                            .replace('BaattleCraft v6-6','BaattleCraft v6-7')
                            .replace('data-match="23"','data-match="24"'))
 print(f'{tactics_release} ({tactics_release.stat().st_size:,} bytes)')
+
+# v6-8 adds the separate +75 clock; older entries are untouched.
+bonus_release = ROOT / 'battle_craft-v6-8.html'
+bonus_release.write_text(tactics_release.read_text()
+                         .replace('BaattleCraft v6-7','BaattleCraft v6-8')
+                         .replace('data-match="24"','data-match="25"'))
+print(f'{bonus_release} ({bonus_release.stat().st_size:,} bytes)')
