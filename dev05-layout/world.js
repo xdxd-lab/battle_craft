@@ -108,6 +108,26 @@ class Batch {
   }
 }
 const batch = new Batch();
+const pylonGold = new THREE.MeshStandardMaterial({color:0xd6b369,metalness:.55,roughness:.32});
+const pylonDark = new THREE.MeshStandardMaterial({color:0x37434e,metalness:.55,roughness:.4});
+const pylonBlue = new THREE.MeshStandardMaterial({color:0x43b8ff,emissive:0x1185ed,emissiveIntensity:.85,roughness:.23,flatShading:true});
+const pylonLight = glow(0x65dbff,1.4);
+function buildPylon(b,M,R) {
+  const z=-R;
+  b.cyl(pylonDark,3.55,4.25,.55,0,.48,z,10);
+  b.cyl(pylonGold,2.70,3.65,.62,0,1.0,z,10);
+  b.cyl(pylonDark,1.65,2.45,.5,0,1.52,z,12);
+  b.ring(pylonLight,2.38,.055,0,1.39,z,40);
+  const crystal=new THREE.OctahedronGeometry(1,0).scale(1.98,3.65,1.98);
+  b.add(crystal,pylonBlue,0,5.25,z,Math.PI/4);
+  for(const sign of [-1,1]){
+    b.box(pylonGold,1.18,2.8,1.3,sign*2.63,2.55,z,0,0,-sign*.46);
+    b.box(pylonGold,.8,2.05,1.07,sign*2.30,4.08,z,0,0,sign*.45);
+    b.box(M.glow,.24,.83,.17,sign*2.56,2.5,z+.72,0,0,-sign*.46);
+    b.box(pylonLight,.23,.5,.19,sign*2.1,4.52,z+.5,0,0,sign*.45);
+  }
+  b.ring(M.glow,3.12,.06,0,1.26,z,40);
+}
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
 function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
@@ -142,6 +162,11 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
   const cr = D.corePlatformRadius;
   b.cyl(MAT.deck, cr, cr + .6, 1.6, 0, -.6, -R, 8, Math.PI / 8); b.cyl(MAT.dark, cr - 1, 2.5, 9, 0, -6, -R, 8, Math.PI / 8);
   b.ring(M.glow, cr - .7, .12, 0, .24, -R);
+  if(D.pylonCore){
+    const core=new THREE.Group();core.name=`pylon-core-${s.id}`;scene.add(core);
+    const parts=new Batch(core);parts.base.copy(b.base);buildPylon(parts,M,R);parts.flush();
+  }
+  else {
   b.cyl(MAT.dark, 4.1, 4.6, .9, 0, .6, -R, 16); b.cyl(M.paint, 3.4, 4, 1, 0, 1.5, -R, 16);
   b.cyl(MAT.steel, 1.9, 2.2, 5, 0, 3.8, -R, 20); b.cyl(M.glow, 2.06, 2.06, .5, 0, 3.4, -R, 20); b.cyl(M.glow, 2.02, 2.02, .4, 0, 4.7, -R, 20);
   b.cyl(MAT.dark, 2.7, 2.1, .8, 0, 6.2, -R, 16); b.cyl(M.paint, 1.5, 2.6, .9, 0, 7, -R, 16);
@@ -152,6 +177,7 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
   // 席位識別桿：北 1、西 2、南 3、東 4，不靠顏色也能辨認
   const n = L.seatIndex(s.id) + 1;
   for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * .8; b.cyl(MAT.steel, .12, .16, 2.2, x, 8.4, -R, 8); b.box(M.glow, .34, .34, .34, x, 9.6, -R); }
+  }
   // 隊伍徽記鋪在核心平台前緣：甲隊雙橫條、乙隊雙箭頭
   for (const k of [0, 1]) {
     if (L.TEAMS[s.team].emblem === 'bars') b.box(M.trim, 3.2, .05, .45, 0, .24, -R + 5.1 + k * .85);

@@ -141,3 +141,10 @@ weapon_release.write_text(occupancy_release.read_text()
                           .replace('BaattleCraft v6-9','BaattleCraft v6-10')
                           .replace('data-match="28"','data-match="29"'))
 print(f'{weapon_release} ({weapon_release.stat().st_size:,} bytes)')
+
+pylon_release = ROOT / 'battle_craft-v6-11.html'
+pylon_release.write_text(weapon_release.read_text()
+                         .replace('BaattleCraft v6-10','BaattleCraft v6-11')
+                         .replace('data-match="29"','data-match="30"')
+                         .replace('</style>', '.core.pylon-hud .hp{height:13px;display:grid;gap:1px;padding:1px}.core.pylon-hud .hp i{height:4px}.core.pylon-hud .hp .shield{background:#72e9ff}.core.pylon-hud small{display:block;color:#72e9ff;font-size:10px;line-height:1.15}</style>',1))
+print(f'{pylon_release} ({pylon_release.stat().st_size:,} bytes)')

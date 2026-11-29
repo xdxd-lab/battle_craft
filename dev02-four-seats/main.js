@@ -32,7 +32,7 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
 const KIND_IDS = rosterFor(Math.max(7,MATCH_VERSION));
 const FIELD_CONTROLS = MATCH_VERSION >= S.FIELD_CONTROLS_VERSION;
@@ -62,7 +62,7 @@ let renderer, camera, dossier, towers, specialPowerUi, view = L.parseView('team:
 
 // ---------- 場景物件 ----------
 const deploymentUnit = kind => ['battlecruiser','valkyrie'].includes(kind) ? '艘' : ['guardian','warbringer'].includes(kind) ? '隻' : '名';
-const MAX = 128, CORE_MAX = S.coreMax(MATCH_VERSION), dummy = new THREE.Object3D(), markerGroup = new THREE.Group(), padGroup = new THREE.Group(), fallGroup = new THREE.Group();
+const MAX = 128, CORE_MAX = S.coreMax(MATCH_VERSION), CORE_SHIELD = S.coreShieldMax(MATCH_VERSION), dummy = new THREE.Object3D(), markerGroup = new THREE.Group(), padGroup = new THREE.Group(), fallGroup = new THREE.Group();
 const padModels = new THREE.Group(); // 信標上的兵種展示模型：不在單位點選清單內；點到時視同走向該信標
 scene.add(markerGroup, padGroup, fallGroup, padModels);
 // 各兵種呈現參數：點選球心高度與半徑、血條高度（不含飛行高度）、命中煙團高度與大小
@@ -75,7 +75,7 @@ const LOOK = {
   warbringer: {pick:[.7,1.85],top:1.78,puff:[.28,.76]},
 };
 const liftOf = (spec, t = 0, id = 0) => spec.air ? FLY_HEIGHT : spec.hover ? HOVER_HEIGHT + Math.sin(t * .12 + id) * .06 : 0;
-let coreStatus, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab;
+let pylonModels, coreStatus, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab;
 const inst = (geo, mat, n = MAX) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
 let bodyTriangles;
 const looks = {};
@@ -565,7 +565,7 @@ function shopUi() {
   const label=MINERALS?'礦量':'金幣';
   $('gold-label').textContent=seat?`${seatName(seat)}${label}`:label;
   if(MINERALS)$('gold-label').title=liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}；每 ${liveEconomy.incomeEvery/S.HZ} 秒增加 ${price(liveEconomy.income)}`;
-  $('cores').innerHTML = L.SEATS.map(s => `<div class="core" id="core-${s.id}"><b style="background:${s.primary};border-color:${s.secondary}">${s.name}</b><div class="hp" style="color:${relColor(s.id)}"><i></i></div><span style="color:${relColor(s.id)}"></span></div>`).join('');
+  $('cores').innerHTML = L.SEATS.map(s => `<div class="core" id="core-${s.id}"><b style="background:${s.primary};border-color:${s.secondary}">${s.name}</b><div class="hp" style="color:${relColor(s.id)}"><i></i>${CORE_SHIELD?'<i class="shield"></i>':''}</div><span style="color:${relColor(s.id)}">${CORE_SHIELD?'<strong class="hull"></strong><small></small>':''}</span></div>`).join('');
 }
 function hud() {
   if (!state) return;
@@ -581,7 +581,11 @@ function hud() {
   }
   audio.setPaused(mode === 'paused');
   $('clock').textContent = time(state.tick); $('gold').textContent = seat ? amount(state.seats[seat].gold) : '—';
-  for (const s of L.SEATS) { const v = state.seats[s.id], e = $('core-' + s.id); e.classList.toggle('down', !v.alive); e.querySelector('i').style.width = `${v.hp / CORE_MAX * 100}%`; e.querySelector('span').textContent = `${relName(s.id)} ${Math.ceil(v.hp)}`; }
+  for (const s of L.SEATS) { const v = state.seats[s.id], e = $('core-' + s.id); e.classList.toggle('down', !v.alive); e.querySelector('i').style.width = `${v.hp / CORE_MAX * 100}%`; const hull = `${relName(s.id)} ${Math.ceil(v.hp)}`; if(CORE_SHIELD){
+      e.classList.add('pylon-hud');e.querySelector('.shield').style.width=`${v.sh/CORE_SHIELD*100}%`;
+      e.querySelector('.hull').textContent=hull;e.querySelector('small').textContent=`盾 ${Math.ceil(v.sh)}`;
+      if(pylonModels?.[s.id])pylonModels[s.id].visible=v.alive;
+    }else e.querySelector('span').textContent=hull; }
   for (const b of $('shop').querySelectorAll('button')) {
     const own=state.seats[seat], selected=(FIELD_CONTROLS?(own.shopChoice??own.pad):own.pad)===+b.dataset.pad;
     b.classList.toggle('on',selected);
@@ -725,7 +729,9 @@ function draw(dt, k) {
       }
     }
     const c = commanders[s.id]; c.visible = v.alive; c.position.set(v.commander.x, .1, v.commander.z); if (v.commander.dx || v.commander.dz) c.rotation.y = Math.atan2(v.commander.dx, v.commander.dz);
-    bar(...coreStatus.barAt(s.id), 6, .55, v.hp / CORE_MAX, relColor(s.id));
+    const [bx,by,bz]=coreStatus.barAt(s.id);
+    bar(bx,by,bz,6,.55,v.hp/CORE_MAX,relColor(s.id));
+    if(CORE_SHIELD)bar(bx,by+.54,bz,6,.29,v.sh/CORE_SHIELD,'#72e9ff');
   }
   shadows.count = shade; shadows.instanceMatrix.needsUpdate = true;
   const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
@@ -824,9 +830,10 @@ $('framing').onclick = e => { setFraming(!overview); if (e.detail) canvas.focus(
 $('again').onclick = () => { if (mode === 'play') pause(); menu(); };
 $('save').onclick = () => { if (!record) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...record, ticks: state.tick, digest: S.digest(state) })], { type: 'application/json' })); a.download = `battle_craft-dev02-${record.seed}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 const battlecruiserPad = MATCH_PADS.find(p => p.kind === 'battlecruiser');
-$('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', '版本 7：每席九座信標，加戰鬥巡洋艦（基礎護甲 3，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。', `${MINERALS?'':'版本 8：'}戰鬥巡洋艦每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.values(ATTACKS).map(a => a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', `8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`, '迷霧、房間連線未做；四席購買區皆可見。',...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。只選中央與道路上的敵方部隊，控制為主路長度的 70%。`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
+$('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', '版本 7：每席九座信標，加戰鬥巡洋艦（基礎護甲 3，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。', `${MINERALS?'':'版本 8：'}戰鬥巡洋艦每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, CORE_SHIELD ? `神民水晶塔：${CORE_MAX} 耐久、${CORE_SHIELD} 可回復護盾、100 基礎護甲。無過載扣血。` : `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.values(ATTACKS).map(a => a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', ...(!CORE_SHIELD?[`8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`]:[]), '迷霧、房間連線未做；四席購買區皆可見。',...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。只選中央與道路上的敵方部隊，控制為主路長度的 70%。`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
 try {
   ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM }));
+  if(CORE_SHIELD)pylonModels=Object.fromEntries(L.SEATS.map(s=>[s.id,W.scene.getObjectByName(`pylon-core-${s.id}`)]));
   if (SCENE_SPECIAL_DECK) scene.add(buildSpecialZones(MATCH_DIM,{powers:specialDeckPowers}));
   if (DEFENSE_LAB) {
     towers=towerModels(MATCH_DIM,{variants:FIELD_CONTROLS});scene.add(towers.root);
@@ -878,7 +885,7 @@ try {
       scale:()=>portraitOverviewScale(canvas.clientWidth,canvas.clientHeight),
     });
   }
-  buildActors(); coreStatus = createCoreStatus(CORE_MAX);
+  buildActors(); coreStatus = createCoreStatus(CORE_MAX,!!CORE_SHIELD);
   if (innerHeight < 560 || innerWidth < 1100) $('panel').open = false;
   dossier = createDossier(renderer, $('dossier'), $('panel'), () => display.quality, MATCH_VERSION>=10, DEFENSE_LAB, MATCH_VERSION>=VISIBILITY_VERSION, MATCH_PADS,currency,MATCH_VERSION);
   applyDisplay(false); applyQuality();

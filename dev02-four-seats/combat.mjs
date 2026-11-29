@@ -7,7 +7,7 @@ import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
   firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint } from './weapon-delivery.mjs';
-import { EXPANSION_VERSION, KINDS, CORE, PLATE, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
+import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, PLATE, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
@@ -47,6 +47,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     u.cd = Math.max(0, u.cd - frames);
   }
   if(variantTowers)regenerateTowerShields(state,frames);
+  const pylonCore=state.version>=PYLON_CORE_FROM;
+  if(pylonCore&&frames)for(const core of Object.values(state.seats)){
+    if(core.alive && core.sh<PYLON_CORE.shield)core.sh=Math.min(PYLON_CORE.shield,core.sh+SHIELD_REGEN*frames/256);
+  }
   // Unit positions do not move between intent, wind-up and release. Build one
   // box per live entity rather than quantizing / allocating per target pair.
   const unified = state.version >= UNIFIED_ATTACK_RANGE_FROM;
@@ -291,6 +295,15 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   });
   // 第四階段：依固定順序結算傷害
   const coreDamage = {}, killer = new Map();
+  function damageCore(id, spec, divisor) {
+    const core=state.seats[id];
+    if(!core.alive)return null;
+    const body={hp:0,sh:pylonCore?core.sh:0,armor:CORE.armor};
+    const dealt=applyDamage(body,spec.damage,spec.attack,divisor,pylonCore?PYLON_CORE.plate:0);
+    if(pylonCore)core.sh=body.sh;
+    coreDamage[id]=(coreDamage[id]||0)+dealt.body; // Apply all hull damage together.
+    return dealt;
+  }
   for (const h of [...arrived, ...instant.sort((a, b) => a.from - b.from)]) {
     const spec = weaponOf(h.kind, !!h.w), divisor = 3 ** h.hop;
     let dealt = null;
@@ -313,15 +326,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         dealt??=d;
       }
       if(!air&&h.tower)dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
-      else if(!air&&h.core&&state.seats[h.core].alive) {
-        const d=applyDamage({hp:0,sh:0,armor:CORE.armor},spec.damage,spec.attack,1);
-        coreDamage[h.core]=(coreDamage[h.core]||0)+d.body;
-        dealt=d;
-      }
+      else if(!air&&h.core)dealt=damageCore(h.core,spec,1)??dealt;
     } else if (h.tower) {
       dealt=hitTower(state,h.core,spec.damage,spec.attack,divisor,emit,h.towerId);
     } else if (h.core) {
-      if (state.seats[h.core].alive) { const body = { hp: 0, sh: 0, armor: CORE.armor }; dealt = applyDamage(body, spec.damage, spec.attack, divisor); coreDamage[h.core] = (coreDamage[h.core] || 0) + dealt.body; }
+      dealt=damageCore(h.core,spec,divisor);
     } else if(h.effect==='effect'){
       // The impact point stays put during the 3-frame effect, and the damage test
       // uses geometry, not a mandatory full hit on the original target.
