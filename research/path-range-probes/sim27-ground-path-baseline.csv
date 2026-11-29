@@ -1,0 +1,15 @@
+scenario,unit,crossed,arrived,iterations,end_x,end_z
+clear,dragoon,true,true,147,0.0148,-14.3000
+clear,hydralisk,true,true,147,0.0148,-14.3000
+gap64,dragoon,true,true,324,0.0148,-14.3000
+gap64,hydralisk,true,true,325,0.0148,-14.3000
+left64,dragoon,true,true,193,0.0148,-14.3000
+left64,hydralisk,true,true,187,0.0148,-14.3000
+gap32,dragoon,false,false,1800,2.9284,-20.9543
+gap32,hydralisk,true,true,353,0.0148,-14.3000
+slit24,dragoon,false,false,1800,2.9284,-20.9543
+slit24,hydralisk,true,true,406,0.0148,-14.3000
+closed,dragoon,false,false,1800,2.9284,-20.9543
+closed,hydralisk,false,false,1800,-1.8253,-21.0716
+lateU,dragoon,false,false,1800,-0.3489,-20.9679
+lateU,hydralisk,false,false,1800,0.4088,-20.8488
