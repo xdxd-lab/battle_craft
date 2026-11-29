@@ -128,3 +128,10 @@ bonus_release.write_text(tactics_release.read_text()
                          .replace('BaattleCraft v6-7','BaattleCraft v6-8')
                          .replace('data-match="24"','data-match="25"'))
 print(f'{bonus_release} ({bonus_release.stat().st_size:,} bytes)')
+
+# v6-9 adopts the road ratio for movement, not the experimental weapon table.
+occupancy_release = ROOT / 'battle_craft-v6-9.html'
+occupancy_release.write_text(bonus_release.read_text()
+                             .replace('BaattleCraft v6-8','BaattleCraft v6-9')
+                             .replace('data-match="25"','data-match="28"'))
+print(f'{occupancy_release} ({occupancy_release.stat().st_size:,} bytes)')
