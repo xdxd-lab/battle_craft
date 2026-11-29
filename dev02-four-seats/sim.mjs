@@ -6,8 +6,8 @@ import { ARENA, ARENA_V8 } from './arena.mjs';
 import { KINDS, CORE, unitStats, rosterFor, EXPANSION_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
-import { UNIFIED_ATTACK_RANGE_FROM } from './combat-reach.mjs';
-export { UNIFIED_ATTACK_RANGE_FROM } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
+export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 
 import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, buyTower } from './defense-tower.mjs';
@@ -135,6 +135,7 @@ GEOMETRY[LONG_SHOP_VERSION]={
 GEOMETRY[BONUS_INCOME_VERSION] = GEOMETRY[BOT_TACTICS_VERSION] = GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
 GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
   dim:{...GEOMETRY[BONUS_INCOME_VERSION].dim,dragoonLaneClearance:false,speedRoadRatio:true,speedAirCrowd:true}};
+GEOMETRY[ROAD_WEAPON_SCALE_FROM] = GEOMETRY[OCCUPANCY_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);

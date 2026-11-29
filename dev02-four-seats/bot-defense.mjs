@@ -123,7 +123,7 @@ export function chooseDefense({
     const walk = Number.isFinite(p.ticksToPad) && p.ticksToPad >= 0 ? p.ticksToPad : distanceToPad / commanderSpeed;
     const weapon = weaponOf(kind, target.air);
     const center = distance(entry, main), boxed = version>=UNIFIED_ATTACK_RANGE_FROM;
-    const gap = boxed ? worldGap({kind,x:entry.x,z:entry.z},main) : center;
+    const gap = boxed ? worldGap({kind,x:entry.x,z:entry.z},main,version) : center;
     const range = boxed ? effectiveWeaponRange(version,kind,target.air) : me.suicide ? SCOURGE_CONTACT : weapon.range;
     const advance = Math.max(0,gap-range);
     // Gap controls when the defender can launch; travel of the launched shot

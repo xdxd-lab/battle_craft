@@ -135,3 +135,9 @@ occupancy_release.write_text(bonus_release.read_text()
                              .replace('BaattleCraft v6-8','BaattleCraft v6-9')
                              .replace('data-match="25"','data-match="28"'))
 print(f'{occupancy_release} ({occupancy_release.stat().st_size:,} bytes)')
+
+weapon_release = ROOT / 'battle_craft-v6-10.html'
+weapon_release.write_text(occupancy_release.read_text()
+                          .replace('BaattleCraft v6-9','BaattleCraft v6-10')
+                          .replace('data-match="28"','data-match="29"'))
+print(f'{weapon_release} ({weapon_release.stat().st_size:,} bytes)')

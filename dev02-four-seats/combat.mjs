@@ -14,7 +14,7 @@ import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceS
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
-import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, weaponBoxPx, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
@@ -50,20 +50,23 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   // Unit positions do not move between intent, wind-up and release. Build one
   // box per live entity rather than quantizing / allocating per target pair.
   const unified = state.version >= UNIFIED_ATTACK_RANGE_FROM;
-  const boxes = unified ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z)])) : null;
+  const scaled = state.version>=ROAD_WEAPON_SCALE_FROM, reachVersion = state.version;
+  const boxes = unified ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z,reachVersion)])) : null;
+  // Area-hit radii and the towers' own defensive weapons are separate balance rules.
+  const impactBoxes = scaled ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z)])) : boxes;
   const towerBoxes=variantTowers?Object.fromEntries(Object.values(state.seats)
-    .filter(s=>s.alive&&s.tower?.hp>0).map(s=>[s.id,towerWeaponBox(s.tower)])):null;
+    .filter(s=>s.alive&&s.tower?.hp>0).map(s=>[s.id,towerWeaponBox(s.tower,reachVersion)])):null;
   const airCrowd = dim.speedAirCrowd ? createAirCrowd(units.filter(u=>KINDS[u.kind].air)) : null;
-  const aggroPx = unified ? rangeInPixels(R.aggro) : 0;
+  const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
     const spec = KINDS[u.kind];
     const edgeRange = state.version >= DRAGOON_EDGE_RANGE_FROM && u.kind === 'dragoon';
-    const groundRange = edgeRange ? effectiveWeaponRange(state.version, u.kind) : spec.range;
+    const groundRange = edgeRange || scaled ? effectiveWeaponRange(state.version, u.kind) : spec.range;
     const locked = experimental && typeof u.fight?.target === 'number' ? alive.get(u.fight.target) : null;
     let foe = null, best = Infinity, reachable = null, reachableGap = Infinity, reachableCenter = Infinity, inReachByBox = false;
     if (unified) {
-      ({foe, inReach:inReachByBox} = scanWeaponTargets(u,units,boxes,aggroPx,locked));
+      ({foe, inReach:inReachByBox} = scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
     } else { // Exact pre-v17 lock and selection rules for historical replays.
       for (const o of units) {
         if (o.team === u.team || !canTarget(spec,KINDS[o.kind].air)) continue;
@@ -96,8 +99,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const inReach=unified ? inReachByBox : foe && (!stableDragoon || foe.hp>0) && (contact ? unitGap(u,foe)<=SCOURGE_CONTACT : edgeRange ? inDragoonRange(u,foe,groundRange) : best<=weaponOf(u.kind,KINDS[foe.kind].air).range);
     if (inReach) {
       p.hit=foe;
-      if(experimental && !contact)p.hitRange=edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air).range;
-      if(unified && p.hitRange!==undefined)p.weaponBoxRange=boxes.get(foe.id);
+      if(experimental && !contact)p.hitRange=scaled
+        ? effectiveWeaponRange(reachVersion,u.kind,KINDS[foe.kind].air)
+        : edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air).range;
+      if(unified && p.hitRange!==undefined){p.weaponBoxRange=boxes.get(foe.id);p.reachVersion=reachVersion;}
       if(stableDragoon && frames) {
         const track = u.dragoonTrack ??= { target:foe.id, seen:frame };
         track.target=foe.id; track.seen=frame;
@@ -107,7 +112,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       // Wait through a small, brief range excursion rather than requesting a
       // fresh sidestep through the firing line. Keep the original hitbox range
       // for every release and take a genuinely reachable alternative first.
-      if(tracked?.hp>0 && tracked.team!==u.team && (unified ? weaponGapPx(boxes.get(u.id),boxes.get(tracked.id))<=rangeInPixels(groundRange+DRAGOON_TRACK_MARGIN) : unitGap(u,tracked)<=groundRange+DRAGOON_TRACK_MARGIN)) {
+      if(tracked?.hp>0 && tracked.team!==u.team && (unified ? weaponGapPx(boxes.get(u.id),boxes.get(tracked.id))<=rangeInPixels(groundRange+DRAGOON_TRACK_MARGIN,reachVersion) : unitGap(u,tracked)<=groundRange+DRAGOON_TRACK_MARGIN)) {
         p.dragoonHold=tracked.id;
         p.attackAngle=Math.atan2(tracked.z-u.z,tracked.x-u.x);
         u.foe=tracked.id;
@@ -120,7 +125,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const airShortcut=hasAirShortcut(state,u);
       // Mobile enemies still take priority. In its firing envelope the turret is a
       // separate target, not a pool of extra core health or a global damage shield.
-      const towerRangePx=variantTowers&&tower?.hp>0?rangeInPixels(groundRange):0;
+      const towerRangePx=variantTowers&&tower?.hp>0?rangeInPixels(groundRange,reachVersion):0;
       if(tower?.hp>0&&canTarget(spec,false)&&(variantTowers
         ? towerBoxes[u.target]&&weaponGapPx(boxes.get(u.id),towerBoxes[u.target])<=towerRangePx
         : dist(u.x,u.z,tower.x,tower.z)<=groundRange+TOWER.hitRadius)){
@@ -130,7 +135,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         // rectangle-based range used to acquire the tower.
         if(airShortcut){
           const box=towerBoxes[u.target];
-          p.airStructureRange={allows:(x,z)=>weaponGapPx(weaponBoxPx(u.kind,x,z),box)<=towerRangePx};
+          p.airStructureRange={allows:(x,z)=>weaponGapPx(weaponBoxPx(u.kind,x,z,reachVersion),box)<=towerRangePx};
         }
       }
       // A mobile engagement above this fallback pauses the route.
@@ -171,7 +176,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         ? s.tower ? tower?.hp>0&&tower.id===s.towerId?{...tower,radius:TOWER.hitRadius}:null
           : state.seats[s.core]?.alive?{x:s.tx,z:s.tz,radius:R.coreRadius}:null
         : t?.hp>0&&t.team!==s.team?t:null;
-      const end = advanceScarab(s,destination, t&&boxes?.get(t.id),frame,(x,z)=>clampWalk(x,z,dim));
+      const end = advanceScarab(s,destination, t&&impactBoxes?.get(t.id),frame,(x,z)=>clampWalk(x,z,dim));
       if(end==='fly')flying.push(s);
       else if(end==='explode')arrived.push(s);
       else emit('fizzle',s.seat,{shot:s.id,kind:s.kind,x:s.x,z:s.z,target:s.target},true);
@@ -296,7 +301,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
         // Keep a previously hostile target from being hit after a control transfer.
         if(t.id===h.target&&t.team===h.team)continue;
-        const gap=pointWeaponGapPx(boxes.get(t.id),h.x,h.z);
+        const gap=pointWeaponGapPx(impactBoxes.get(t.id),h.x,h.z);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));
@@ -372,7 +377,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     }
     if (next) { const {tower, towerId, ...shot}=s; state.shots.push({ ...shot, ...next, id: s.seekingFlight ? s.id : ++state.shotSerial, hop: s.hop + 1, prev: here }); }
   }
-  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,boxes,frame,frames);
+  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames);
   // 第六階段：移動一起套用，移除陣亡者
   const groundIntents = [];
   units.forEach((u, i) => {
