@@ -4,6 +4,8 @@
 
 ## SC1 教學與原始附件
 
+**2026-11-29 補記：** 下方是 11/25 的調查狀態。其後已取得並解包論壇 RAR；[2009 附件來源筆記](BC-SPEED-2009-SOURCE-NOTES.md)記錄三層雜湊、原作者與修改者、教程作者 **williamchong007** 的原帖與截圖，以及攻城和採礦查證。下方的 94 條 Trigger 基準是 **2tzpVkp9 鏡像**，不是原附件。
+
 [鐵之狂傲教學](https://www.gamez.com.tw/t/topic/374947)的搜尋快取保有 2009-09-28 的 SCMDraft2 操作紀錄，可獨立交叉核對 150 礦、12 名 Marine、購入區轉送、兩條道路的攻擊指令，以及下令後等待 1.5 秒的範例。教學的外觀是踩信標，實際檢查的是框在信標上的 Location。教學頁和 [RAR 直連](https://www.gamez.com.tw/uploads/short-url/1XtPBgghg6jzzUR5rNLRAceXrnS.rar)的即時請求回傳 HTTP 502。Wayback 的精確 URL 索引未列出可下載的成功存檔。本次未取得有效 RAR，無法做與論壇附件的逐位元組認證。
 
 ## 實際 SCX／CHK 解析
