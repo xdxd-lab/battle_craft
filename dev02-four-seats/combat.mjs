@@ -2,7 +2,7 @@
 import * as L from '../dev05-layout/layout.mjs';
 import { motionDisplacement, WORLD_PER_PX } from './motion.mjs';
 import { attackReady, noteAttackFired } from './combat-phases.mjs';
-import { airPair, airDisperse, clampAir } from './air-spacing.mjs';
+import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mjs';
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
@@ -53,6 +53,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const boxes = unified ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z)])) : null;
   const towerBoxes=variantTowers?Object.fromEntries(Object.values(state.seats)
     .filter(s=>s.alive&&s.tower?.hp>0).map(s=>[s.id,towerWeaponBox(s.tower)])):null;
+  const airCrowd = dim.speedAirCrowd ? createAirCrowd(units.filter(u=>KINDS[u.kind].air)) : null;
   const aggroPx = unified ? rangeInPixels(R.aggro) : 0;
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
@@ -137,7 +138,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       else if (dist(u.x, u.z, cx, cz) <= R.coreRadius + groundRange) { if (canTarget(spec, false)) p.core = u.target; } // 只打空中者（自殺蟲）到核心旁待命
       else { const [wx, wz] = waypoint(u, dim); p.mx = wx - u.x; p.mz = wz - u.z; }
     }
-    for (const o of units) { // 隊形分離只在同一高度層
+    if (airCrowd && spec.air) [p.sx,p.sz] = airCrowd(u);
+    else if (!airCrowd || !experimental) for (const o of units) { // 歷史版保留舊隊形分離
       if (o === u || KINDS[o.kind].air !== spec.air) continue;
       if (experimental) { if (spec.air) { const [x,z] = airPair(u,o); p.sx += x; p.sz += z; } continue; }
       const d = dist(u.x, u.z, o.x, o.z);
