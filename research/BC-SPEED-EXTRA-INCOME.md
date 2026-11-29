@@ -18,3 +18,32 @@
 ## 重跑
 
 來源 SCX SHA-256：`2c174ba874184625a0e61dd3eea50f5c11ac0918137212206f20de15e922cd29`。以 scmJS CLI 0.19.0 的 `map triggers export` 逐條查找有效的資源動作；`map dump` 可看任務簡報；鏡像用公開的 TRIG 匯出。數字 #59、#93 為地圖 TRIG 1-based 順序，不是任務簡報的序號。
+
+
+## 擴樣比對與 OpenBW 實跑（2026-11-29 台灣時間）
+
+擴查 [SCMSCX 館藏](https://scmscx.com/about)，除論壇附件外共 31 份樣本；館藏 IDs 辨識檔案，不能當作 31 個獨立發行版，也不能據此排序改版年代。
+
+| 規則 | 館藏樣本 |
+|---|---|
+| 普通 SPEED，#59 +35 無等待、#93 等待後 +75（9） | 2tzpVkp9、5ykDqVDV、8sGp67zf、96c594jR、GcqBVh2H、d37t25T3、fqzfY9cz、y5Dd5fbV、zRDTRs23；部分有另外的紅方或其他條件加礦。 |
+| SPEED 變體，#59 +35、#93 等待後 +350（1） | yrDYVGj7。 |
+| 共通自動發礦只有 #59 每輪 +35（15） | 4VVcfB82、55qsGsh5、7r579pH7、85qxdhkk、8Hbj8tYr、98t4rffs、9pVxDDht（X1.0）、BVY3Tgz6、H5cg79xp、T3ds6xDb、T3qgrj33、cg5g6fBH、pc8dhGYD、qqrGRt59、y3DgdzjB；部分有 P1 專用規則。 |
+| X1.1，#60 每輪 +25（2） | 777tk5R6、p5h79bch。 |
+| FastBlack 2，#59 每輪 +40（1） | ryjcgRtH。 |
+| 另有開局補貼和中路獎勵（3） | ThtG3Dg7、Y8sRcsRg：開局 +2,000、每輪 +35、自家中路單位至少 50 時加 +25。7zGY2kzG：開局 +3,000、每輪 +42、另依中路門檻加款。均無同構 #93。 |
+
+以原附件和五份代表二進位 SCX，使用 [OpenBW 4b046d5](https://github.com/OpenBW/openbw/tree/4b046d5f65302b10cb0a745f0fecd37ec85b20a8) 與[公開 StarEdit 資料](https://us.forums.blizzard.com/en/starcraft/t/public-staredit-download/457)，四席佔用、所有席靜止、不買兵、不主動採礦。觀測 1,428 幀（按 Fastest 42 ms／幀換算為 59.976 秒）。診斷補了此用例遇到的條件、場地移除和無關的畫面／註解動作，保留原引擎的等待計時。每席逐筆銀行入帳直接記錄；附件和兩個 SPEED 鏡像結果四席相同，四個水晶塔均存活。此為修改過相容層的 OpenBW 測量，非暴雪原版客戶端。
+
+| 版本 | 約一分鐘每席入帳 | 合計 |
+|---|---|---:|
+| 2009 附件、2tzpVkp9 | +35 共 79 次；+75 只在幀 1083 一次（約 45.49 秒），與 +35 同幀 | 2,840 |
+| yrDYVGj7 | +35 共 79 次；同一幀加 +350 一次 | 3,115 |
+| 4VVcfB82 | +35 共 78 次；無第二筆 | 2,730 |
+| 777tk5R6 | +25 共 64 次；無第二筆 | 1,600 |
+| ryjcgRtH | +40 共 78 次；無第二筆 | 3,120 |
+| 原附件的診斷對照：只停用 1,500 ms 等待，保留 +75 的 Wait(10) | +35 共 90 次、+75 共 45 次；不是原圖成果 | 6,525 |
+
+每席的等待位置會被前面的行軍觸發佔用，且完成等待能提前全場下一輪檢查。前幾筆 +35 在第 2、33、38、69、74 幀，並非固定每 31 幀。因此，幀 1083 不是地圖上寫死的 45 秒門檻，結果也不能外推到其他對局或原版客戶端。以上續查補充先前僅有靜態資料的結論。
+
+子代理用中、英、韓文獨立查詢：2009 年 [Gamez 正文](https://www.gamez.com.tw/t/topic/374947#post_11)談了買兵和行軍等待，未說明雙路收入的目的；[2007 年玩家討論](https://www.starcraftforum.com/threads/use-map-settings-ums.371/)與[2009 年玩家比較](https://staredit.net/topic/7335/1/)亦未解釋。[2009 年編圖 FAQ](https://staredit.net/topic/7783/)的範例證明同一席有等待排隊，[2013 年編圖討論](https://staredit.net/topic/16174/)則描述等待如何影響觸發週期。沒有找到可歸於原作者的雙路設計說明。未改 v6-6。
