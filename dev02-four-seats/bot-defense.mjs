@@ -1,5 +1,6 @@
 // Pure local defense policy. The caller supplies only visible hostile units and own
 // shop information; no enemy state (commands, speed, HP, buffs, or gold) is needed.
+import { BOT_TACTICS_VERSION } from './bot-special.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, worldGap } from './combat-reach.mjs';
 import { MOTION, WORLD_PER_PX } from './motion.mjs';
 import { deliveryFor, SCOURGE_CONTACT } from './weapon-delivery.mjs';
@@ -17,10 +18,18 @@ const finitePoint = p => Number.isFinite(p?.x) && Number.isFinite(p?.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const nominal = kind => KINDS[kind].hp + KINDS[kind].shield;
 
-function firstHitTicks(kind, air, range) {
+const EXPANSION_FIRST_FRAME = { guardian: 1, valkyrie: 1, warbringer: 1 };
+
+function firstHitTicks(kind, air, range, version) {
   const delivery = deliveryFor(10, kind, air);
-  let frames = FIRST_FRAME[kind] + (delivery?.delay ?? 0);
-  if (delivery?.speed && delivery.accel) {
+  let frames = (FIRST_FRAME[kind] ?? (version>=BOT_TACTICS_VERSION ? EXPANSION_FIRST_FRAME[kind] : undefined)) + (delivery?.delay ?? 0);
+  if (version>=BOT_TACTICS_VERSION && kind==='warbringer') {
+    // Nominal straight-line travel plus the contact fuse, not a pathfinder.
+    frames += 5 + Math.ceil(Math.max(0, range/WORLD_PER_PX-35)/16);
+  } else if (version>=BOT_TACTICS_VERSION && kind==='valkyrie') {
+    // First rocket only: acceleration from rest and an allowance to turn in.
+    frames += 4 + Math.ceil(Math.sqrt(2 * Math.max(0, range/WORLD_PER_PX) * 256 / 267));
+  } else if (delivery?.speed && delivery.accel) {
     // Lower-bound travel estimate; fixed launch and tracker turning are still
     // handled by combat. Give spread launches a short steering allowance.
     let left = Math.max(0, range / WORLD_PER_PX - delivery.muzzle) * 256;
@@ -119,7 +128,7 @@ export function chooseDefense({
     const advance = Math.max(0,gap-range);
     // Gap controls when the defender can launch; travel of the launched shot
     // is separately estimated to the target's position (not the gap).
-    const intercept = advance / SPEED[kind] + firstHitTicks(kind, target.air, boxed ? Math.max(0,center-advance) : Math.min(gap,range));
+    const intercept = advance / SPEED[kind] + firstHitTicks(kind, target.air, boxed ? Math.max(0,center-advance) : Math.min(gap,range), version);
     const reaction = walk + intercept;
     const late = Math.max(0, reaction - primary.eta);
     // Per-gold efficiency favors affordable responses over hoarding; formations get
@@ -130,6 +139,7 @@ export function chooseDefense({
     const score = (.76 * attack + .24 * coverage)
       * (1 + .68 * Math.sqrt(p.count - 1)) / (p.cost ** .66)
       / (1 + reaction / 120 + late / 28);
+    if (version>=BOT_TACTICS_VERSION && (!Number.isFinite(reaction) || !Number.isFinite(score))) return;
     const pad = Number.isSafeInteger(p.index) && p.index >= 0 ? p.index : i;
     options.push({ pad, kind, cost: p.cost, reaction, score });
   });

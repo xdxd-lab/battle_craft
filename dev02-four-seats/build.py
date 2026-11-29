@@ -114,3 +114,10 @@ income_release.write_text(speed_release.read_text()
                           .replace('BaattleCraft v6-5','BaattleCraft v6-6')
                           .replace('data-match="22"','data-match="23"'))
 print(f'{income_release} ({income_release.stat().st_size:,} bytes)')
+
+# v6-7 improves NPC tactics without changing the v6-6 replay simulation.
+tactics_release = ROOT / 'battle_craft-v6-7.html'
+tactics_release.write_text(income_release.read_text()
+                           .replace('BaattleCraft v6-6','BaattleCraft v6-7')
+                           .replace('data-match="23"','data-match="24"'))
+print(f'{tactics_release} ({tactics_release.stat().st_size:,} bytes)')

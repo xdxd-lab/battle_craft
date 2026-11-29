@@ -37,11 +37,12 @@ const arsenal = [
  ['guardian','1000 礦／10','對地 256 px（3.2400）／對空 不可','對空 不可'],
  ['valkyrie','650 礦／10','對地 不可／對空 192 px（2.4300）','64 源幀（2.688 秒）'],
 ];
+const expectedVersion=Number(process.env.BC_MATCH_VERSION??23);
 const own='__dev02.snapshot().seats.N';
 let browser;
 try{
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
- const entry=process.env.BC_PAGES_URL??`http://127.0.0.1:${server.address().port}/dev02-four-seats/battle_craft-v6-6.html`;
+ const entry=process.env.BC_PAGES_URL??`http://127.0.0.1:${server.address().port}/dev02-four-seats/battle_craft-v6-${expectedVersion===24?7:6}.html`;
  browser=await launch();
  for(const [w,h,mobile] of [[390,844,true],[844,390,true],[1280,800,false]]){
   const p=await browser.open(entry+'#seed=3&quality=std',{stepped:true,w,h});
@@ -57,7 +58,7 @@ try{
   await p.eval('__step(2)');
   assert.equal(await p.eval(own+'.gold'),35);
   assert.match(await p.eval("document.querySelector('#gold-label').title"),/35 礦.*1\.302/);
-  assert.equal(await p.eval('__dev02.snapshot().version'),23);
+  assert.equal(await p.eval('__dev02.snapshot().version'),expectedVersion);
   assert.equal(await p.eval("document.querySelectorAll('#shop [data-pad]').length"),12);
   const geom=await p.eval(`(()=>{
     const q=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
