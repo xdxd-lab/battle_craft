@@ -24,6 +24,7 @@ export const LONG_SHOP_VERSION = 20;
 export const SPEED_SHOP_VERSION = 22;
 export const SPEED_INCOME_VERSION = 23;
 export const BONUS_INCOME_VERSION = 25;
+export const OCCUPANCY_VERSION = 28; // 26/27 only identify the A/B range-lab experiments
 export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
 export const VERSION = 10; // 1、2：單一突擊機；3：BC01 三兵種；4：同 3，可通行道路加寬 10%；5：同 4，開場金幣×4、收入×2、陸戰隊售價×1.5；6：同 5，加刺蛇、破壞能、死靈式戰機，每席六座信標；7：同 6，加戰鬥巡洋艦、斥候、自殺蟲，九座信標、每次收入×3、基礎護甲生效；8：戰鬥巡洋艦每次 3 艘、收入 4.5 金／0.625 秒、核心耐久×3；9：佔位、空軍慢慢散開、起手；10：九兵種發射和命中（舊版保留供重播）
 // 以下皆為原型數值。標 v5 者沿用 v5，其餘為本輪暫定。
@@ -132,6 +133,8 @@ GEOMETRY[LONG_SHOP_VERSION]={
   ],
 };
 GEOMETRY[BONUS_INCOME_VERSION] = GEOMETRY[BOT_TACTICS_VERSION] = GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
+GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
+  dim:{...GEOMETRY[BONUS_INCOME_VERSION].dim,dragoonLaneClearance:false,speedRoadRatio:true,speedAirCrowd:true}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -275,7 +278,9 @@ function recruit(state, s, p, emit, dim) {
       // Keep wider Dragoons in ranks toward the road instead of putting the
       // end of a large batch behind the first rank and against the solid core.
       const rank = Math.floor(i/4), width = Math.min(4,p.count-rank*4);
-      const draft = dim.dragoonLaneClearance && p.kind==='dragoon' && p.count>1
+      const draft = dim.speedRoadRatio
+        ? [(i%4-(width-1)/2)*1.08,-dim.spawnRadial+rank*1.08]
+        : dim.dragoonLaneClearance && p.kind==='dragoon' && p.count>1
         ? [(i%4-(width-1)/2)*.98*(dim.dragoonClearanceScale??1),-dim.spawnRadial+rank*.97*(dim.dragoonClearanceScale??1)]
         : state.version>=SPEED_SHOP_VERSION
           ? [(i%4-(width-1)/2)*1.1,-dim.spawnRadial+rank*.7]

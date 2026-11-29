@@ -21,7 +21,13 @@ const shapeOf = u => groundExtents(u.kind);
 // dimensions (groundExtents, groundGap), and old records retain the prior solver.
 const DRAGOON_LANE_EXTENTS=Object.freeze(shapes.dragoon.map(v=>v * (.89 / (32 * WORLD_PER_PX))));
 const WIDER_DRAGOON_EXTENTS = Object.freeze(DRAGOON_LANE_EXTENTS.map(v=>v*1.2));
-export const movementExtents = (kind,dim) => dim?.dragoonLaneClearance && kind==='dragoon'
+// 320 walkable source pixels map to the Web corridor's 9.5 units.
+export const SPEED_ROAD_PX = 320;
+export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
+const ratioShapes = Object.freeze(Object.fromEntries(Object.entries(shapes).map(([kind,box]) =>
+  [kind,Object.freeze(box.map(v=>v * (SPEED_WEB_PX / WORLD_PER_PX)))])));
+const MAX_RATIO_EXTENT = Math.max(...Object.values(ratioShapes).flat());
+export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??null : dim?.dragoonLaneClearance && kind==='dragoon'
   ? (dim.dragoonClearanceScale===1.2 ? WIDER_DRAGOON_EXTENTS : DRAGOON_LANE_EXTENTS) : groundExtents(kind);
 const alive = u => u.hp === undefined || u.hp > 0;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
@@ -100,7 +106,7 @@ const STEER = [
 export function createGroundOccupancy(units, dim, rules) {
   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
   const usedShape = u => movementExtents(u.kind,dim);
-  const maxExtent = dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const maxExtent = dim.speedRoadRatio ? MAX_RATIO_EXTENT : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
   const key = (cx,cz) => `${cx},${cz}`;
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
   function put(u) {
