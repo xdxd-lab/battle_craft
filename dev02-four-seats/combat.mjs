@@ -14,7 +14,7 @@ import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceS
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
-import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, weaponBoxPx, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ORIGINAL_REACH_VERSION, effectiveWeaponRange, weaponBoxPx, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
@@ -58,11 +58,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const plan = units.map(u => {
     const spec = KINDS[u.kind];
     const edgeRange = state.version >= DRAGOON_EDGE_RANGE_FROM && u.kind === 'dragoon';
-    const groundRange = edgeRange ? effectiveWeaponRange(state.version, u.kind) : spec.range;
+    const groundRange = edgeRange || state.version >= ORIGINAL_REACH_VERSION ? effectiveWeaponRange(state.version, u.kind) : spec.range;
     const locked = experimental && typeof u.fight?.target === 'number' ? alive.get(u.fight.target) : null;
     let foe = null, best = Infinity, reachable = null, reachableGap = Infinity, reachableCenter = Infinity, inReachByBox = false;
     if (unified) {
-      ({foe, inReach:inReachByBox} = scanWeaponTargets(u,units,boxes,aggroPx,locked));
+      ({foe, inReach:inReachByBox} = scanWeaponTargets(u,units,boxes,aggroPx,locked,state.version));
     } else { // Exact pre-v17 lock and selection rules for historical replays.
       for (const o of units) {
         if (o.team === u.team || !canTarget(spec,KINDS[o.kind].air)) continue;
@@ -95,7 +95,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const inReach=unified ? inReachByBox : foe && (!stableDragoon || foe.hp>0) && (contact ? unitGap(u,foe)<=SCOURGE_CONTACT : edgeRange ? inDragoonRange(u,foe,groundRange) : best<=weaponOf(u.kind,KINDS[foe.kind].air).range);
     if (inReach) {
       p.hit=foe;
-      if(experimental && !contact)p.hitRange=edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air).range;
+      if(experimental && !contact)p.hitRange=state.version>=ORIGINAL_REACH_VERSION
+        ? effectiveWeaponRange(state.version,u.kind,KINDS[foe.kind].air)
+        : edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air).range;
       if(unified && p.hitRange!==undefined)p.weaponBoxRange=boxes.get(foe.id);
       if(stableDragoon && frames) {
         const track = u.dragoonTrack ??= { target:foe.id, seen:frame };
