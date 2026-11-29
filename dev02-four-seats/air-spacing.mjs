@@ -1,3 +1,4 @@
+import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { weaponBoxPx, weaponGapPx, rangeInPixels } from './combat-reach.mjs';
 // Candidate v9: a bounded, gradual offset, never an occupancy constraint.
 // Both allied seats may pass over one another; only soft attraction to space is
@@ -13,6 +14,26 @@ export function airPair(u,o,radius=AIR_SPACING.radius) {
     const sign=u.id<o.id?1:-1;return [sign*Math.cos(a),sign*Math.sin(a)];
   }
   const q=(1-d/radius)**2/d; return [dx*q,dz*q];
+}
+// The source counts aircraft centres in a 48 px cell, not overlapping hulls.
+export const SPEED_AIR_CELL = 48 * SPEED_WEB_PX;
+export function createAirCrowd(flyers) {
+  const groups = new Map(), groupOf = new Map();
+  for (const u of flyers) {
+    if (u.hp <= 0) continue;
+    const key = `${u.team}:${Math.floor(u.x / SPEED_AIR_CELL + .5)},${Math.floor(u.z / SPEED_AIR_CELL + .5)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    const group = groups.get(key);
+    group.push(u); groupOf.set(u.id,group);
+  }
+  return u => {
+    let sx=0, sz=0;
+    for (const o of groupOf.get(u.id)??[]) {
+      const [dx,dz] = airPair(u,o,Infinity);
+      sx+=dx; sz+=dz;
+    }
+    return [sx,sz];
+  };
 }
 export function airDisperse(u,p,frames,frame,nextX=u.x,nextZ=u.z) {
   if(!frames) return [0,0];
