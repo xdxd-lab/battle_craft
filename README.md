@@ -1,6 +1,6 @@
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
-**最新版本：[v6-6 線上遊玩](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-6.html)** · [v6-6 礦量與節奏](research/BC-V6-6-SPEED-INCOME.md) · [v6-5](dev02-four-seats/battle_craft-v6-5.html) · [2009 SPEED 礦價與批量](research/BC-V6-5-SPEED-OFFERS.md) · [v6-4](dev02-four-seats/battle_craft-v6-4.html) · [v6-4 改動](research/BC-V6-4-WEAPONS.md) · [v6-3](dev02-four-seats/battle_craft-v6-3.html) · [v6-2](dev02-four-seats/battle_craft-v6-2.html) · [v6-1](dev02-four-seats/battle_craft-v6-1.html) · [v6-0](dev02-four-seats/battle_craft-v6-0.html) · [v5-9](dev02-four-seats/battle_craft-dev02.html)
+**最新版本：[v6-6 線上遊玩](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-6.html)** · [v6-6 礦量與節奏](research/BC-V6-6-SPEED-INCOME.md) · [正式兵價與武器資料](research/BC-V6-6-LIVE-ARSENAL.md) · [v6-5](dev02-four-seats/battle_craft-v6-5.html) · [2009 SPEED 礦價與批量](research/BC-V6-5-SPEED-OFFERS.md) · [v6-4](dev02-four-seats/battle_craft-v6-4.html) · [v6-4 改動](research/BC-V6-4-WEAPONS.md) · [v6-3](dev02-four-seats/battle_craft-v6-3.html) · [v6-2](dev02-four-seats/battle_craft-v6-2.html) · [v6-1](dev02-four-seats/battle_craft-v6-1.html) · [v6-0](dev02-four-seats/battle_craft-v6-0.html) · [v5-9](dev02-four-seats/battle_craft-dev02.html)
 
 [守城試驗：NPC、砲塔與三種兵外觀](research/BC-V6-DEFENSE-LAB.md)。暫存試驗：[特殊信標與九兵種售價試算](research/BC-V6-PRICING-COMPARISON.md)。
 # BaattleCraft｜十字對衝

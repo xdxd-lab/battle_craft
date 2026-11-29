@@ -5,7 +5,10 @@ import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
 import { unitModels } from './unit-models.js';
 import { MAT, seatMats } from '../dev05-layout/world.js';
 import { HZ, PADS, RULES } from './sim.mjs';
-import { KINDS, ATTACKS, ARMORS, FRAME_MS, PLATE } from './roster.mjs';
+import { KINDS, ATTACKS, ARMORS, FRAME_MS, PLATE, canTarget, weaponOf } from './roster.mjs';
+
+import { UNIFIED_ATTACK_RANGE_FROM, reachPx } from './combat-reach.mjs';
+import { WORLD_PER_PX } from './motion.mjs';
 
 const describe = {
   marine: ['地面步兵', '低價前線單位，即時射擊地面與空中目標。', [1.9, 1.9, 4.3], .92, 25],
@@ -21,11 +24,20 @@ const describe = {
   valkyrie: ['飛行防空', '四次齊射共八枚火箭，追蹤空中目標附近不同落點。逐枚濺射，不能攻擊地面。', [3.7, 2.7, 4.6], .52, 25],
   warbringer: ['英雄・地面攻城', '掠奪者的英雄型，以聖甲蟲攻擊地面目標。出場有 10 枚聖甲蟲；每次發射一枚，在地面追到目標旁爆炸。金色細條是庫存，能一邊打、一邊較慢地補產。', [3.7, 3.2, 4.9], .72, 25],
 };
-const unitProfile = (pad,currency) => {
+const targetStats = (kind, format) => [false, true].map(air =>
+  `對${air ? '空' : '地'} ${canTarget(KINDS[kind], air) ? format(air) : '不可'}`).join('／');
+const rangeText = (kind, air) => {
+  const px = reachPx(kind, air);
+  return `${px} px（${(px * WORLD_PER_PX).toFixed(4)}）`;
+};
+const unitProfile = (pad,currency,version) => {
   const kind = pad.kind, k = KINDS[kind], [role, description, camera, aim, fov] = describe[kind];
   return {
     name: k.name, english: k.source, role, description, camera, aim, fov,
-    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ['攻擊間隔', k.suicide ? '一次性（自爆後陣亡）' : `約 ${(k.cooldown * FRAME_MS / 1000).toFixed(2)} 秒${k.vsAir ? `／對空 ${(k.vsAir.cooldown * FRAME_MS / 1000).toFixed(2)} 秒` : ''}`], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
+    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind, air).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+      const frames = weaponOf(kind, air).cooldown;
+      return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
+    })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
     model: unitModels.high[kind], plain: unitModels.std[kind],
   };
 };
@@ -92,11 +104,11 @@ const deliveryDescriptions = {
   wraith: '對地短程雷射（普通），對空 Gemini 飛彈（指向性爆炸）。兩者飛向發射瞬間鎖定的位置，不追更新座標。隱形未實作。',
   battlecruiser: '主力艦，對地與對空各有雷射砲台，先飛行再結算。基礎護甲 3；大和砲未實作。',
 };
-export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金') {
+export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金', version = 0) {
   // Profiles follow the current entry's shop rather than pulling candidate
   // figures into historical pages or duplicating live prices in art data.
   const profiles = {commander:commanderProfile};
-  for(const pad of activePads) if(!pad.locked && describe[pad.kind] && KINDS[pad.kind]) profiles[pad.kind] = unitProfile(pad,currency);
+  for(const pad of activePads) if(!pad.locked && describe[pad.kind] && KINDS[pad.kind]) profiles[pad.kind] = unitProfile(pad,currency,version);
   const name = card.querySelector('h2'), role = card.querySelector('.profile-role');
   const description = card.querySelector('p'), stats = card.querySelector('dl'), image = card.querySelector('img');
   const buttons = [...card.querySelectorAll('[data-profile]')], images = {};

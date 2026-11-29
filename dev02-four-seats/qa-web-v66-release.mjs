@@ -29,6 +29,14 @@ async function input(p,q,mobile){
   }
 }
 
+// Public values anchor the stock, edge-range and source-frame labels.
+const arsenal = [
+ ['dragoon','200 礦／12','253 px（3.2020）','30 源幀（1.260 秒）'],
+ ['scourge','750 礦／35','對地 不可／對空 3 px（0.0380）','一次性'],
+ ['wraith','300 礦／12','對地 160 px（2.0250）／對空 160 px（2.0250）','對地 30 源幀（1.260 秒）／對空 22 源幀（0.924 秒）'],
+ ['guardian','1000 礦／10','對地 256 px（3.2400）／對空 不可','對空 不可'],
+ ['valkyrie','650 礦／10','對地 不可／對空 192 px（2.4300）','64 源幀（2.688 秒）'],
+];
 const own='__dev02.snapshot().seats.N';
 let browser;
 try{
@@ -68,6 +76,15 @@ try{
   await input(p,'#shop [data-pad="0"]',mobile);
   await p.eval('__step(20)');
   assert.equal(await p.eval(own+'.shopChoice'),-1);
+  for(const [kind,offer,reach,cooldown] of mobile ? arsenal.slice(0,1) : arsenal){
+   const stats=await p.eval(`(()=>{document.querySelector('#panel').open=true;
+     document.querySelector('[data-profile="${kind}"]').click();
+     return Object.fromEntries([...document.querySelectorAll('#dossier dt')].map(e=>[e.textContent,e.nextElementSibling.textContent]));
+   })()`);
+   assert(stats['部署']?.startsWith(offer),JSON.stringify(stats));
+   assert(stats['射程（框邊距）']?.includes(reach),JSON.stringify(stats));
+   assert(stats['武器冷卻']?.includes(cooldown),JSON.stringify(stats));
+  }
   assert.deepEqual(p.errors.filter(e=>!e.includes('AudioContext')),[]);
   console.log(`${w}×${h}: opening payout, unaffordable then exact 12-unit purchase, cancellation, no UI overlap.`);
   await p.close();
