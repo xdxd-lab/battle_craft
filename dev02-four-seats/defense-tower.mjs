@@ -27,7 +27,7 @@ export const towerSpec = (version, kind) =>
   version < TOWER_VARIANTS_VERSION ? TOWER : Object.hasOwn(TOWER_VARIANTS,kind) ? TOWER_VARIANTS[kind] : null;
 export const towerCost = (version, kind) =>
   version < TOWER_VARIANTS_VERSION ? scaleCoins(version,TOWER.cost) : towerSpec(version,kind)?.cost ?? TOWER_VARIANTS.photon.cost;
-export const towerWeaponBox = t => weaponBoxFromExtents(TOWER_VARIANTS[t.kind].extents,t.x,t.z);
+export const towerWeaponBox = (t,version) => weaponBoxFromExtents(TOWER_VARIANTS[t.kind].extents,t.x,t.z,version);
 
 export function towerPosition(id, dim) {
   const [cx,cz] = corePos(id,dim), [dx,dz] = seatById(id).dir, [sx,sz]=ccw([dx,dz]);
