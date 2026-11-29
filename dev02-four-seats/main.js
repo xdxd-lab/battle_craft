@@ -32,7 +32,7 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
 const KIND_IDS = rosterFor(Math.max(7,MATCH_VERSION));
 const FIELD_CONTROLS = MATCH_VERSION >= S.FIELD_CONTROLS_VERSION;
@@ -687,7 +687,15 @@ function draw(dt, k) {
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion); dummy.position.addScaledVector(right, -w * (1 - f) / 2); dummy.scale.set(Math.max(.001, w * f), h, 1); dummy.updateMatrix(); barFill.setMatrixAt(bars, dummy.matrix); barFill.setColorAt(bars, color.set(c)); bars++;
   };
   for (const u of state?.units ?? []) {
-    if (counts[u.seat][u.kind] >= MAX) continue;
+    const slots=squads[u.seat][u.kind], needed=counts[u.seat][u.kind]+1;
+    if (needed > slots[0].instanceMatrix.count) {
+      if(MATCH_VERSION<S.SPEED_SHOP_VERSION)continue;
+      for(const m of slots){
+        const old=m.instanceMatrix, grown=new Float32Array(old.array.length*2);
+        grown.set(old.array);m.dispose(); // release the old GPU buffer first
+        m.instanceMatrix=new THREE.InstancedBufferAttribute(grown,16);
+      }
+    }
     const spec = KINDS[u.kind], lift = liftOf(spec, state.tick + k, u.id);
     const p = prevPos.get(u.id) ?? [u.x, u.z], x = p[0] + (u.x - p[0]) * k, z = p[1] + (u.z - p[1]) * k, i = counts[u.seat][u.kind]++;
     const home = L.seatById(u.seat).dir, dx = u.dx || u.dz ? u.dx : -home[0], dz = u.dx || u.dz ? u.dz : -home[1];
