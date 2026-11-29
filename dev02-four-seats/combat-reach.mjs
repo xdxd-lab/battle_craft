@@ -6,7 +6,16 @@ export const UNIFIED_ATTACK_RANGE_FROM = 17;
 export const DRAGOON_RANGE_TRIAL_FROM = 15;
 export const DRAGOON_TRIAL_RANGE = 3.204;
 export const SCOURGE_CONTACT_PX = 3;
+export const ORIGINAL_REACH_VERSION = 26;
+export const ROAD_RATIO_VERSION = 27;
+// 2009 SPEED main beacon IDs; ground/air in source px. See the calibration note.
+export const SPEED_2009_RANGE_PX = Object.freeze(Object.fromEntries(Object.entries({
+  marine:[160,160], dragoon:[192,192], mutalisk:[96,96], hydralisk:[160,160],
+  archon:[64,64], wraith:[160,160], battlecruiser:[192,192], scout:[128,128],
+  scourge:[0,3], guardian:[256,0], valkyrie:[0,192], warbringer:[256,0],
+}).map(([k,r])=>[k,Object.freeze(r)])));
 export const effectiveWeaponRange = (version, kind, air = false) =>
+  version >= ORIGINAL_REACH_VERSION ? SPEED_2009_RANGE_PX[kind][+air] * WORLD_PER_PX :
   version >= UNIFIED_ATTACK_RANGE_FROM && kind === 'scourge' ? (air ? SCOURGE_CONTACT_PX * WORLD_PER_PX : 0) :
   version >= DRAGOON_RANGE_TRIAL_FROM && kind === 'dragoon' ? DRAGOON_TRIAL_RANGE : weaponOf(kind, air).range;
 
@@ -49,8 +58,9 @@ export const worldGap = (a,b) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z), weapon
 
 const mobileThresholds = Object.fromEntries(Object.keys(KINDS).map(kind => [kind,
   [false,true].map(air => rangeInPixels(effectiveWeaponRange(UNIFIED_ATTACK_RANGE_FROM,kind,air)))]));
-export const reachPx = (kind, air) => mobileThresholds[kind][+air];
-export function scanWeaponTargets(u, units, boxes, aggroPx, locked) {
+export const reachPx = (kind, air, version=UNIFIED_ATTACK_RANGE_FROM) =>
+  version >= ORIGINAL_REACH_VERSION ? SPEED_2009_RANGE_PX[kind][+air] : mobileThresholds[kind][+air];
+export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=UNIFIED_ATTACK_RANGE_FROM) {
   const spec=KINDS[u.kind], here=boxes.get(u.id);
   // Hold a reachable wind-up. For a new target choose nearest reachable box
   // first (then nearest pursuable box); IDs make equal geometry deterministic.
@@ -61,7 +71,7 @@ export function scanWeaponTargets(u, units, boxes, aggroPx, locked) {
     if (o.hp<=0 || o.team===u.team || !canTarget(spec,air)) continue;
     const gap=weaponGapPx(here,boxes.get(o.id));
     if (gap>aggroPx) continue;
-    if (gap<=reachPx(u.kind,air)) {
+    if (gap<=reachPx(u.kind,air,version)) {
       if (o===locked) return {foe:o, inReach:true};
       if (gap<bestGap || (gap===bestGap && o.id<active.id)) {active=o;bestGap=gap;}
     } else if (gap<nearestGap || (gap===nearestGap && o.id<nearest.id)) {nearest=o;nearestGap=gap;}
