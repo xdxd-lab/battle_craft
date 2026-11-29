@@ -1,12 +1,21 @@
 // Combat geometry only. These rectangles never depend on a mesh, camera,
 // damage class, flying height, heading or the enlarged ground movement footprint.
+import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { KINDS, canTarget, weaponOf } from './roster.mjs';
 export const UNIFIED_ATTACK_RANGE_FROM = 17;
 export const DRAGOON_RANGE_TRIAL_FROM = 15;
 export const DRAGOON_TRIAL_RANGE = 3.204;
 export const SCOURGE_CONTACT_PX = 3;
+export const ROAD_WEAPON_SCALE_FROM = 29;
+export const weaponScaleFor = (version=0) => version>=ROAD_WEAPON_SCALE_FROM ? SPEED_WEB_PX : WORLD_PER_PX;
+const speedRanges = Object.freeze(Object.fromEntries(Object.entries({
+  marine:[160,160], dragoon:[192,192], mutalisk:[96,96], hydralisk:[160,160],
+  archon:[64,64], wraith:[160,160], battlecruiser:[192,192], scout:[128,128],
+  scourge:[0,3], guardian:[256,0], valkyrie:[0,192], warbringer:[256,0],
+}).map(([kind,px])=>[kind,Object.freeze(px)])));
 export const effectiveWeaponRange = (version, kind, air = false) =>
+  version >= ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air]*weaponScaleFor(version) :
   version >= UNIFIED_ATTACK_RANGE_FROM && kind === 'scourge' ? (air ? SCOURGE_CONTACT_PX * WORLD_PER_PX : 0) :
   version >= DRAGOON_RANGE_TRIAL_FROM && kind === 'dragoon' ? DRAGOON_TRIAL_RANGE : weaponOf(kind, air).range;
 
@@ -22,10 +31,10 @@ export const DAT_EXTENTS = Object.freeze(Object.fromEntries(Object.entries({
 // Map our continuous coordinates onto an integer sprite position, as after a
 // fixed-point move in BW. The tiny tolerance only cancels conversion roundoff
 // when generating an exact source pixel from a JS float, including below zero.
-const pixel = world => Math.floor(world / WORLD_PER_PX + 1e-10);
-export function weaponBoxPx(kind, x, z) { return weaponBoxFromExtents(DAT_EXTENTS[kind],x,z); }
-export function weaponBoxFromExtents([l,t,r,b], x, z) {
-  const px = pixel(x), pz = pixel(z);
+const pixel = (world,scale=WORLD_PER_PX) => Math.floor(world / scale + 1e-10);
+export function weaponBoxPx(kind, x, z, version) { return weaponBoxFromExtents(DAT_EXTENTS[kind],x,z,version); }
+export function weaponBoxFromExtents([l,t,r,b], x, z, version) {
+  const scale=weaponScaleFor(version), px = pixel(x,scale), pz = pixel(z,scale);
   // OpenBW unit_sprite_bounding_box uses the OUTER box: +1 at right/bottom.
   return {l:px-l, t:pz-t, r:px+r+1, b:pz+b+1};
 }
@@ -44,13 +53,13 @@ export function pointWeaponGapPx(box,x,z) {
   const px=pixel(x), pz=pixel(z);
   return bwLengthPx(Math.max(0, box.l-px, px-box.r), Math.max(0, box.t-pz, pz-box.b));
 }
-export const rangeInPixels = range => Math.floor(range / WORLD_PER_PX + 1e-10);
-export const worldGap = (a,b) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z), weaponBoxPx(b.kind,b.x,b.z))*WORLD_PER_PX;
+export const rangeInPixels = (range,version) => Math.floor(range / weaponScaleFor(version) + 1e-10);
+export const worldGap = (a,b,version) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z,version), weaponBoxPx(b.kind,b.x,b.z,version))*weaponScaleFor(version);
 
 const mobileThresholds = Object.fromEntries(Object.keys(KINDS).map(kind => [kind,
   [false,true].map(air => rangeInPixels(effectiveWeaponRange(UNIFIED_ATTACK_RANGE_FROM,kind,air)))]));
-export const reachPx = (kind, air) => mobileThresholds[kind][+air];
-export function scanWeaponTargets(u, units, boxes, aggroPx, locked) {
+export const reachPx = (kind, air, version=0) => version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
+export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=0) {
   const spec=KINDS[u.kind], here=boxes.get(u.id);
   // Hold a reachable wind-up. For a new target choose nearest reachable box
   // first (then nearest pursuable box); IDs make equal geometry deterministic.
@@ -60,8 +69,10 @@ export function scanWeaponTargets(u, units, boxes, aggroPx, locked) {
     const air=KINDS[o.kind].air;
     if (o.hp<=0 || o.team===u.team || !canTarget(spec,air)) continue;
     const gap=weaponGapPx(here,boxes.get(o.id));
-    if (gap>aggroPx) continue;
-    if (gap<=reachPx(u.kind,air)) {
+    const reach=reachPx(u.kind,air,version);
+    // Keep the old pursuit limit, but never filter a legal firing position.
+    if (gap>(version>=ROAD_WEAPON_SCALE_FROM ? Math.max(aggroPx,reach) : aggroPx)) continue;
+    if (gap<=reach) {
       if (o===locked) return {foe:o, inReach:true};
       if (gap<bestGap || (gap===bestGap && o.id<active.id)) {active=o;bestGap=gap;}
     } else if (gap<nearestGap || (gap===nearestGap && o.id<nearest.id)) {nearest=o;nearestGap=gap;}
