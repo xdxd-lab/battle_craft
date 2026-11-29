@@ -107,3 +107,10 @@ speed_release.write_text(expansion_release.read_text()
                          .replace('BaattleCraft v6-4','BaattleCraft v6-5')
                          .replace('data-match="20"','data-match="22"'))
 print(f'{speed_release} ({speed_release.stat().st_size:,} bytes)')
+
+# v6-6 only changes the economy clock. Keep sim 22 at the v6-5 URL.
+income_release = ROOT / 'battle_craft-v6-6.html'
+income_release.write_text(speed_release.read_text()
+                          .replace('BaattleCraft v6-5','BaattleCraft v6-6')
+                          .replace('data-match="22"','data-match="23"'))
+print(f'{income_release} ({income_release.stat().st_size:,} bytes)')

@@ -20,6 +20,7 @@ export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
 export const LONG_SHOP_VERSION = 20;
 export const SPEED_SHOP_VERSION = 22;
+export const SPEED_INCOME_VERSION = 23;
 export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
 export const VERSION = 10; // 1、2：單一突擊機；3：BC01 三兵種；4：同 3，可通行道路加寬 10%；5：同 4，開場金幣×4、收入×2、陸戰隊售價×1.5；6：同 5，加刺蛇、破壞能、死靈式戰機，每席六座信標；7：同 6，加戰鬥巡洋艦、斥候、自殺蟲，九座信標、每次收入×3、基礎護甲生效；8：戰鬥巡洋艦每次 3 艘、收入 4.5 金／0.625 秒、核心耐久×3；9：佔位、空軍慢慢散開、起手；10：九兵種發射和命中（舊版保留供重播）
 // 以下皆為原型數值。標 v5 者沿用 v5，其餘為本輪暫定。
@@ -60,8 +61,12 @@ const ECONOMY_V19 = {...ECONOMY_V16,costs:Object.fromEntries(rosterFor(EXPANSION
   [kind, ECONOMY_V16.costs[kind] ?? scaleCoins(EXPANSION_VERSION,KINDS[kind].cost)]))};
 const ECONOMY_V22={...ECONOMY_V19,costs:Object.freeze(Object.fromEntries(
   Object.entries(SPEED_OFFERS).map(([kind,offer])=>[kind,offer.cost])))};
+// 2009 SPEED base payout: first pass near the start, then 31 Brood War
+// frames × 42 ms at Fastest. The separate +75 Wait trigger stays unimplemented.
+const SPEED_INCOME_PERIOD_MS = 31 * 42;
+const ECONOMY_V23 = {...ECONOMY_V22, startGold: 0, income: 35, incomeFirst: 2, incomeEvery: SPEED_INCOME_PERIOD_MS * HZ / 1000};
 export { EXPANSION_VERSION };
-export const economyFor = version => version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+export const economyFor = version => version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
 export const padRadiusFor = version => version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
 const LEGACY_WRAITH = '死靈戰機'; // 保留 v1–9 歷史重播的事件字串
 const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? SPEED_OFFERS[kind].count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
@@ -120,7 +125,7 @@ GEOMETRY[LONG_SHOP_VERSION]={
     -LONG_SHOP_DIM.shopDepth/2+.6,LONG_SHOP_DIM.shopDepth/2-.6,
   ],
 };
-GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
+GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -447,7 +452,11 @@ export function step(state, commands = []) {
   live.forEach(s => moveCommander(s, geometry));
   const econ = economyFor(state.version);
   // 累計期數每跨一個整數就發放，步號 19／38／57／75 循環，平均精確為 18.75 步。
-  const pays = state.version >= 8
+  const incomeAge = state.tick - (econ.incomeFirst ?? 0);
+  const pays = state.version >= SPEED_INCOME_VERSION
+    ? incomeAge >= 0 && Math.floor(incomeAge * 1000 / (SPEED_INCOME_PERIOD_MS * HZ)) >
+      Math.floor((incomeAge - 1) * 1000 / (SPEED_INCOME_PERIOD_MS * HZ))
+    : state.version >= 8
     ? Math.floor(state.tick / econ.incomeEvery) > Math.floor((state.tick - 1) / econ.incomeEvery)
     : state.tick % econ.incomeEvery === 0;
   if (pays) for (const s of live) s.gold += econ.income ?? 1;
