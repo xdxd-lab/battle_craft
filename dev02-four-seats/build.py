@@ -128,3 +128,11 @@ bonus_release.write_text(tactics_release.read_text()
                          .replace('BaattleCraft v6-7','BaattleCraft v6-8')
                          .replace('data-match="24"','data-match="25"'))
 print(f'{bonus_release} ({bonus_release.stat().st_size:,} bytes)')
+
+# Same original weapon ranges; A/B differs only in ground movement scale.
+for sim, label, slug in [(26, 'A：原版像素換算', 'dat'), (27, 'B：原圖路寬比例', 'lane')]:
+    trial = ROOT / f'battle_craft-range-{slug}.html'
+    trial.write_text(bonus_release.read_text()
+                     .replace('BaattleCraft v6-8', f'Battle Craft 射程試玩 {label}')
+                     .replace('data-match="25"', f'data-match="{sim}"'))
+    print(f'{trial} ({trial.stat().st_size:,} bytes)')
