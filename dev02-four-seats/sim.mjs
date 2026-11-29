@@ -11,6 +11,8 @@ export { UNIFIED_ATTACK_RANGE_FROM } from './combat-reach.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 
 import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, buyTower } from './defense-tower.mjs';
+import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
+export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
 import { SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
 import { shopRetreatPath } from './shop-retreat.mjs';
@@ -125,7 +127,7 @@ GEOMETRY[LONG_SHOP_VERSION]={
     -LONG_SHOP_DIM.shopDepth/2+.6,LONG_SHOP_DIM.shopDepth/2-.6,
   ],
 };
-GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
+GEOMETRY[BOT_TACTICS_VERSION] = GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -464,6 +466,16 @@ export function step(state, commands = []) {
     if (c?.type === 'tower') buyTower(state,state.seats[c.seat],dim,emit,c.kind);
     else if (state.version >= SPECIAL_POWER_VERSION && c?.type === 'special')
       applySpecialPower(state,c.seat,c.power,dim,targetOf,emit);
+  }
+  if (state.version >= BOT_TACTICS_VERSION && state.tick % BOT_SPECIAL_REVIEW_TICKS === 0) {
+    const pads=padsFor(state.version), max=coreMax(state.version);
+    for (const s of live) {
+      if (!state.bots[s.id]) continue;
+      const [x,z]=L.corePos(s.id,dim), ally=live.find(t=>t.id!==s.id&&t.team===s.team);
+      const [ax,az]=ally?L.corePos(ally.id,dim):[];
+      const power=chooseBotSpecial(state,s,dim,{x,z},ally?{id:ally.id,x:ax,z:az,hp:ally.hp}:null,pads,max);
+      if (power) applySpecialPower(state,s.id,power,dim,targetOf,emit,{allowBot:true});
+    }
   }
   for (const s of live) checkBeacon(state, s, emit, dim);
   if (state.version >= 3) stepCores(state, stepRoster(state, emit, dim, { RULES, waypoint, clampWalk }), emit);

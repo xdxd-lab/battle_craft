@@ -30,23 +30,23 @@ function pointInCross(power, { halfWidth, reach, junctionRadius }, dim, x, z) {
     (dim.coreDistance - along) ** 2 + across ** 2 > dim.corePlatformRadius ** 2;
 }
 
-function playerSeat(state, id) {
-  if (state.version < SPECIAL_POWER_VERSION || state.mode !== 'play' || !Object.hasOwn(state.seats, id) || state.bots[id]) return null;
+function playerSeat(state, id, allowBot = false) {
+  if (state.version < SPECIAL_POWER_VERSION || state.mode !== 'play' || !Object.hasOwn(state.seats, id) || (!allowBot && state.bots[id])) return null;
   const seat = state.seats[id];
   return seat.alive ? seat : null;
 }
 
-export function specialPowerTargets(state, id, power, dim) {
-  const seat = playerSeat(state, id), zone = specialPowerZone(power, dim);
+export function specialPowerTargets(state, id, power, dim, {allowBot=false}={}) {
+  const seat = playerSeat(state, id, allowBot), zone = specialPowerZone(power, dim);
   if (!seat || !zone) return [];
   return state.units.filter(u => u.hp > 0 && u.team !== seat.team && pointInCross(power, zone, dim, u.x, u.z))
     .sort((a, b) => a.id - b.id);
 }
 
-export function applySpecialPower(state, id, power, dim, targetOf, emit) {
-  const seat = playerSeat(state, id);
+export function applySpecialPower(state, id, power, dim, targetOf, emit, {allowBot=false}={}) {
+  const seat = playerSeat(state, id, allowBot);
   if (!seat || !Object.hasOwn(SPECIAL_POWER_COSTS, power)) return false;
-  const cost = SPECIAL_POWER_COSTS[power], targets = specialPowerTargets(state, id, power, dim);
+  const cost = SPECIAL_POWER_COSTS[power], targets = specialPowerTargets(state, id, power, dim, {allowBot});
   const report = (status, units = []) => emit('special', id, { power, status, cost, gold: seat.gold, count: units.length, units });
   if (!targets.length) { report('empty'); return false; }
   if (seat.gold < cost) { report('insufficient'); return false; }
