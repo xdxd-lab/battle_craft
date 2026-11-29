@@ -7,8 +7,7 @@ import { MAT, seatMats } from '../dev05-layout/world.js';
 import { HZ, PADS, RULES } from './sim.mjs';
 import { KINDS, ATTACKS, ARMORS, FRAME_MS, PLATE, canTarget, weaponOf } from './roster.mjs';
 
-import { UNIFIED_ATTACK_RANGE_FROM, reachPx } from './combat-reach.mjs';
-import { WORLD_PER_PX } from './motion.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, reachPx, weaponScaleFor } from './combat-reach.mjs';
 
 const describe = {
   marine: ['地面步兵', '低價前線單位，即時射擊地面與空中目標。', [1.9, 1.9, 4.3], .92, 25],
@@ -26,15 +25,15 @@ const describe = {
 };
 const targetStats = (kind, format) => [false, true].map(air =>
   `對${air ? '空' : '地'} ${canTarget(KINDS[kind], air) ? format(air) : '不可'}`).join('／');
-const rangeText = (kind, air) => {
-  const px = reachPx(kind, air);
-  return `${px} px（${(px * WORLD_PER_PX).toFixed(4)}）`;
+const rangeText = (kind, air, version) => {
+  const px = reachPx(kind, air, version);
+  return `${px} px（${(px * weaponScaleFor(version)).toFixed(4)}）`;
 };
 const unitProfile = (pad,currency,version) => {
   const kind = pad.kind, k = KINDS[kind], [role, description, camera, aim, fov] = describe[kind];
   return {
     name: k.name, english: k.source, role, description, camera, aim, fov,
-    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind, air).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind, air).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind, air).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
     })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
