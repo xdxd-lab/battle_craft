@@ -58,10 +58,10 @@ try{
   const [bank,towers,shop,msg]=geom;
   assert(bank[2]>bank[0]&&bank[3]>bank[1]&&bank[1]>=towers[3]-1&&bank[3]<=shop[1]+1&&msg[3]<=bank[1],JSON.stringify(geom));
   await input(p,'#shop [data-pad="0"]',mobile);
-  await p.eval('while (__dev02.snapshot().tick < 108) __step(1, 5)');
+  assert(await p.eval('(()=>{for(let i=0;i<25 && __dev02.snapshot().tick<96;i++) __step(1,100); return __dev02.snapshot().tick>=96})()'));
   assert.equal(await p.eval(own+'.buys'),0);
   assert.equal(await p.eval(own+'.gold'),105);
-  await p.eval('while (__dev02.snapshot().tick < 167) __step(1, 5)');
+  assert(await p.eval('(()=>{for(let i=0;i<25 && __dev02.snapshot().tick<166;i++) __step(1,100); return __dev02.snapshot().tick>=166})()'));
   assert.equal(await p.eval(own+'.buys'),1);
   assert.equal(await p.eval(own+'.spent'),150);
   assert.equal(await p.eval(own+'.deployed'),12);
