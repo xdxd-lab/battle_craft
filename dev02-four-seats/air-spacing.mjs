@@ -61,8 +61,8 @@ export function airDisperse(u,p,frames,frame,nextX=u.x,nextZ=u.z) {
   if (p.weaponBoxRange) {
     // v17: a legal edge-to-edge attack position may already be outside the
     // old center-radius circle. Never snap the flyer toward the target.
-    const limit = rangeInPixels(p.hitRange);
-    const allowed = (dx,dz) => weaponGapPx(weaponBoxPx(u.kind,u.x+dx,u.z+dz),p.weaponBoxRange)<=limit;
+    const limit = rangeInPixels(p.hitRange,p.reachVersion);
+    const allowed = (dx,dz) => weaponGapPx(weaponBoxPx(u.kind,u.x+dx,u.z+dz,p.reachVersion),p.weaponBoxRange)<=limit;
     if (allowed(x,z)) return [x,z];
     if (x && allowed(x,0)) return [x,0];
     if (z && allowed(0,z)) return [0,z];
