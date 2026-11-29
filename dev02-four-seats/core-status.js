@@ -15,7 +15,7 @@ let seed = 41;
 const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
 const flat = (color, more = {}) => new THREE.MeshBasicMaterial({ color, toneMapped: false, ...more });
 
-export function createCoreStatus(max) {
+export function createCoreStatus(max,pylon=false) {
   const geo = { scar: new THREE.CircleGeometry(1, 7).rotateX(-Math.PI / 2), chunk: new THREE.TetrahedronGeometry(.5), flame: new THREE.ConeGeometry(.5, 1.6, 7).translate(0, .8, 0), puff: new THREE.IcosahedronGeometry(.6, 1), spark: new THREE.OctahedronGeometry(.16), breach: new THREE.BoxGeometry(1.1, 1.5, .24) };
   const scorch = flat(0x07080a, { transparent: true, opacity: .88, depthWrite: false }), metal = new THREE.MeshStandardMaterial({ color: 0x17191b, metalness: .5, roughness: .8 });
   const outer = flat(0xff6a1a, { transparent: true, opacity: .88, depthWrite: false }), inner = flat(0xffd65a), ember = flat(0xff8a2a), spark = flat(0xfff1b0);
@@ -25,6 +25,13 @@ export function createCoreStatus(max) {
     const mesh = (stage, g, m, px, py, pz) => { const o = new THREE.Mesh(g, m); o.position.set(px, py, pz); layers[stage - 1].add(o); return o; };
     // 各階段累加：外殼裂口與焦痕 → 掉落碎片與起火 → 大火與濃煙。角度以席位本地座標配置
     const around = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+    if (pylon) {
+      const plasma=flat(0xa2eeff);
+      for (const stage of [1,2,3]) for(let i=0;i<stage*2;i++){
+        const [px,pz]=around(stage*.9+i*2.17,1.75);
+        sparks.push({o:mesh(stage,geo.spark,plasma,px,4+i*.58,pz),phase:i*3.1+stage});
+      }
+    } else {
     for (const stage of [1, 2, 3]) for (let i = 0; i < 5; i++) {
       const a = i * 1.2566 + stage * .8, [px, pz] = around(a, 2.5 + rnd() * 1.1), o = mesh(stage, geo.scar, scorch, px, 2.04 + stage * .006, pz); o.scale.set(.45 + rnd() * .55, 1, .3 + rnd() * .45); o.rotation.y = rnd() * 6;
       const [bx, bz] = around(a + .3, 2.3), b = mesh(stage, geo.breach, metal, bx, 2.5 + rnd() * 3, bz); b.rotation.set(rnd() * .5, Math.PI / 2 - a - .3, rnd() - .5); b.scale.setScalar(.7 + stage * .22);
@@ -43,6 +50,7 @@ export function createCoreStatus(max) {
       const parts = layer.children.filter(o => o.material === material); if (!parts.length) continue;
       const merged = mergeGeometries(parts.map(o => { o.updateMatrix(); const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); return g.applyMatrix4(o.matrix); }));
       layer.remove(...parts); layer.add(new THREE.Mesh(merged, material));
+    }
     }
     const tag = W.label(240, 100, () => {}); tag.visible = false; tag.name = `core-hp-${s.id}`; W.scene.add(tag);
     return { id: s.id, index, root, layers, flames, puffs, sparks, tag, anchor: new THREE.Vector3(x, 10.2, z), stage: 0, text: '', shift: 0 };
@@ -64,7 +72,7 @@ export function createCoreStatus(max) {
     update(state, t, camera, showTags, compact, colorOf) {
       lastCamera = camera; camera.updateMatrixWorld(); right.set(1, 0, 0).applyQuaternion(camera.quaternion);
       for (const c of cores) {
-        const v = state?.seats[c.id]; c.stage = v ? coreStage(v.hp, max) : 0;
+        const v = state?.seats[c.id]; c.stage = v && (!pylon || v.alive) ? coreStage(v.hp, max) : 0;
         c.layers.forEach((g, i) => { g.visible = c.stage > i; });
         c.tag.visible = !!(showTags && v?.alive);
         // 血條（中心 ±BAR_HALF）與右側數字視為一組；靠畫面左右緣（如 667 寬的東席）時整組沿畫面水平方向平移，不被裁切
