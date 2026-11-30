@@ -28,9 +28,9 @@
 |---|---|---|---|
 | 光子砲 | 光砲 | Photon Cannon | Photon Cannon（162），對地與對空 |
 | 孢子塔 | 孢子菌落 | Spore Colony | Spore Colony（144），對空 |
-| 地刺塔 | 菌毯菌落 | Creep Colony | Sunken Colony（146），對地 |
+| 地刺塔 | 地下菌落 | Sunken Colony | Sunken Colony（146），對地 |
 
-「菌毯菌落／Creep Colony」是玩家指定的**網頁顯示名**。初代《星海爭霸》把鋪菌毯、不能攻擊的 Creep Colony，和它可變形為的地面防禦 Sunken Colony、空中防禦 Spore Colony 分成三個物件。[暴雪初代建築指南](https://classic.battle.net/scc/zerg/bstrat.shtml) · [2009 SPEED 建塔觸發器](BC-V6-SPECIAL-POWERS.md)。本次不替換原圖 ID、價格、射程、武器或塔位；舊版仍顯示舊名稱。
+玩家更正：對地塔採用「地下菌落／Sunken Colony」；不要跟「菌毯菌落／Creep Colony」混用。初代《星海爭霸》把鋪菌毯、不能攻擊的 Creep Colony，和它可變形為的地面防禦 Sunken Colony、空中防禦 Spore Colony 分成三個物件。[暴雪初代建築指南](https://classic.battle.net/scc/zerg/bstrat.shtml) · [2009 SPEED 建塔觸發器](BC-V6-SPECIAL-POWERS.md)。本次不替換原圖 ID、價格、射程、武器或塔位；舊版仍顯示舊名稱。
 
 ## 2026-11-30 台灣時間｜松崗非重製版譯名比對
 

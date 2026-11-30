@@ -4,8 +4,8 @@ import { SPECIAL_POWER_LABELS, formatMinerals } from './special-power-ui.js';
 import { coreBalancePlacement } from './direct-special-beacons.js';
 
 export const FIELD_TOWER_LABELS = Object.freeze({photon:'光子砲',spore:'孢子塔',sunken:'地刺塔'});
-export const CURRENT_FIELD_TOWER_LABELS = Object.freeze({photon:'光砲',spore:'孢子菌落',sunken:'菌毯菌落'});
-const CURRENT_TOWER_CAPTIONS = Object.freeze({photon:'Photon Cannon',spore:'Spore Colony',sunken:'Creep Colony'});
+export const CURRENT_FIELD_TOWER_LABELS = Object.freeze({photon:'光砲',spore:'孢子菌落',sunken:'地下菌落'});
+const CURRENT_TOWER_CAPTIONS = Object.freeze({photon:'Photon Cannon',spore:'Spore Colony',sunken:'Sunken Colony'});
 const TOWER_SCOPE = {photon:'對地、對空',spore:'只對空',sunken:'只對地'};
 const POWER_SCOPE = {clear:'清除道路及交會區內的敵對兵',control:'接管中央與主道路內側 70% 的敵對兵'};
 const active = c=>!!(c?.seat && c?.alive && c.mode==='play');

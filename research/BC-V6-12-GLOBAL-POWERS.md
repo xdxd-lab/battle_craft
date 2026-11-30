@@ -13,4 +13,4 @@
 
 驗證：`node dev02-four-seats/qa-global-powers-v31.mjs` 核對新版全地圖及舊版區域；`node dev02-four-seats/qa-web-v612-release.mjs` 檢查觸控與滑鼠回彈、礦量置中及砲塔單次購買。
 
-三個砲塔按鈕改稱「光砲」「孢子菌落」「菌毯菌落」。這是顯示名變更，對地的菌毯菌落仍保留 Sunken Colony 的行為；[名稱對照及松崗版查證](BC-UNIT-NAMES.md)。
+三個砲塔按鈕改稱「光砲」「孢子菌落」「地下菌落」。這是顯示名變更，對地的地下菌落仍保留 Sunken Colony 的行為；[名稱對照及松崗版查證](BC-UNIT-NAMES.md)。

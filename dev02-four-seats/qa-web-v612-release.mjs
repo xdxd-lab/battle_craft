@@ -65,7 +65,7 @@ try{
    assert.equal(await p.eval('__dev02.snapshot().version'),31);
    assert.match(await p.eval("document.querySelector('#rules').textContent"),/全地圖的非免疫敵方/);
    assert.deepEqual(await p.eval("Array.from(document.querySelectorAll('[data-tower-kind]'),e=>[e.textContent,e.title.split('｜')[0]])"),
-     [['光砲500 礦','Photon Cannon'],['孢子菌落500 礦','Spore Colony'],['菌毯菌落500 礦','Creep Colony']]);
+     [['光砲500 礦','Photon Cannon'],['孢子菌落500 礦','Spore Colony'],['地下菌落500 礦','Sunken Colony']]);
    const a=await box(p,bank), b=await box(p,'#shop');
    assert(a.w>0&&a.h>0&&a.y+a.h<=b.y+1&&Math.abs(a.x+a.w/2-(b.x+b.w/2))<=1,JSON.stringify({a,b}));
    for(const selector of selectors){
