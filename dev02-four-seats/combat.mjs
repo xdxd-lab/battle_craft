@@ -7,14 +7,16 @@ import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
   firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint } from './weapon-delivery.mjs';
-import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, PLATE, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
+import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
-import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers } from './defense-tower.mjs';
+import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
+import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
-import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
@@ -39,10 +41,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const units = state.units, alive = new Map(units.map(u => [u.id, u])), frame = framesAt(state.tick), frames = frame - framesAt(state.tick - 1), experimental = state.version >= 9, faithful = state.version >= 10;
   const ownershipChanges = state.version >= SPECIAL_POWER_VERSION;
   const variantTowers=state.version>=TOWER_VARIANTS_VERSION;
-  const plateOf = state.version >= 7 ? u => PLATE[u.kind] : () => 0; // 基礎護甲自版本 7 起生效
+  const plateOf = state.version >= 7 ? u => plateFor(u.kind,state.version) : () => 0; // 基礎護甲自版本 7 起生效
   for (const u of units) {
-    if(u.kind==='warbringer' && frames)refillScarab(u,frame);
-    const max = KINDS[u.kind].shield;
+    if(state.version<SPEED_SCARAB_REFILL_FROM && u.kind==='warbringer' && frames)refillScarab(u,frame);
+    const max = kindFor(u.kind,state.version).shield;
     if (u.sh < max) u.sh = Math.min(max, u.sh + SHIELD_REGEN * frames / 256);
     u.cd = Math.max(0, u.cd - frames);
   }
@@ -58,13 +60,22 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const boxes = unified ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z,reachVersion)])) : null;
   // Area-hit radii and the towers' own defensive weapons are separate balance rules.
   const impactBoxes = scaled ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z)])) : boxes;
-  const towerBoxes=variantTowers?Object.fromEntries(Object.values(state.seats)
+  const fixed=!!dim.speedFixedDefense, physicalCoreRadius= fixed ? 16.5*weaponScaleFor(reachVersion) : R.coreRadius;
+  const newStructures = fixed ? Object.fromEntries(Object.values(state.seats).map(s=>{
+    if(!s.alive)return [s.id,null];
+    const [x,z]=L.corePos(s.id,dim);
+    return [s.id,{
+      core:weaponBoxFromExtents(SPEED_PYLON_EXTENTS,x,z,reachVersion),
+      towers:seatTowers(s).filter(t=>t?.hp>0).map(t=>({t,box:towerWeaponBox(t,reachVersion)})),
+    }];
+  })) : null;
+  const towerBoxes=variantTowers&&!fixed?Object.fromEntries(Object.values(state.seats)
     .filter(s=>s.alive&&s.tower?.hp>0).map(s=>[s.id,towerWeaponBox(s.tower,reachVersion)])):null;
   const airCrowd = dim.speedAirCrowd ? createAirCrowd(units.filter(u=>KINDS[u.kind].air)) : null;
   const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
-    const spec = KINDS[u.kind];
+    const spec = kindFor(u.kind,state.version);
     const edgeRange = state.version >= DRAGOON_EDGE_RANGE_FROM && u.kind === 'dragoon';
     const groundRange = edgeRange || scaled ? effectiveWeaponRange(state.version, u.kind) : spec.range;
     const locked = experimental && typeof u.fight?.target === 'number' ? alive.get(u.fight.target) : null;
@@ -91,7 +102,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         const d = dist(u.x, u.z, locked.x, locked.z);
         // A still-reachable wind-up is not cancelled just because a different
         // enemy passes in front. Outside true weapon range it cannot release.
-        if (edgeRange ? locked.hp > 0 && d <= R.aggro && inDragoonRange(u,locked,groundRange) : d <= weaponOf(u.kind,KINDS[locked.kind].air).range) {
+        if (edgeRange ? locked.hp > 0 && d <= R.aggro && inDragoonRange(u,locked,groundRange) : d <= weaponOf(u.kind,KINDS[locked.kind].air,state.version).range) {
           foe = locked; best = d;
         }
       }
@@ -100,12 +111,12 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const p = { mx: 0, mz: 0, sx: 0, sz: 0, hit: null, core: null };
     u.foe = foe ? foe.id : 0;
     const contact=faithful && spec.suicide;
-    const inReach=unified ? inReachByBox : foe && (!stableDragoon || foe.hp>0) && (contact ? unitGap(u,foe)<=SCOURGE_CONTACT : edgeRange ? inDragoonRange(u,foe,groundRange) : best<=weaponOf(u.kind,KINDS[foe.kind].air).range);
+    const inReach=unified ? inReachByBox : foe && (!stableDragoon || foe.hp>0) && (contact ? unitGap(u,foe)<=SCOURGE_CONTACT : edgeRange ? inDragoonRange(u,foe,groundRange) : best<=weaponOf(u.kind,KINDS[foe.kind].air,state.version).range);
     if (inReach) {
       p.hit=foe;
       if(experimental && !contact)p.hitRange=scaled
         ? effectiveWeaponRange(reachVersion,u.kind,KINDS[foe.kind].air)
-        : edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air).range;
+        : edgeRange ? groundRange : weaponOf(u.kind,KINDS[foe.kind].air,state.version).range;
       if(unified && p.hitRange!==undefined){p.weaponBoxRange=boxes.get(foe.id);p.reachVersion=reachVersion;}
       if(stableDragoon && frames) {
         const track = u.dragoonTrack ??= { target:foe.id, seen:frame };
@@ -123,6 +134,36 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       }
     }
     if (!p.hit && p.dragoonHold===undefined && foe) { p.mx = foe.x - u.x; p.mz = foe.z - u.z; }
+    else if (!p.hit && p.dragoonHold===undefined && u.target && fixed) {
+      const structure=newStructures[u.target], airShortcut=hasAirShortcut(state,u);
+      const [cx,cz]=L.corePos(u.target,dim);
+      const here=boxes.get(u.id), limit=rangeInPixels(groundRange,reachVersion);
+      let aimBox=null;
+      if(structure && canTarget(spec,false)){
+        let selected=null, nearest=Infinity;
+        for(const entry of structure.towers){
+          const gap=weaponGapPx(here,entry.box);
+          if(gap>limit)continue;
+          if(u.fight?.target==='tower:'+u.target+':'+entry.t.id){selected=entry;break;}
+          if(gap<nearest){selected=entry;nearest=gap;}
+        }
+        if(selected){
+          p.core=u.target;p.tower=true;p.towerId=selected.t.id;aimBox=selected.box;
+        }else if(weaponGapPx(here,structure.core)<=limit){
+          p.core=u.target;aimBox=structure.core;
+        }
+      }
+      if(spec.air && aimBox){
+        p.airStructureRange={allows:(x,z)=>weaponGapPx(weaponBoxPx(u.kind,x,z,reachVersion),aimBox)<=limit};
+      }
+      if(!aimBox){
+        if(spec.air && !canTarget(spec,false) && dist(u.x,u.z,cx,cz)<=dim.platformWalkRadius){/* air-only units wait at the platform edge */}
+        else{
+          const [wx,wz]=airShortcut?[cx,cz]:waypoint(u,dim);
+          p.mx=wx-u.x;p.mz=wz-u.z;
+        }
+      }
+    }
     else if (!p.hit && p.dragoonHold===undefined && u.target) {
       const [cx, cz] = L.corePos(u.target, dim);
       const tower=state.version>=DEFENSE_VERSION?state.seats[u.target]?.tower:null;
@@ -175,12 +216,15 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     }
     if (s.specialFlight==='scarab') {
       if(!frames){flying.push(s);continue;}
-      const t=alive.get(s.target), tower=s.tower?state.seats[s.core]?.tower:null;
+      const t=alive.get(s.target), tower=s.tower?towerForHit(state.seats[s.core],s.towerId):null;
       const destination=s.core
         ? s.tower ? tower?.hp>0&&tower.id===s.towerId?{...tower,radius:TOWER.hitRadius}:null
-          : state.seats[s.core]?.alive?{x:s.tx,z:s.tz,radius:R.coreRadius}:null
+          : state.seats[s.core]?.alive?{x:s.tx,z:s.tz,radius:physicalCoreRadius}:null
         : t?.hp>0&&t.team!==s.team?t:null;
-      const end = advanceScarab(s,destination, t&&impactBoxes?.get(t.id),frame,(x,z)=>clampWalk(x,z,dim));
+      const scarabBox=fixed&&destination&&s.core
+        ? tower ? towerWeaponBox(tower) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz)
+        : t&&impactBoxes?.get(t.id);
+      const end = advanceScarab(s,destination, scarabBox,frame,(x,z)=>clampWalk(x,z,dim));
       if(end==='fly')flying.push(s);
       else if(end==='explode')arrived.push(s);
       else emit('fizzle',s.seat,{shot:s.id,kind:s.kind,x:s.x,z:s.z,target:s.target},true);
@@ -199,7 +243,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     }
     const foe = s.core ? null : alive.get(s.target);
     if (foe) { s.tx = foe.x; s.tz = foe.z; }
-    const speed = weaponOf(s.kind, !!s.w).projectile, d = dist(s.x, s.z, s.tx, s.tz), left = d - (s.tower ? TOWER.hitRadius : s.core ? R.coreRadius : 0);
+    const speed = weaponOf(s.kind, !!s.w,state.version).projectile, d = dist(s.x, s.z, s.tx, s.tz), left = d - (s.tower ? TOWER.hitRadius : s.core ? physicalCoreRadius : 0);
     if (left <= speed) {
       if (d > 0 && left > 0) { s.x += (s.tx - s.x) / d * left; s.z += (s.tz - s.z) / d * left; }
       arrived.push(s);
@@ -212,10 +256,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   units.forEach((u, i) => {
     const p = plan[i];
     if (!p.hit && !p.core) { if (experimental) attackReady(u,p,frame,frames); return; }
-    const vsAir = !p.core && !!KINDS[u.kind].vsAir && KINDS[p.hit.kind].air, spec = weaponOf(u.kind, vsAir);
-    const tower=p.tower?state.seats[p.core].tower:null;
+    const vsAir = !p.core && !!kindFor(u.kind,state.version).vsAir && KINDS[p.hit.kind].air, spec = weaponOf(u.kind, vsAir,state.version);
+    const tower=p.tower?towerForHit(state.seats[p.core],p.towerId):null;
     const [x, z] = tower ? [tower.x,tower.z] : p.core ? L.corePos(p.core, dim) : [p.hit.x, p.hit.z];
-    const radius=p.tower?TOWER.hitRadius:p.core?R.coreRadius:0;
+    const radius=p.tower?TOWER.hitRadius:p.core?physicalCoreRadius:0;
     const mark=p.tower?{tower:true,...(variantTowers?{towerId:p.towerId}:{})}:{};
     const delivery = deliveryFor(state.version,u.kind,!p.core && KINDS[p.hit.kind].air);
     if (u.kind==='warbringer' && (!u.scarabs||activeScarabs?.has(u.id))) {
@@ -243,7 +287,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       }
       u.haloIndex=(next+HALO_RELEASE_FRAMES.length)%HALO_OFFSETS.length;
     } else if(u.kind==='warbringer'){
-      launchScarab(u,frame);
+      if(state.version>=SPEED_SCARAB_REFILL_FROM) u.scarabs--;
+      else launchScarab(u,frame);
       const id=++state.shotSerial;
       const lead=Math.min(25*WORLD_PER_PX,Math.max(0,Math.hypot(x-u.x,z-u.z)-radius-10*WORLD_PER_PX));
       const [sx,sz]=clampWalk(u.x+Math.cos(p.attackAngle)*lead,u.z+Math.sin(p.attackAngle)*lead,dim);
@@ -305,7 +350,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     return dealt;
   }
   for (const h of [...arrived, ...instant.sort((a, b) => a.from - b.from)]) {
-    const spec = weaponOf(h.kind, !!h.w), divisor = 3 ** h.hop;
+    const spec = weaponOf(h.kind, !!h.w,state.version), divisor = 3 ** h.hop;
     let dealt = null;
     if(h.specialFlight){
       const air=h.specialFlight==='halo';
@@ -381,12 +426,12 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     if (!next) for (const c of L.SEATS) {
       const v = state.seats[c.id];
       if (!v.alive || v.team === s.team || c.id === here || c.id === s.prev) continue;
-      const [cx, cz] = L.corePos(c.id, dim), d = dist(s.x, s.z, cx, cz) - R.coreRadius;
+      const [cx, cz] = L.corePos(c.id, dim), d = dist(s.x, s.z, cx, cz) - physicalCoreRadius;
       if (d <= BOUNCE_RADIUS && d < best) { best = d; next = { target: 0, core: c.id, tx: cx, tz: cz }; }
     }
     if (next) { const {tower, towerId, ...shot}=s; state.shots.push({ ...shot, ...next, id: s.seekingFlight ? s.id : ++state.shotSerial, hop: s.hop + 1, prev: here }); }
   }
-  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames);
+  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes);
   // 第六階段：移動一起套用，移除陣亡者
   const groundIntents = [];
   units.forEach((u, i) => {
@@ -394,7 +439,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
     if (experimental && u.hp <= 0) { p.to = [x,z]; return; }
     if (state.version >= 8) {
-      const [vx, vz] = motionDisplacement(u, p, frames);
+      const [vx, vz] = motionDisplacement(u,p,frames,state.version);
       x += vx; z += vz;
     } else if (n > 0) { const k = Math.min(R.unitSpeed, n) / n; x += p.mx * k; z += p.mz * k; u.dx = p.mx / n; u.dz = p.mz / n; }
     else if (p.hit) { const d = dist(p.hit.x, p.hit.z, u.x, u.z) || 1; u.dx = (p.hit.x - u.x) / d; u.dz = (p.hit.z - u.z) / d; }
@@ -417,7 +462,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     // all web ticks, and the historical <=7 branch does not gain motion state.
     if (frames && u.motion && (Math.abs(p.to[0] - x) > 1e-8 || Math.abs(p.to[1] - z) > 1e-8)) u.motion.speed = 0;
   });
-  const ground = groundIntents.length ? createGroundOccupancy(units,dim,R).resolve(groundIntents,frame) : null;
+  const ground = groundIntents.length ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim)).resolve(groundIntents,frame) : null;
   units.forEach((u, i) => {
     const q = ground?.get(u.id);
     if (!q) { [u.x, u.z] = plan[i].to; return; }

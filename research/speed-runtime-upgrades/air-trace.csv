@@ -1,0 +1,38 @@
+game,triggers=92
+player_0,force=0,gold=0,gas=0,levels:0:0/3;1:0/255;2:0/255;3:0/255;4:0/255;5:0/255;6:0/255;7:0/255;8:0/255;9:0/255;10:0/255;11:0/255;12:0/255;13:0/255;14:0/255;15:0/255;16:1/1;17:1/1;19:1/1;20:1/1;21:1/1;22:1/1;23:1/1;24:1/1;25:1/1;26:1/1;27:1/1;28:1/1;29:1/1;30:1/1;31:1/1;32:1/1;33:1/1;34:1/1;36:1/1;37:1/1;38:1/1;39:1/1;40:1/1;41:1/1;42:1/1;43:1/1;44:1/1;47:1/1;49:1/1;51:1/1;52:1/1;53:1/1;54:1/1;
+player_1,force=0,gold=0,gas=0,levels:0:0/3;1:0/255;2:0/255;3:0/255;4:0/255;5:0/255;6:0/255;7:0/255;8:0/255;9:0/255;10:0/255;11:0/255;12:0/255;13:0/255;14:0/255;15:0/255;16:1/1;17:1/1;19:1/1;20:1/1;21:1/1;22:1/1;23:1/1;24:1/1;25:1/1;26:1/1;27:1/1;28:1/1;29:1/1;30:1/1;31:1/1;32:1/1;33:1/1;34:1/1;36:1/1;37:1/1;38:1/1;39:1/1;40:1/1;41:1/1;42:1/1;43:1/1;44:1/1;47:1/1;49:1/1;51:1/1;52:1/1;53:1/1;54:1/1;
+player_2,force=1,gold=0,gas=0,levels:0:0/3;1:0/255;2:0/255;3:0/255;4:0/255;5:0/255;6:0/255;7:0/255;8:0/255;9:0/255;10:0/255;11:0/255;12:0/255;13:0/255;14:0/255;15:0/255;16:1/1;17:1/1;19:1/1;20:1/1;21:1/1;22:1/1;23:1/1;24:1/1;25:1/1;26:1/1;27:1/1;28:1/1;29:1/1;30:1/1;31:1/1;32:1/1;33:1/1;34:1/1;36:1/1;37:1/1;38:1/1;39:1/1;40:1/1;41:1/1;42:1/1;43:1/1;44:1/1;47:1/1;49:1/1;51:1/1;52:1/1;53:1/1;54:1/1;
+player_3,force=1,gold=0,gas=0,levels:0:0/3;1:0/255;2:0/255;3:0/255;4:0/255;5:0/255;6:0/255;7:0/255;8:0/255;9:0/255;10:0/255;11:0/255;12:0/255;13:0/255;14:0/255;15:0/255;16:1/1;17:1/1;19:1/1;20:1/1;21:1/1;22:1/1;23:1/1;24:1/1;25:1/1;26:1/1;27:1/1;28:1/1;29:1/1;30:1/1;31:1/1;32:1/1;33:1/1;34:1/1;36:1/1;37:1/1;38:1/1;39:1/1;40:1/1;41:1/1;42:1/1;43:1/1;44:1/1;47:1/1;49:1/1;51:1/1;52:1/1;53:1/1;54:1/1;
+type,20,hp=300,shield=0,a=0,aid=0,weapon 1 dmg 50/0 upgid 7 effective 50,weapon 1 dmg 50/0 upgid 7 effective 50
+type,78,hp=720,shield=0,a=0,aid=5,weapon 67 dmg 180/0 upgid 13 effective 180,weapon 67 dmg 180/0 upgid 13 effective 180
+type,55,hp=750,shield=0,a=0,aid=4,weapon 49 dmg 125/0 upgid 12 effective 125,weapon 49 dmg 125/0 upgid 12 effective 125
+type,53,hp=500,shield=0,a=0,aid=3,weapon 39 dmg 100/0 upgid 11 effective 100,weapon 39 dmg 100/0 upgid 11 effective 100
+type,76,hp=1250,shield=0,a=0,aid=5,weapon 71 dmg 125/0 upgid 13 effective 125,weapon 71 dmg 125/0 upgid 13 effective 125
+type,21,hp=720,shield=0,a=0,aid=2,weapon 18 dmg 180/0 upgid 9 effective 180,weapon 17 dmg 60/0 upgid 9 effective 60
+type,28,hp=1400,shield=0,a=0,aid=2,weapon 23 dmg 175/3 upgid 9 effective 175,weapon 24 dmg 200/3 upgid 9 effective 200
+type,88,hp=800,shield=0,a=0,aid=6,weapon 114 dmg 60/0 upgid 14 effective 60,weapon 115 dmg 90/0 upgid 14 effective 90
+type,47,hp=7500,shield=0,a=10,aid=4,weapon 55 dmg 2000/0 upgid 60 effective 2000
+type,44,hp=1500,shield=0,a=5,aid=4,weapon 46 dmg 600/2 upgid 12 effective 600
+type,58,hp=500,shield=0,a=2,aid=2,weapon 103 dmg 105/1 upgid 9 effective 105
+type,81,hp=1200,shield=0,a=0,aid=5
+walk,8,owner=0,from=195:2281,to=224:2128
+walk,8,owner=3,from=718:240,to=816:224
+walk,8,owner=2,from=238:240,to=368:224
+walk,8,owner=1,from=718:208,to=704:320
+frame,177,army=0:0:0:12:,gold=350:350:350:50:,enemyBullets=0,targetOwners=0
+frame,255,army=10:0:0:12:,gold=60:560:560:260:,enemyBullets=0,targetOwners=0
+frame,322,army=10:0:0:24:,gold=165:665:665:65:,enemyBullets=0,targetOwners=0
+frame,365,army=10:0:0:24:,gold=270:770:770:170:,enemyBullets=1,targetOwners=1
+frame,377,army=10:0:0:23:,gold=270:770:770:170:,enemyBullets=0,targetOwners=8
+frame,378,army=10:0:0:23:,gold=270:770:770:170:,enemyBullets=1,targetOwners=8
+frame,406,army=10:0:0:22:,gold=340:840:840:240:,enemyBullets=7,targetOwners=9
+frame,422,army=10:0:0:21:,gold=340:840:840:240:,enemyBullets=7,targetOwners=9
+frame,425,army=10:0:0:20:,gold=340:840:840:240:,enemyBullets=7,targetOwners=9
+frame,427,army=9:0:0:20:,gold=340:840:840:240:,enemyBullets=5,targetOwners=9
+frame,447,army=9:0:0:19:,gold=410:910:910:310:,enemyBullets=5,targetOwners=9
+frame,500,army=8:0:0:28:,gold=480:980:980:80:,enemyBullets=2,targetOwners=9
+frame,1000,army=29:0:0:16:,gold=35:2035:2035:235:,enemyBullets=4,targetOwners=9
+frame,1500,army=43:0:0:10:,gold=90:3090:3090:90:,enemyBullets=0,targetOwners=0
+frame,2000,army=51:0:0:0:,gold=145:4145:4145:245:,enemyBullets=11,targetOwners=1
+frame,2500,army=36:0:0:11:,gold=200:5200:5200:100:,enemyBullets=8,targetOwners=9
+summary,2856,moves=4,changedUpgradeEntries=0,framesWithEnemyProjectiles=2133

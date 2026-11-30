@@ -5,7 +5,9 @@ import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
 import { unitModels } from './unit-models.js';
 import { MAT, seatMats } from '../dev05-layout/world.js';
 import { HZ, PADS, RULES } from './sim.mjs';
-import { KINDS, ATTACKS, ARMORS, FRAME_MS, PLATE, canTarget, weaponOf } from './roster.mjs';
+import { SPEED_COMBAT_STATS,SPEED_COMBAT_STATS_FROM,speedRangeParts } from './speed-combat-stats.mjs';
+import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
+import { KINDS, kindFor, plateFor, ATTACKS, ARMORS, FRAME_MS, canTarget, weaponOf } from './roster.mjs';
 
 import { UNIFIED_ATTACK_RANGE_FROM, reachPx, weaponScaleFor } from './combat-reach.mjs';
 
@@ -27,14 +29,23 @@ const targetStats = (kind, format) => [false, true].map(air =>
   `對${air ? '空' : '地'} ${canTarget(KINDS[kind], air) ? format(air) : '不可'}`).join('／');
 const rangeText = (kind, air, version) => {
   const px = reachPx(kind, air, version);
-  return `${px} px（${(px * weaponScaleFor(version)).toFixed(4)}）`;
+  const spec=version>=SPEED_COMBAT_STATS_FROM&&SPEED_COMBAT_STATS[kind];
+  const info=spec&&speedRangeParts(spec.unitId,air);
+  const from=info?.intrinsicPx?`；基礎 ${info.basePx}＋英雄自帶 ${info.intrinsicPx} px`:info?.researchPx?`；基礎 ${info.basePx}＋科技 ${info.researchPx} px`:'';
+  return `${px} px（${(px * weaponScaleFor(version)).toFixed(4)}${from}）`;
 };
+const sourceHeroes={marine:"Jim Raynor (Marine)",dragoon:"Fenix (Dragoon)",mutalisk:"Kukulza (Mutalisk)",hydralisk:"Hunter Killer",archon:"Tassadar/Zeratul (Archon)",wraith:"Tom Kazansky",battlecruiser:"Hyperion",scout:"Artanis"};
+const sourceDelivery={dragoon:"站定後發射追蹤光球，抵達才扣血。2009 SPEED 的 Fenix 沒有護盾。",archon:"靈能衝擊擴散到地空單位；2009 SPEED 的英雄破壞能以本體耐久承傷。",battlecruiser:"2009 SPEED 的 Hyperion。對地與對空使用不同武器，先飛行再結算。"};
 const unitProfile = (pad,currency,version) => {
-  const kind = pad.kind, k = KINDS[kind], [role, description, camera, aim, fov] = describe[kind];
+  const speed=version>=SPEED_COMBAT_STATS_FROM;
+  const kind = pad.kind, k = kindFor(kind,version), [role, baseDescription, camera, aim, fov] = describe[kind];
+  const description = kind === 'warbringer' && version >= SPEED_SCARAB_REFILL_FROM
+    ? '發射聖甲蟲追擊地面目標，爆炸後造成傷害。金色細條是彈量，按地圖節拍免費補滿至 10 發，不必等戰鬥結束。'
+    : (speed && sourceDelivery[kind]) || baseDescription;
   return {
-    name: pad.label ?? k.name, english: k.source, role, description, camera, aim, fov,
-    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind, air).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
-      const frames = weaponOf(kind, air).cooldown;
+    name: pad.label ?? k.name, english: (version>=SPEED_COMBAT_STATS_FROM&&sourceHeroes[kind]) || k.source, role, description, camera, aim, fov,
+    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', plateFor(kind,version)], ...(speed?[['攻擊／護甲／盾甲科技','本局皆為 Lv.0，沒有加成']]:[]), ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+      const frames = weaponOf(kind,air,version).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
     })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
     model: unitModels.high[kind], plain: unitModels.std[kind],
@@ -119,7 +130,7 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const data = profiles[kind];
     if (!data) return;
     visible = kind;
-    name.textContent = `${data.name}（${data.english}）`; role.textContent = data.role; description.textContent = (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
+    name.textContent = `${data.name}（${data.english}）`; role.textContent = data.role; description.textContent = (version>=SPEED_COMBAT_STATS_FROM&&sourceDelivery[kind]) || (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
     stats.replaceChildren(...data.stats.flatMap(([label, value]) => {
       const term = document.createElement('dt'), detail = document.createElement('dd');
       term.textContent = label; detail.textContent = value;

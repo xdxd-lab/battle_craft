@@ -1,6 +1,9 @@
 // BC01（模擬版本 3）兵種與傷害規則。純資料與純函式，不碰 DOM、亂數或三角函式。
 // 規格與證據：../research/BC01-ROSTER-DAMAGE.md。標「引擎」者沿用原版引擎預設，標「暫定」者尚未定案。
 
+import { SPEED_COMBAT_STATS, SPEED_COMBAT_STATS_FROM,speedAttackParts,speedArmorParts } from './speed-combat-stats.mjs';
+
+export { SPEED_COMBAT_STATS_FROM };
 export const EXPANSION_VERSION = 19;
 export const FRAME_MS = 42;        // 暫定：以 Fastest 的 42 ms／frame 換算 30 Hz，未驗證
 export const framesAt = tick => Math.floor(tick * 1000 / (30 * FRAME_MS));
@@ -54,11 +57,20 @@ export const PLATE = { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon:
 export const KIND_IDS = Object.keys(KINDS);
 export const canTarget = (spec, air) => spec.targets.includes(air ? 'air' : 'ground');
 // 依目標所在高度層選武器；沒有 vsAir 的兵種一律用本體數值（版本 3–5 行為不變）
-const AIR_WEAPON = {};
-export const weaponOf = (kind, air) => {
-  const spec = KINDS[kind];
+const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,r])=>{
+  const baseline=KINDS[kind];
+  const { hp,shield,ground,air }=r;
+  const plate=speedArmorParts(r).effective;
+  const vsAir=air?Object.freeze({attack:baseline.attack,...baseline.vsAir,...air,damage:speedAttackParts(air).effective}):undefined;
+  return [kind,Object.freeze({...baseline,hp,shield,plate,...ground,...(baseline.attack==='B'?{attack:'B'}:{}),damage:speedAttackParts(ground).effective,...(vsAir?{vsAir}:{})})];
+})));
+export const kindFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
+export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind].plate : PLATE[kind];
+const AIR_WEAPON = [{},{}];
+export const weaponOf = (kind, air, version=0) => {
+  const spec = kindFor(kind,version);
   if (!air || !spec.vsAir) return spec;
-  return AIR_WEAPON[kind] ??= { ...spec, ...spec.vsAir };
+  return AIR_WEAPON[+(version>=SPEED_COMBAT_STATS_FROM)][kind] ??= { ...spec, ...spec.vsAir };
 };
 // 各模擬版本開放的兵種（購兵區順序）
 export const ROSTER = { 3: ['marine', 'dragoon', 'mutalisk'], 6: ['marine', 'dragoon', 'mutalisk', 'hydralisk', 'archon', 'wraith'] };
@@ -79,4 +91,4 @@ export function applyDamage(target, damage, attack, divisor = 1, plate = 0) {
   return { shield: shield / 256, body: body / 256 };
 }
 
-export const unitStats = kind => ({ kind, hp: KINDS[kind].hp, sh: KINDS[kind].shield });
+export const unitStats = (kind,version=0) => ({ kind, hp:kindFor(kind,version).hp, sh:kindFor(kind,version).shield });

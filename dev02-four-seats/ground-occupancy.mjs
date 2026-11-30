@@ -65,7 +65,7 @@ export function createGroundTerrain(dim, rules) {
     platforms.some(([x,z]) => insideDisk(l,t,r,b,x,z,platform));
   const cuts = (a,b) => [a,...dims.filter(v => v>a && v<b),b];
   function contains(l,t,r,b) {
-    if (platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;
+    if (!dim.speedFixedDefense && platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;
     if (inRect(l,t,r,b) || inDisk(l,t,r,b)) return true;
     const xs = cuts(l,r), zs = cuts(t,b);
     for (let i=0; i<xs.length-1; i++) for (let j=0; j<zs.length-1; j++) {
@@ -103,10 +103,11 @@ const STEER = [
 ];
 // New positions are private. Callers choose which actually apply; for simultaneous
 // resolution they must apply the whole returned batch, not just winners.
-export function createGroundOccupancy(units, dim, rules) {
+export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
-  const usedShape = u => movementExtents(u.kind,dim);
-  const maxExtent = dim.speedRoadRatio ? MAX_RATIO_EXTENT : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
+  const unitMax = dim.speedRoadRatio ? MAX_RATIO_EXTENT : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
   const key = (cx,cz) => `${cx},${cz}`;
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
   function put(u) {
@@ -151,6 +152,7 @@ export function createGroundOccupancy(units, dim, rules) {
     const box = envelope(m,x,z,dx,dz);
     return terrain.contains(...box) && !blocked(m,x,z,dx,dz,box);
   }
+  for (const b of buildings) put(b);
   for (const u of units) if (usedShape(u) && alive(u)) put(u);
 
   function result(u,dx,dz,side,isBlocked,mode) {
