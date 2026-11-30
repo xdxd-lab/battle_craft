@@ -3,6 +3,7 @@
 import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { KINDS, canTarget, weaponOf } from './roster.mjs';
+import { SPEED_COMBAT_STATS,SPEED_COMBAT_STATS_FROM,speedRangeParts } from './speed-combat-stats.mjs';
 export const UNIFIED_ATTACK_RANGE_FROM = 17;
 export const DRAGOON_RANGE_TRIAL_FROM = 15;
 export const DRAGOON_TRIAL_RANGE = 3.204;
@@ -15,7 +16,7 @@ const speedRanges = Object.freeze(Object.fromEntries(Object.entries({
   scourge:[0,3], guardian:[256,0], valkyrie:[0,192], warbringer:[256,0],
 }).map(([kind,px])=>[kind,Object.freeze(px)])));
 export const effectiveWeaponRange = (version, kind, air = false) =>
-  version >= ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air]*weaponScaleFor(version) :
+  version >= ROAD_WEAPON_SCALE_FROM ? reachPx(kind,air,version)*weaponScaleFor(version) :
   version >= UNIFIED_ATTACK_RANGE_FROM && kind === 'scourge' ? (air ? SCOURGE_CONTACT_PX * WORLD_PER_PX : 0) :
   version >= DRAGOON_RANGE_TRIAL_FROM && kind === 'dragoon' ? DRAGOON_TRIAL_RANGE : weaponOf(kind, air).range;
 
@@ -58,7 +59,9 @@ export const worldGap = (a,b,version) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z,
 
 const mobileThresholds = Object.fromEntries(Object.keys(KINDS).map(kind => [kind,
   [false,true].map(air => rangeInPixels(effectiveWeaponRange(UNIFIED_ATTACK_RANGE_FROM,kind,air)))]));
-export const reachPx = (kind, air, version=0) => version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
+const speedSourceReach=Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,s])=>
+  [kind,[speedRangeParts(s.unitId,false).effectivePx,speedRangeParts(s.unitId,true).effectivePx]])));
+export const reachPx = (kind, air, version=0) => version>=SPEED_COMBAT_STATS_FROM ? speedSourceReach[kind][+air] : version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
 export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=0) {
   const spec=KINDS[u.kind], here=boxes.get(u.id);
   // Hold a reachable wind-up. For a new target choose nearest reachable box

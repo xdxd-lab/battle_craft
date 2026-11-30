@@ -1,6 +1,7 @@
 // v6-0: isolated 42 ms motion lab profiles. Only locomotion changes here;
 // target selection, attack permissions, separation and walkability stay in combat.mjs.
 import * as L from '../dev05-layout/layout.mjs';
+import { SPEED_COMBAT_STATS_FROM } from './speed-combat-stats.mjs';
 
 export const WORLD_PER_PX = 1.62 / 128; // Existing range scale: 128 source px = 1.62 arena units.
 const TAU = 2 * Math.PI;
@@ -28,15 +29,26 @@ export const MOTION = {
   warbringer: walk([1,2,2,2,2],20),
 };
 
+// Hunter Killer and Artanis get their own speed flags in OpenBW. Applied to
+// the existing web motion model, not advertised as native pathfinding.
+const hunterStride = s => Math.max(853,Math.floor(s*256*1.5))/256;
+const upgradedAccel=MOTION.scout.accel*2, artanisTop=1707/256;
+const speedMotion=Object.freeze({
+  hydralisk:Object.freeze({...MOTION.hydralisk,stride:MOTION.hydralisk.stride.map(hunterStride)}),
+  scout:Object.freeze({...MOTION.scout,max:artanisTop,accel:upgradedAccel,halt:artanisTop**2/(2*upgradedAccel),turn:MOTION.scout.turn*2}),
+});
+export const motionFor = (kind,version=0) =>
+  (version>=SPEED_COMBAT_STATS_FROM ? speedMotion[kind] : null) ?? MOTION[kind];
+
 export function brakingDistance(profile, speed) {
   return speed === profile.max ? profile.halt : speed * speed / (2 * profile.accel);
 }
 
 // Only called for a whole source frame (0 or 1 per 30 Hz web tick; no fractional walk stride).
 // Return the displacement; the caller still applies legacy formation offsets, bounds and phase order.
-export function motionDisplacement(u, p, frames) {
+export function motionDisplacement(u, p, frames,version=0) {
   if (!frames) return [0, 0];
-  const k = MOTION[u.kind];
+  const k = motionFor(u.kind,version);
   if (!u.motion) {
     const [x, z] = L.seatById(u.seat).dir;
     const face = u.dx || u.dz ? Math.atan2(u.dz, u.dx) : Math.atan2(-z, -x);

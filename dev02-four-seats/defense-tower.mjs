@@ -1,6 +1,6 @@
 // v11 keeps its prototype turret. v18 adds three independently tuned SPEED-inspired variants.
 import { ccw, corePos, seatById } from '../dev05-layout/layout.mjs';
-import { KINDS, PLATE, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
+import { KINDS, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
@@ -9,6 +9,8 @@ import { scaleCoins } from './special-powers.mjs';
 export const DEFENSE_VERSION = 11;
 export const VISIBILITY_VERSION = 12;
 export const DEFENSE_TUNING_VERSION = 13;
+import { SPEED_COMBAT_STATS_FROM,SPEED_TOWER_STATS } from './speed-combat-stats.mjs';
+
 export const TOWER_VARIANTS_VERSION = 18;
 export const TOWER = Object.freeze({ cost: 70, hp: 180, range: 3.2, hitRadius: .50, damage: 55, period: 34, plate: 1 });
 
@@ -23,7 +25,11 @@ export const TOWER_VARIANTS = Object.freeze({
   spore: variant('孢子殖體',300,0,3,80,'N',15,false,true,[24,24,23,23],0,home(8533,667,40,60,5)),
   sunken: variant('沉沒殖體',300,0,3,120,'E',32,true,false,[24,24,23,23],10,{mode:'atTarget',delay:5}),
 });
+const speedTowers=Object.freeze(Object.fromEntries(Object.entries(SPEED_TOWER_STATS).map(([kind,s])=>[
+  kind,Object.freeze({...TOWER_VARIANTS[kind],...s}),
+])));
 export const towerSpec = (version, kind) =>
+  version>=SPEED_COMBAT_STATS_FROM ? (Object.hasOwn(speedTowers,kind)?speedTowers[kind]:null) :
   version < TOWER_VARIANTS_VERSION ? TOWER : Object.hasOwn(TOWER_VARIANTS,kind) ? TOWER_VARIANTS[kind] : null;
 export const towerCost = (version, kind) =>
   version < TOWER_VARIANTS_VERSION ? scaleCoins(version,TOWER.cost) : towerSpec(version,kind)?.cost ?? TOWER_VARIANTS.photon.cost;
@@ -117,7 +123,7 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames) {
     }
     const spec=towerSpec(state.version,shot.kind);
     const body={hp:t.hp,sh:t.sh,armor:t.armor??KINDS[t.kind].armor};
-    const dealt=applyDamage(body,spec.damage,spec.attack,1,PLATE[t.kind]);
+    const dealt=applyDamage(body,spec.damage,spec.attack,1,plateFor(t.kind,state.version));
     t.hp=body.hp;t.sh=body.sh;
     if(t.hp<=0)killer.set(t.id,shot.seat);
     emit('tower-impact',shot.seat,{...shotEvent(shot),...dealt},true);
