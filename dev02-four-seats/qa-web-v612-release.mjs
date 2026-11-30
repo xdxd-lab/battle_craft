@@ -64,6 +64,11 @@ try{
    await step(p,2);
    assert.equal(await p.eval('__dev02.snapshot().version'),31);
    assert.match(await p.eval("document.querySelector('#rules').textContent"),/全地圖的非免疫敵方/);
+   assert.match(await p.eval("document.querySelector('#rules').textContent"),/神民輸送塔/);
+   for(const [kind,name] of [['battlecruiser','末日巨獸戰巡艦'],['guardian','守護者飛螳'],['valkyrie','女武神飛彈艇']]){
+    assert(await p.eval(`Array.from(document.querySelectorAll('#shop button'),e=>e.textContent).some(t=>t.includes('${name}'))`));
+    assert(await p.eval(`document.querySelector('[data-profile="${kind}"]').textContent.startsWith('${name}')`));
+   }
    assert.deepEqual(await p.eval("Array.from(document.querySelectorAll('[data-tower-kind]'),e=>[e.textContent,e.title.split('｜')[0]])"),
      [['光砲500 礦','Photon Cannon'],['孢子菌落500 礦','Spore Colony'],['地下菌落500 礦','Sunken Colony']]);
    const a=await box(p,bank), b=await box(p,'#shop');
