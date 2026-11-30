@@ -160,7 +160,11 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       if(tower)purchaseTower(key);
       else cast(key);
     };
-    button.onclick=e=>{if(e.detail===0 && !e.pointerType && !e.sourceCapabilities?.firesTouchEvents)trigger();};
+    button.onclick=e=>{
+      if(e.detail===0 && !e.pointerType && !e.sourceCapabilities?.firesTouchEvents)trigger();
+      // A touch-generated click can focus the button after pointerup.
+      else onPointerAction?.();
+    };
     button.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();});
     buttons.push({button,key,get,trigger,tower});
   }

@@ -73,7 +73,7 @@ try{
     assert.match(await p.eval("document.querySelector('#msg').textContent"),/還差/);
    }
    assert.deepEqual(await p.eval(commandList),[]);
-   await step(p,205);
+   await step(p,110);
    assert(await p.eval(gold)>=500);
    await input(p,tower,mobile);await step(p,1);
    assert.deepEqual(await p.eval(`${commandList}.map(({type,kind})=>[type,kind])`),[['tower','photon']]);
@@ -81,7 +81,7 @@ try{
    assert.deepEqual(await appearance(p,tower),released);
    assert.equal(await p.eval("__dev02.snapshot().seats.N.spent"),500);
    await input(p,tower,mobile);await step(p,1);
-   assert.equal(await p.eval(`${commandList}.length`),1);
+   assert.equal(await p.eval(`${commandList}.length`),1,JSON.stringify(await p.eval(`[${commandList},${gold},__dev02.snapshot().tick]`)));
    assert.deepEqual(await appearance(p,tower),released);
    assert.deepEqual(p.errors.filter(e=>!e.includes('AudioContext')),[]);
    console.log(`${w}×${h}: centered balance; five unaffordable inputs release; purchased photon remains unlatched.`);
