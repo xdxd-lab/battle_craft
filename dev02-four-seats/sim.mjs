@@ -14,7 +14,7 @@ import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARI
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
 export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
-import { SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
+import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
 import { shopRetreatPath } from './shop-retreat.mjs';
 import { WARBRINGER_CAPACITY } from './expansion-weapons.mjs';
 
@@ -139,6 +139,7 @@ GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
   dim:{...GEOMETRY[BONUS_INCOME_VERSION].dim,dragoonLaneClearance:false,speedRoadRatio:true,speedAirCrowd:true}};
 GEOMETRY[ROAD_WEAPON_SCALE_FROM] = GEOMETRY[OCCUPANCY_VERSION];
 GEOMETRY[PYLON_CORE_FROM] = {...GEOMETRY[ROAD_WEAPON_SCALE_FROM],dim:{...GEOMETRY[ROAD_WEAPON_SCALE_FROM].dim,pylonCore:true}};
+GEOMETRY[GLOBAL_SPECIAL_POWER_FROM] = GEOMETRY[PYLON_CORE_FROM];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);

@@ -14,9 +14,9 @@ export function powerAvailability(ctx,cost,count) {
   if(ctx.gold<cost)issue.push(`還差 ${formatMinerals(cost-ctx.gold)} 礦`);
   return issue.length?{allowed:false,text:issue.join('；')+'。'}:{allowed:true,text:`範圍內 ${count} 名敵對兵，可確認使用。`};
 }
-export function powerResult(e) {
+export function powerResult(e, globalPowers = false) {
   const label=SPECIAL_POWER_LABELS[e.power] || '特殊信標';
-  if(e.status==='empty') return `${label}：範圍內沒有敵對兵，未扣礦。`;
+  if(e.status==='empty') return `${label}：${globalPowers?'沒有可作用的敵軍':'範圍內沒有敵對兵'}，未扣礦。`;
   if(e.status==='insufficient') return `${label}：礦量不足，需 ${formatMinerals(e.cost)} 礦，未扣礦。`;
   if(e.status==='applied') return `${label}：${e.power==='clear'?'移除':'接管'} ${e.count} 名敵對兵，花 ${formatMinerals(e.cost)} 礦。`;
   return null;

@@ -26,7 +26,7 @@ export function chooseBotSpecial(state, seat, dim, core, alliedCore, pads, coreM
     const pressureStopped = control.filter(pressing).reduce((n,u)=>n+weight(u),0);
     const useful = control.filter(u=>canTarget(KINDS[u.kind],false)).length;
     // The expensive spell must either capture a credible counterattack or
-    // prevent nearly as much immediate pressure as the larger clear area.
+    // prevent nearly as much immediate pressure as clearing would.
     if (control.length>=20 && useful>=10 && gain>=SPECIAL_POWER_COSTS.control/2 &&
         (!emergency || pressureStopped>=danger*.75)) return 'control';
   }
