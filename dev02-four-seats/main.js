@@ -32,7 +32,8 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.RESERVE_SPAWN_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
 const GLOBAL_POWERS = MATCH_VERSION >= GLOBAL_SPECIAL_POWER_FROM;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
 const KIND_IDS = rosterFor(Math.max(7,MATCH_VERSION));
@@ -212,7 +213,7 @@ function setView(v, jump) {
   if (!jump) { from = { ...angles }; anim = 0; } else { anim = 1; from = null; }
   view = v;
   if (renderer) {
-    W.buildMarkers(markerGroup, seat ? { kind: 'seat', id: seat } : v, seat, ARENA);
+    W.buildMarkers(markerGroup, seat ? { kind: 'seat', id: seat } : v, seat, ARENA, {hideAllShopLabels:UNIT_BARS_ONLY});
     for (const marker of markerGroup.children) marker.userData.anchor = marker.position.clone();
   }
   $('view').textContent = v.kind === 'seat' ? '隊伍視角' : seat ? '個人視角' : v.id === 'A' ? '乙隊視角' : '甲隊視角';
@@ -631,17 +632,17 @@ const audio = createAudio(display, { tracks: TRACKS.map(t => {
 }), onTrack: nowPlaying });
 for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, () => audio.unlock(), true);
 function applyDisplay(save) {
-  document.body.classList.toggle('no-bars', !display.bars); document.body.classList.toggle('no-log', !display.log);
+  document.body.classList.toggle('no-bars', !UNIT_BARS_ONLY && !display.bars); document.body.classList.toggle('no-log', !display.log);
   $('opt-engineering').setAttribute('aria-pressed', display.engineering);
   $('opt-bars').setAttribute('aria-pressed', display.bars); $('opt-log').setAttribute('aria-pressed', display.log);
-  $('opt-bars').textContent = `血條：${display.bars ? '開' : '關'}`; $('opt-log').textContent = `事件紀錄：${display.log ? '開' : '關'}`;
+  $('opt-bars').textContent = `${UNIT_BARS_ONLY ? '部隊血條' : '血條'}：${display.bars ? '開' : '關'}`; $('opt-log').textContent = `事件紀錄：${display.log ? '開' : '關'}`;
   $('panel-title').textContent = !display.engineering ? '單位介紹' : display.log ? '戰況紀錄與暫定規則' : '暫定規則';
   const inactive = $(display.engineering ? 'dossier' : 'engineering-panel');
   if (inactive.contains(document.activeElement)) $('panel-title').focus();
   $('engineering-panel').hidden = !display.engineering;
   $('dossier').hidden = display.engineering;
   dossier?.hover(null);
-  if (barBack) barBack.visible = barFill.visible = display.bars;
+  if (barBack) barBack.visible = barFill.visible = UNIT_BARS_ONLY || display.bars;
   for (const [k, name] of [['music', '音樂'], ['sfx', '音效']]) { $(`opt-${k}`).textContent = `${name}：${LEVEL_NAMES[display[k]]}`; $(`opt-${k}`).setAttribute('aria-pressed', display[k] > 0); }
   audio.sync();
   if (save) try { localStorage.setItem(DISPLAY_KEY, JSON.stringify({ ...display, quality: savedQuality })); } catch { /* 無法保存時只在本次生效 */ }
@@ -693,6 +694,7 @@ function wingTilts() { // 供核對：每隻飛螳右翅相對本體的角度
   const body = new THREE.Matrix4(), right = new THREE.Matrix4();
   return S.SEAT_IDS.flatMap(id => { const meshes = squads[id].mutalisk, r = meshes.find(m => m.userData.part === 'hull:R'); return Array.from({ length: r.count }, (_, i) => { meshes[0].getMatrixAt(i, body); r.getMatrixAt(i, right); const e = body.invert().multiply(right).elements; return Math.round(Math.atan2(e[1], e[0]) * 1000) / 1000; }); });
 }
+let visibleUnitBars=0, visibleStructureBars=0;
 function draw(dt, k) {
   let bars = 0, shade = 0; const counts = Object.fromEntries(S.SEAT_IDS.map(id => [id, Object.fromEntries(KIND_IDS.map(k => [k, 0]))]));
   const bar = (x, y, z, w, h, f, c) => {
@@ -720,22 +722,25 @@ function draw(dt, k) {
     // 拍翅取模擬 tick（暫停即停），以單位編號錯開相位
     const flap = Math.sin(((state.tick + k) * .5 + u.id * 1.7)) * .5;
     for (const m of squads[u.seat][u.kind]) m.setMatrixAt(i, m.userData.side ? wingMatrix.multiplyMatrices(dummy.matrix, hinge(m.userData.side, flap)) : dummy.matrix);
-    const top = LOOK[u.kind].top + lift; bar(x, top, z, 1.1, .16, u.hp / spec.hp, relColor(u.seat));
-    if (spec.shield) bar(x, top + .36, z, 1.1, .13, u.sh / spec.shield, '#6fe8ff');
-    if(u.kind==='warbringer' && u.scarabs!==undefined) bar(x,top+.66,z,1.1,.10,u.scarabs/10,'#f3d488');
+    const top = LOOK[u.kind].top + lift;
+    if ((!UNIT_BARS_ONLY || display.bars) && (!UNIT_BARS_ONLY || bars < barBack.instanceMatrix.count-64)){
+      bar(x, top, z, 1.1, .16, u.hp / spec.hp, relColor(u.seat));
+      if (spec.shield) bar(x, top + .36, z, 1.1, .13, u.sh / spec.shield, '#6fe8ff');
+    }
+    if(u.kind==='warbringer' && u.scarabs!==undefined && (!UNIT_BARS_ONLY || bars < barBack.instanceMatrix.count-64)) bar(x,top+.66,z,1.1,.10,u.scarabs/10,'#f3d488');
   }
-  coreStatus.update(state, (state?.tick ?? 0) + k, camera, display.bars, compactPadLabels, relColor); // 先算血量數字與血條的平移
+  coreStatus.update(state, (state?.tick ?? 0) + k, camera, UNIT_BARS_ONLY || display.bars, compactPadLabels, relColor); // 先算血量數字與血條的平移
+  const troopBars=bars;
   for (const s of L.SEATS) {
     for (const kind of KIND_IDS) squads[s.id][kind].forEach(m => { m.count = counts[s.id][kind]; m.instanceMatrix.needsUpdate = true; });
     const v = state?.seats[s.id];
     for(const [id,g] of Object.entries(towers?.fixedBy[s.id]??{})){
       const t=v?.fixedTowers?.[-Number(id)-1];
       g.visible=!!(v?.alive&&t?.hp>0);
-      // Show only damaged opening-cannon bars so the groups don't obscure the aisles.
       if(g.visible){
         const spec=towerSpec(state.version,t.kind);
-        if(t.hp<spec.hp)bar(t.x,1.85,t.z,.8,.12,t.hp/spec.hp,relColor(s.id));
-        if(t.sh<spec.shield)bar(t.x,2.04,t.z,.8,.10,t.sh/spec.shield,'#6fe8ff');
+        if(UNIT_BARS_ONLY||t.hp<spec.hp)bar(t.x,1.85,t.z,.8,.12,t.hp/spec.hp,relColor(s.id));
+        if(spec.shield&&(UNIT_BARS_ONLY||t.sh<spec.shield))bar(t.x,2.04,t.z,.8,.10,t.sh/spec.shield,'#6fe8ff');
       }
     }
     if (!v) { commanders[s.id].visible = false; continue; }
@@ -753,6 +758,7 @@ function draw(dt, k) {
     bar(bx,by,bz,6,.55,v.hp/CORE_MAX,relColor(s.id));
     if(CORE_SHIELD)bar(bx,by+.54,bz,6,.29,v.sh/CORE_SHIELD,'#72e9ff');
   }
+  visibleUnitBars=display.bars?troopBars:0; visibleStructureBars=barBack.visible?bars-troopBars:0;
   shadows.count = shade; shadows.instanceMatrix.needsUpdate = true;
   const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
   if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
@@ -850,7 +856,7 @@ $('framing').onclick = e => { setFraming(!overview); if (e.detail) canvas.focus(
 $('again').onclick = () => { if (mode === 'play') pause(); menu(); };
 $('save').onclick = () => { if (!record) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...record, ticks: state.tick, digest: S.digest(state) })], { type: 'application/json' })); a.download = `battle_craft-dev02-${record.seed}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 const battlecruiserPad = MATCH_PADS.find(p => p.kind === 'battlecruiser');
-$('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_COMBAT_STATS_FROM?'兵價、批量、兵種與砲塔耐久、護盾、護甲及武器基礎傷害採 2009 SPEED；待定細節不宣稱已還原。':MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', `版本 7：每席九座信標，加${unitName('battlecruiser')}（基礎護甲 ${kindFor('battlecruiser',MATCH_VERSION).plate??3}，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。`, `${MINERALS?'':'版本 8：'}${unitName('battlecruiser')}每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, CORE_SHIELD ? `神民${pylonName}：${CORE_MAX} 耐久、${CORE_SHIELD} 可回復護盾、100 基礎護甲。無過載扣血。` : `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.values(ATTACKS).map(a => a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', ...(!CORE_SHIELD?[`8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`]:[]), '迷霧、房間連線未做；四席購買區皆可見。',...(MATCH_VERSION>=S.SPEED_FIXED_DEFENSE_FROM?['每席開局 6 座固定光砲；加購砲塔使用獨立位置。雙方地面部隊可走進輸送塔旁，但不能穿過建築。','英雄掠奪者按地圖節拍免費補滿 10 發聖甲蟲。']:[]),...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。${GLOBAL_POWERS?'作用於全地圖的非免疫敵方地面及空中部隊，不影響友軍、主城、砲塔或指揮官。無可用目標或礦量不足時不扣礦。':'只選中央與道路上的敵方部隊，控制為主路長度的 70%。'}`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
+$('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_COMBAT_STATS_FROM?'兵價、批量、兵種與砲塔耐久、護盾、護甲及武器基礎傷害採 2009 SPEED；待定細節不宣稱已還原。':MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', `版本 7：每席九座信標，加${unitName('battlecruiser')}（基礎護甲 ${kindFor('battlecruiser',MATCH_VERSION).plate??3}，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。`, `${MINERALS?'':'版本 8：'}${unitName('battlecruiser')}每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, CORE_SHIELD ? `神民${pylonName}：${CORE_MAX} 耐久、${CORE_SHIELD} 可回復護盾、100 基礎護甲。無過載扣血。` : `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.values(ATTACKS).map(a => a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', ...(!CORE_SHIELD?[`8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`]:[]), '迷霧、房間連線未做；四席購買區皆可見。',...(MATCH_VERSION>=S.SPEED_FIXED_DEFENSE_FROM?['每席開局 6 座固定光砲；加購砲塔使用獨立位置。雙方地面部隊可走進輸送塔旁，但不能穿過建築。','英雄掠奪者按地圖節拍免費補滿 10 發聖甲蟲。']:[]),...(MATCH_VERSION>=S.RESERVE_SPAWN_VERSION?['地面出兵區放不下整批時，會朝己方輸送塔找最近的備用空位；仍放不下就等候，不扣礦。']:[]),...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。${GLOBAL_POWERS?'作用於全地圖的非免疫敵方地面及空中部隊，不影響友軍、主城、砲塔或指揮官。無可用目標或礦量不足時不扣礦。':'只選中央與道路上的敵方部隊，控制為主路長度的 70%。'}`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
 try {
   ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM }));
   if(CORE_SHIELD)pylonModels=Object.fromEntries(L.SEATS.map(s=>[s.id,W.scene.getObjectByName(`pylon-core-${s.id}`)]));
@@ -917,5 +923,5 @@ try {
   shopUi(); setView(view, true); resize(); menu(); hud(); requestAnimationFrame(frame);
 } catch (err) { console.error(err); $('card').innerHTML = '<h3>無法啟動 3D</h3><p>此裝置或瀏覽器無法使用 WebGL，這一版沒有 2D 備援。</p>'; }
 // 供自動核對：唯讀快照
-window.__dev02 = { ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => audio.info(), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: !!barBack?.visible && barBack.count, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
+window.__dev02 = { ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => audio.info(), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
   screen: (x, z, y = .1) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; }, pad: i => S.padWorld(seat, i, MATCH_DIM), padModels: () => padModels.children.map(g => ({ seat: g.userData.seat, pad: g.userData.pad, kind: MATCH_PADS[g.userData.pad].kind, visible: g.visible })), padModel: i => { const m = padModels.children.find(o => o.userData.pad === i && o.userData.seat === seat); return m && [m.position.x, m.position.y + .8, m.position.z]; }, inside: () => { pose(); const b = [1e9, 1e9, -1e9, -1e9]; for (const p of L.framePoints(view, ARENA)) { const [x, y] = window.__dev02.screen(p[0], p[2], p[1]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b[0] >= safe.l - 1 && b[1] >= safe.t - 1 && b[2] <= safe.l + safe.w + 1 && b[3] <= safe.t + safe.h + 1; } };

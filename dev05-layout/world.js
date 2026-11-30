@@ -293,7 +293,7 @@ export function relationShape(g, kind, x, y, r) {
   g.closePath(); g.fill();
 }
 export function clear(group) { for (const o of [...group.children]) { o.material.map?.dispose(); o.material.dispose(); if (!o.isSprite) o.geometry?.dispose(); group.remove(o); } }
-export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM) {
+export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM, {hideAllShopLabels=false}={}) {
   clear(markerGroup);
   for (const s of L.SEATS) {
     const rel = L.relation(view, s.id), R = rel && L.RELATIONS[rel], team = L.TEAMS[s.team];
@@ -311,7 +311,7 @@ export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM) {
       else { g.font = `800 46px ${FONT}`; g.fillText('核心', 292, 120); }
     });
     m.position.set(...L.markerPos(s.id, dim)); m.scale.set(L.MARKER_SIZE.w, L.MARKER_SIZE.h, 1); markerGroup.add(m);
-    if (s.id === hideShop) continue;
+    if (hideAllShopLabels || s.id === hideShop) continue;
     const tag = dim.shopLabel ?? L.SHOP_LABEL;
     const p = label(330, 84, (g, w, h) => {
       g.fillStyle = 'rgba(7,11,15,.82)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, 14); g.fill(); g.lineWidth = 5; g.strokeStyle = s.secondary; g.stroke();
