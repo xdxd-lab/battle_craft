@@ -25,7 +25,7 @@ import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, SPECIAL_POWER_COSTS, 
 import { createSpecialPowerUi, formatMinerals, powerResult, SPECIAL_POWER_LABELS } from './special-power-ui.js';
 import { COMPACT_SPECIAL_UI_FROM, createCompactSpecialPowerUi, installCompactSpecialHud } from './compact-special-power-ui.js';
 import { createDirectSpecialBeacons } from './direct-special-beacons.js';
-import { createResponsiveFieldUi, FIELD_TOWER_LABELS } from './responsive-field-ui.js';
+import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS } from './responsive-field-ui.js';
 import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortraitOverview, setPortraitOverviewActionInset, setPortraitOverviewFog, ensureDrawingBuffer, overviewPixelRatio, portraitOverviewScale } from './portrait-overview.js';
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
@@ -53,7 +53,7 @@ const liveEconomy=S.economyFor(MATCH_VERSION), matchTowerCost=towerCost(MATCH_VE
 const currency=MINERALS?'礦':'金', amount=MINERALS?formatMinerals:String;
 const price = value => `${amount(value)} ${currency}`;
 const speedIncomeText = `開局無預存礦，首輪發 ${price(liveEconomy.income)}，之後平均每 ${liveEconomy.incomeEvery / S.HZ} 秒發放一次${liveEconomy.bonusIncome ? `；約 ${(liveEconomy.bonusFirstMs/1000).toFixed(1)} 秒首發額外 ${price(liveEconomy.bonusIncome)}，之後約每 ${(liveEconomy.bonusEveryMs/1000).toFixed(1)} 秒追加` : ''}`;
-const towerNames=FIELD_TOWER_LABELS;
+const towerNames=GLOBAL_POWERS?CURRENT_FIELD_TOWER_LABELS:FIELD_TOWER_LABELS;
 const towerColours={photon:'#aeeaff',spore:'#bbf480',sunken:'#f4a090'};
 const specialDeckPowers=SCENE_SPECIAL_DECK&&ACTIVE_SPECIAL?Object.fromEntries(Object.entries(SPECIAL_POWER_COSTS)
   .map(([key,cost])=>[key,{label:SPECIAL_POWER_LABELS[key],price:price(cost)}])):null;
@@ -848,7 +848,8 @@ try {
       installCompactSpecialHud($('bar'));
       specialPowerUi=createResponsiveFieldUi({
         shop:$('shop'),costs:SPECIAL_POWER_COSTS,
-        towerCosts:Object.fromEntries(Object.keys(FIELD_TOWER_LABELS).map(kind=>[kind,towerCost(MATCH_VERSION,kind)])),
+        towerLabels:towerNames,
+        towerCosts:Object.fromEntries(Object.keys(towerNames).map(kind=>[kind,towerCost(MATCH_VERSION,kind)])),
         projection:coreBalanceProjection,globalPowers:GLOBAL_POWERS,
         onPointerAction:GLOBAL_POWERS?()=>canvas.focus({preventScroll:true}):undefined,
         context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,

@@ -4,6 +4,8 @@ import { SPECIAL_POWER_LABELS, formatMinerals } from './special-power-ui.js';
 import { coreBalancePlacement } from './direct-special-beacons.js';
 
 export const FIELD_TOWER_LABELS = Object.freeze({photon:'光子砲',spore:'孢子塔',sunken:'地刺塔'});
+export const CURRENT_FIELD_TOWER_LABELS = Object.freeze({photon:'光砲',spore:'孢子菌落',sunken:'菌毯菌落'});
+const CURRENT_TOWER_CAPTIONS = Object.freeze({photon:'Photon Cannon',spore:'Spore Colony',sunken:'Creep Colony'});
 const TOWER_SCOPE = {photon:'對地、對空',spore:'只對空',sunken:'只對地'};
 const POWER_SCOPE = {clear:'清除道路及交會區內的敵對兵',control:'接管中央與主道路內側 70% 的敵對兵'};
 const active = c=>!!(c?.seat && c?.alive && c.mode==='play');
@@ -105,7 +107,7 @@ const CSS = `
 }
 `;
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,notice,onShop,globalPowers=false,onPointerAction,scale=()=>1}) {
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
@@ -170,8 +172,8 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
   }
   for(const [key,label] of Object.entries(SPECIAL_POWER_LABELS))
     makeButton(powerRow,{key,label,cost:costs[key],detail:globalPowers?(key==='clear'?'清除全地圖非免疫敵軍':'接管全地圖非免疫敵軍'):POWER_SCOPE[key],tower:false});
-  for(const [key,label] of Object.entries(FIELD_TOWER_LABELS))
-    makeButton(towerRow,{key,label,cost:towerCosts[key],detail:TOWER_SCOPE[key],tower:true});
+  for(const [key,label] of Object.entries(towerLabels))
+    makeButton(towerRow,{key,label,cost:towerCosts[key],detail:towerLabels===CURRENT_FIELD_TOWER_LABELS?`${CURRENT_TOWER_CAPTIONS[key]}｜${TOWER_SCOPE[key]}`:TOWER_SCOPE[key],tower:true});
 
   let visibleScale=1,lastSeat=null,lastPose=-1,intent=null;
   const touches=new Set();
