@@ -148,3 +148,12 @@ pylon_release.write_text(weapon_release.read_text()
                          .replace('data-match="29"','data-match="30"')
                          .replace('</style>', '.core.pylon-hud .hp{height:13px;display:grid;gap:1px;padding:1px}.core.pylon-hud .hp i{height:4px}.core.pylon-hud .hp .shield{background:#72e9ff}.core.pylon-hud small{display:block;color:#72e9ff;font-size:10px;line-height:1.15}</style>',1))
 print(f'{pylon_release} ({pylon_release.stat().st_size:,} bytes)')
+
+global_powers_release = ROOT / 'battle_craft-v6-12.html'
+global_powers_release.write_text(pylon_release.read_text()
+                                 .replace('BaattleCraft v6-11','BaattleCraft v6-12')
+                                 .replace('data-match="30"','data-match="31"')
+                                 .replace('戰鬥巡洋艦','末日巨獸戰巡艦')
+                                 .replace('守護者','守護者飛螳')
+                                 .replace('女武神','女武神飛彈艇'))
+print(f'{global_powers_release} ({global_powers_release.stat().st_size:,} bytes)')

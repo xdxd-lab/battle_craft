@@ -4,6 +4,8 @@ import { SPECIAL_POWER_LABELS, formatMinerals } from './special-power-ui.js';
 import { coreBalancePlacement } from './direct-special-beacons.js';
 
 export const FIELD_TOWER_LABELS = Object.freeze({photon:'光子砲',spore:'孢子塔',sunken:'地刺塔'});
+export const CURRENT_FIELD_TOWER_LABELS = Object.freeze({photon:'光砲',spore:'孢子菌落',sunken:'地下菌落'});
+const CURRENT_TOWER_CAPTIONS = Object.freeze({photon:'Photon Cannon',spore:'Spore Colony',sunken:'Sunken Colony'});
 const TOWER_SCOPE = {photon:'對地、對空',spore:'只對空',sunken:'只對地'};
 const POWER_SCOPE = {clear:'清除道路及交會區內的敵對兵',control:'接管中央與主道路內側 70% 的敵對兵'};
 const active = c=>!!(c?.seat && c?.alive && c.mode==='play');
@@ -38,9 +40,9 @@ const CSS = `
 }
 #v18-field-actions button[data-v18-power=clear]{border-color:#b29369}
 #v18-field-actions button[data-tower-kind]{background:#243840;border-color:#637c7d}
-#v18-field-actions button[data-installed=true]{box-shadow:inset 0 -2px #98d7ba}
+#v18-field-dock:not([data-momentary]) #v18-field-actions button[data-installed=true]{box-shadow:inset 0 -2px #98d7ba}
 #v18-field-actions button[data-affordable=false]{background:#182430;color:#c9d7e1;border-style:dashed}
-#v18-field-actions button:active:not(:disabled),
+#v18-field-dock:not([data-momentary]) #v18-field-actions button:active:not(:disabled),
 #v18-field-actions button[data-pressing]:not(:disabled){
  background:#557084;border-color:#d5ecff;box-shadow:inset 0 2px 5px #08121a;transform:translateY(1px);
 }
@@ -73,6 +75,7 @@ const CSS = `
  position:static;transform:none;justify-self:start;width:auto;min-width:calc(82px * var(--field-ui));
  max-width:100%;padding:0 calc(8px * var(--field-ui));
 }
+#v18-field-dock[data-momentary] #v18-core-minerals{justify-self:center}
 #v18-core-minerals{
  --field-ui:1;position:fixed;z-index:1;pointer-events:none;transform:translate(-50%,-50%);
  display:grid;place-items:center;width:calc(82px * var(--field-ui));height:calc(23px * var(--field-ui));
@@ -104,10 +107,11 @@ const CSS = `
 }
 `;
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,notice,onShop,scale=()=>1}) {
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
+  if(globalPowers)dock.dataset.momentary='';
   const actions=document.createElement('div');actions.id='v18-field-actions';
   const makeRow=(name,key)=>{
     const row=document.createElement('div');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.dataset[key]='';actions.append(row);return row;
@@ -153,19 +157,23 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     const trigger=()=>{
       const {c,enabled,affordable}=get();
       if(!enabled)return;
-      showTap(button);
+      if(!globalPowers)showTap(button);
       if(!affordable){notice(`${label}需要 ${costText(cost)}，還差 ${costText(cost-c.gold)}。`);return;}
       if(tower)purchaseTower(key);
       else cast(key);
     };
-    button.onclick=e=>{if(e.detail===0 && !e.pointerType && !e.sourceCapabilities?.firesTouchEvents)trigger();};
+    button.onclick=e=>{
+      if(e.detail===0 && !e.pointerType && !e.sourceCapabilities?.firesTouchEvents)trigger();
+      // A touch-generated click can focus the button after pointerup.
+      else onPointerAction?.();
+    };
     button.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();});
     buttons.push({button,key,get,trigger,tower});
   }
   for(const [key,label] of Object.entries(SPECIAL_POWER_LABELS))
-    makeButton(powerRow,{key,label,cost:costs[key],detail:POWER_SCOPE[key],tower:false});
-  for(const [key,label] of Object.entries(FIELD_TOWER_LABELS))
-    makeButton(towerRow,{key,label,cost:towerCosts[key],detail:TOWER_SCOPE[key],tower:true});
+    makeButton(powerRow,{key,label,cost:costs[key],detail:globalPowers?(key==='clear'?'清除全地圖非免疫敵軍':'接管全地圖非免疫敵軍'):POWER_SCOPE[key],tower:false});
+  for(const [key,label] of Object.entries(towerLabels))
+    makeButton(towerRow,{key,label,cost:towerCosts[key],detail:towerLabels===CURRENT_FIELD_TOWER_LABELS?`${CURRENT_TOWER_CAPTIONS[key]}｜${TOWER_SCOPE[key]}`:TOWER_SCOPE[key],tower:true});
 
   let visibleScale=1,lastSeat=null,lastPose=-1,intent=null;
   const touches=new Set();
@@ -191,6 +199,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       idOf(document.elementFromPoint(e.clientX,e.clientY))!==wanted.button)return;
     const i=optionOf(wanted.button);
     if(i!==null){onShop(i,true);return;}
+    onPointerAction?.();
     buttons.find(b=>b.button===wanted.button)?.trigger();
   },true);
   window.addEventListener('pointercancel',e=>{touches.delete(e.pointerId);if(intent?.id===e.pointerId)clearPress();},true);

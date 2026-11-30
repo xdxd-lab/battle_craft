@@ -32,7 +32,7 @@ const rangeText = (kind, air, version) => {
 const unitProfile = (pad,currency,version) => {
   const kind = pad.kind, k = KINDS[kind], [role, description, camera, aim, fov] = describe[kind];
   return {
-    name: k.name, english: k.source, role, description, camera, aim, fov,
+    name: pad.label ?? k.name, english: k.source, role, description, camera, aim, fov,
     stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind, air).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', PLATE[kind]], ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind, air).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;

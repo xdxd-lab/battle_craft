@@ -1,5 +1,6 @@
 // v16 special powers are explicit player commands, not commander beacons or NPC actions.
 export const SPECIAL_POWER_VERSION = 16;
+export const GLOBAL_SPECIAL_POWER_FROM = 31;
 export const ECONOMY_SCALE = 20;
 export const PLAYABLE_JUNCTION_RADIUS = 8.2; // The visual junction is slightly larger.
 export const SPECIAL_POWER_COSTS = Object.freeze({ clear: 4500, control: 6000 });
@@ -39,7 +40,10 @@ function playerSeat(state, id, allowBot = false) {
 export function specialPowerTargets(state, id, power, dim, {allowBot=false}={}) {
   const seat = playerSeat(state, id, allowBot), zone = specialPowerZone(power, dim);
   if (!seat || !zone) return [];
-  return state.units.filter(u => u.hp > 0 && u.team !== seat.team && pointInCross(power, zone, dim, u.x, u.z))
+  const global = state.version >= GLOBAL_SPECIAL_POWER_FROM;
+  // The army list excludes cores, towers and commander/utility objects.
+  return state.units.filter(u => u.hp > 0 && u.team !== seat.team &&
+    (global ? !u.immune && !u.invincible : pointInCross(power, zone, dim, u.x, u.z)))
     .sort((a, b) => a.id - b.id);
 }
 

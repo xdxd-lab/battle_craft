@@ -25,8 +25,8 @@
 | Zealot | Fenix / Ultima Paladin - $100；100、12、#33；0 | Zealot / Heroic Paladin $150；150、15、#37；0 | 小；N/— |
 | Scout | Artanis / Heaven Sentinal - $300；300、12、#34；0 | Scout / Heaven Sentinel $300；300、8、#38；0 | 大；N/E |
 | 特殊 Scourge | Scourge / Suicide Flies-$750；750、35、#86；10 | Scourge / Raging Kamikaze $200；200、20、#104；0 | 小；—/N；接觸自爆 |
-| 特殊 私掠者（Corsair） | Corsair / Anti Air Alien-$750；750、10、#77；1 | Corsair / Forsaken Annihilator $1500；1500、35、#101；0 | 中；—/E＋濺射 |
-| 特殊 女武神（Valkyrie） | Valkyrie / Anti Air Human-$650；650、10、#78；2 | Valkyrie / Enigmatic Phantom $300；300、9、#102；0 | 大；—/E＋濺射 |
+| 特殊 海盜攻擊機（Corsair） | Corsair / Anti Air Alien-$750；750、10、#77；1 | Corsair / Forsaken Annihilator $1500；1500、35、#101；0 | 中；—/E＋濺射 |
+| 特殊 女武神飛彈艇（Valkyrie） | Valkyrie / Anti Air Human-$650；650、10、#78；2 | Valkyrie / Enigmatic Phantom $300；300、9、#102；0 | 大；—/E＋濺射 |
 
 SPEED #81 的 SCV 要求且扣 600、生成 2，但 Comment 寫 `Darkstar-$1500`；#9 生成單位顯示名 $175、要求及扣款均 150。兩者說明不要把 Comment、單位顯示文字或 units.dat 生產成本當實際交易價。SPEED #54 location 名 `Tank`，實際生成 20 隻異形蟲（Zergling）、扣 1000，該單位自訂名 Fast Shit-$1000。v2.91f #29 和 #102 的匯出 location 名為空字串，空名稱不等於無 location；是否可實際觸發要查 MRGN 的 location ID／位置與遊戲測試，不宜直接判無效。
 
@@ -39,11 +39,11 @@ SPEED 一般列生成英雄、S-列常生成普通型；另有其他購兵點可
 | 刺蛇 | Hydralisk | 150／15 | 485／0 |
 | 破壞能 | Archon | 300／12 | 1750／0 |
 | 死靈式戰機 | Wraith | 300／8 | 800／0 |
-| 戰鬥巡洋艦 | Battlecruiser | 500／12（#58） | 2000／0 |
+| 末日巨獸戰巡艦 | Battlecruiser | 500／12（#58） | 2000／0 |
 | 斥候 | Scout | 300／8（#38） | 1000／0 |
 | 自殺蟲 | Scourge | 200／20（#104） | 1000／0 |
 
-2026-11-28 加入戰鬥巡洋艦、斥候、自殺蟲三列（中文名稱已定）。遊戲內採 BWAPI 原版值，SPEED 各版的扣款、英雄型與覆寫見 [BC-NINE-UNITS](BC-NINE-UNITS.md)。SPEED 的戰鬥巡洋艦只賣英雄 Hyperion（#55，500／10），上方主表未列。
+2026-11-28 加入末日巨獸戰巡艦、斥候、自殺蟲三列（中文名稱已定）。遊戲內採 BWAPI 原版值，SPEED 各版的扣款、英雄型與覆寫見 [BC-NINE-UNITS](BC-NINE-UNITS.md)。SPEED 的末日巨獸戰巡艦只賣英雄 Hyperion（#55，500／10），上方主表未列。
 
 來源界線：礦／計畫數取自上表的 v2.91f Trigger 扣款與 Create Unit 合計；HP／盾是 v2.91f CHK `UNIx` 覆寫值，由本機讀取筆記整理（本機專用，未納入儲存庫，也不附地圖檔），與 QA2 初查一致；可從公開的 [SCMSCX 鏡像](https://scmscx.com/map/7zGY2kzG)取得同一地圖自行核對，地圖雜湊見[樣本雜湊表](battle_craft-scx-checksums.csv)。兩者都只代表 [SCMSCX 鏡像](https://scmscx.com/map/7zGY2kzG)這一版地圖，不是原作者首發檔，也不是 Blizzard 普通單位的原版數值；原版數值另以官方資料標示，本節未列。以上皆為對照資料，不是 BaattleCraft 的定案規格；新遊戲的價格、血量、攻擊與素材另行設計。
 
