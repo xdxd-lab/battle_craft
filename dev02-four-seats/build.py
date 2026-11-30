@@ -163,3 +163,9 @@ speed_stats_lab.write_text(global_powers_release.read_text()
                           .replace('BaattleCraft v6-12','BaattleCraft v6-13 原圖數值試玩')
                           .replace('data-match="31"','data-match="32"'))
 print(f'{speed_stats_lab} ({speed_stats_lab.stat().st_size:,} bytes)')
+
+opening_defense_lab = ROOT / 'battle_craft-v6-14-lab.html'
+opening_defense_lab.write_text(speed_stats_lab.read_text()
+                               .replace('BaattleCraft v6-13 原圖數值試玩','BattleCraft v6-14 守城與補彈試玩')
+                               .replace('data-match="32"','data-match="33"'))
+print(f'{opening_defense_lab} ({opening_defense_lab.stat().st_size:,} bytes)')

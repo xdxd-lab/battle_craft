@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { SEATS } from '../dev05-layout/layout.mjs';
 import { towerPosition } from './defense-tower.mjs';
+import { fixedCannonPositions } from './speed-fixed-defense.mjs';
+import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 
 const makeShape=(g,geometry,material,x,y,z)=>{
   const mesh=new THREE.Mesh(geometry,material);
@@ -42,7 +44,7 @@ function variantShapes() {
 }
 
 export function towerModels(dim,{variants=false}={}) {
-  const root=new THREE.Group(), by={};
+  const root=new THREE.Group(), by={}, fixedBy={};
   const lifted=dim.visibleTower;
   const shapes=variants&&variantShapes();
   const base=new THREE.CylinderGeometry(.66,.83,.20,10), mast=new THREE.CylinderGeometry(.36,.54,.66,8);
@@ -58,6 +60,13 @@ export function towerModels(dim,{variants=false}={}) {
     if(shapes){
       const models=shapes(accent);
       g.add(...Object.values(models));g.userData.models=models;
+      if(dim.speedFixedDefense)fixedBy[s.id]=Object.fromEntries(fixedCannonPositions(s.id,dim,SPEED_WEB_PX).map(t=>{
+        const cannon=models.photon.clone();
+        cannon.name='opening-photon-'+s.id+'-'+(-t.id);
+        cannon.scale.set(.66,.88,.60);
+        cannon.position.set(t.x,.12,t.z);
+        cannon.visible=false;root.add(cannon);return [t.id,cannon];
+      }));
       g.visible=false;by[s.id]=g;root.add(g);continue;
     }
     add(base,neutral,.1);add(mast,steel,.5);add(belt,accent,.64);add(crystal,accent,1.14);
@@ -70,7 +79,7 @@ export function towerModels(dim,{variants=false}={}) {
     }
     g.visible=false; by[s.id]=g; root.add(g);
   }
-  return {root,by,show(id,kind){
+  return {root,by,fixedBy,show(id,kind){
     const models=by[id].userData.models;
     if(!models||by[id].userData.current===kind)return;
     by[id].userData.current=kind;

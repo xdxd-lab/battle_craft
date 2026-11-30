@@ -164,7 +164,15 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
   b.ring(M.glow, cr - .7, .12, 0, .24, -R);
   if(D.pylonCore){
     const core=new THREE.Group();core.name=`pylon-core-${s.id}`;scene.add(core);
-    const parts=new Batch(core);parts.base.copy(b.base);buildPylon(parts,M,R);parts.flush();
+    const parts=new Batch(core);parts.base.copy(b.base);
+    if(D.speedFixedDefense){
+      // Keep the vertical beacon readable, but leave the walkable aisles
+      // visible instead of drawing the old ~8.5-unit circular pedestal.
+      const [x,z]=L.corePos(s.id,D);
+      core.position.set(x,0,z);core.scale.set(.116,.86,.116);
+      buildPylon(parts,M,0);
+    }else buildPylon(parts,M,R);
+    parts.flush();
   }
   else {
   b.cyl(MAT.dark, 4.1, 4.6, .9, 0, .6, -R, 16); b.cyl(M.paint, 3.4, 4, 1, 0, 1.5, -R, 16);

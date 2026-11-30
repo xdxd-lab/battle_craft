@@ -32,7 +32,7 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const GLOBAL_POWERS = MATCH_VERSION >= GLOBAL_SPECIAL_POWER_FROM;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
 const KIND_IDS = rosterFor(Math.max(7,MATCH_VERSION));
@@ -125,7 +125,7 @@ function buildActors() {
   darts = inst(new THREE.ConeGeometry(.07, .5, 5).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ toneMapped: false }), 128); // 刺蛇骨刺
   missiles = inst(new THREE.BoxGeometry(.1, .1, .55), new THREE.MeshBasicMaterial({ toneMapped: false }), 128); // 死靈式戰機對空飛彈
   cruiserPulse = inst(new THREE.BoxGeometry(.16,.16,.72), new THREE.MeshBasicMaterial({ toneMapped:false }), 128);
-  if(FIELD_CONTROLS)turretOrbs=inst(new THREE.SphereGeometry(.18,10,8),new THREE.MeshBasicMaterial({toneMapped:false}),64);
+  if(FIELD_CONTROLS)turretOrbs=inst(new THREE.SphereGeometry(.18,10,8),new THREE.MeshBasicMaterial({toneMapped:false}),MATCH_DIM.speedFixedDefense?128:64);
   bolts = inst(new THREE.CapsuleGeometry(.09, .3, 3, 8).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ toneMapped: false }), 128); // 斥候對空反物質飛彈（一次兩發，畫成一枚）
   if(EXPANSION){
     const mat=()=>new THREE.MeshBasicMaterial({toneMapped:false});
@@ -458,7 +458,7 @@ function write(e) {
       const message=powerResult(e,GLOBAL_POWERS);
       return message&&(mine||e.status==='applied')?[e.status==='applied'?'info':'warn',mine?message:`${who}使用${message}`]:null;
     },
-    'tower-fall': () => ['warn', `${who}主城砲塔被摧毀。`],
+    'tower-fall': () => ['warn', `${who}${e.towerId<0?'固定光砲':'主城砲塔'}被摧毀。`],
     'npc-defense': () => ['info', `${who}轉為守城，前往${unitName(e.kind)}信標。`],
     core: () => [e.level === 'critical' ? 'critical' : 'warn', `${who}核心${{ first: '開始受損', half: '剩一半', critical: '危急' }[e.level]}，${Math.ceil(e.hp)}／${CORE_MAX}。`],
     fall: () => ['critical', `${who}核心失守，停止購兵；存活部隊續戰。`],
@@ -727,7 +727,18 @@ function draw(dt, k) {
   coreStatus.update(state, (state?.tick ?? 0) + k, camera, display.bars, compactPadLabels, relColor); // 先算血量數字與血條的平移
   for (const s of L.SEATS) {
     for (const kind of KIND_IDS) squads[s.id][kind].forEach(m => { m.count = counts[s.id][kind]; m.instanceMatrix.needsUpdate = true; });
-    const v = state?.seats[s.id]; if (!v) { commanders[s.id].visible = false; continue; }
+    const v = state?.seats[s.id];
+    for(const [id,g] of Object.entries(towers?.fixedBy[s.id]??{})){
+      const t=v?.fixedTowers?.[-Number(id)-1];
+      g.visible=!!(v?.alive&&t?.hp>0);
+      // Show only damaged opening-cannon bars so the groups don't obscure the aisles.
+      if(g.visible){
+        const spec=towerSpec(state.version,t.kind);
+        if(t.hp<spec.hp)bar(t.x,1.85,t.z,.8,.12,t.hp/spec.hp,relColor(s.id));
+        if(t.sh<spec.shield)bar(t.x,2.04,t.z,.8,.10,t.sh/spec.shield,'#6fe8ff');
+      }
+    }
+    if (!v) { commanders[s.id].visible = false; continue; }
     if(towers){
       const t=v.tower,g=towers.by[s.id];g.visible=!!(v.alive&&t?.hp>0);
       if(g.visible){
