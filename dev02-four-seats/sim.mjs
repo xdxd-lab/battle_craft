@@ -23,6 +23,7 @@ export { SPEED_FIXED_DEFENSE_FROM };
 
 export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
+export const RESERVE_SPAWN_VERSION = 36;
 export const LONG_SHOP_VERSION = 20;
 export const SPEED_SHOP_VERSION = 22;
 export const SPEED_INCOME_VERSION = 23;
@@ -146,6 +147,7 @@ GEOMETRY[GLOBAL_SPECIAL_POWER_FROM] = GEOMETRY[PYLON_CORE_FROM];
 GEOMETRY[SPEED_COMBAT_STATS_FROM] = GEOMETRY[GLOBAL_SPECIAL_POWER_FROM];
 GEOMETRY[SPEED_FIXED_DEFENSE_FROM] = {...GEOMETRY[SPEED_COMBAT_STATS_FROM],
   dim:{...GEOMETRY[SPEED_COMBAT_STATS_FROM].dim,speedFixedDefense:true}};
+GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -303,7 +305,23 @@ function recruit(state, s, p, emit, dim) {
     });
     // Do not spend, increment serials or start the cooldown when the whole wave
     // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
-    spots = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim)).reserveWave(drafts);
+    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim));
+    spots = occupancy.reserveWave(drafts);
+    if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
+      // Only after normal placement fails: try a short strip toward this
+      // seat's Pylon, stopping before the innermost pair of cannon footprints.
+      // The same terrain and collision check applies to each fallback centre.
+      const extra = [];
+      for (let row=0;row<7;row++) {
+        const radial=dim.spawnRadial+3.225+row*.43;
+        for (let col=0;col<=14;col++) {
+          const side=col===0?0:Math.ceil(col/2)*(col%2?1:-1)*.43;
+          const [x,z]=turn([side,-radial],index);
+          extra.push({x,z});
+        }
+      }
+      spots=occupancy.reserveWave(drafts,extra);
+    }
     if (!spots) return false;
   }
   s.gold -= p.cost; s.spent += p.cost; s.buys++;

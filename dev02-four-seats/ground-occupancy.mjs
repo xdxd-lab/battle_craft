@@ -194,7 +194,7 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     terrain,
     // All-or-nothing wave placement. The caller should debit and allocate IDs only
     // after success; failed waves stay unpurchased and can retry on later ticks.
-    reserveWave(drafts) {
+    reserveWave(drafts,overflow=[]) {
       const reserved = [], placed = [];
       const rollback = () => { for (const u of reserved) { leaveCell(u); bodies.delete(u.id); } return null; };
       const ids = new Set();
@@ -221,6 +221,7 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
             if (clear({shape},x,z,0,0)) found={x,z};
           }
         }
+        if (!found) found=overflow.find(({x,z})=>clear({shape},x,z,0,0));
         if (!found) return rollback();
         reserved.push(put({...d,...found}));
         placed.push(found);

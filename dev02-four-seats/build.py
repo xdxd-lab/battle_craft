@@ -173,3 +173,11 @@ opening_defense_release = ROOT / 'battle_craft-v6-14.html'
 opening_defense_release.write_text(opening_defense_lab.read_text()
                                    .replace('BattleCraft v6-14 守城與補彈試玩', 'BattleCraft v6-14'))
 print(f'{opening_defense_release} ({opening_defense_release.stat().st_size:,} bytes)')
+
+# v6-15 official: battlefield HUD and overflow, retains the twelve-unit roster.
+field_hud_release = ROOT / 'battle_craft-v6-15.html'
+field_hud_release.write_text(opening_defense_release.read_text()
+                            .replace('data-match="33"', 'data-match="36"')
+                            .replace('v6-14', 'v6-15')
+                            .replace('aria-pressed="true">血條</button>', 'aria-pressed="true">部隊血條</button>', 1))
+print(f'{field_hud_release} ({field_hud_release.stat().st_size:,} bytes)')
