@@ -12,5 +12,8 @@ export const SPEED_OFFERS=Object.freeze({
   scourge:       Object.freeze({cost:750,count:35,trigger:86,unitId:47}),
   guardian:      Object.freeze({cost:1000,count:10,trigger:89,unitId:44}),
   valkyrie:      Object.freeze({cost:650,count:10,trigger:78,unitId:58}),
+  zealot:     Object.freeze({cost:100,count:12,trigger:33,unitId:77}),
+  firebat:    Object.freeze({cost:150,count:12,trigger:22,unitId:10}),
+  ultralisk:  Object.freeze({cost:200,count:12,trigger:29,unitId:48}),
   warbringer:    Object.freeze({cost:300,count:12,trigger:35,unitId:81}),
 });

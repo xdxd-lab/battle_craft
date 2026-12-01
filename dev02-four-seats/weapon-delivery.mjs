@@ -10,6 +10,7 @@ const HYDRA = { mode:'atTarget', angle:Math.PI/8 };         // Needle Spines, we
 
 export function deliveryFor(version,kind,air) {
   if(version<10) return null;
+  if(kind==='zealot'||kind==='firebat'||kind==='ultralisk') return {mode:'atTarget',angle:Math.PI/8};
   if(kind==='guardian') return GUARDIAN;
   if(kind==='hydralisk'||kind==='marine') return HYDRA;
   if(kind==='dragoon') return DRAGOON;

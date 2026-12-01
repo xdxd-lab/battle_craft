@@ -24,10 +24,13 @@ const WIDER_DRAGOON_EXTENTS = Object.freeze(DRAGOON_LANE_EXTENTS.map(v=>v*1.2));
 // 320 walkable source pixels map to the Web corridor's 9.5 units.
 export const SPEED_ROAD_PX = 320;
 export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
+const meleeShapes = Object.freeze(Object.fromEntries(Object.entries({
+  zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
+}).map(([kind,box])=>[kind,Object.freeze(box.map(v=>(v+.5)*SPEED_WEB_PX))])));
 const ratioShapes = Object.freeze(Object.fromEntries(Object.entries(shapes).map(([kind,box]) =>
   [kind,Object.freeze(box.map(v=>v * (SPEED_WEB_PX / WORLD_PER_PX)))])));
 const MAX_RATIO_EXTENT = Math.max(...Object.values(ratioShapes).flat());
-export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??null : dim?.dragoonLaneClearance && kind==='dragoon'
+export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??(dim.meleeTrio ? meleeShapes[kind]??null : null) : dim?.dragoonLaneClearance && kind==='dragoon'
   ? (dim.dragoonClearanceScale===1.2 ? WIDER_DRAGOON_EXTENTS : DRAGOON_LANE_EXTENTS) : groundExtents(kind);
 const alive = u => u.hp === undefined || u.hp > 0;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
@@ -106,7 +109,7 @@ const STEER = [
 export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
   const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
-  const unitMax = dim.speedRoadRatio ? MAX_RATIO_EXTENT : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const unitMax = dim.speedRoadRatio ? (dim.meleeTrio ? 19.5*SPEED_WEB_PX : MAX_RATIO_EXTENT) : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
   const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
   const key = (cx,cz) => `${cx},${cz}`;
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));

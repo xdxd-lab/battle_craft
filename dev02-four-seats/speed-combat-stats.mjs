@@ -18,12 +18,15 @@ const rows = {
   scourge:       [47, 7500,0,10,[ 55,2000,0, 1]],
   guardian:      [44, 1500,0, 5,[ 46, 600,2,30]],
   valkyrie:      [58,  500,0, 2,[103, 105,1,64]],
+  zealot:         [77,  800,0, 0,[ 65, 100,0,22]],
+  firebat:        [10,  600,0, 0,[ 26,  75,0,22]],
+  ultralisk:      [48, 1200,0, 0,[ 41, 200,0,15]],
   warbringer:    [81, 1200,0, 0,[ 82, 300,0,null]], // Scarab damage; its own 1-frame weapon is not the launcher's interval.
 };
 export const SPEED_PYLON_EXTENTS = Object.freeze([16,12,16,20]);
 const explosiveWeapons = new Set([17,24,39,67,103,115]);
 const asWeapon = ([weaponId, damage, upgradeDamage, cooldown]) => Object.freeze({
-  weaponId, damage, upgradeDamage, attack: explosiveWeapons.has(weaponId) ? "E" : "N", ...(cooldown!==null?{cooldown}:{}),
+  weaponId, damage, upgradeDamage, attack: weaponId===26 ? "C" : explosiveWeapons.has(weaponId) ? "E" : "N", ...(cooldown!==null?{cooldown}:{}),
 });
 export const SPEED_COMBAT_STATS = Object.freeze(Object.fromEntries(
   Object.entries(rows).map(([kind,[unitId,hp,shield,plate,ground,air]])=>[
@@ -48,6 +51,7 @@ const sourceRanges = {
   20:[160,160], 78:[128,128], 55:[96,96], 53:[160,160], 76:[64,64],
   21:[160,160], 28:[192,192], 88:[128,128], 47:[0,3], 44:[256,0],
   58:[0,192], 81:[256,0],
+  77:[15,0], 10:[32,0], 48:[25,0],
   0:[128,128], 66:[128,128], 38:[128,128], 3:[192,160], 17:[160,160],
 };
 const rangeResearch = {0:[16,32],66:[33,64],38:[30,32],3:[54,96]};
@@ -61,13 +65,13 @@ export function speedRangeParts(unitId,air,levelOf=speedStartingLevel){
 }
 
 const weaponTech={1:7,67:13,49:12,39:11,71:13,18:9,17:9,23:9,24:9,
-  114:14,115:14,55:60,46:12,103:9,82:35};
-const bodyArmorTech={20:0,78:5,55:4,53:3,76:5,21:2,28:2,88:6,47:4,44:4,58:2,81:5};
+  114:14,115:14,55:60,46:12,103:9,82:35,65:13,26:7,41:10};
+const bodyArmorTech={20:0,78:5,55:4,53:3,76:5,21:2,28:2,88:6,47:4,44:4,58:2,81:5,77:5,10:0,48:3};
 export function speedAttackParts(spec,levelOf=speedStartingLevel){
   const base=spec.damage, research=spec.upgradeDamage*levelOf(weaponTech[spec.weaponId]);
   return {base,research,effective:base+research};
 }
 export function speedArmorParts(spec,levelOf=speedStartingLevel){
-  const base=spec.plate, research=levelOf(bodyArmorTech[spec.unitId]);
+  const base=spec.plate, research=levelOf(bodyArmorTech[spec.unitId])+(spec.unitId===48?2*+(levelOf(52)>0):0);
   return {base,research,effective:base+research,shieldArmor:levelOf(15),shieldCapacity:spec.shield};
 }

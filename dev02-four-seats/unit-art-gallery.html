@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十字對衝 · 兵種美術對照</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#0e1720;color:#e7edf6}
+body{max-width:1350px;margin:auto;padding:clamp(12px,3vw,30px)}
+h1{font-size:clamp(24px,5vw,38px);margin:0}p{margin:8px 0 16px;color:#c1cddd}a{color:#9de5ff}
+header{border-bottom:1px solid #334856;padding-bottom:14px;margin-bottom:14px}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:.8em;font-size:15px}
+select{font:inherit;color:inherit;background:#253645;border:1px solid #577281;border-radius:4px;padding:.27em}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:12px}
+article{padding:9px;background:#14202a;border:1px solid #344554;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:7px;text-align:center}
+h2{grid-column:1/-1;font-size:16px;margin:0}
+#tiles[data-mode=seats] article{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;border-radius:5px}
+.ruler{grid-column:1/-1;margin:0;font-size:13px;color:#afc5d2}
+figcaption{font-size:13px;color:#bac6d4;margin-top:2px}
+#tiles[data-gray=true] canvas{filter:grayscale(1)}
+</style>
+<header><h1>兵種美術對照</h1><p>同一角度比對新舊 15 種模型。「同比例尺寸」用同一台相機看每隻兵的原比例與遊戲內比例。切到戰場距離或灰階，可以先看輪廓，再看四席主色和輔色。<br><a href="./battle_craft-v6-16.html">遊玩 v6-16</a></p>
+<form aria-label="外型檢視設定">
+<label>比較 <select id="mode"><option value="sizes">同比例尺寸</option><option value="compare">新舊外型</option><option value="seats">並排四席</option></select></label>
+<label>畫質 <select id="quality"><option value="std">標準</option><option value="high">高細節</option></select></label>
+<label>席位 <select id="seat"><option value="N">北・鈷藍</option><option value="W">西・冷紫</option><option value="S">南・琥珀</option><option value="E">東・珊瑚紅</option></select></label>
+<label>角度 <select id="angle"><option value="oblique">斜角</option><option value="overhead">俯視</option><option value="front">正面</option></select></label>
+<label>距離 <select id="scale"><option value="near">近看</option><option value="far">戰場距離</option></select></label>
+<label><input id="gray" type="checkbox"> 灰階</label></form></header>
+<main id="tiles"></main>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<script type="module" src="./art-gallery.js"></script>
+</html>
