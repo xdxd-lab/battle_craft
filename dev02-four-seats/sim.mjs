@@ -3,7 +3,7 @@
 import { SPEED_OFFERS } from './speed-offers.mjs';
 import * as L from '../dev05-layout/layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
-import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM } from './roster.mjs';
+import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
@@ -98,13 +98,16 @@ const SHOP_ROW_PITCH=4.8;
 const LONG_PAD_POSITIONS=[7.2,2.4,-2.4,-7.2].flatMap(z=>[3,0,-3].map(x=>[x,z]));
 const PADS_V20=place(rosterFor(LONG_SHOP_VERSION).map(kind=>rosterPad(LONG_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
 const PADS_V22=place(rosterFor(SPEED_SHOP_VERSION).map(kind=>rosterPad(SPEED_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
-export const padsFor = version => version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
+// Centre moves one half pitch out so all existing world beacons stay put.
+const MELEE_PAD_POSITIONS=[...LONG_PAD_POSITIONS.map(([x,z])=>[x,z+2.4]),...[3,0,-3].map(x=>[x,-9.6])];
+const PADS_V37=place(rosterFor(MELEE_TRIO_VERSION).map(kind=>rosterPad(MELEE_TRIO_VERSION,kind)),MELEE_PAD_POSITIONS);
+export const padsFor = version => version >= MELEE_TRIO_VERSION ? PADS_V37 : version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
 export const PADS = padsFor(VERSION); // 新對局使用
-export { PYLON_CORE_FROM, SPEED_COMBAT_STATS_FROM };
+export { PYLON_CORE_FROM, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION };
 export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.shield : 0;
 export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
-const homeFor = version => version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
+const homeFor = version => version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
 const GEOMETRY = {
   1: { dim: L.DIM, shopBounds: [-4, 5.8, -4.2, 4.2] },
   2: { dim: ARENA, shopBounds: [
@@ -147,6 +150,10 @@ GEOMETRY[GLOBAL_SPECIAL_POWER_FROM] = GEOMETRY[PYLON_CORE_FROM];
 GEOMETRY[SPEED_COMBAT_STATS_FROM] = GEOMETRY[GLOBAL_SPECIAL_POWER_FROM];
 GEOMETRY[SPEED_FIXED_DEFENSE_FROM] = {...GEOMETRY[SPEED_COMBAT_STATS_FROM],
   dim:{...GEOMETRY[SPEED_COMBAT_STATS_FROM].dim,speedFixedDefense:true}};
+const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDepth:LONG_SHOP_DIM.shopDepth+SHOP_ROW_PITCH,
+  shopRadial:LONG_SHOP_DIM.shopRadial+SHOP_ROW_PITCH/2,shopPadPositions:MELEE_PAD_POSITIONS};
+GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
+  shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
 GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）

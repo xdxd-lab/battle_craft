@@ -181,3 +181,13 @@ field_hud_release.write_text(opening_defense_release.read_text()
                             .replace('v6-14', 'v6-15')
                             .replace('aria-pressed="true">血條</button>', 'aria-pressed="true">部隊血條</button>', 1))
 print(f'{field_hud_release} ({field_hud_release.stat().st_size:,} bytes)')
+
+# v6-16 enables the fifteen-unit roster and R12 art without altering older entries.
+art_release = ROOT / 'battle_craft-v6-16.html'
+art_release.write_text(field_hud_release.read_text()
+                       .replace('v6-15', 'v6-16')
+                       .replace('data-match="36"', 'data-match="37" data-art615="true" data-field-size="true"')
+                       .replace('四席 2v2 · 十二兵種', '四席 2v2 · 十五兵種')
+                       .replace('</style>', '@media(orientation:landscape){:root[data-match="37"] #v18-field-dock > #shop{grid-template-columns:repeat(5,minmax(0,1fr))}}\n</style>')
+                       .replace('</nav>', '<button data-profile="zealot">狂戰士</button><button data-profile="firebat">火蝙蝠</button><button data-profile="ultralisk">雷獸</button></nav>', 1))
+print(f'{art_release} ({art_release.stat().st_size:,} bytes)')

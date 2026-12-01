@@ -18,7 +18,7 @@ const finitePoint = p => Number.isFinite(p?.x) && Number.isFinite(p?.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const nominal = (kind,version) => kindFor(kind,version).hp + kindFor(kind,version).shield;
 
-const EXPANSION_FIRST_FRAME = { guardian: 1, valkyrie: 1, warbringer: 1 };
+const EXPANSION_FIRST_FRAME = {zealot:4,firebat:6,ultralisk:5, guardian: 1, valkyrie: 1, warbringer: 1 };
 
 function firstHitTicks(kind, air, range, version) {
   const delivery = deliveryFor(10, kind, air);

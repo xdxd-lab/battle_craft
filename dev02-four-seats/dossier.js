@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { detailCommander, detailMaterials } from './detail-models.js';
 import { compactDragoonModels } from './compact-dragoon.js';
 import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
+import { commercialGeometry, commercialMaterials } from './commercial-art.js';
 import { unitModels } from './unit-models.js';
 import { MAT, seatMats } from '../dev05-layout/world.js';
 import { HZ, PADS, RULES } from './sim.mjs';
@@ -23,6 +24,9 @@ const describe = {
   scourge: ['飛行小型', '只攻擊空中目標。貼近後自爆造成 110 點傷害，自己同時陣亡；不攻擊地面與核心。', [1.8, 1.6, 2.4], .5, 25],
   guardian: ['飛行攻城', '厚甲懸浮生物，以遠程孢子攻擊地面目標，不能攻擊空軍。', [3.5, 3.4, 4.5], .72, 25],
   valkyrie: ['飛行防空', '四次齊射共八枚火箭，追蹤空中目標附近不同落點。逐枚濺射，不能攻擊地面。', [3.7, 2.7, 4.6], .52, 25],
+  zealot: ['神民・地面近戰', '以雙刃攻擊地面目標，兩擊各自扣護甲。採 Fenix 的內建移速加成，本圖無護盾。', [3.35,2.8,4.2], .88, 25],
+  firebat: ['人類・近距群攻', '沿正前方連放三段火焰，濺射地面。震盪傷害：小／中／大型本體 100／50／25%。這版未啟用戰鬥藥。', [3.3,2.7,4.25], .86, 25],
+  ultralisk: ['異形・大型地面近戰', '用鐮狀巨牙劈擊地面目標。攻擊為單體，無法攻擊空中。2009 原圖開場已研發幾丁質甲殼，基礎護甲 0＋科技 2。', [5.0,4.1,5.7], .91, 25],
   warbringer: ['英雄・地面攻城', '掠奪者的英雄型，以聖甲蟲攻擊地面目標。出場有 10 枚聖甲蟲；每次發射一枚，在地面追到目標旁爆炸。金色細條是庫存，能一邊打、一邊較慢地補產。', [3.7, 3.2, 4.9], .72, 25],
 };
 const targetStats = (kind, format) => [false, true].map(air =>
@@ -44,7 +48,7 @@ const unitProfile = (pad,currency,version) => {
     : (speed && sourceDelivery[kind]) || baseDescription;
   return {
     name: pad.label ?? k.name, english: (version>=SPEED_COMBAT_STATS_FROM&&sourceHeroes[kind]) || k.source, role, description, camera, aim, fov,
-    stats: [['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ['基礎護甲', plateFor(kind,version)], ...(speed?[['攻擊／護甲／盾甲科技','本局皆為 Lv.0，沒有加成']]:[]), ['單次傷害', kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+    stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(kind==='ultralisk'?[['護甲', '基礎 0＋開場科技 2']]:[['基礎護甲', plateFor(kind,version)]]), ...(speed?[['攻擊／護甲／盾甲科技',kind==='ultralisk'?'攻擊／盾甲 Lv.0；護甲另有幾丁質甲殼＋2':'本局皆為 Lv.0，沒有加成']]:[]), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind,air,version).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
     })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
@@ -59,16 +63,35 @@ const commanderProfile = {
 };
 
 const plainCommander = () => ({ hull: new THREE.CylinderGeometry(.5, .75, 1.7, 8).translate(0, .95, 0), dark: new THREE.CylinderGeometry(.4, .4, .6, 12).translate(0, 2.1, 0), lamp: new THREE.BoxGeometry(.6, .16, .3).translate(0, 2.15, .28) });
-function portrait(renderer, kind, profile, quality, art, compact) {
+function portrait(renderer, kind, profile, quality, art, compact, artPass) {
   const { model, plain = plainCommander, camera: position, aim: oldAim, fov } = profile, high = quality === 'high';
-  const geometries = ((compact && kind==='dragoon' && compactDragoonModels[quality]) || (art && refreshedModels[quality][kind]) || (high ? model : plain))(), paint = seatMats.N;
+  const geometries = (artPass&&commercialGeometry(kind,quality)) || ((compact && kind==='dragoon' && compactDragoonModels[quality]) || (art && refreshedModels[quality][kind]) || (high ? model : plain))(), paint = seatMats.N;
   const studio = new THREE.Scene();
   studio.background = new THREE.Color(0x19252e);
   const lens = new THREE.PerspectiveCamera(fov, 2, .1, 20);
   const aim = art && kind==='hydralisk' ? .98 : art && kind==='archon' ? 1.14 : oldAim;
   lens.position.set(...position); lens.lookAt(0, aim, 0);
+  if(artPass && kind!=='commander'){
+    // Keep the agreed portrait angle but fit the real mesh, including horns,
+    // gravity pods and the new color patches, instead of cropping to the old model.
+    const bounds=new THREE.Box3(), v=new THREE.Vector3();
+    for(const g of Object.values(geometries)){g.computeBoundingBox();bounds.union(g.boundingBox);}
+    const center=bounds.getCenter(new THREE.Vector3());
+    const angle=new THREE.Vector3(position[0],position[1]-aim,position[2]).normalize();
+    let dist=lens.position.distanceTo(center);
+    for(let i=0;i<10;i++){
+      lens.position.copy(center).addScaledVector(angle,dist);lens.lookAt(center);lens.updateMatrixWorld();
+      let edge=0;
+      for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+        v.set(x,y,z).project(lens);edge=Math.max(edge,Math.abs(v.x),Math.abs(v.y));
+      }
+      if(edge<=.87)break;
+      dist*=Math.min(1.25,edge/.84);
+    }
+  }
+
   const shade = kind === 'commander' ? MAT.steel : MAT.black, [hull, dark] = high ? detailMaterials(paint.paint, shade) : [paint.paint, shade];
-  const mats = (art && refreshedMaterials(kind)) || { hull, dark, lamp: paint.glow };
+  const mats = (artPass&&commercialMaterials(kind,'#2d73cb','#a9ccff',quality)) || (art && refreshedMaterials(kind)) || { hull, dark, lamp: paint.glow };
   if (high) { // 圖卡展示台與地面環，讓輪廓與反光讀得出來
     const base = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.5, .12, 48), new THREE.MeshStandardMaterial({ color: 0x2b3943, metalness: .8, roughness: .35 })); base.position.y = -.02;
     const halo = new THREE.Mesh(new THREE.TorusGeometry(1.2, .018, 8, 64), new THREE.MeshBasicMaterial({ color: 0xa9ccff })); halo.rotation.x = Math.PI / 2; halo.position.y = .06; studio.add(base, halo);
@@ -114,7 +137,7 @@ const deliveryDescriptions = {
   wraith: '對地短程雷射（普通），對空 Gemini 飛彈（指向性爆炸）。兩者飛向發射瞬間鎖定的位置，不追更新座標。隱形未實作。',
   battlecruiser: '主力艦，對地與對空各有雷射砲台，先飛行再結算。基礎護甲 3；大和砲未實作。',
 };
-export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金', version = 0) {
+export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金', version = 0, artPass = false) {
   // Profiles follow the current entry's shop rather than pulling candidate
   // figures into historical pages or duplicating live prices in art data.
   const profiles = {commander:commanderProfile};
@@ -133,12 +156,12 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     name.textContent = `${data.name}（${data.english}）`; role.textContent = data.role; description.textContent = (version>=SPEED_COMBAT_STATS_FROM&&sourceDelivery[kind]) || (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
     stats.replaceChildren(...data.stats.flatMap(([label, value]) => {
       const term = document.createElement('dt'), detail = document.createElement('dd');
-      term.textContent = label; detail.textContent = value;
+      term.textContent = label; detail.textContent = typeof value==='function' ? value() : value;
       return [term, detail];
     }));
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.profile === kind);
     const key = `${quality()}:${kind}`;
-    images[key] ??= portrait(renderer, kind, data, quality(), art, compact);
+    images[key] ??= portrait(renderer, kind, data, quality(), art, compact, artPass);
     image.src = images[key];
     card.dataset.unit = kind;
   }

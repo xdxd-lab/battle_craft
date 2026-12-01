@@ -230,7 +230,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       else emit('fizzle',s.seat,{shot:s.id,kind:s.kind,x:s.x,z:s.z,target:s.target},true);
       continue;
     }
-    if (s.effect) { (frame>=s.due ? arrived : flying).push(s); continue; }
+    if (s.effect) {
+      if(s.effect==='blade-followup' && (!alive.get(s.from) || alive.get(s.from).seat!==s.seat))continue;
+      (frame>=s.due ? arrived : flying).push(s); continue;
+    }
     if (s.seekingFlight) {
       const t=!s.core&&alive.get(s.target);
       if(t){s.tx=t.x;s.tz=t.z;}
@@ -274,7 +277,22 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       noteAttackFired(u,p,frame);
     } else if (u.cd) return;
     u.cd = spec.cooldown;
-    if(u.kind==='valkyrie'){
+    if (u.kind==='zealot') {
+      // iscript 163: two attackmelee opcodes two source frames apart.
+      const hit={kind:u.kind,from:u.id,seat:u.seat,team:u.team,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,hits:1};
+      instant.push(hit);
+      state.shots.push({...hit,id:++state.shotSerial,effect:'blade-followup',due:frame+2,x,z});
+      emit('shot',u.seat,{from:u.id,x,z,...(p.core?{core:p.core,...mark}:{to:p.hit.id}),atTarget:true},true);
+    } else if (u.kind==='firebat') {
+      // iscript 69 places three shifted, stationary splash bursts along its heading.
+      const angle=u.motion?.heading??Math.atan2(z-u.z,x-u.x);
+      [24,52,80].forEach((offset,i)=>{
+        const ahead=offset*weaponScaleFor(state.version);
+        state.shots.push({id:++state.shotSerial,kind:u.kind,from:u.id,seat:u.seat,team:u.team,
+          target:p.core?0:p.hit.id,core:null,hop:0,effect:'flame',due:frame+5+i,
+          x:u.x+Math.cos(angle)*ahead,z:u.z+Math.sin(angle)*ahead});
+      });
+    } else if(u.kind==='valkyrie'){
       const next=u.haloIndex??0;
       for(let k=0;k<HALO_RELEASE_FRAMES.length;k++){
         const offset=(next+k)%HALO_OFFSETS.length, [dx,dz]=HALO_OFFSETS[offset];
@@ -352,7 +370,28 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   for (const h of [...arrived, ...instant.sort((a, b) => a.from - b.from)]) {
     const spec = weaponOf(h.kind, !!h.w,state.version), divisor = 3 ** h.hop;
     let dealt = null;
-    if(h.specialFlight){
+    if(h.effect==='flame'){
+      const spot=weaponBoxFromExtents([0,0,0,0],h.x,h.z,state.version);
+      spot.r=spot.l;spot.b=spot.t;
+      function divisorFor(box){return ringDamageDivisor(weaponGapPx(box,spot),[15,20,25]);}
+      for(const t of units){
+        if(t.hp<=0||t.seat===h.seat||KINDS[t.kind].air)continue;
+        const q=divisorFor(boxes.get(t.id));if(!q)continue;
+        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)},d=applyDamage(body,spec.damage,spec.attack,q,plateOf(t));
+        t.hp=body.hp;t.sh=body.sh;
+        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
+        dealt??=d;
+      }
+      for(const [id,structures] of Object.entries(newStructures)){
+        if(id===h.seat||!structures)continue;
+        const coreDivisor=divisorFor(structures.core);
+        if(coreDivisor)dealt=damageCore(id,spec,coreDivisor)??dealt;
+        for(const {t,box} of structures.towers){
+          const q=divisorFor(box);
+          if(q)dealt=hitTower(state,id,spec.damage,spec.attack,q,emit,t.id)??dealt;
+        }
+      }
+    } else if(h.specialFlight){
       const air=h.specialFlight==='halo';
       const nearby=[];
       for(const t of units){

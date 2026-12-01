@@ -26,6 +26,9 @@ export const MOTION = {
   scourge: inertia(1707, 107, 13616, 40),
   guardian: inertia(640,27,7585,20),
   valkyrie: inertia(1690,65,21901,30),
+  zealot: walk([6],40), // Fenix iscript 4 px, with intrinsic speed increase.
+  firebat: walk([4],40),
+  ultralisk: walk([2,6,4,3,2,7,8,7,8,7],40),
   warbringer: walk([1,2,2,2,2],20),
 };
 

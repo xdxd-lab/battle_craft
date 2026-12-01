@@ -13,6 +13,7 @@ export const weaponScaleFor = (version=0) => version>=ROAD_WEAPON_SCALE_FROM ? S
 const speedRanges = Object.freeze(Object.fromEntries(Object.entries({
   marine:[160,160], dragoon:[192,192], mutalisk:[96,96], hydralisk:[160,160],
   archon:[64,64], wraith:[160,160], battlecruiser:[192,192], scout:[128,128],
+  zealot:[15,0], firebat:[32,0], ultralisk:[25,0],
   scourge:[0,3], guardian:[256,0], valkyrie:[0,192], warbringer:[256,0],
 }).map(([kind,px])=>[kind,Object.freeze(px)])));
 export const effectiveWeaponRange = (version, kind, air = false) =>
@@ -26,6 +27,7 @@ export const DAT_EXTENTS = Object.freeze(Object.fromEntries(Object.entries({
   marine:[8,9,8,10], dragoon:[15,15,16,16], mutalisk:[22,22,21,21],
   hydralisk:[10,10,10,12], archon:[16,16,15,15], wraith:[19,15,18,14],
   battlecruiser:[37,29,37,29], scout:[18,16,17,15], scourge:[12,12,11,11],
+  zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
   guardian:[22,22,21,21], valkyrie:[24,16,24,20], warbringer:[16,16,15,15],
 }).map(([kind, d]) => [kind, Object.freeze(d)])));
 

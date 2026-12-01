@@ -9,7 +9,7 @@ const WINDUP = {
 };
 
 export const shotTarget = p => p.hit?.id ?? (p.tower ? 'tower:' + p.core + (p.towerId===undefined?'':':'+p.towerId) : p.core) ?? null;
-const EXPANSION_WINDUP = {guardian:{first:1,repeat:1,stationary:false},valkyrie:{first:1,repeat:1,stationary:false},warbringer:{first:1,repeat:1,stationary:true}};
+const EXPANSION_WINDUP = {zealot:{first:4,repeat:3,stationary:true},firebat:{first:1,repeat:1,stationary:true},ultralisk:{first:5,repeat:5,stationary:true},guardian:{first:1,repeat:1,stationary:false},valkyrie:{first:1,repeat:1,stationary:false},warbringer:{first:1,repeat:1,stationary:true}};
 const FLYING_WINDUP = { first:1, repeat:1, stationary:false };
 export function attackReady(u, p, frame, hasFrame, version=9) {
   if (p.dragoonHold !== undefined) {
