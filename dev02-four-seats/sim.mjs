@@ -1,3 +1,6 @@
+import {DORMANT_UNITS} from './dormant-units.mjs';
+import { SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
+export { SOURCE_ATTACK_VERSION };
 // DEV02 四席固定步模擬。純資料：不碰 DOM、Three.js、Math.random、Date。版本 8 的移動才使用三角函式。
 // 同一組設定與指令在任何地方重跑都得到相同狀態；呈現層只讀不寫。
 import { SPEED_OFFERS } from './speed-offers.mjs';
@@ -154,6 +157,7 @@ const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDep
   shopRadial:LONG_SHOP_DIM.shopRadial+SHOP_ROW_PITCH/2,shopPadPositions:MELEE_PAD_POSITIONS};
 GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
   shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
+GEOMETRY[SOURCE_ATTACK_VERSION]={...GEOMETRY[MELEE_TRIO_VERSION],dim:{...meleeDim,dormantLab:true}};
 GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
@@ -177,7 +181,7 @@ const nextRandom = v => { v ^= v << 13; v ^= v >>> 17; v ^= v << 5; return v >>>
 function mix(seed, i) { let h = Math.imul(seed ^ Math.imul(i + 1, 0x9e3779b9), 0x85ebca6b); h = Math.imul(h ^ h >>> 15, 0xc2b2ae35); return (h ^ h >>> 16) >>> 0 || 1; }
 
 // bots：由電腦控制的席位；其餘席位只聽 commands
-export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {}) {
+export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION, fixture=null } = {}) {
   if (!Object.hasOwn(GEOMETRY, version)) throw new RangeError(`不支援的模擬版本：${version}`);
   const { dim } = GEOMETRY[version];
   const state = { version, seed: seed >>> 0, tick: 0, mode: 'play', winner: null, serial: 0, units: [], seats: {}, bots: {} };
@@ -190,7 +194,15 @@ export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {})
   }
   if (version >= 3) Object.assign(state, { shots: [], shotSerial: 0 });
   if (version >= TOWER_VARIANTS_VERSION) state.towerShots = [];
-  SEAT_IDS.forEach((id, i) => { if (bots.includes(id)) state.bots[id] = { rng: mix(state.seed, i), pad: -1, until: 0, left: 0, seen: 0 }; });
+  SEAT_IDS.forEach((id, i) => { if ((version!==SOURCE_ATTACK_VERSION||fixture!=='reserve-actors')&&bots.includes(id)) state.bots[id] = { rng: mix(state.seed, i), pad: -1, until: 0, left: 0, seen: 0 }; });
+  if(version===SOURCE_ATTACK_VERSION&&fixture==='reserve-actors'){
+    const pos=[['zergling','N',-2.5,-5],['vulture','N',0,-6.1],['goliath','N',2.5,-6.8],
+      ['zergling','S',-2.5,5],['vulture','S',0,6.1],['goliath','S',2.5,6.8]];
+    for(const [kind,seat,x,z] of pos)if(!spawnLabUnit(state,kind,seat,x,z))throw new Error('Test actors are obstructed');
+    const spawnAir=(seat,x,z)=>{const [dx,dz]=L.seatById(seat).dir.map(v=>-v);
+      state.units.push({id:++state.serial,seat,team:state.seats[seat].team,x,z,cd:0,target:targetOf(state,seat),lat:0,foe:0,dx,dz,...unitStats('scout',version)});};
+    spawnAir('S',2.5,.3);spawnAir('N',2.5,-.3);
+  }
   return state;
 }
 
@@ -290,6 +302,17 @@ export function targetOf(state, seat) { // 對側核心；失守後改為另一�
   const opp = L.opposite(seat).id;
   if (state.seats[opp].alive) return opp;
   return SEAT_IDS.find(id => state.seats[id].team !== state.seats[seat].team && state.seats[id].alive) ?? null;
+}
+// Explicit diagnostic injection, never reachable through a purchase command.
+export function spawnLabUnit(state,kind,seat,x,z) {
+  if(state.version!==SOURCE_ATTACK_VERSION||!Object.hasOwn(DORMANT_UNITS,kind)||!state.seats[seat]?.alive||!Number.isFinite(x)||!Number.isFinite(z))return null;
+  const id=state.serial+1,d=dimFor(state.version);
+  const occupancy=createGroundOccupancy(state.units,d,RULES,fixedGroundBuildings(state,d));
+  const site=occupancy.reserveWave([{id,seat,kind,x,z}])?.[0];
+  if(!site || site.x!==x || site.z!==z)return null;
+  const [dx,dz]=L.seatById(seat).dir.map(v=>-v);
+  const u={id,seat,team:state.seats[seat].team,x,z,cd:0,target:targetOf(state,seat),lat:0,foe:0,dx,dz,...unitStats(kind,state.version)};
+  state.serial=id;state.units.push(u);return u;
 }
 function recruit(state, s, p, emit, dim) {
   if (s.gold < p.cost) return false;

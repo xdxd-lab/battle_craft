@@ -1,3 +1,5 @@
+import {DORMANT_IDS} from './dormant-units.mjs';
+import {dormantGeometry,dormantMaterials} from './dormant-unit-models.js';
 // DEV02 呈現層：讀取模擬狀態、把輸入換成指令。規則都在 sim.mjs。
 import * as THREE from 'three';
 import * as L from '../dev05-layout/layout.mjs';
@@ -38,7 +40,7 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SOURCE_ATTACK_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 // Keep old bindings; use the free right-hand home row for the three new units.
 const USE_MELEE_KEYS = MATCH_VERSION >= S.MELEE_TRIO_VERSION;
 const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
@@ -48,7 +50,8 @@ const FIELD_SIZE_TRIAL = ART_PASS && document.documentElement.dataset.fieldSize 
 const GLOBAL_POWERS = MATCH_VERSION >= GLOBAL_SPECIAL_POWER_FROM;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
 const SHOP_HOTKEYS = USE_MELEE_KEYS ? '1234567890-=jkl' : EXPANSION ? '1234567890-=' : '123456789';
-const KIND_IDS = rosterFor(Math.max(7,MATCH_VERSION));
+const RESERVE_LAB = MATCH_VERSION===S.SOURCE_ATTACK_VERSION && document.documentElement.dataset.reserveLab==='true';
+const KIND_IDS = [...rosterFor(Math.max(7,MATCH_VERSION)),...(RESERVE_LAB?DORMANT_IDS:[])];
 const FIELD_CONTROLS = MATCH_VERSION >= S.FIELD_CONTROLS_VERSION;
 const DEFENSE_LAB = MATCH_VERSION >= DEFENSE_VERSION;
 const DRAGOON_FX = MATCH_VERSION >= DEFENSE_TUNING_VERSION;
@@ -95,6 +98,7 @@ const padModels = new THREE.Group(); // 信標上的兵種展示模型：不在�
 scene.add(markerGroup, padGroup, fallGroup, padModels);
 // 各兵種呈現參數：點選球心高度與半徑、血條高度（不含飛行高度）、命中煙團高度與大小
 const LOOK = {
+  zergling:{pick:[.35,.7],top:.95,puff:[.35,.3]},goliath:{pick:[.75,1.15],top:1.6,puff:[.85,.4]},vulture:{pick:[.5,1.3],top:1.06,puff:[.44,.43]},
   marine: { pick: [.9, 1.3], top: 2.15, puff: [1.1, .3] }, dragoon: { pick: [.9, 1.8], top: 2.25, puff: [1.1, .55] }, mutalisk: { pick: [.58, 1.8], top: 1.75, puff: [1.8, .3] },
   hydralisk: { pick: [.8, 1.3], top: 1.95, puff: [1.1, .3] }, archon: { pick: [1.05, 1.5], top: 2.45, puff: [1.1, .9] }, wraith: { pick: [.4, 1.6], top: 1.2, puff: [FLY_HEIGHT + .4, .45] },
   battlecruiser: { pick: [.4, 2.1], top: 1.55, puff: [FLY_HEIGHT + .4, .5] }, scout: { pick: [.4, 1.5], top: 1.1, puff: [FLY_HEIGHT + .4, .45] }, scourge: { pick: [.45, 1.0], top: 1.0, puff: [FLY_HEIGHT + .4, .3] },
@@ -122,12 +126,14 @@ function makeAirShadowAlphaMap(){
   return map;
 }
 const liftOf = (spec, t = 0, id = 0) => spec.air ? FLY_HEIGHT : spec.hover ? HOVER_HEIGHT + Math.sin(t * .12 + id) * .06 : 0;
-let pylonModels, coreStatus, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab;
+let pylonModels, coreStatus, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab, reserveRocket, reserveGrenade;
 const inst = (geo, mat, n = MAX) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
 let bodyTriangles;
 const looks = {}, wingedKinds = new Set();
+const reserveMats={};
 const artMaterials=(kind,id,quality='std')=>{
   const {primary,secondary}=L.seatById(id);
+  if(RESERVE_LAB&&DORMANT_IDS.includes(kind))return (reserveMats[kind+id]??=dormantMaterials(kind,primary,secondary));
   return (ART_PASS && commercialMaterials(kind,primary,secondary,quality)) || (DEFENSE_LAB && refreshedMaterials(kind,primary));
 };
 function buildActors() {
@@ -136,7 +142,7 @@ function buildActors() {
     dark: new THREE.CylinderGeometry(.4, .4, .6, 12).translate(0, 2.1, 0),
     lamp: new THREE.BoxGeometry(.6, .16, .3).translate(0, 2.15, .28),
   };
-  const build = q => Object.fromEntries(KIND_IDS.map(k => [k, (ART_PASS&&commercialGeometry(k,q)) || ((MATCH_VERSION>=VISIBILITY_VERSION && k==='dragoon' && compactDragoonModels[q]) || (DEFENSE_LAB && refreshedModels[q][k]) || unitModels[q][k])()]));
+  const build = q => Object.fromEntries(KIND_IDS.map(k => [k, RESERVE_LAB&&DORMANT_IDS.includes(k) ? dormantGeometry(k,q) : (ART_PASS&&commercialGeometry(k,q)) || ((MATCH_VERSION>=VISIBILITY_VERSION && k==='dragoon' && compactDragoonModels[q]) || (DEFENSE_LAB && refreshedModels[q][k]) || unitModels[q][k])()]));
   looks.std = { ...build('std'), commander }; looks.high = { ...build('high'), commander: detailCommander() };
   for(const kind of KIND_IDS)if(Object.keys(looks.std[kind]).some(p=>p.endsWith(':L')||p.endsWith(':R')))wingedKinds.add(kind);
   squads = {}; commanders = {};
@@ -175,11 +181,15 @@ function buildActors() {
   cruiserPulse = inst(new THREE.BoxGeometry(.16,.16,.72), new THREE.MeshBasicMaterial({ toneMapped:false }), 128);
   if(FIELD_CONTROLS)turretOrbs=inst(new THREE.SphereGeometry(.18,10,8),new THREE.MeshBasicMaterial({toneMapped:false}),MATCH_DIM.speedFixedDefense?128:64);
   bolts = inst(new THREE.CapsuleGeometry(.09, .3, 3, 8).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ toneMapped: false }), 128); // 斥候對空反物質飛彈（一次兩發，畫成一枚）
+  const mat=()=>new THREE.MeshBasicMaterial({toneMapped:false});
   if(EXPANSION){
-    const mat=()=>new THREE.MeshBasicMaterial({toneMapped:false});
     acid=inst(new THREE.IcosahedronGeometry(.2,1),mat());
     halo=inst(new THREE.CapsuleGeometry(.065,.27,3,6).rotateX(Math.PI/2),mat(),384);
     scarab=inst(new THREE.CapsuleGeometry(.14,.26,4,7).rotateX(Math.PI/2),mat());
+  }
+  if(RESERVE_LAB){
+    reserveRocket=inst(new THREE.CapsuleGeometry(.065,.30,3,6).rotateX(Math.PI/2),mat(),192);
+    reserveGrenade=inst(new THREE.IcosahedronGeometry(.13,0),mat(),128);
   }
   shadows = inst(new THREE.CircleGeometry(.55, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x02060a, transparent: true, opacity: .42, depthWrite: false, ...(VISUAL_POLISH?{alphaMap:makeAirShadowAlphaMap()}:{}) }), 256);
 }
@@ -528,10 +538,10 @@ function write(e) {
 }
 
 // ---------- 對局 ----------
-function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
+function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0, fixture=null) {
   if(COMPACT_SPECIAL||DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.close();
   seat = L.seatById(id) ? id : null;
-  record = { version: MATCH_VERSION, seed, bots: S.SEAT_IDS.filter(x => x !== seat), commands: [] };
+  record = { version: MATCH_VERSION, seed, bots: fixture?[]:S.SEAT_IDS.filter(x => x !== seat), commands: [], ...(fixture?{fixture}:{}) };
   state = S.createSim(record); queue = []; keys.clear(); accumulator = 0; mode = 'play'; speed = DEFAULT_SPEED; logRows = [];
   inBattle = false; audio.setPhase('opening', true); // 每局重新隨機選開場曲
   mouse = null; dossier.reset();
@@ -567,7 +577,7 @@ function tick() {
       continue;
     }
     if(e.type==='launch'&&!e.secondary){
-      audio.play(({guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon'})[e.kind]??e.kind);
+      audio.play(({goliath:'wraith',vulture:'scout',guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon'})[e.kind]??e.kind);
       if(DRAGOON_FX && e.kind==='dragoon'){
         const u=before.get(e.from);
         if(u)puffs.live.push({x:u.x+(u.dx||0)*.44,z:u.z+(u.dz||0)*.44,y:1.30,size:.40,life:.18,color:'#beedff'});
@@ -577,10 +587,13 @@ function tick() {
     if (e.type === 'shot') {
       const u = before.get(e.from);
       if (u) {
-        audio.play(({zealot:'dragoon',ultralisk:'scourge'})[u.kind]??u.kind);
+        audio.play(({zergling:'ultralisk',goliath:'marine',zealot:'dragoon',ultralisk:'scourge'})[u.kind]??u.kind);
         const y = e.tower ? TOWER_MUZZLE : e.core ? 2.5 : heightOf(before.get(e.to)), ink=L.seatById(e.seat).secondary;
-        if (u.kind==='zealot'||u.kind==='ultralisk') {
+        if (u.kind==='zealot'||u.kind==='ultralisk'||u.kind==='zergling') {
           puffs.live.push({x:e.x,z:e.z,y,size:LOOK[u.kind].puff[1],life:.15,color:u.kind==='zealot'?'#99f9ff':'#e1c4ae'});
+        } else if(u.kind==='goliath'){
+          shots.live.push({a:[u.x,1.02,u.z],b:[e.x,y,e.z],life:.10,color:'#ffdb91'});
+          puffs.live.push({x:e.x,z:e.z,y,size:.23,life:.15,color:'#ffdb91'});
         } else if (e.atTarget) {
           // Needle Spines: a brief muzzle visual plus target effect, not a beam spanning the gap.
           const dx=e.x-u.x,dz=e.z-u.z,n=Math.hypot(dx,dz)||1;
@@ -638,6 +651,11 @@ function menu() {
   specialPowerUi?.close();
   mode = 'menu'; audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
   $('card').innerHTML = `<h3>選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
+  if(RESERVE_LAB){
+    const demo=document.createElement('button');demo.id='reserve-demo';demo.textContent='觀看備選兵種對戰（不開放購買）';
+    demo.onclick=()=>{start('none',5,'reserve-actors');say('測試部署：異形蟲、巨人、兀鷹與對練斥候。沒有購兵。','info');};
+    $('card').append(demo);
+  }
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
 }
 function shopButtons() {
@@ -932,6 +950,7 @@ function draw(dt, k) {
   uploadDrawn(shadows,shade);
   const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
   if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
+  if(RESERVE_LAB){Object.assign(PROJ,{goliath:[reserveRocket,1.12],vulture:[reserveGrenade,.42]});Object.assign(flying,{goliath:0,vulture:0});}
   for (const s of mode === 'end' ? [] : state?.shots ?? []) { // 終局後模擬停止，飛行中的投射物不再畫出
     if(s.effect||s.visible===false)continue;
     const [mesh, y] = PROJ[s.kind], i = flying[s.kind]; if (i >= mesh.instanceMatrix.count) continue; flying[s.kind]++;
@@ -939,14 +958,14 @@ function draw(dt, k) {
     const pct=s.fixedFlight && s.length>0 ? 1-s.remaining/s.length : 0;
     const targetY=s.tower?TOWER_MUZZLE:s.airTarget ? FLY_HEIGHT+.6 : s.core ? 2.5 : .8;
     const drop=s.kind==='guardian'?Math.min(1,Math.hypot(s.tx-x,s.tz-z)/2):null;
-    const height=s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
+    const height=s.kind==='goliath' ? THREE.MathUtils.lerp(y,FLY_HEIGHT+.6,Math.min(1,(s.age??0)/22)) : s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
     if (orbGlow && mesh===orbs) {
       // The hit simulation begins at the centre; visibly present the orb at the
       // raised muzzle, fading that offset as it leaves the model.
       const dx=s.tx-x,dz=s.tz-z,n=Math.hypot(dx,dz),offset=Math.min(n*.45,.36)*Math.max(0,1-(s.age??0)/6);
       dummy.position.set(x+(n?dx/n*offset:0),height+.17,z+(n?dz/n*offset:0));
     } else dummy.position.set(x,height,z);
-    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab;
+    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab||mesh===reserveRocket;
     dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,followsDirection?Math.atan2(s.tx-s.x,s.tz-s.z):(state.tick+k)*.7);
     if (s.fixedFlight && s.kind==='wraith' && !s.airTarget) dummy.scale.set(.45,.45,1.35);
     else dummy.scale.setScalar(s.hop ? 1-s.hop*.22 : 1);

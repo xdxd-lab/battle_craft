@@ -1,3 +1,5 @@
+import {DORMANT_UNITS} from './dormant-units.mjs';
+import {SOURCE_ATTACK_VERSION} from './source-attack-cadence.mjs';
 // v6-0: isolated 42 ms motion lab profiles. Only locomotion changes here;
 // target selection, attack permissions, separation and walkability stay in combat.mjs.
 import * as L from '../dev05-layout/layout.mjs';
@@ -41,7 +43,7 @@ const speedMotion=Object.freeze({
   scout:Object.freeze({...MOTION.scout,max:artanisTop,accel:upgradedAccel,halt:artanisTop**2/(2*upgradedAccel),turn:MOTION.scout.turn*2}),
 });
 export const motionFor = (kind,version=0) =>
-  (version>=SPEED_COMBAT_STATS_FROM ? speedMotion[kind] : null) ?? MOTION[kind];
+  (version>=SOURCE_ATTACK_VERSION ? DORMANT_UNITS[kind]?.motion : null) ?? (version>=SPEED_COMBAT_STATS_FROM ? speedMotion[kind] : null) ?? MOTION[kind];
 
 export function brakingDistance(profile, speed) {
   return speed === profile.max ? profile.halt : speed * speed / (2 * profile.accel);

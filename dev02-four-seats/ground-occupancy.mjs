@@ -1,3 +1,4 @@
+import {DORMANT_UNITS} from './dormant-units.mjs';
 // Candidate v9 ground locomotion. Not a port of Brood War pathfinding; only the
 // ground body dimensions below are from its data. Do not call in older simulations.
 import { SEATS } from '../dev05-layout/layout.mjs';
@@ -27,10 +28,11 @@ export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
 const meleeShapes = Object.freeze(Object.fromEntries(Object.entries({
   zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
 }).map(([kind,box])=>[kind,Object.freeze(box.map(v=>(v+.5)*SPEED_WEB_PX))])));
+const dormantShapes=Object.fromEntries(Object.entries(DORMANT_UNITS).map(([k,s])=>[k,Object.freeze(s.extents.map(v=>(v+.5)*SPEED_WEB_PX))]));
 const ratioShapes = Object.freeze(Object.fromEntries(Object.entries(shapes).map(([kind,box]) =>
   [kind,Object.freeze(box.map(v=>v * (SPEED_WEB_PX / WORLD_PER_PX)))])));
 const MAX_RATIO_EXTENT = Math.max(...Object.values(ratioShapes).flat());
-export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??(dim.meleeTrio ? meleeShapes[kind]??null : null) : dim?.dragoonLaneClearance && kind==='dragoon'
+export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??(dim.dormantLab ? dormantShapes[kind] : null)??(dim.meleeTrio ? meleeShapes[kind]??null : null) : dim?.dragoonLaneClearance && kind==='dragoon'
   ? (dim.dragoonClearanceScale===1.2 ? WIDER_DRAGOON_EXTENTS : DRAGOON_LANE_EXTENTS) : groundExtents(kind);
 const alive = u => u.hp === undefined || u.hp > 0;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));

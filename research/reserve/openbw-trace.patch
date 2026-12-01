@@ -1,0 +1,43 @@
+--- a/bwgame.h
++++ b/bwgame-instrumented.h
+@@ -15,6 +15,8 @@
+ #include <functional>
+ 
+ namespace bwgame {
++struct unit_t;
++void trace_bridge(const char*,int,const unit_t*,const unit_t*,int,int);
+ 
+ static const std::array<unsigned int, 64> tan_table = {
+ 	7, 13, 19, 26, 32, 38, 45, 51, 58, 65, 71, 78, 85, 92,
+@@ -2874,6 +2876,7 @@
+ 		if (!unit_can_fire_weapon(u, weapon)) return;
+ 		u_set_movement_flag(u, 8);
+ 		cooldown = get_modified_weapon_cooldown(u, weapon) + (lcg_rand(12) & 3) - 1;
++		trace_bridge("START",st.current_frame,u,u->order_target.unit,(int)weapon->id,cooldown);
+ 		u->ground_weapon_cooldown = cooldown;
+ 		u->air_weapon_cooldown = cooldown;
+ 		sprite_run_anim(u->sprite, anim);
+@@ -12548,6 +12551,7 @@
+ 		st.prev_bullet_source_unit = nullptr;
+ 		u_set_movement_flag(u, 8);
+ 		cooldown = get_modified_weapon_cooldown(u, weapon) + (lcg_rand(12) & 3) - 1;
++		trace_bridge("START",st.current_frame,u,u->order_target.unit,(int)weapon->id,cooldown);
+ 		u->ground_weapon_cooldown = cooldown;
+ 		u->air_weapon_cooldown = cooldown;
+ 		sprite_run_anim(u->sprite, anim);
+@@ -13715,6 +13719,7 @@
+ 		}
+ 		target->air_strength = get_unit_strength(target, false);
+ 		target->ground_strength = get_unit_strength(target, true);
++		trace_bridge("HIT",st.current_frame,source_unit,target,(int)weapon->id,int((shield_damage+damage).integer_part()));
+ 	}
+ 
+ 	void hallucinated_weapon_hit(const weapon_type_t* weapon, unit_t* target, direction_t heading, unit_t* source_unit) {
+@@ -14502,6 +14507,7 @@
+ 		st.bullets_container.pop();
+ 		++st.active_bullets_size;
+ 		bw_insert_list(st.active_bullets, *b);
++		trace_bridge("RELEASE",st.current_frame,source_unit,source_unit->order_target.unit,(int)weapon_type->id,0);
+ 		return b;
+ 	}
+ 

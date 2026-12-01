@@ -199,3 +199,11 @@ art_polish_release.write_text(art_release.read_text()
                               .replace('data-field-size="true"', 'data-field-size="true" data-visual-polish="r13"')
                               .replace('</style>', '/* Faction accents identify the button, never the combat seat; no row/column geometry changes. */\n#shop button[data-faction="terran"]{--faction-edge:#91b8d3}\n#shop button[data-faction="protoss"]{--faction-edge:#e0c088}\n#shop button[data-faction="zerg"]{--faction-edge:#d5a080}\n#shop button[data-faction]{border-inline-start:3px solid var(--faction-edge)}\n#shop button[data-faction] small i{color:#c5d1d7}\n' + '</style>', 1))
 print(f'{art_polish_release} ({art_polish_release.stat().st_size:,} bytes)')
+
+# Local candidate only. No public index change or extra purchase beacons.
+cadence_lab = ROOT / 'battle_craft-v6-18-lab.html'
+cadence_lab.write_text(art_polish_release.read_text()
+                        .replace('v6-17', 'v6-18 攻擊時序試驗')
+                        .replace('data-match="37"', 'data-match="38" data-reserve-lab="true"', 1)
+                        .replace(':root[data-match="37"]', ':root[data-match="38"]'))
+print(f'{cadence_lab} ({cadence_lab.stat().st_size:,} bytes)')

@@ -1,3 +1,5 @@
+import {DORMANT_UNITS} from './dormant-units.mjs';
+import {SOURCE_ATTACK_VERSION} from './source-attack-cadence.mjs';
 // BC01（模擬版本 3）兵種與傷害規則。純資料與純函式，不碰 DOM、亂數或三角函式。
 // 規格與證據：../research/BC01-ROSTER-DAMAGE.md。標「引擎」者沿用原版引擎預設，標「暫定」者尚未定案。
 
@@ -60,6 +62,8 @@ export const KINDS = {
 // 基礎護甲（BWAPI defaultArmor），只在模擬版本 7 起生效；版本 3–6 不扣護甲以保持重播
 export const PLATE = { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0, guardian: 2, valkyrie: 2, warbringer: 3, zealot:0, firebat:0, ultralisk:0 };
 export const KIND_IDS = Object.keys(KINDS);
+// Test-only actors are not part of the historical or purchasable roster.
+Object.assign(KINDS,DORMANT_UNITS);
 export const canTarget = (spec, air) => spec.targets.includes(air ? 'air' : 'ground');
 // 依目標所在高度層選武器；沒有 vsAir 的兵種一律用本體數值（版本 3–5 行為不變）
 const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,r])=>{
@@ -69,8 +73,8 @@ const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_ST
   const vsAir=air?Object.freeze({attack:baseline.attack,...baseline.vsAir,...air,damage:speedAttackParts(air).effective}):undefined;
   return [kind,Object.freeze({...baseline,hp,shield,plate,...ground,...(baseline.attack==='B'?{attack:'B'}:{}),damage:speedAttackParts(ground).effective,...(vsAir?{vsAir}:{})})];
 })));
-export const kindFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
-export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind].plate : PLATE[kind];
+export const kindFor = (kind,version=0) => Object.hasOwn(DORMANT_UNITS,kind) ? (version>=SOURCE_ATTACK_VERSION?DORMANT_UNITS[kind]:undefined) : version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
+export const plateFor = (kind,version=0) => Object.hasOwn(DORMANT_UNITS,kind) ? kindFor(kind,version)?.plate : version>=SPEED_COMBAT_STATS_FROM ? newStats[kind].plate : PLATE[kind];
 const AIR_WEAPON = [{},{}];
 export const weaponOf = (kind, air, version=0) => {
   const spec = kindFor(kind,version);
