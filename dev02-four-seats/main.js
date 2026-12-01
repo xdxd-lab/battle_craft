@@ -10,6 +10,7 @@ import { advanceGroundGait, groundGaitBuffer, groundGaitPose, groundGaitVisible,
 import { advanceFlightBank, flightBankPose, usesFlightBank } from './flight-bank-art.js';
 import { fieldUnitShape } from './field-unit-size.mjs';
 import { artShopSlots } from './art-shop-order.mjs';
+import { shopFaction, initialSquadCapacity, uploadActiveInstances, firebatVisual, advanceEffectBatch, airShadowAlpha, airShadowOffset, createFrameCounters } from './visual-polish.mjs';
 import { createDossier } from './dossier.js';
 import { detailCommander, detailMaterials, triangles } from './detail-models.js';
 import { compactDragoonModels } from './compact-dragoon.js';
@@ -35,13 +36,14 @@ import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortra
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
 const hash = new URLSearchParams(location.hash.slice(1));
-// Select the requested match while preserving the official and offline entry points.
+// Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
 const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 // Keep old bindings; use the free right-hand home row for the three new units.
 const USE_MELEE_KEYS = MATCH_VERSION >= S.MELEE_TRIO_VERSION;
 const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
 const ART_PASS = document.documentElement.dataset.art615 === 'true';
+const VISUAL_POLISH = ART_PASS && document.documentElement.dataset.visualPolish === 'r13';
 const FIELD_SIZE_TRIAL = ART_PASS && document.documentElement.dataset.fieldSize === 'true';
 const GLOBAL_POWERS = MATCH_VERSION >= GLOBAL_SPECIAL_POWER_FROM;
 const EXPANSION = MATCH_VERSION >= S.EXPANSION_VERSION;
@@ -108,11 +110,22 @@ const flightShadow = {
   mutalisk:[1.6,.76], wraith:[1.45,1.02], battlecruiser:[2.25,1.48],
   scout:[1.56,1.04], scourge:[.87,.71], guardian:[1.24,1.05], valkyrie:[1.8,1.0],
 };
+const [airShadowX,airShadowZ]=airShadowOffset(FLY_HEIGHT);
+function makeAirShadowAlphaMap(){
+  const side=32,data=new Uint8Array(side*side*4);
+  for(let j=0;j<side;j++)for(let i=0;i<side;i++){
+    const v=airShadowAlpha(2*i/(side-1)-1,2*j/(side-1)-1), ix=4*(i+j*side);
+    data[ix]=data[ix+1]=data[ix+2]=v;data[ix+3]=255;
+  }
+  const map=new THREE.DataTexture(data,side,side);
+  map.magFilter=map.minFilter=THREE.LinearFilter;map.needsUpdate=true;
+  return map;
+}
 const liftOf = (spec, t = 0, id = 0) => spec.air ? FLY_HEIGHT : spec.hover ? HOVER_HEIGHT + Math.sin(t * .12 + id) * .06 : 0;
 let pylonModels, coreStatus, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab;
 const inst = (geo, mat, n = MAX) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
 let bodyTriangles;
-const looks = {};
+const looks = {}, wingedKinds = new Set();
 const artMaterials=(kind,id,quality='std')=>{
   const {primary,secondary}=L.seatById(id);
   return (ART_PASS && commercialMaterials(kind,primary,secondary,quality)) || (DEFENSE_LAB && refreshedMaterials(kind,primary));
@@ -125,14 +138,16 @@ function buildActors() {
   };
   const build = q => Object.fromEntries(KIND_IDS.map(k => [k, (ART_PASS&&commercialGeometry(k,q)) || ((MATCH_VERSION>=VISIBILITY_VERSION && k==='dragoon' && compactDragoonModels[q]) || (DEFENSE_LAB && refreshedModels[q][k]) || unitModels[q][k])()]));
   looks.std = { ...build('std'), commander }; looks.high = { ...build('high'), commander: detailCommander() };
+  for(const kind of KIND_IDS)if(Object.keys(looks.std[kind]).some(p=>p.endsWith(':L')||p.endsWith(':R')))wingedKinds.add(kind);
   squads = {}; commanders = {};
   for (const s of L.SEATS) {
     const M = W.seatMats[s.id];
     squads[s.id] = Object.fromEntries(KIND_IDS.map(k => {
-      const gait = ART_PASS && usesGroundGait(k) ? groundGaitBuffer(MAX) : null;
+      const capacity = VISUAL_POLISH ? initialSquadCapacity(k) : MAX;
+      const gait = ART_PASS && usesGroundGait(k) ? groundGaitBuffer(capacity) : null;
       return [k, Object.keys(looks.std[k]).map(part => { // 第一個部件必須是本體（點選與高度以它為準）
       const [material, tag] = part.split(':'), base = (artMaterials(k,s.id) || { hull: M.paint, dark: W.MAT.black, lamp: M.glow })[material];
-      const x = inst(looks.std[k][part], gait ? withGroundGait(base,k) : base);
+      const x = inst(looks.std[k][part], gait ? withGroundGait(base,k) : base, capacity);
       if(gait)x.instanceColor = gait;
       if (ART_PASS) x.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       x.castShadow = !(DEFENSE_LAB&&k==='archon') && (!ART_PASS || !['seatPrimary','seatSecondary','lamp'].includes(material)); Object.assign(x.userData, { part, material, side: tag === 'L' ? -1 : tag === 'R' ? 1 : 0 }); return x;
@@ -166,7 +181,7 @@ function buildActors() {
     halo=inst(new THREE.CapsuleGeometry(.065,.27,3,6).rotateX(Math.PI/2),mat(),384);
     scarab=inst(new THREE.CapsuleGeometry(.14,.26,4,7).rotateX(Math.PI/2),mat());
   }
-  shadows = inst(new THREE.CircleGeometry(.55, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x02060a, transparent: true, opacity: .42, depthWrite: false }), 256);
+  shadows = inst(new THREE.CircleGeometry(.55, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x02060a, transparent: true, opacity: .42, depthWrite: false, ...(VISUAL_POLISH?{alphaMap:makeAirShadowAlphaMap()}:{}) }), 256);
 }
 const relOf = id => L.relation(view.kind === 'plan' || !seat ? view : { kind: 'seat', id: seat }, id);
 const relColor = id => L.RELATIONS[relOf(id)]?.color ?? '#c8d2da';
@@ -578,6 +593,10 @@ function tick() {
       }
       continue;
     }
+    if (VISUAL_POLISH && e.kind==='firebat' && (e.type==='impact'||e.type==='fizzle')) {
+      puffs.live.push({x:e.x,z:e.z,y:.45,size:.58,life:.23,color:'#ffddb0',flame:true});
+      continue;
+    }
     if (e.type === 'impact') {
       const y=e.tower?TOWER_MUZZLE:e.kind==='battlecruiser'||(e.kind==='wraith'&&MATCH_VERSION>=10) ? (typeof e.target==='string'?2.5:heightOf(before.get(e.target))) : LOOK[e.kind].puff[0];
       puffs.live.push({x:e.x,z:e.z,y,size:LOOK[e.kind].puff[1],life:.25,color:DRAGOON_FX&&e.kind==='dragoon'?'#a7ebff':e.kind==='firebat'?'#ffa34a':L.seatById(e.seat).secondary});
@@ -626,7 +645,7 @@ function shopButtons() {
     const p=MATCH_PADS[i];
     if(p.locked)return '';
     const code=key.toUpperCase();
-    return `<button data-pad="${i}" aria-keyshortcuts="${code}"><b>${code}　${p.label}</b><small>${price(p.cost)}<i> → ${p.count} ${deploymentUnit(p.kind)}</i></small></button>`;
+    return `<button data-pad="${i}"${VISUAL_POLISH ? ` data-faction="${shopFaction[p.kind]}"` : ''} aria-keyshortcuts="${code}"><b>${code}　${p.label}</b><small>${price(p.cost)}<i> → ${p.count} ${deploymentUnit(p.kind)}</i></small></button>`;
   }).join('') : '';
   for (const b of $('shop').querySelectorAll('button')) {
     if(FIELD_CONTROLS)b.setAttribute('aria-pressed','false');
@@ -776,16 +795,31 @@ function wingTilts() { // 供核對：每隻飛螳右翅相對本體的角度
   return S.SEAT_IDS.flatMap(id => { const meshes = squads[id].mutalisk, r = meshes.find(m => m.userData.part === 'hull:R'); return Array.from({ length: r.count }, (_, i) => { meshes[0].getMatrixAt(i, body); r.getMatrixAt(i, right); const e = body.invert().multiply(right).elements; return Math.round(Math.atan2(e[1], e[0]) * 1000) / 1000; }); });
 }
 let visibleUnitBars=0, visibleStructureBars=0;
+const drawCounters=createFrameCounters(S.SEAT_IDS,KIND_IDS);
+const barRight=new THREE.Vector3();
+const tracerDir=new THREE.Vector3(), tracerStart=new THREE.Vector3(), tracerForward=new THREE.Vector3(0,0,1);
+function placeTracer(e){
+  const d=tracerDir.fromArray(e.b).sub(tracerStart.fromArray(e.a)), n=d.length()||1;
+  dummy.position.copy(tracerStart).addScaledVector(d,.5);
+  dummy.quaternion.setFromUnitVectors(tracerForward,d.divideScalar(n));
+  dummy.scale.set(.1,.1,n);
+}
+const uploadDrawn = (mesh, n) => {
+  mesh.count = n;
+  uploadActiveInstances(mesh.instanceMatrix,n,VISUAL_POLISH);
+  uploadActiveInstances(mesh.instanceColor,n,VISUAL_POLISH);
+};
 function draw(dt, k) {
   if (ART_PASS) {
     syncArtBattleMeshes();
     groundGaitVisible.value=portraitAtlas?0:1;
   }
-  let bars = 0, shade = 0; const counts = Object.fromEntries(S.SEAT_IDS.map(id => [id, Object.fromEntries(KIND_IDS.map(k => [k, 0]))]));
+  let bars = 0, shade = 0; const counts = drawCounters.reset();
+  barRight.set(1,0,0).applyQuaternion(camera.quaternion);
   const bar = (x, y, z, w, h, f, c) => {
     if (bars >= barBack.instanceMatrix.count) return;
     dummy.quaternion.copy(camera.quaternion); dummy.position.set(x, y, z); dummy.scale.set(w + .16, h + .16, 1); dummy.updateMatrix(); barBack.setMatrixAt(bars, dummy.matrix);
-    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion); dummy.position.addScaledVector(right, -w * (1 - f) / 2); dummy.scale.set(Math.max(.001, w * f), h, 1); dummy.updateMatrix(); barFill.setMatrixAt(bars, dummy.matrix); barFill.setColorAt(bars, color.set(c)); bars++;
+    dummy.position.addScaledVector(barRight, -w * (1 - f) / 2); dummy.scale.set(Math.max(.001, w * f), h, 1); dummy.updateMatrix(); barFill.setMatrixAt(bars, dummy.matrix); barFill.setColorAt(bars, color.set(c)); bars++;
   };
   for (const u of state?.units ?? []) {
     const slots=squads[u.seat][u.kind], needed=counts[u.seat][u.kind]+1;
@@ -803,18 +837,19 @@ function draw(dt, k) {
     }
     const spec = kindFor(u.kind,state.version), lift = liftOf(spec, state.tick + k, u.id);
     const [sx,sy,sz]=fieldUnitShape(u.kind,FIELD_SIZE_TRIAL);
-    const p = prevPos.get(u.id) ?? [u.x, u.z], x = p[0] + (u.x - p[0]) * k, z = p[1] + (u.z - p[1]) * k, i = counts[u.seat][u.kind]++;
+    const p=prevPos.get(u.id), x=p ? p[0]+(u.x-p[0])*k : u.x, z=p ? p[1]+(u.z-p[1])*k : u.z, i=counts[u.seat][u.kind]++;
     const gait=slots[0].instanceColor;
     if(gait&&!portraitAtlas){
       const [phase,weight]=groundGaitPose(u.kind,u.id,gaitTravel.get(u.id),k,gaitPoseScratch);
       gait.setXYZ(i,phase,weight,0);
     }
     const home = L.seatById(u.seat).dir, dx = u.dx || u.dz ? u.dx : -home[0], dz = u.dx || u.dz ? u.dz : -home[1];
+    const yaw=Math.atan2(dx,dz);
     if (spec.air && shade < 256) {
       const profile = ART_PASS ? flightShadow[u.kind] : null;
       if (profile) {
-        dummy.position.set(x+.24, .12, z-.31);
-        dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, Math.atan2(dx,dz));
+        dummy.position.set(x+(VISUAL_POLISH?airShadowX:.24), .12, z+(VISUAL_POLISH?airShadowZ:-.31));
+        dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, yaw);
         dummy.scale.set(profile[0]*sx, 1, profile[1]*sz);
       } else {
         dummy.position.set(x, .12, z); dummy.quaternion.identity(); dummy.scale.setScalar(1);
@@ -823,14 +858,14 @@ function draw(dt, k) {
     }
     const recoil = state.version >= 9 ? attackPose(u, (state.tick + k) * 1000 / (S.HZ * FRAME_MS)) : 0;
     dummy.position.set(x - dx * recoil, .04 + lift, z - dz * recoil);
-    dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, Math.atan2(dx, dz));
+    dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, yaw);
     if (ART_PASS&&!portraitAtlas) {
       const roll=flightBankPose(flightBank.get(u.id),k);
       if(roll)dummy.quaternion.multiply(localRoll.setFromAxisAngle(rollAxis,roll));
     }
     dummy.scale.set(sx,sy,sz); dummy.updateMatrix();
     // 拍翅取模擬 tick（暫停即停），以單位編號錯開相位
-    const flap = Math.sin(((state.tick + k) * .5 + u.id * 1.7)) * .5;
+    const flap=wingedKinds.has(u.kind) ? Math.sin(((state.tick+k)*.5+u.id*1.7))*.5 : 0;
     if (ART_PASS) {
       let leftReady = false, rightReady = false;
       for (const m of slots) {
@@ -894,7 +929,7 @@ function draw(dt, k) {
     if(CORE_SHIELD)bar(bx,by+.54,bz,6,.29,v.sh/CORE_SHIELD,'#72e9ff');
   }
   visibleUnitBars=display.bars?troopBars:0; visibleStructureBars=barBack.visible?bars-troopBars:0;
-  shadows.count = shade; shadows.instanceMatrix.needsUpdate = true;
+  uploadDrawn(shadows,shade);
   const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
   if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
   for (const s of mode === 'end' ? [] : state?.shots ?? []) { // 終局後模擬停止，飛行中的投射物不再畫出
@@ -919,8 +954,8 @@ function draw(dt, k) {
     mesh.setColorAt(i,color.set(orbGlow&&mesh===orbs ? '#d2f8ff' : s.kind==='guardian'?'#b1ed6e':s.kind==='valkyrie'?'#ffc16b':s.kind==='warbringer'?'#9cfff8':L.seatById(s.seat).secondary));
     if(orbGlow&&mesh===orbs)orbGlow.setMatrixAt(i,dummy.matrix);
   }
-  if(orbGlow){orbGlow.count=flying.dragoon;orbGlow.instanceMatrix.needsUpdate=true;}
-  for (const [kind, [mesh]] of Object.entries(PROJ)) { const n = flying[kind]; mesh.count = n; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; }
+  if(orbGlow)uploadDrawn(orbGlow,flying.dragoon);
+  for (const [kind, [mesh]] of Object.entries(PROJ)) uploadDrawn(mesh,flying[kind]);
   if(turretOrbs){
     let n=0;
     for(const s of (mode==='end'?[]:state?.towerShots??[])){
@@ -930,13 +965,21 @@ function draw(dt, k) {
       dummy.quaternion.identity();dummy.scale.setScalar(s.kind==='spore'?1.32:1);dummy.updateMatrix();
       turretOrbs.setMatrixAt(n,dummy.matrix);turretOrbs.setColorAt(n++,color.set(towerColours[s.kind]));
     }
-    turretOrbs.count=n;turretOrbs.instanceMatrix.needsUpdate=true;
-    if(turretOrbs.instanceColor)turretOrbs.instanceColor.needsUpdate=true;
+    uploadDrawn(turretOrbs,n);
   }
-  for (const m of [barBack, barFill]) { m.count = bars; m.instanceMatrix.needsUpdate = true; } if (barFill.instanceColor) barFill.instanceColor.needsUpdate = true;
-  const fx = (mesh, place) => { mesh.live = mesh.live.filter(e => (e.life -= dt) > 0); mesh.live.forEach((e, i) => { place(e); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); mesh.setColorAt(i, color.set(e.color)); }); mesh.count = mesh.live.length; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; };
-  fx(shots, e => { const d = new THREE.Vector3(...e.b).sub(new THREE.Vector3(...e.a)), n = d.length() || 1; dummy.position.set(...e.a).addScaledVector(d, .5); dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.divideScalar(n)); dummy.scale.set(.1, .1, n); });
-  fx(puffs, e => { dummy.position.set(e.x, e.y, e.z); dummy.quaternion.identity(); dummy.scale.setScalar((.6 + Math.max(0, .4 - e.life) * 5) * e.size); });
+  uploadDrawn(barBack,bars); uploadDrawn(barFill,bars);
+  const fx = (mesh, place) => {
+    if(VISUAL_POLISH)advanceEffectBatch(mesh.live,dt,mesh.instanceMatrix.count);
+    else mesh.live=mesh.live.filter(e=>(e.life-=dt)>0);
+    for(let i=0;i<mesh.live.length;i++){
+      const e=mesh.live[i];
+      place(e);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+      mesh.setColorAt(i,color.set(e.flame?firebatVisual(e.life):e.color));
+    }
+    uploadDrawn(mesh,mesh.live.length);
+  };
+  fx(shots,placeTracer);
+  fx(puffs, e => { dummy.position.set(e.x, e.y, e.z); dummy.quaternion.identity(); const scale=(.6 + Math.max(0, .4 - e.life) * 5) * e.size; dummy.scale.set(scale,e.flame?scale*.55:scale,scale); });
   for (const o of padGroup.children) if (!o.isSprite) o.scale.setScalar(state?.seats[seat]?.pad === o.userData.pad ? 1.12 : 1);
   for (const g of padModels.children) { g.rotation.y = g.userData.facing + ((state?.tick ?? 0) + k) * .017; g.visible = state?.seats[g.userData.seat]?.pad !== g.userData.pad; } // 該席指揮官站上時隱藏 // 展示模型隨模擬 tick 緩慢自轉（暫停即停）
   if (DEFENSE_LAB && MATCH_DIM.visibleTower) {

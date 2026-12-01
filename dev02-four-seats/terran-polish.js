@@ -124,7 +124,10 @@ function firebat(o,h){
     o.seatPrimary.push(loft([[s*.57,1.427,-.247,.095,.035],[s*.57,1.486,-.086,.178,.035],[s*.57,1.483,.161,.169,.035],[s*.58,1.432,.31,.107,.025]]));
     o.dark.push(loft([[s*.60,.962,.407,.161,.104],[s*.601,.997,.617,.168,.094],[s*.602,.974,.889,.146,.06]]));
     o.hull.push(loft([[s*.60,1.023,.445,.12,.063],[s*.601,1.056,.641,.139,.051],[s*.602,1.014,.849,.119,.041]]));
-    o.seatSecondary.push(B(s*.602,1.091,.65,.19,.028,.067));
+    // Two warm pilot-light rails distinguish this pressure suit from the
+    // Marine's single cool visor when seen from above. Reuse each barrel's
+    // trim box and the existing lamp material; tank straps retain seat color.
+    o.lamp.push(B(s*.602,1.106,.643,.107,.023,.246));
     if(h){for(const z of [.50,.573,.728,.8])o.dark.push(B(s*.602,1.079,z,.21,.027,.022));}
   }
 }
