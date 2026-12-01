@@ -35,7 +35,11 @@ const signatureFinishes={
   battlecruiser:{hull:[0x6b747a,.45,.59],dark:[0x303948,.38,.66],lamp:[0xffcf8c]},
   valkyrie:     {hull:[0xbabdb0,.30,.56],dark:[0x394955,.30,.62],lamp:[0xffb479]},
   scout:        {hull:[0xd3ac6d,.32,.43],dark:[0x415761,.30,.68],lamp:[0xd2f7ff]},
-  guardian:     {hull:[0x9589ae,.02,.49],dark:[0x442d37,.02,.79]},
+  // Use pale, cool shell plates on the rounded siege flyer and warmer,
+  // darker membranes on the winged skirmisher. Seat colors still live on
+  // their existing ridges, not in the unit's species palette.
+  guardian:     {hull:[0x9ab3a4,.02,.55],dark:[0x394b47,.02,.79],lamp:[0xc9f187]},
+  mutalisk:     {hull:[0x885952,.035,.59],membrane:[0x795061,.02,.77]},
   ultralisk:    {hull:[0x80533f,.03,.77],dark:[0x483d40,.02,.78]},
 };
 const finishCache=new Map();

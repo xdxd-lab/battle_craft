@@ -191,3 +191,11 @@ art_release.write_text(field_hud_release.read_text()
                        .replace('</style>', '@media(orientation:landscape){:root[data-match="37"] #v18-field-dock > #shop{grid-template-columns:repeat(5,minmax(0,1fr))}}\n</style>')
                        .replace('</nav>', '<button data-profile="zealot">狂戰士</button><button data-profile="firebat">火蝙蝠</button><button data-profile="ultralisk">雷獸</button></nav>', 1))
 print(f'{art_release} ({art_release.stat().st_size:,} bytes)')
+
+# v6-17 promotes the R18 presentation pass; simulation stays at v37.
+art_polish_release = ROOT / 'battle_craft-v6-17.html'
+art_polish_release.write_text(art_release.read_text()
+                              .replace('v6-16', 'v6-17')
+                              .replace('data-field-size="true"', 'data-field-size="true" data-visual-polish="r13"')
+                              .replace('</style>', '/* Faction accents identify the button, never the combat seat; no row/column geometry changes. */\n#shop button[data-faction="terran"]{--faction-edge:#91b8d3}\n#shop button[data-faction="protoss"]{--faction-edge:#e0c088}\n#shop button[data-faction="zerg"]{--faction-edge:#d5a080}\n#shop button[data-faction]{border-inline-start:3px solid var(--faction-edge)}\n#shop button[data-faction] small i{color:#c5d1d7}\n' + '</style>', 1))
+print(f'{art_polish_release} ({art_polish_release.stat().st_size:,} bytes)')

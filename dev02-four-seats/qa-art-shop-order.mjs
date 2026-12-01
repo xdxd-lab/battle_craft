@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import * as S from './sim.mjs';
 import {artShopSlots} from './art-shop-order.mjs';
+import {shopFaction} from './visual-polish.mjs';
 const main=readFileSync(new URL('./main.js',import.meta.url),'utf8');
 const handler=main.slice(main.indexOf("addEventListener('keydown', e => {"),main.indexOf("addEventListener('keyup', e =>"));
 const buttons=main.slice(main.indexOf('function shopButtons() {'),main.indexOf('function shopUi() {'));
@@ -18,11 +19,11 @@ for(const columns of [3,5]){
  let keydown,queued=[];
  const shop={innerHTML:'',querySelectorAll:()=>[]};
  const ctx=vm.createContext({addEventListener:(_type,cb)=>{keydown=cb;},$ : ()=>shop,seat:'N',
-  shopSlots:()=>order,artShopSlots,MATCH_PADS,SHOP_HOTKEYS,USE_MELEE_KEYS:true,ART_SHOP:true,FIELD_CONTROLS:true,
+  shopSlots:()=>order,artShopSlots,MATCH_PADS,SHOP_HOTKEYS,USE_MELEE_KEYS:true,ART_SHOP:true,FIELD_CONTROLS:true,VISUAL_POLISH:true,shopFaction,
   MATCH_VERSION,S,placeMsg(){},price:n=>n,deploymentUnit:k=>k,mode:'play',document:{},
   KEY:{},keys:new Set(),specialPowerUi:null,command:c=>queued.push(c),gotoPad(){throw Error('Not a shop command');}});
  vm.runInContext(toggle+buttons+handler+';shopButtons();',ctx);
- const shown=[...shop.innerHTML.matchAll(/data-pad="(\d+)" aria-keyshortcuts="(.)"/g)].map(m=>[+m[1],m[2]]);
+ const shown=[...shop.innerHTML.matchAll(/data-pad="(\d+)" data-faction="(?:terran|protoss|zerg)" aria-keyshortcuts="(.)"/g)].map(m=>[+m[1],m[2]]);
  assert.equal(shown.length,15);
  for(const [i,code] of shown){
    const cmdForKeyboard=()=>{queued=[];keydown({key:code,preventDefault(){}});return queued[0];};
