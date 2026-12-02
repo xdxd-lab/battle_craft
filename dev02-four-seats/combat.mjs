@@ -1,6 +1,7 @@
 // 版本 3 的部隊步進：索敵、移動、投射物、彈跳與回盾。傷害順序固定：先抵達的投射物（依編號），再即時攻擊（依射手編號）。
 import * as L from '../dev05-layout/layout.mjs';
 import { motionDisplacement, WORLD_PER_PX } from './motion.mjs';
+import { usesSourceCadence } from './source-attack-cadence.mjs';
 import { attackReady, noteAttackFired } from './combat-phases.mjs';
 import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mjs';
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
@@ -258,7 +259,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const activeScarabs = state.version>=EXPANSION_VERSION ? new Set(flying.filter(q=>q.specialFlight==='scarab').map(q=>q.from)) : null;
   units.forEach((u, i) => {
     const p = plan[i];
-    if (!p.hit && !p.core) { if (experimental) attackReady(u,p,frame,frames); return; }
+    if (!p.hit && !p.core) { if (experimental) attackReady(u,p,frame,frames,usesSourceCadence(u.kind,state.version)?state.version:9,state.seed); return; }
     const vsAir = !p.core && !!kindFor(u.kind,state.version).vsAir && KINDS[p.hit.kind].air, spec = weaponOf(u.kind, vsAir,state.version);
     const tower=p.tower?towerForHit(state.seats[p.core],p.towerId):null;
     const [x, z] = tower ? [tower.x,tower.z] : p.core ? L.corePos(p.core, dim) : [p.hit.x, p.hit.z];
@@ -273,10 +274,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       p.attackAngle = Math.atan2(z-u.z,x-u.x);
       p.interval = spec.cooldown;
       if(faithful) p.attackArc=u.kind==='valkyrie'?Math.PI/4:delivery?.angle;
-      if (!attackReady(u,p,frame,frames,state.version)) return;
+      if (!attackReady(u,p,frame,frames,state.version,state.seed)) return;
       noteAttackFired(u,p,frame);
     } else if (u.cd) return;
-    u.cd = spec.cooldown;
+    if(!usesSourceCadence(u.kind,state.version))u.cd = spec.cooldown;
     if (u.kind==='zealot') {
       // iscript 163: two attackmelee opcodes two source frames apart.
       const hit={kind:u.kind,from:u.id,seat:u.seat,team:u.team,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,hits:1};

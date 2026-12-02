@@ -1,7 +1,8 @@
 // Simulation 10 weapon delivery only. Raw flingy.dat positions use 1/256 px.
 // Direct and homing effects outside this pass continue on their older models.
 import { WORLD_PER_PX } from './motion.mjs';
-import { DAT_EXTENTS as EXTENTS, UNIFIED_ATTACK_RANGE_FROM, pointWeaponGapPx, weaponBoxPx } from './combat-reach.mjs';
+import { SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
+import { DAT_EXTENTS as EXTENTS, UNIFIED_ATTACK_RANGE_FROM, pointWeaponGapPx, weaponBoxPx, weaponScaleFor } from './combat-reach.mjs';
 const fixed = (muzzle, speed, accel) => ({ mode:'latched', muzzle, speed, accel, angle:Math.PI/8 });
 const WRAITH_GROUND = fixed(45,17067,8533); // Burst Lasers, weapon 16 / flingy 149
 const WRAITH_AIR = fixed(20,8533,667);      // Gemini Missiles, weapon 15 / flingy 144
@@ -13,7 +14,7 @@ export function deliveryFor(version,kind,air) {
   if(kind==='zealot'||kind==='firebat'||kind==='ultralisk') return {mode:'atTarget',angle:Math.PI/8};
   if(kind==='guardian') return GUARDIAN;
   if(kind==='hydralisk'||kind==='marine') return HYDRA;
-  if(kind==='dragoon') return DRAGOON;
+  if(kind==='dragoon') return version>=SOURCE_ATTACK_VERSION ? SOURCE_DRAGOON : DRAGOON;
   if(kind==='mutalisk') return GLAIVE;
   if(kind==='scout') return air ? SCOUT_AIR : SCOUT_GROUND;
   if(kind==='archon') return ARCHON;
@@ -73,6 +74,7 @@ export function shockwaveRing(u,x,z,version=10) {
 const seeking = (mode, muzzle,speed,accel,turn, lifetime,offset=0) => ({mode,muzzle,speed,accel,turn:turn*Math.PI/128,lifetime,offset,angle: mode==='bounce'?Math.PI/8:offset?Math.PI/4:Math.PI});
 const GUARDIAN = {...seeking('home',0,8533,667,40,255),angle:Math.PI/8};
 const DRAGOON = seeking('home',0,17067,850,127,255);
+const SOURCE_DRAGOON = {...DRAGOON,pixelScale:weaponScaleFor(SOURCE_ATTACK_VERSION)};
 const GLAIVE = seeking('bounce',5,8533,667,127,Infinity);
 const SCOUT_AIR = seeking('home',5,8533,267,13,30,Math.PI/2);
 const ARCHON = {mode:'effect',delay:3,angle:Math.PI/8};
@@ -93,7 +95,7 @@ export function advanceSeekingShot(shot,profile,frames){
   const error=Math.atan2(Math.sin(aimed-shot.turns),Math.cos(aimed-shot.turns));
   shot.turns+=clamp(error,-profile.turn,profile.turn);
   shot.flightSpeed=Math.min(profile.speed,shot.flightSpeed+profile.accel);
-  const d=shot.flightSpeed*WORLD_PER_PX/256;
+  const d=shot.flightSpeed*(profile.pixelScale??WORLD_PER_PX)/256;
   if(n<1e-8||(n<=d&&Math.abs(error)<=profile.turn+.01)) {shot.x=shot.tx;shot.z=shot.tz;return true;}
   if(shot.age>profile.lifetime) return true; // leave visual at its achieved location
   shot.x+=Math.cos(shot.turns)*d;shot.z+=Math.sin(shot.turns)*d;

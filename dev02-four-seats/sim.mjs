@@ -8,6 +8,8 @@ import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from '
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
+import { SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
+export { SOURCE_ATTACK_VERSION };
 import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
 import { createGroundOccupancy } from './ground-occupancy.mjs';
@@ -188,6 +190,7 @@ GEOMETRY[CLIPPED_PLATFORM_VERSION] = {...clipBase, dim:{...clipBase.dim,
 GEOMETRY[SPEED_LOCOMOTION_VERSION]=GEOMETRY[MELEE_TRIO_VERSION];
 export const PORTRAIT_FIELD_VERSION=45;
 GEOMETRY[PORTRAIT_FIELD_VERSION]=GEOMETRY[CLIPPED_PLATFORM_VERSION];
+GEOMETRY[SOURCE_ATTACK_VERSION]=GEOMETRY[PORTRAIT_FIELD_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
