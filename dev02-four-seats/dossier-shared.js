@@ -40,11 +40,11 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
   const card = slot.closest('#dossier');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   let kind = null, eligible = false, armed = false, paused = media.matches, drag = null, lost = false;
-  let model, warm, target, scene, lens, screen, screenLens, screenQuad;
+  let model, warm, target, scene, lens, screen, screenLens, screenQuad, still, stillPaint, lastMeshRender = null;
   let producing = 0, idle = 0, settle = 0, retired = false;
   let requestedWarm = false, angle = -.21, drawnAt = 0, dirty = true, imageReady = false;
   let wasPlaying = false, goodFrames = 0, modelWait = null, requestedFailed = null;
-  let rendered = 0, composited = 0, preloadCount = 0, triangleCount = 0;
+  let rendered = 0, composited = 0, stillFrames = 0, preloadCount = 0, triangleCount = 0;
   let previousArea = '', areaDirty = true, currentArea = null;
   const geometryChanged = () => { areaDirty=true; };
   const resize = new ResizeObserver(geometryChanged);
@@ -73,7 +73,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     entry.dispose?.();
   }
   function resetModel() {
-    producing++;
+    producing++;lastMeshRender=null;
     cancelAnimationFrame(settle); settle=0; modelWait=null;
     release(model); model=null;
     triangleCount=0; imageReady=false; drawnAt=0; dirty=true; drag=null;
@@ -181,7 +181,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     idle=window.requestIdleCallback ? requestIdleCallback(run) : setTimeout(()=>run(null),100);
   }
   function turn(n) { angle = (angle + n) % TAU; dirty = true; }
-  function setWindow(area) {
+  function setWindow(area, spinning) {
     // Background layers stay anchored to the panel, not its scrolling content.
     if(previousArea!==area.css) {
       ['top','bottom','left','right','height'].forEach((name,i)=>panel.style.setProperty('--shared-'+name, area.insets[i]+'px'));
@@ -189,8 +189,8 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     }
     if(!panel.classList.contains('shared-dossier-window')) panel.classList.add('shared-dossier-window');
     if(!slot.classList.contains('live')) slot.classList.add('live');
-    if(orbit.hidden)orbit.hidden=spin.hidden=false;
-    status(paused?'paused':'live');
+    if(orbit.hidden===spinning)orbit.hidden=spin.hidden=!spinning;
+    status(spinning?(paused?'paused':'live'):(active()?'loading':'poster'));
   }
   function bounds() {
     if(!areaDirty)return currentArea;
@@ -215,8 +215,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     if (!assetChanged && !dimsChanged && !dirty && (!rotate || now-drawnAt<UPDATE_MS || frameMs>70)) return;
     if (!target) {
       target=new THREE.WebGLRenderTarget(w,h);
-      screenQuad.material.map=target.texture;
-      screenQuad.material.needsUpdate=true;
+
     } else if(dimsChanged) target.setSize(w,h);
     const aspect=w/h, sin=lens.position.y/lens.position.length();
     const fitted=Math.max(model.radius/aspect,
@@ -230,6 +229,9 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     imageReady=true; dirty=false; drawnAt=now; rendered++;
   }
   function frame(now, frameMs) {
+    const isMenu = cover && !cover.hidden;
+    const currentKind=card.dataset.unit;
+    if(!currentKind || stillPaint?.kind!==currentKind)stillPaint=null;
     // The caller already drew the scene, so nothing renders before its first paint.
     const open = !cover || cover.hidden;
     if(!open)armed=false;
@@ -238,33 +240,55 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
       goodFrames=frameMs>0 && frameMs<40 ? goodFrames+1 : 0;
       idleWarm();
     }
-    if (!active()) {
-      if (model || modelWait || settle) resetModel();
+    if (!active() && (model || modelWait || settle)) resetModel();
+    if (active() && !model) begin();
+    const visible = panel.open && !card.hidden && !isMenu && !lost && !retired;
+    if(!visible) {
+      stillPaint=null;
+      if(previousArea)hide();
       return;
     }
-    if(!model) { begin(); return; }
+    if(!model && !still && !poster.dataset.stillUnit) return;
     const area=bounds();
-    if(!area) { if(!orbit.hidden)hide(); drawnAt=0;return; }
+    if(!area) { if(previousArea)hide(); stillPaint=null; drawnAt=0; return; }
+    const cached=poster.dataset.stillUnit===currentKind && poster.complete && !!poster.naturalWidth;
+    const staticFrame = still?.kind===currentKind ? still.target : null;
+    const showModel = !!(active() && model && stillPaint?.kind===currentKind && stillPaint.time<now);
+    if(!showModel && (cached || !staticFrame)) {
+      if(previousArea)hide();
+      if(cached && !stillPaint)stillPaint={kind:currentKind,time:now};
+      return;
+    }
     const original={target:renderer.getRenderTarget(),scissorTest:renderer.getScissorTest(),
       autoClear:renderer.autoClear,shadowEnabled:renderer.shadowMap.enabled};
     renderer.getViewport(vp);renderer.getScissor(sc);
     const rInfo=renderer.info.render, {calls,triangles,lines,points}=rInfo;
     try {
       renderer.shadowMap.enabled=false;
-      drawTarget(area,now,frameMs);
+      if(showModel) drawTarget(area,now,frameMs);
+      ensureStudio();
+      const texture=(showModel ? target : staticFrame).texture;
+      if(screenQuad.material.map!==texture) {
+        screenQuad.material.map=texture;
+        screenQuad.material.needsUpdate=true;
+      }
       renderer.setRenderTarget(null);
       renderer.autoClear=false;
       renderer.setViewport(area.x,area.y,area.w,area.h);
       renderer.setScissor(area.a,area.b,area.c-area.a,area.d-area.b);
       renderer.setScissorTest(true);
       renderer.render(screen,screenLens);
-      composited++;
-      setWindow(area);
+      if(showModel) { composited++; lastMeshRender={kind:currentKind,time:now}; }
+      else {
+        stillFrames++;
+        if(!stillPaint)stillPaint={kind:currentKind,time:now};
+      }
+      setWindow(area,showModel);
     } catch {
       requestedFailed=kind;
       // No paint occurs until JavaScript returns. Hide the cutout before the
       // frame finishes so a failed render can't expose an empty game rectangle.
-      resetModel();hide();
+      still=null;resetModel();hide();
     } finally {
       renderer.autoClear=original.autoClear;
       renderer.shadowMap.enabled=original.shadowEnabled;
@@ -289,7 +313,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
       target?.dispose();target=null;
     }
     eligible=high;
-    if (kind!==key || !eligible) {
+    if (kind!==key || (!eligible && (model || modelWait || settle || armed))) {
       resetModel(); kind=key; armed=false; paused=media.matches; angle=-.21; requestedFailed=null;
       updateButton();
     }
@@ -327,6 +351,12 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
   document.addEventListener('visibilitychange',()=>{if(document.hidden) {cancelIdle();resetModel();}});
   addEventListener('pagehide',()=>{retired=true;unmount();});
   addEventListener('pageshow',()=>{retired=false;});
-  return {configure,frame,info:()=>({ rendered,composited,preloadCount,triangleCount,
-    size:target?[target.width,target.height]:null, angle,paint:previousArea,state:slot.dataset.displayState??'poster'})};
+  return {configure,frame,stillFailed(key){
+    if(kind===key && stillPaint?.kind!==key) {requestedFailed=key;resetModel();}
+  },staticTarget(key,value){
+    if(value) still={kind:key,target:value};
+    else if(still?.kind===key)still=null;
+  },info:()=>({ rendered,composited,stillFrames,preloadCount,triangleCount,
+    stillPaint,lastMeshRender,size:target?[target.width,target.height]:null,
+    angle,paint:previousArea,state:slot.dataset.displayState??'poster'})};
 }

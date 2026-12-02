@@ -20,6 +20,7 @@
   content:'準備展示圖'; position:absolute; inset:0; display:grid; place-items:center;
   color:#a4b7c8; font-size:11px;
 }
+#dossier .shared-dossier:not(.live):has(img[data-still-error])::before { content:'展示圖暫不可用' }
 #dossier .shared-dossier.live { background:transparent }
 #dossier .shared-dossier.live img { visibility:hidden }
 #dossier .shared-dossier-orbit { position:absolute; inset:0; touch-action:pan-y; cursor:grab }

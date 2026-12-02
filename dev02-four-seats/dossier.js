@@ -64,7 +64,7 @@ const commanderProfile = {
 };
 
 const plainCommander = () => ({ hull: new THREE.CylinderGeometry(.5, .75, 1.7, 8).translate(0, .95, 0), dark: new THREE.CylinderGeometry(.4, .4, .6, 12).translate(0, 2.1, 0), lamp: new THREE.BoxGeometry(.6, .16, .3).translate(0, 2.15, .28) });
-function portrait(renderer, kind, profile, quality, art, compact, artPass, asynchronous = false) {
+function portrait(renderer, kind, profile, quality, art, compact, artPass, output = null) {
   const { model, plain = plainCommander, camera: position, aim: oldAim, fov } = profile, high = quality === 'high';
   const geometries = (artPass&&commercialGeometry(kind,quality)) || ((compact && kind==='dragoon' && compactDragoonModels[quality]) || (art && refreshedModels[quality][kind]) || (high ? model : plain))(), paint = seatMats.N;
   const studio = new THREE.Scene();
@@ -113,15 +113,16 @@ function portrait(renderer, kind, profile, quality, art, compact, artPass, async
     target.dispose();
     for (const geometry of Object.values(geometries)) geometry.dispose();
   };
-  if (asynchronous) {
+  if (output) {
     let pending;
     const renderInfo=renderer.info.render, {calls,triangles,lines,points}=renderInfo;
     try {
       renderer.setRenderTarget(target);
       renderer.render(studio, lens);
+      output.target(target);
       pending = renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height, pixels);
     } catch (error) {
-      dispose();
+      output.target(null);dispose();
       return Promise.reject(error);
     } finally {
       renderer.setRenderTarget(previous);
@@ -133,7 +134,7 @@ function portrait(renderer, kind, profile, quality, art, compact, artPass, async
         portraitCanvas(width, height, pixels).toBlob(
           blob => blob ? resolve(URL.createObjectURL(blob)) : reject(new Error('Portrait encode failed')), 'image/png');
       });
-    }).finally(dispose);
+    }).then(output.publish).finally(()=>{output.target(null); dispose();});
   }
   try {
     renderer.setRenderTarget(target);
@@ -185,13 +186,23 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
       if (document.hidden || card.hidden || !panel.open || !visible || Object.hasOwn(images,'std:'+visible)) return;
       const kind=visible, key='std:'+kind;
       inFlight=true;
-      Promise.resolve().then(()=>portrait(renderer,kind,profiles[kind],'std',art,compact,artPass,true))
-        .then(url=>{images[key]=url;if(visible===kind && panel.open && !card.hidden)applyStill(kind,url);})
-        .catch(()=>{images[key]=null;})
+      Promise.resolve().then(()=>portrait(renderer,kind,profiles[kind],'std',art,compact,artPass,{
+        target:frame=>shared.staticTarget(kind,frame),
+        publish:async url=>{
+          images[key]=url;
+          if(visible===kind && panel.open && !card.hidden) {
+            applyStill(kind,url);
+            await image.decode().catch(()=>{});
+          }
+        },
+      })).catch(()=>{
+        images[key]=null;
+        if(visible===kind) {image.dataset.stillError='true';shared.stillFailed(kind);}
+      })
         .finally(()=>{inFlight=false;if(visible!==kind)prepareStill();});
     });
   }
-  function applyStill(kind,url) { image.src=url;image.dataset.stillUnit=kind; }
+  function applyStill(kind,url) { image.src=url;image.dataset.stillUnit=kind;delete image.dataset.stillError; }
   function update(explicit = false) {
     if (card.hidden || !panel.open) return;
     const kind = hovered || selected;
@@ -210,17 +221,20 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
       return [term, detail];
     }));
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.profile === kind);
+    card.dataset.unit = kind;
     const tier = shared ? 'std' : quality();
     const key = `${tier}:${kind}`;
     if(shared) {
       if(images[key])applyStill(kind,images[key]);
-      else { image.removeAttribute('src');delete image.dataset.stillUnit; }
+      else {
+        image.removeAttribute('src');delete image.dataset.stillUnit;
+        if(images[key]===null)image.dataset.stillError='true';else delete image.dataset.stillError;
+      }
       prepareStill();
     } else {
       images[key] ??= portrait(renderer, kind, data, tier, art, compact, artPass);
       image.src=images[key];
     }
-    card.dataset.unit = kind;
     shared?.configure(kind==='commander'?null:kind,quality()==='high',explicit);
   }
   for (const button of buttons) { // 中文在上、英文在下
@@ -238,7 +252,13 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const explicit=opening && panel.open;
     opening=false; update(explicit);
   });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)prepareStill();});
+  if (shared) {
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)prepareStill();});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{
+      for(const [key,url] of Object.entries(images))if(url===null)delete images[key];
+      delete image.dataset.stillError;prepareStill();
+    });
+  }
   return {
     update,
     refresh() { shared?.configure(visible==='commander'?null:visible,quality()==='high');visible = undefined; update(); },

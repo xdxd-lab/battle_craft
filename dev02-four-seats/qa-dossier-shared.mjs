@@ -8,10 +8,15 @@ const server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1'],
 const args=process.env.BC_CHROME_NO_SANDBOX==='1'?['--no-sandbox','--disable-dev-shm-usage']:[];
 const prelude=`(() => {
   const read=WebGL2RenderingContext.prototype.readPixels;
-  const fences=WebGL2RenderingContext.prototype.clientWaitSync;
-  window.__waitPortrait=false;
-  WebGL2RenderingContext.prototype.clientWaitSync=function(...args){
-    return window.__waitPortrait ? this.TIMEOUT_EXPIRED : fences.apply(this,args);
+  const encode=HTMLCanvasElement.prototype.toBlob;
+  window.__holdPortrait=false;
+  window.__heldPortrait=null;
+  HTMLCanvasElement.prototype.toBlob=function(cb,...args){
+    const hold=window.__holdPortrait;
+    return encode.call(this,blob=>{
+      if(hold)window.__heldPortrait=()=>cb(blob);
+      else cb(blob);
+    },...args);
   };
   window.__syncRead=0;
   WebGL2RenderingContext.prototype.readPixels=function(...args){
@@ -65,6 +70,8 @@ try{
       assert.equal((await page.eval(info)).state,'loading');
       await page.until(testState('live'));
       const live=await page.eval(info);
+      assert.equal(live.stillPaint.kind,'battlecruiser');
+      assert.ok(live.stillPaint.time < live.lastMeshRender.time, 'one ordinary portrait frame before the live model');
       assert.ok(live.triangleCount>0&&live.size[0]<=384&&live.size[1]<=192&&live.paint);
       assert.equal(await contexts(page),1);
       assert.equal(await page.eval("document.querySelector('#panel').classList.contains('shared-dossier-window')"),true);
@@ -89,11 +96,15 @@ try{
       assert.equal((await page.eval(info)).state,'poster');
       assert.equal((await page.eval(info)).size,null);
       assert.equal(await page.eval("document.querySelector('#panel').classList.contains('shared-dossier-window')"),false);
-      // Hold the ordinary GL completion fence long enough to switch selected
-      // sketches; it is not permissible to show that result under the last unit.
-      await page.eval("window.__waitPortrait=true;"+sel('dragoon')+';__step(1)');
-      await page.eval(sel('hydralisk')+';__step(1);window.__waitPortrait=false;');
-      await page.until("(__step(1),document.querySelector('#dossier img').dataset.stillUnit==='hydralisk')");
+      // Hold one completed encoding across a unit switch. Its earlier
+      // result must not overwrite the latest selection.
+      await page.eval("window.__holdPortrait=true;"+sel('dragoon')+';__step(1)');
+      await page.until("!!window.__heldPortrait",40000);
+      await page.eval(sel('hydralisk')+";window.__holdPortrait=false;window.__heldPortrait()");
+      await page.eval("new Promise(resolve=>setTimeout(resolve,40))");
+      assert.notEqual(await page.eval("document.querySelector('#dossier img').dataset.stillUnit"),'dragoon');
+      await page.eval('__step(1)');
+      await page.until("document.querySelector('#dossier img').dataset.stillUnit==='hydralisk'",40000);
       assert.equal(await page.eval("document.querySelector('#dossier').dataset.unit"),'hydralisk');
       await page.eval(toggleQuality+';'+sel('battlecruiser')+';'+closePanel+';__step(4)');
       assert.equal((await page.eval(info)).state,'poster','close during loading must not reveal live content');
@@ -104,7 +115,7 @@ try{
       console.log(w,h,'equal static portrait; one WebGL context; idle prepare once; loading, live, pause, rotate, clip and close; triangle count',live.triangleCount);
     } finally {await page.close();}
   }
-  const page=await browser.open(root+path+'#seed=477&quality=high',{w:1000,h:800,stepped:true,prelude:prelude+`;(() => {
+  const page=await browser.open(root+path+'#seed=477&quality=high',{w:390,h:844,stepped:true,prelude:prelude+`;(() => {
     const fn=window.matchMedia.bind(window);window.matchMedia=q=>q==='(prefers-reduced-motion: reduce)'?Object.assign(new EventTarget(),{matches:true}):fn(q);
   })()`});
   try {
@@ -118,7 +129,10 @@ try{
         console.error(kind,await page.eval(info),await page.eval("({match:matchMedia('(prefers-reduced-motion: reduce)').matches,panel:document.querySelector('#panel').getBoundingClientRect().toJSON(),slot:document.querySelector('.shared-dossier').getBoundingClientRect().toJSON(),hidden:document.hidden,open:document.querySelector('#cover').hidden})"),page.errors);
         throw err;
       }
-      tri[kind]=(await page.eval(info)).triangleCount;assert.ok(tri[kind]>0);
+      const view=await page.eval(info);
+      tri[kind]=view.triangleCount;assert.ok(tri[kind]>0);
+      assert.equal(view.stillPaint.kind,kind);
+      assert.ok(view.stillPaint.time<view.lastMeshRender.time);
     }
     assert.equal(await contexts(page),1);
     assertErrors(page);
@@ -130,17 +144,17 @@ try{
       console.log('Context loss returns to static and removes the cutout');
     }
   } finally {await page.close();}
-  const previous=await browser.open(root+'battle_craft-v6-19.html#seed=477&quality=high',{stepped:true,prelude});
-  const current=await browser.open(root+path+'#seed=477&quality=high',{stepped:true,prelude});
-  try {
-    for(const page of [previous,current]){
+  async function digestFor(entry){
+    const page=await browser.open(root+entry+'#seed=477&quality=high',{stepped:true,prelude});
+    try {
       await page.until(ready);await page.eval(start+';'+openPanel+';'+sel('battlecruiser'));
       await page.eval('__step(2,16.67)');await page.eval('__step(18,16.67)');
-    }
-    assert.equal(await previous.eval('__dev02.digest()'),await current.eval('__dev02.digest()'));
-    assert.equal(await previous.eval('__dev02.snapshot().tick'),await current.eval('__dev02.snapshot().tick'));
-    assert.deepEqual(await previous.eval('(({calls,triangles})=>({calls,triangles}))(__dev02.info())'),await current.eval('(({calls,triangles})=>({calls,triangles}))(__dev02.info())'));
-    assert.equal(await previous.eval('typeof __dev02.dossier'),'undefined');
-    console.log('v6-19 and v6-20 matched live simulation digest and world renderer counters:',await current.eval('__dev02.digest()'));
-  } finally {await previous.close();await current.close();}
+      assertErrors(page);
+      return await page.eval("(({calls,triangles})=>({calls,triangles,digest:__dev02.digest(),tick:__dev02.snapshot().tick} ))(__dev02.info())");
+    } finally {await page.close();}
+  }
+  const previous=await digestFor('battle_craft-v6-19.html');
+  const current=await digestFor(path);
+  assert.deepEqual(previous,current);
+  console.log('v6-19 and v6-20 matched live simulation digest and world renderer counters:',current.digest);
 } finally{await browser.close();server.kill();}
