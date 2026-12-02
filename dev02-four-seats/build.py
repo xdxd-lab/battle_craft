@@ -206,3 +206,11 @@ blender_release.write_text(art_polish_release.read_text()
                           .replace('v6-17', 'v6-19')
                           .replace('data-visual-polish="r13"', 'data-visual-polish="r13" data-pylon-art="true"'))
 print(f'{blender_release} ({blender_release.stat().st_size:,} bytes)')
+
+# v6-20 keeps sim 37 and adds a high-only portrait using the battlefield renderer.
+dossier_release = ROOT / 'battle_craft-v6-20.html'
+dossier_release.write_text(blender_release.read_text()
+                          .replace('v6-19', 'v6-20')
+                          .replace('data-pylon-art="true"', 'data-pylon-art="true" data-shared-dossier="true"')
+                          .replace('</head>', '<link rel="stylesheet" href="./dossier-shared.css">\n</head>'))
+print(f'{dossier_release} ({dossier_release.stat().st_size:,} bytes)')

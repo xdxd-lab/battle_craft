@@ -1,3 +1,4 @@
+import { createSharedDossier } from './dossier-shared.js';
 import * as THREE from 'three';
 import { detailCommander, detailMaterials } from './detail-models.js';
 import { compactDragoonModels } from './compact-dragoon.js';
@@ -63,7 +64,7 @@ const commanderProfile = {
 };
 
 const plainCommander = () => ({ hull: new THREE.CylinderGeometry(.5, .75, 1.7, 8).translate(0, .95, 0), dark: new THREE.CylinderGeometry(.4, .4, .6, 12).translate(0, 2.1, 0), lamp: new THREE.BoxGeometry(.6, .16, .3).translate(0, 2.15, .28) });
-function portrait(renderer, kind, profile, quality, art, compact, artPass) {
+function portrait(renderer, kind, profile, quality, art, compact, artPass, retain = false) {
   const { model, plain = plainCommander, camera: position, aim: oldAim, fov } = profile, high = quality === 'high';
   const geometries = (artPass&&commercialGeometry(kind,quality)) || ((compact && kind==='dragoon' && compactDragoonModels[quality]) || (art && refreshedModels[quality][kind]) || (high ? model : plain))(), paint = seatMats.N;
   const studio = new THREE.Scene();
@@ -107,23 +108,46 @@ function portrait(renderer, kind, profile, quality, art, compact, artPass) {
   const width = high ? 960 : 480, height = width / 2;
   const target = new THREE.WebGLRenderTarget(width, height, { colorSpace: THREE.SRGBColorSpace, samples: high ? 4 : 0 });
   const previous = renderer.getRenderTarget();
-  const pixels = new Uint8Array(width * height * 4);
+  const renderInfo=renderer.info.render, {calls,triangles,lines,points}=renderInfo;
+  let pending, kept=false;
   try {
     renderer.setRenderTarget(target);
     renderer.render(studio, lens);
+    if(retain) {
+      kept=true;
+      return target;
+    }
+    const pixels=new Uint8Array(width*height*4);
     renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
+    pending=portraitCanvas(width,height,pixels).toDataURL('image/png');
   } finally {
     renderer.setRenderTarget(previous);
-    target.dispose();
     for (const geometry of Object.values(geometries)) geometry.dispose();
+    if(!kept)target.dispose();
+    if(retain)Object.assign(renderInfo,{calls,triangles,lines,points});
   }
+  return pending;
+}
+
+async function encodeStill(renderer,target) {
+  const {width,height}=target;
+  const pixels=new Uint8Array(width*height*4);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,width,height,pixels);
+  if(!data)throw new Error('Portrait pixels unavailable');
+  return new Promise((resolve,reject)=>{
+    portraitCanvas(width,height,pixels).toBlob(
+      blob=>blob?resolve(URL.createObjectURL(blob)):reject(new Error('Portrait encode failed')),'image/png');
+  });
+}
+
+function portraitCanvas(width,height,pixels) {
   const image = document.createElement('canvas');
   image.width = width; image.height = height;
   const ctx = image.getContext('2d'), frame = ctx.createImageData(width, height);
   const stride = width * 4;
   for (let y = 0; y < height; y++) frame.data.set(pixels.subarray(y * stride, (y + 1) * stride), (height - y - 1) * stride);
   ctx.putImageData(frame, 0, 0);
-  return image.toDataURL('image/png');
+  return image;
 }
 
 const deliveryDescriptions = {
@@ -137,7 +161,7 @@ const deliveryDescriptions = {
   wraith: '對地短程雷射（普通），對空 Gemini 飛彈（指向性爆炸）。兩者飛向發射瞬間鎖定的位置，不追更新座標。隱形未實作。',
   battlecruiser: '主力艦，對地與對空各有雷射砲台，先飛行再結算。基礎護甲 3；大和砲未實作。',
 };
-export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金', version = 0, artPass = false) {
+export function createDossier(renderer, card, panel, quality = () => 'std', faithfulDelivery = false, art = false, compact = false, activePads = PADS, currency = '金', version = 0, artPass = false, options = null) {
   // Profiles follow the current entry's shop rather than pulling candidate
   // figures into historical pages or duplicating live prices in art data.
   const profiles = {commander:commanderProfile};
@@ -145,11 +169,67 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
   const name = card.querySelector('h2'), role = card.querySelector('.profile-role');
   const description = card.querySelector('p'), stats = card.querySelector('dl'), image = card.querySelector('img');
   const buttons = [...card.querySelectorAll('[data-profile]')], images = {};
-  let selected = 'marine', hovered = null, visible;
-  function update() {
+  let selected = 'marine', hovered = null, visible, prepareId = 0, opening = false;
+  let gpuStill=null, encoding=null, contextLost=false;
+  const shared = options && createSharedDossier(renderer, panel, image, options.modelFor);
+  shared?.configure(null,quality()==='high');
+  function dropStill() {
+    const old=gpuStill;
+    gpuStill=null;
+    if(old) {
+      shared.staticTarget(old.kind,null);
+      if(old!==encoding)old.target.dispose();
+    }
+  }
+  const panelVisible=()=>!document.hidden && !card.hidden && panel.open && !contextLost;
+  function cacheStill() {
+    // Live high never encodes PNGs. Standard has one pending GPU read total,
+    // separate from the currently selected, immediately composited texture.
+    if (!gpuStill || encoding || !panelVisible() || quality()==='high' ||
+      gpuStill.failed || images[gpuStill.key]) return;
+    const shot=encoding=gpuStill;
+    encodeStill(renderer,shot.target).then(async url=>{
+      images[shot.key]=url;
+      if(visible===shot.kind && panelVisible()) {
+        applyStill(shot.kind,url);
+        await image.decode().catch(()=>{});
+      }
+      if(gpuStill===shot) dropStill();
+    }).catch(()=>{shot.failed=true;}) // keep the real static GPU portrait as fallback
+      .finally(()=>{
+        encoding=null;
+        if(gpuStill!==shot)shot.target.dispose();
+        prepareStill();
+      });
+  }
+  function prepareStill() {
+    if (!shared || prepareId || !panelVisible() || !visible) return;
+    if(gpuStill && gpuStill.kind!==visible)dropStill();
+    if(Object.hasOwn(images,'std:'+visible)) return;
+    if(gpuStill?.kind===visible) {cacheStill();return;}
+    prepareId=requestAnimationFrame(()=>{
+      prepareId=0;
+      if (!panelVisible() || !visible || Object.hasOwn(images,'std:'+visible)) return;
+      const kind=visible, key='std:'+kind;
+      try {
+        const target=portrait(renderer,kind,profiles[kind],'std',art,compact,artPass,true);
+        gpuStill={kind,key,target};
+        shared.staticTarget(kind,target);
+        cacheStill();
+      } catch {
+        images[key]=null;image.dataset.stillError='true';shared.stillFailed(kind);
+      }
+    });
+  }
+  function applyStill(kind,url) { image.src=url;image.dataset.stillUnit=kind;delete image.dataset.stillError; }
+  function update(explicit = false) {
     if (card.hidden || !panel.open) return;
     const kind = hovered || selected;
-    if (kind === visible) return;
+    if (kind === visible) {
+      shared?.configure(kind==='commander'?null:kind,quality()==='high',explicit);
+      prepareStill();
+      return;
+    }
     const data = profiles[kind];
     if (!data) return;
     visible = kind;
@@ -160,10 +240,22 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
       return [term, detail];
     }));
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.profile === kind);
-    const key = `${quality()}:${kind}`;
-    images[key] ??= portrait(renderer, kind, data, quality(), art, compact, artPass);
-    image.src = images[key];
     card.dataset.unit = kind;
+    const tier = shared ? 'std' : quality();
+    const key = `${tier}:${kind}`;
+    if(shared) {
+      if(gpuStill?.kind!==kind)dropStill();
+      if(images[key])applyStill(kind,images[key]);
+      else {
+        image.removeAttribute('src');delete image.dataset.stillUnit;
+        if(images[key]===null)image.dataset.stillError='true';else delete image.dataset.stillError;
+      }
+      prepareStill();
+    } else {
+      images[key] ??= portrait(renderer, kind, data, tier, art, compact, artPass);
+      image.src=images[key];
+    }
+    shared?.configure(kind==='commander'?null:kind,quality()==='high',explicit);
   }
   for (const button of buttons) { // 中文在上、英文在下
     const data = profiles[button.dataset.profile];
@@ -171,13 +263,34 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const english = document.createElement('small');
     english.textContent = data.english; english.lang = 'en'; button.replaceChildren(data.name, english);
   }
-  for (const button of buttons) button.onclick = () => { selected = button.dataset.profile; hovered = null; update(); };
-  panel.addEventListener('toggle', () => { if (!panel.open) { selected = 'marine'; hovered = null; } update(); });
+  for (const button of buttons) button.onclick = () => { selected = button.dataset.profile; hovered = null; update(true); };
+  panel.querySelector('summary')?.addEventListener('click', () => {
+    if(shared && !panel.open)opening=true;
+  });
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) {
+      selected = 'marine'; hovered = null;
+      if(shared)dropStill();
+    }
+    const explicit=opening && panel.open;
+    opening=false; update(explicit);
+  });
+  if (shared) {
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)dropStill();else prepareStill();});
+    renderer.domElement.addEventListener('webglcontextlost',()=>{contextLost=true;dropStill();});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{
+      contextLost=false;
+      for(const [key,url] of Object.entries(images))if(url===null)delete images[key];
+      delete image.dataset.stillError;prepareStill();
+    });
+  }
   return {
     update,
-    refresh() { visible = undefined; update(); },
+    refresh() { shared?.configure(visible==='commander'?null:visible,quality()==='high');visible = undefined; update(); },
+    frame:shared?.frame,
+    frameInfo:shared?.info,
     hover(kind) { hovered = kind; update(); },
-    select(kind) { selected = kind; hovered = null; panel.open = true; update(); },
+    select(kind) { selected = kind; hovered = null; panel.open = true; update(true); },
     reset() { selected = 'marine'; hovered = null; update(); },
   };
 }
