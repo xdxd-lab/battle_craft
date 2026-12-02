@@ -117,10 +117,13 @@ function firebat(o,h){
   }
   // Tanks rise behind the shoulder line; recess between them stays clearly dark.
   for(const s of [-1,1]){
+    // Splay the twin fuel bottles away from the neck; leave the hose
+    // sockets fixed and place straps, caps and valves along one common axis.
     const x=s*.326;
-    o.dark.push(tube([x,.772,-.574],[x,1.392,-.611],.201,.219,h?12:8),tube([x,.809,-.572],[s*.517,.799,-.376],.083,.077,h?9:7),tube([s*.517,.799,-.376],[s*.573,.808,.253],.077,.072,h?9:7));
-    o.hull.push(tube([x,.911,-.588],[x,1.454,-.628],.192,.207,h?12:8),D(x,1.452,-.627,.204,.159,.197,h));
-    o.seatSecondary.push(tube([x,1.266,-.613],[x,1.337,-.618],.212,.215,h?12:8),tube([x,1.594,-.627],[x,1.616,-.627],.083,.078,h?10:7));
+    const tank=y=>[s*(.326+.115*(y-.77)),y,-.574-.138*(y-.77)];
+    o.dark.push(tube(tank(.772),tank(1.48),.201,.219,h?12:8),tube([x,.809,-.572],[s*.517,.799,-.376],.083,.077,h?9:7),tube([s*.517,.799,-.376],[s*.573,.808,.253],.077,.072,h?9:7));
+    o.hull.push(tube(tank(.911),tank(1.55),.192,.207,h?12:8),D(...tank(1.55),.204,.159,.197,h));
+    o.seatSecondary.push(tube(tank(1.34),tank(1.43),.212,.215,h?12:8),tube(tank(1.69),tank(1.72),.083,.078,h?10:7));
     o.seatPrimary.push(loft([[s*.57,1.427,-.247,.095,.035],[s*.57,1.486,-.086,.178,.035],[s*.57,1.483,.161,.169,.035],[s*.58,1.432,.31,.107,.025]]));
     o.dark.push(loft([[s*.60,.962,.407,.161,.104],[s*.601,.997,.617,.168,.094],[s*.602,.974,.889,.146,.06]]));
     o.hull.push(loft([[s*.60,1.023,.445,.12,.063],[s*.601,1.056,.641,.139,.051],[s*.602,1.014,.849,.119,.041]]));

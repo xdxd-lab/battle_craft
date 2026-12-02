@@ -1,3 +1,4 @@
+import { dossierTechRows } from './dossier-tech.mjs';
 import { createSharedDossier } from './dossier-shared.js';
 import * as THREE from 'three';
 import { detailCommander, detailMaterials } from './detail-models.js';
@@ -49,7 +50,7 @@ const unitProfile = (pad,currency,version) => {
     : (speed && sourceDelivery[kind]) || baseDescription;
   return {
     name: pad.label ?? k.name, english: (version>=SPEED_COMBAT_STATS_FROM&&sourceHeroes[kind]) || k.source, role, description, camera, aim, fov,
-    stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(kind==='ultralisk'?[['護甲', '基礎 0＋開場科技 2']]:[['基礎護甲', plateFor(kind,version)]]), ...(speed?[['攻擊／護甲／盾甲科技',kind==='ultralisk'?'攻擊／盾甲 Lv.0；護甲另有幾丁質甲殼＋2':'本局皆為 Lv.0，沒有加成']]:[]), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+    stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(speed&&kind==='ultralisk'?[['護甲', `${plateFor(kind,version)}（基礎 0）`]]:[['基礎護甲', plateFor(kind,version)]]), ...dossierTechRows(kind,version), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind,air,version).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
     })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],
@@ -171,7 +172,7 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
   const buttons = [...card.querySelectorAll('[data-profile]')], images = {};
   let selected = 'marine', hovered = null, visible, prepareId = 0, opening = false;
   let gpuStill=null, encoding=null, contextLost=false;
-  const shared = options && createSharedDossier(renderer, panel, image, options.modelFor);
+  const shared = options && createSharedDossier(renderer, panel, image, options.modelFor, options);
   shared?.configure(null,quality()==='high');
   function dropStill() {
     const old=gpuStill;

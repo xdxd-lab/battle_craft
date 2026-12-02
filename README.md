@@ -1,4 +1,4 @@
-**[立即遊玩｜最新正式版 v6-22](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-22.html)**
+**[立即遊玩｜最新正式版 v6-23](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-23.html)**
 
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
@@ -7,7 +7,7 @@
 
 [目前狀態與待辦](research/STATUS.md) · [開放議題](https://github.com/xdxd-lab/battle_craft/issues) · [開發交接](research/DEVELOPMENT.md) · [原作歷史、SCX Trigger 與素材調查](research/battle_craft-research.md)
 
-BaattleCraft 目前有六個單機試作。長期方向是四人 2v2、場外購兵與部隊沿十字路線自動交戰；四人連線和戰爭迷霧尚待開發。
+BaattleCraft 目前有六個單機試作。長期方向是四人 2v2、場外購兵與部隊沿十字路線自動交戰；四人連線尚待開發；v6-23 已加入敵方購兵區的視覺迷霧。
 
 橫幅是原創場景概念圖，供儲存庫展示及後續美術方向討論；遊戲內畫面以各版試作為準。
 

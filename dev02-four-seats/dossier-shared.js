@@ -25,7 +25,7 @@ export function portraitViewport(slot, panel, canvas) {
     right: c + canvas.left, bottom: canvas.bottom - b };
 }
 
-export function createSharedDossier(renderer, panel, poster, modelFor) {
+export function createSharedDossier(renderer, panel, poster, modelFor, {dense=false}={}) {
   const slot = document.createElement('div');
   slot.className = 'shared-dossier';
   poster.before(slot); slot.append(poster);
@@ -114,7 +114,8 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
       tris += (geom.index?.count ?? geom.attributes.position.count) / 3;
       shape.add(new THREE.Mesh(geom, material));
     }
-    if (!Number.isFinite(tris) || tris < 1 || tris > 16000 || bounds.isEmpty()) throw new Error('Invalid portrait model budget');
+    const maxTriangles = descriptor.maxTriangles ?? 16000;
+    if (!Number.isInteger(maxTriangles) || maxTriangles > 60000 || !Number.isInteger(tris) || tris < 1 || tris > maxTriangles || bounds.isEmpty()) throw new Error('Invalid portrait model budget');
     const center=bounds.getCenter(new THREE.Vector3()), half=bounds.getSize(new THREE.Vector3()).multiplyScalar(.5);
     shape.position.copy(center).negate();
     const radius = Math.hypot(half.x, half.z);
@@ -149,7 +150,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
         if(warm?.key===key) {
           const reused=warm; warm=null; ready(reused); return;
         }
-        modelWait=Promise.resolve().then(()=>modelFor(key)).then(descriptor=>{
+        modelWait=Promise.resolve().then(()=>modelFor(key,{stale:()=>stamp!==producing || !active()})).then(descriptor=>{
           if(stamp!==producing || !active()) { descriptor?.dispose?.(); return; }
           try { ready(prepare(key,descriptor)); }
           catch(error) { descriptor?.dispose?.(); throw error; }
@@ -160,7 +161,7 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
     });
   }
   function idleWarm() {
-    if (!eligible || requestedWarm || retired || lost || document.hidden || goodFrames<3) return;
+    if (dense || !eligible || requestedWarm || retired || lost || document.hidden || goodFrames<3) return;
     if (idle || model || modelWait || settle || active()) return;
     const stamp=producing;
     const run = deadline=>{
