@@ -1,8 +1,8 @@
 // Candidate v9 ground locomotion. Not a port of Brood War pathfinding; only the
 // ground body dimensions below are from its data. Do not call in older simulations.
 import { SEATS } from '../dev05-layout/layout.mjs';
-import { SPEED_WEB_PX, WORLD_PER_PX } from './motion.mjs';
-export { SPEED_ROAD_PX, SPEED_WEB_PX } from './motion.mjs';
+import { WORLD_PER_PX, SPEED_ROAD_PX, SPEED_WEB_PX } from './motion.mjs';
+export { SPEED_ROAD_PX, SPEED_WEB_PX };
 
 const EPS = 1e-9;
 // units.dat pixel extents: left, up, right, down, measured from the unit centre.
@@ -57,14 +57,17 @@ export function groundOverlap(a, b, dim) {
 export function createGroundTerrain(dim, rules) {
   const C = dim.coreDistance, half = dim.laneHalf ?? rules.laneHalf;
   const platform = dim.platformWalkRadius ?? rules.platform;
-  const platforms = SEATS.map(({ dir: [x, z] }) => [x * C, z * C]);
+  const platforms = SEATS.map(({ dir: [x, z] }) => [x * C, z * C, x, z]);
   const dims = [-C, -half, half, C];
   const inRect = (l,t,r,b) => (l >= -half - EPS && r <= half + EPS && t >= -C - EPS && b <= C + EPS) ||
     (t >= -half - EPS && b <= half + EPS && l >= -C - EPS && r <= C + EPS);
   const insideDisk = (l,t,r,b,x,z,radius) => sq(Math.max(Math.abs(l-x),Math.abs(r-x))) +
     sq(Math.max(Math.abs(t-z),Math.abs(b-z))) <= sq(radius) + EPS;
   const inDisk = (l,t,r,b) => insideDisk(l,t,r,b,0,0,rules.junction) ||
-    platforms.some(([x,z]) => insideDisk(l,t,r,b,x,z,platform));
+    platforms.some(([x,z,dx,dz]) => {
+      const outer=(dx>0?r-x:dx<0?x-l:dz>0?b-z:z-t);
+      return (dim.coreOuterCut==null || outer<=dim.coreOuterCut+EPS) && insideDisk(l,t,r,b,x,z,platform);
+    });
   const cuts = (a,b) => [a,...dims.filter(v => v>a && v<b),b];
   function contains(l,t,r,b) {
     if (!dim.speedFixedDefense && platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;

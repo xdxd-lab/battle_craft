@@ -43,10 +43,12 @@ export function fitNearCamera(angles, aspect, seat, {includeCore=false,dim=ARENA
     // The button dock removes the old deck's bounding box. v18 instead keeps
     // the real own core (and its mineral readout) in the available near view.
     if(includeCore){
-      const [cx,cz]=corePos(seat), r=ARENA_V8.corePlatformRadius+1.1;
+      const [cx,cz]=L.corePos(seat,dim), r=dim.corePlatformRadius+1.1;
       for(let i=0;i<8;i++){
         const a=i*Math.PI/4;
-        points.push([cx+Math.cos(a)*r,0,cz+Math.sin(a)*r],
+        const [dx,dz]=L.seatById(seat).dir, x=Math.cos(a)*r, z=Math.sin(a)*r;
+        const overshoot=dim.coreOuterCut==null?0:Math.max(0,x*dx+z*dz-dim.coreOuterCut-1.1);
+        points.push([cx+x-dx*overshoot,0,cz+z-dz*overshoot],
           [cx+Math.cos(a)*3.1,7.6,cz+Math.sin(a)*3.1]);
       }
     }

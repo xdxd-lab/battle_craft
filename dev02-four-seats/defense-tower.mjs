@@ -14,6 +14,13 @@ import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { SPEED_FIXED_DEFENSE_FROM, fixedCannonPositions, SPEED_PHOTON_EXTENTS } from './speed-fixed-defense.mjs';
 
 export const TOWER_VARIANTS_VERSION = 18;
+// v38 is reserved by the separate source-attack trial; do not reuse it.
+import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
+export const SPEED_PURCHASED_TOWERS_FROM = 39;
+const usesSourceTower = version => version >= SPEED_PURCHASED_TOWERS_FROM && version !== SPEED_LOCOMOTION_VERSION;
+// CHK UNIT Pylons vs MRGN #50/#52/#54/#56: exactly 64 original
+// pixels directly outward (the opposite direction from the junction).
+export const SPEED_PURCHASED_TOWER_OUTWARD_PX = 64;
 export const TOWER = Object.freeze({ cost: 70, hp: 180, range: 3.2, hitRadius: .50, damage: 55, period: 34, plate: 1 });
 
 // 500 is the original 2009 purchase cost in the v16+ mineral denomination.
@@ -30,7 +37,11 @@ export const TOWER_VARIANTS = Object.freeze({
 const speedTowers=Object.freeze(Object.fromEntries(Object.entries(SPEED_TOWER_STATS).map(([kind,s])=>[
   kind,Object.freeze({...TOWER_VARIANTS[kind],...s}),
 ])));
+const roadScaleTowers=Object.freeze(Object.fromEntries(Object.entries(speedTowers).map(([kind,s])=>[
+  kind,Object.freeze({...s,range:s.rangePx*SPEED_WEB_PX}),
+])));
 export const towerSpec = (version, kind) =>
+  usesSourceTower(version) ? (Object.hasOwn(roadScaleTowers,kind)?roadScaleTowers[kind]:null) :
   version>=SPEED_COMBAT_STATS_FROM ? (Object.hasOwn(speedTowers,kind)?speedTowers[kind]:null) :
   version < TOWER_VARIANTS_VERSION ? TOWER : Object.hasOwn(TOWER_VARIANTS,kind) ? TOWER_VARIANTS[kind] : null;
 export const towerCost = (version, kind) =>
@@ -38,7 +49,12 @@ export const towerCost = (version, kind) =>
 export const towerWeaponBox = (t,version) => weaponBoxFromExtents(TOWER_VARIANTS[t.kind].extents,t.x,t.z,version);
 
 export function towerPosition(id, dim) {
-  const [cx,cz] = corePos(id,dim), [dx,dz] = seatById(id).dir, [sx,sz]=ccw([dx,dz]);
+  const [cx,cz]=corePos(id,dim), [dx,dz]=seatById(id).dir;
+  if(dim.speedPurchasedTowers) {
+    const offset=SPEED_PURCHASED_TOWER_OUTWARD_PX*SPEED_WEB_PX;
+    return [cx+dx*offset,cz+dz*offset];
+  }
+  const [sx,sz]=ccw([dx,dz]);
   const [front,side] = dim.visibleTower ? [6,3.15] : [4.7,1.9];
   return [cx-dx*front+sx*side,cz-dz*front+sz*side];
 }
@@ -171,8 +187,9 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, sca
   });
   for(const seat of Object.values(state.seats)) for(const t of seatTowers(seat)){
     if(!seat.alive||!t||t.hp<=0)continue;
-    const modern=t.id<0, targetBoxes=modern?scaledBoxes:boxes;
-    const spec=towerSpec(state.version,t.kind), box=towerWeaponBox(t,modern?state.version:undefined);
+    const sameScale=t.id<0 || usesSourceTower(state.version);
+    const targetBoxes=sameScale?scaledBoxes:boxes;
+    const spec=towerSpec(state.version,t.kind), box=towerWeaponBox(t,sameScale?state.version:undefined);
     let best=null, bestGap=spec.rangePx;
     for(const u of units){
       if(u.hp<=0||u.team===seat.team||!(KINDS[u.kind].air?spec.air:spec.ground))continue;

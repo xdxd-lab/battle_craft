@@ -97,7 +97,11 @@ function mantle(hi){
       const lip=k==='seatPrimary'?1:k==='hull'?0:.42;
       const sweep=upper*(.095*s*s+lip*(.047*shoulder-.035*Math.cos(shoulder*7)));
       const rim=lip*.014*upper*Math.sin(shoulder*8);
-      pos.push(w*s,y+c*(h+rim),z+sweep);
+      // Sweep entire ring sectors together: nested shields with a lifted
+      // dorsal keel, without intersecting lips or changing flank width.
+      const arch=Math.sin(Math.PI*i/(rings.length-1));
+      const shield=arch*upper*upper;
+      pos.push(w*s,y+c*(h+rim)+.105*shield**2,z+sweep+.21*shield);
       if(!i)continue;
       const mid=(j+.5)*2*Math.PI/n;
       const dorsal=Math.cos(mid),flank=Math.abs(Math.sin(mid));
@@ -131,9 +135,11 @@ function makeWeb(s,f,hi,nu=hi?24:12,nv=hi?4:2){
 // Outer elbow ahead of the thorax, then the longest finger swept sharply back.
 // Sinusoidal cut-outs between the rear tips leave a bat-like flight silhouette.
 function wing(s,u,v) {
-  const x=.22+1.56*u, lead=.33+.34*Math.sin(Math.PI*u)-1.08*u*u;
+  const x=.22+1.56*u, lead=.33+.48*Math.sin(Math.PI*u)-1.28*u*u;
   const chord=(1-u)*(.74+.60*Math.sin(Math.PI*u));
-  const notch=.27*Math.sin(3*Math.PI*u)**2*Math.sin(Math.PI*u);
+  // Crescent bays between the existing radial wing fingers; both the
+  // ribs and membrane sample this definition, so the hinge remains intact.
+  const notch=chord*.54*Math.sin(3*Math.PI*u)**2*Math.sin(Math.PI*u);
   return [s*x,.55+.22*Math.sin(Math.PI*u)+.115*u+.10*Math.sin(Math.PI*v)*Math.sin(Math.PI*u)-.11*v*Math.sin(Math.PI*u),
     lead-v*(chord-notch)];
 }

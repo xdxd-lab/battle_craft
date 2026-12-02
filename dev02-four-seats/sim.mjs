@@ -8,11 +8,11 @@ import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from '
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
-import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
+import { createGroundOccupancy } from './ground-occupancy.mjs';
 
-import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
+import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
 export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
@@ -157,7 +157,37 @@ const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDep
 GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
   shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
 GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
+GEOMETRY[SPEED_PURCHASED_TOWERS_FROM]={...GEOMETRY[MELEE_TRIO_VERSION],
+  dim:{...GEOMETRY[MELEE_TRIO_VERSION].dim,speedPurchasedTowers:true}};
+export { SPEED_PURCHASED_TOWERS_FROM };
+// New trial only: shift the entire court inward by half a beacon row.
+// Keep local paths, bounds, and pad positions unchanged for old replays.
+export const INSET_SHOP_VERSION = 40;
+const insetShopBase = GEOMETRY[SPEED_PURCHASED_TOWERS_FROM];
+GEOMETRY[INSET_SHOP_VERSION] = {...insetShopBase,
+  dim:{...insetShopBase.dim,shopRadial:insetShopBase.dim.shopRadial-SHOP_ROW_PITCH/2}};
+// Separate trial revision: eight units total from the v39 court origins.
+export const DEEP_INSET_SHOP_VERSION = 41;
+GEOMETRY[DEEP_INSET_SHOP_VERSION] = {...insetShopBase,
+  dim:{...insetShopBase.dim,shopRadial:insetShopBase.dim.shopRadial-8}};
+// Keep the road deck's existing end so the relocated octagon fills its shoulders.
+export const INSET_CORE_VERSION = 42;
+const coreInsetBase = GEOMETRY[DEEP_INSET_SHOP_VERSION];
+GEOMETRY[INSET_CORE_VERSION] = {...coreInsetBase, dim:{...coreInsetBase.dim,
+  roadDeckDistance:coreInsetBase.dim.coreDistance,
+  coreDistance:coreInsetBase.dim.coreDistance-2.3}};
+// Private mobile layout experiment; no changes to the road length or locomotion.
+export const CLIPPED_PLATFORM_VERSION = 43;
+const clipBase = GEOMETRY[INSET_CORE_VERSION];
+GEOMETRY[CLIPPED_PLATFORM_VERSION] = {...clipBase, dim:{...clipBase.dim,
+  shopRadial:clipBase.dim.shopRadial-4,
+  coreOuterCut:clipBase.dim.corePlatformRadius/2,
+  cornerFixtureInset:5.8}};
+// Public v6-22 keeps its original battlefield. This release combines the
+// tested v43 battlefield with v6-22's source-aligned locomotion.
 GEOMETRY[SPEED_LOCOMOTION_VERSION]=GEOMETRY[MELEE_TRIO_VERSION];
+export const PORTRAIT_FIELD_VERSION=45;
+GEOMETRY[PORTRAIT_FIELD_VERSION]=GEOMETRY[CLIPPED_PLATFORM_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -398,7 +428,7 @@ function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核
   const R = RULES, C = dim.coreDistance, half = dim.laneHalf ?? R.laneHalf;
   for (const s of L.SEATS) {
     const cx = s.dir[0] * C, cz = s.dir[1] * C, d = dist(x, z, cx, cz);
-    if (d < R.platform) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
+    if (d < R.platform && (dim.coreOuterCut==null || s.dir[0]*(x-cx)+s.dir[1]*(z-cz)<=dim.coreOuterCut)) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
   }
   const r = dist(x, z, 0, 0), ax = Math.abs(x), az = Math.abs(z);
   if (r <= R.junction || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
