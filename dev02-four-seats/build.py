@@ -214,3 +214,10 @@ dossier_release.write_text(blender_release.read_text()
                           .replace('data-pylon-art="true"', 'data-pylon-art="true" data-shared-dossier="true"')
                           .replace('</head>', '<link rel="stylesheet" href="./dossier-shared.css">\n</head>'))
 print(f'{dossier_release} ({dossier_release.stat().st_size:,} bytes)')
+
+# v6-21 opts into the R4 near-view art without changing the world models or sim 37.
+finish_release = ROOT / 'battle_craft-v6-21.html'
+finish_release.write_text(dossier_release.read_text()
+                          .replace('v6-20', 'v6-21')
+                          .replace('data-shared-dossier="true"', 'data-shared-dossier="true" data-dossier-finish="r4"'))
+print(f'{finish_release} ({finish_release.stat().st_size:,} bytes)')

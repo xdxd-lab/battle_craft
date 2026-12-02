@@ -1095,9 +1095,16 @@ try {
   }
   buildActors(); coreStatus = createCoreStatus(CORE_MAX,!!CORE_SHIELD);
   if (innerHeight < 560 || innerWidth < 1100) $('panel').open = false;
+  const basePortrait = kind => ({geometries:looks.high[kind],materials:commercialMaterials(kind,'#2d73cb','#a9ccff','high')});
+  let portraitRequest = 0;
+  const modelFor = document.documentElement.dataset.dossierFinish==='r4' ? async kind => {
+    const seq = ++portraitRequest, base = basePortrait(kind);
+    const {polishedDossierModelAsync} = await import('./dossier-model-finish.js');
+    return polishedDossierModelAsync(kind, base, {stale:()=>seq!==portraitRequest});
+  } : basePortrait;
   dossier = createDossier(renderer, $('dossier'), $('panel'), () => display.quality, MATCH_VERSION>=10, DEFENSE_LAB, MATCH_VERSION>=VISIBILITY_VERSION, MATCH_PADS.map((p,i)=>ART_SHOP?{...p,shortcut:()=>artShortcut(i)}:USE_MELEE_KEYS&&i>=12?{...p,shortcut:SHOP_HOTKEYS[i].toUpperCase()}:p),currency,MATCH_VERSION,ART_PASS,
     document.documentElement.dataset.sharedDossier==='true' ? {
-      modelFor:kind=>({geometries:looks.high[kind],materials:commercialMaterials(kind,'#2d73cb','#a9ccff','high')})
+      modelFor
     } : null);
   shopWide?.addEventListener('change',()=>{shopButtons();buildPads();dossier?.refresh();if(state)hud();resize();});
   applyDisplay(false); applyQuality();

@@ -35,7 +35,8 @@ const port=await new Promise((ok,no)=>{server.once('error',no);server.stdout.on(
   const m=String(d).match(/port (\d+)/);if(m)ok(+m[1]);
 });});
 const root=(process.env.BC_PAGES_URL??`http://127.0.0.1:${port}`)+'/dev02-four-seats/';
-const path='battle_craft-v6-20.html';
+const path=process.env.BC_DOSSIER_ENTRY??'battle_craft-v6-20.html';
+const newFinish=path==='battle_craft-v6-21.html';
 const ready="!!window.__dev02 && !!document.querySelector('[data-seat=none]')";
 const start="document.querySelector('[data-seat=none]').click()";
 const sel=kind=>`document.querySelector('[data-profile="${kind}"]').click()`;
@@ -61,7 +62,8 @@ try{
       assert.equal(await page.eval('__syncRead'),0);
       const still=await page.eval("document.querySelector('#dossier img').src");
       await page.eval(toggleQuality+';__step(4)');
-      await page.until(`${info}.preloadCount===1`);
+      // In stepped mode a <4 ms idle deadline cannot retry until the next frame.
+      await page.until(newFinish?`(__step(1),${info}.preloadCount===1)`:`${info}.preloadCount===1`);
       assert.equal((await page.eval(info)).state,'poster');
       assert.equal((await page.eval(info)).composited,0);
       assert.equal(await contexts(page),1);
@@ -153,8 +155,9 @@ try{
       return await page.eval("(({calls,triangles})=>({calls,triangles,digest:__dev02.digest(),tick:__dev02.snapshot().tick} ))(__dev02.info())");
     } finally {await page.close();}
   }
-  const previous=await digestFor('battle_craft-v6-19.html');
+  const baseline=newFinish?'battle_craft-v6-20.html':'battle_craft-v6-19.html';
+  const previous=await digestFor(baseline);
   const current=await digestFor(path);
   assert.deepEqual(previous,current);
-  console.log('v6-19 and v6-20 matched live simulation digest and world renderer counters:',current.digest);
+  console.log(baseline,path,'matched live simulation digest and world renderer counters:',current.digest);
 } finally{await browser.close();server.kill();}
