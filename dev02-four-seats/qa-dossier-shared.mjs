@@ -36,6 +36,7 @@ const port=await new Promise((ok,no)=>{server.once('error',no);server.stdout.on(
 });});
 const root=(process.env.BC_PAGES_URL??`http://127.0.0.1:${port}`)+'/dev02-four-seats/';
 const path=process.env.BC_DOSSIER_ENTRY??'battle_craft-v6-20.html';
+const newFinish=path==='battle_craft-v6-21.html';
 const ready="!!window.__dev02 && !!document.querySelector('[data-seat=none]')";
 const start="document.querySelector('[data-seat=none]').click()";
 const sel=kind=>`document.querySelector('[data-profile="${kind}"]').click()`;
@@ -62,7 +63,7 @@ try{
       const still=await page.eval("document.querySelector('#dossier img').src");
       await page.eval(toggleQuality+';__step(4)');
       // In stepped mode a <4 ms idle deadline cannot retry until the next frame.
-      await page.until(`(__step(1),${info}.preloadCount===1)`);
+      await page.until(newFinish?`(__step(1),${info}.preloadCount===1)`:`${info}.preloadCount===1`);
       assert.equal((await page.eval(info)).state,'poster');
       assert.equal((await page.eval(info)).composited,0);
       assert.equal(await contexts(page),1);
@@ -154,7 +155,7 @@ try{
       return await page.eval("(({calls,triangles})=>({calls,triangles,digest:__dev02.digest(),tick:__dev02.snapshot().tick} ))(__dev02.info())");
     } finally {await page.close();}
   }
-  const baseline='battle_craft-v6-'+(path.includes('v6-21')?'20':'19')+'.html';
+  const baseline=newFinish?'battle_craft-v6-20.html':'battle_craft-v6-19.html';
   const previous=await digestFor(baseline);
   const current=await digestFor(path);
   assert.deepEqual(previous,current);
