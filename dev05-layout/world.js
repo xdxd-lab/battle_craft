@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/utils/BufferGeometryUtils.js';
 import * as L from './layout.mjs';
+import { mountFixedPylonArt } from './pylon-field-art.js';
 
 const D = L.DIM;
 let seedState = 20261126;
@@ -130,7 +131,7 @@ function buildPylon(b,M,R) {
 }
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
-function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
+function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false } = {}) {
   const M = seatMats[s.id], R = D.coreDistance, W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
@@ -170,7 +171,11 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
       // visible instead of drawing the old ~8.5-unit circular pedestal.
       const [x,z]=L.corePos(s.id,D);
       core.position.set(x,0,z);core.scale.set(.116,.86,.116);
-      buildPylon(parts,M,0);
+      if(pylonArt){
+        core.rotation.y=L.seatYaw(s.id);
+        mountFixedPylonArt(core,M.glow);
+        core.userData.pylonArt='blender';
+      }else buildPylon(parts,M,0);
     }else buildPylon(parts,M,R);
     parts.flush();
   }
