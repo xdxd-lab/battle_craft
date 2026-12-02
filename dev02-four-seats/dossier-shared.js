@@ -317,8 +317,9 @@ export function createSharedDossier(renderer, panel, poster, modelFor) {
       resetModel(); kind=key; armed=false; paused=media.matches; angle=-.21; requestedFailed=null;
       updateButton();
     }
-    if(explicit && key && eligible) {
-      armed=true; reveal(); begin();
+    if(explicit) {
+      reveal();
+      if(key && eligible) {armed=true;begin();}
     }
   }
   function unmount() {
