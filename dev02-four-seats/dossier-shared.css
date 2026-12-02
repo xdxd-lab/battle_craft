@@ -1,0 +1,34 @@
+/* The panel remains ordinary HTML; four static layers expose only the GPU
+   portrait through the portrait window, including while the panel scrolls. */
+#panel.shared-dossier-window {
+  --shared-fill: linear-gradient(var(--panel), var(--panel));
+  background:
+    var(--shared-fill) left top / 100% var(--shared-top) no-repeat,
+    var(--shared-fill) left bottom / 100% var(--shared-bottom) no-repeat,
+    var(--shared-fill) left top var(--shared-top) / var(--shared-left) var(--shared-height) no-repeat,
+    var(--shared-fill) right top var(--shared-top) / var(--shared-right) var(--shared-height) no-repeat;
+}
+#dossier .shared-dossier {
+  position:relative; aspect-ratio:2; margin-top:10px; overflow:hidden;
+  border:1px solid var(--line); background:#19252e;
+}
+#dossier .shared-dossier img {
+  position:absolute; inset:0; width:100%; height:100%; margin:0;
+  border:0; max-height:none; object-fit:contain; background:transparent;
+}
+#dossier .shared-dossier:not(.live):has(img:not([src]))::before {
+  content:'準備展示圖'; position:absolute; inset:0; display:grid; place-items:center;
+  color:#a4b7c8; font-size:11px;
+}
+#dossier .shared-dossier.live { background:transparent }
+#dossier .shared-dossier.live img { visibility:hidden }
+#dossier .shared-dossier-orbit { position:absolute; inset:0; touch-action:pan-y; cursor:grab }
+#dossier .shared-dossier-orbit:active { cursor:grabbing }
+#dossier .shared-dossier button {
+  position:absolute; right:4px; bottom:4px; min-height:26px; padding:2px 5px;
+  border:1px solid #8498a8; background:#081821e6; color:#e7f5ff; font:600 10px/1.2 system-ui;
+}
+#dossier .shared-dossier :focus-visible { outline:2px solid var(--hot); outline-offset:-2px }
+html[data-shared-dossier=true] #dossier nav small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+@media(max-width:1099px),(max-height:560px) { #dossier .shared-dossier { max-height:100px } }
+@media(orientation:landscape) and (max-height:560px) { #dossier .shared-dossier { margin-top:6px } }
