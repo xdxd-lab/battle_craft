@@ -9,6 +9,8 @@ export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
+import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
+export { SPEED_LOCOMOTION_VERSION };
 
 import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
@@ -155,6 +157,7 @@ const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDep
 GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
   shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
 GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
+GEOMETRY[SPEED_LOCOMOTION_VERSION]=GEOMETRY[MELEE_TRIO_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);

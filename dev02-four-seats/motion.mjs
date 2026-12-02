@@ -3,7 +3,12 @@
 import * as L from '../dev05-layout/layout.mjs';
 import { SPEED_COMBAT_STATS_FROM } from './speed-combat-stats.mjs';
 
-export const WORLD_PER_PX = 1.62 / 128; // Existing range scale: 128 source px = 1.62 arena units.
+// Legacy length must stay exported for older replays and projectile offsets.
+export const WORLD_PER_PX = 1.62 / 128;
+export const SPEED_ROAD_PX = 320;
+export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
+export const SPEED_LOCOMOTION_VERSION = 44;
+export const movementScaleFor = (version=0) => version>=SPEED_LOCOMOTION_VERSION ? SPEED_WEB_PX : WORLD_PER_PX;
 const TAU = 2 * Math.PI;
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const angleDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -51,13 +56,13 @@ export function brakingDistance(profile, speed) {
 // Return the displacement; the caller still applies legacy formation offsets, bounds and phase order.
 export function motionDisplacement(u, p, frames,version=0) {
   if (!frames) return [0, 0];
-  const k = motionFor(u.kind,version);
+  const k = motionFor(u.kind,version), scale=movementScaleFor(version);
   if (!u.motion) {
     const [x, z] = L.seatById(u.seat).dir;
     const face = u.dx || u.dz ? Math.atan2(u.dz, u.dx) : Math.atan2(-z, -x);
     u.motion = { heading: (face + TAU) % TAU, direction: (face + TAU) % TAU, speed: 0, phase: 0 };
   }
-  const m = u.motion, dist = Math.hypot(p.mx, p.mz) / WORLD_PER_PX;
+  const m = u.motion, dist = Math.hypot(p.mx, p.mz) / scale;
   const aim = dist > 0 ? Math.atan2(p.mz, p.mx)
     : p.attackAngle !== undefined ? p.attackAngle : p.hit && (u.x !== p.hit.x || u.z !== p.hit.z) ? Math.atan2(p.hit.z - u.z, p.hit.x - u.x) : m.heading;
   m.heading = turnToward(m.heading, aim, k.turn);
@@ -90,6 +95,6 @@ export function motionDisplacement(u, p, frames,version=0) {
     m.speed = 0; m.phase = 0;
     return [p.mx, p.mz];
   }
-  const stride = m.speed * WORLD_PER_PX;
+  const stride = m.speed * scale;
   return [Math.cos(m.direction) * stride, Math.sin(m.direction) * stride];
 }

@@ -1,4 +1,4 @@
-**[立即遊玩｜最新正式版 v6-21](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-21.html)**
+**[立即遊玩｜最新正式版 v6-22](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-22.html)**
 
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 

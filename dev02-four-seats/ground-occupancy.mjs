@@ -1,7 +1,8 @@
 // Candidate v9 ground locomotion. Not a port of Brood War pathfinding; only the
 // ground body dimensions below are from its data. Do not call in older simulations.
 import { SEATS } from '../dev05-layout/layout.mjs';
-import { WORLD_PER_PX } from './motion.mjs';
+import { SPEED_WEB_PX, WORLD_PER_PX } from './motion.mjs';
+export { SPEED_ROAD_PX, SPEED_WEB_PX } from './motion.mjs';
 
 const EPS = 1e-9;
 // units.dat pixel extents: left, up, right, down, measured from the unit centre.
@@ -22,8 +23,6 @@ const shapeOf = u => groundExtents(u.kind);
 const DRAGOON_LANE_EXTENTS=Object.freeze(shapes.dragoon.map(v=>v * (.89 / (32 * WORLD_PER_PX))));
 const WIDER_DRAGOON_EXTENTS = Object.freeze(DRAGOON_LANE_EXTENTS.map(v=>v*1.2));
 // 320 walkable source pixels map to the Web corridor's 9.5 units.
-export const SPEED_ROAD_PX = 320;
-export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
 const meleeShapes = Object.freeze(Object.fromEntries(Object.entries({
   zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
 }).map(([kind,box])=>[kind,Object.freeze(box.map(v=>(v+.5)*SPEED_WEB_PX))])));
