@@ -34,11 +34,11 @@ Independent fixture with artificial ammunition and owner upgrade level 0 confirm
 
 No source repository edits or proprietary data uploads were made.
 
-Reproduce against the pinned OpenBW header and the existing motion-lab / local StarEdit archive fixture:
+Reproduce against the pinned OpenBW header and the existing motion-lab / local StarEdit archive fixture. From this report’s directory, use the [shared probe](../openbw-attack-flight-probe.cpp) in the parent directory (the former v64 copy was byte-identical):
 
 ```sh
-c++ -O0 -std=c++17 -I/path/to/pinned-openbw /path/to/openbw-attack-flight-probe.cpp -o /tmp/attack-flight-probe
-c++ -O0 -std=c++17 -I/path/to/pinned-openbw /path/to/bc-warbringer-probe.cpp -o /tmp/warbringer-probe
+c++ -O0 -std=c++17 -I/path/to/pinned-openbw ../openbw-attack-flight-probe.cpp -o /tmp/attack-flight-probe
+c++ -O0 -std=c++17 -I/path/to/pinned-openbw ./bc-warbringer-probe.cpp -o /tmp/warbringer-probe
 cd /path/to/engine-data
 /tmp/attack-flight-probe 58 12 170
 /tmp/attack-flight-probe 58 12 170 teleport
