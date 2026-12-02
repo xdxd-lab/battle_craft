@@ -64,7 +64,7 @@ const commanderProfile = {
 };
 
 const plainCommander = () => ({ hull: new THREE.CylinderGeometry(.5, .75, 1.7, 8).translate(0, .95, 0), dark: new THREE.CylinderGeometry(.4, .4, .6, 12).translate(0, 2.1, 0), lamp: new THREE.BoxGeometry(.6, .16, .3).translate(0, 2.15, .28) });
-function portrait(renderer, kind, profile, quality, art, compact, artPass, output = null) {
+function portrait(renderer, kind, profile, quality, art, compact, artPass, retain = false) {
   const { model, plain = plainCommander, camera: position, aim: oldAim, fov } = profile, high = quality === 'high';
   const geometries = (artPass&&commercialGeometry(kind,quality)) || ((compact && kind==='dragoon' && compactDragoonModels[quality]) || (art && refreshedModels[quality][kind]) || (high ? model : plain))(), paint = seatMats.N;
   const studio = new THREE.Scene();
@@ -108,43 +108,36 @@ function portrait(renderer, kind, profile, quality, art, compact, artPass, outpu
   const width = high ? 960 : 480, height = width / 2;
   const target = new THREE.WebGLRenderTarget(width, height, { colorSpace: THREE.SRGBColorSpace, samples: high ? 4 : 0 });
   const previous = renderer.getRenderTarget();
-  const pixels = new Uint8Array(width * height * 4);
-  const dispose = () => {
-    target.dispose();
-    for (const geometry of Object.values(geometries)) geometry.dispose();
-  };
-  if (output) {
-    let pending;
-    const renderInfo=renderer.info.render, {calls,triangles,lines,points}=renderInfo;
-    try {
-      renderer.setRenderTarget(target);
-      renderer.render(studio, lens);
-      output.target(target);
-      pending = renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height, pixels);
-    } catch (error) {
-      output.target(null);dispose();
-      return Promise.reject(error);
-    } finally {
-      renderer.setRenderTarget(previous);
-      Object.assign(renderInfo,{calls,triangles,lines,points});
-    }
-    return pending.then(data => {
-      if (!data) throw new Error('Portrait pixels unavailable');
-      return new Promise((resolve, reject) => {
-        portraitCanvas(width, height, pixels).toBlob(
-          blob => blob ? resolve(URL.createObjectURL(blob)) : reject(new Error('Portrait encode failed')), 'image/png');
-      });
-    }).then(output.publish).finally(()=>{output.target(null); dispose();});
-  }
+  const renderInfo=renderer.info.render, {calls,triangles,lines,points}=renderInfo;
+  let pending, kept=false;
   try {
     renderer.setRenderTarget(target);
     renderer.render(studio, lens);
+    if(retain) {
+      kept=true;
+      return target;
+    }
+    const pixels=new Uint8Array(width*height*4);
     renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
+    pending=portraitCanvas(width,height,pixels).toDataURL('image/png');
   } finally {
     renderer.setRenderTarget(previous);
-    dispose();
+    for (const geometry of Object.values(geometries)) geometry.dispose();
+    if(!kept)target.dispose();
+    if(retain)Object.assign(renderInfo,{calls,triangles,lines,points});
   }
-  return portraitCanvas(width,height,pixels).toDataURL('image/png');
+  return pending;
+}
+
+async function encodeStill(renderer,target) {
+  const {width,height}=target;
+  const pixels=new Uint8Array(width*height*4);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,width,height,pixels);
+  if(!data)throw new Error('Portrait pixels unavailable');
+  return new Promise((resolve,reject)=>{
+    portraitCanvas(width,height,pixels).toBlob(
+      blob=>blob?resolve(URL.createObjectURL(blob)):reject(new Error('Portrait encode failed')),'image/png');
+  });
 }
 
 function portraitCanvas(width,height,pixels) {
@@ -176,30 +169,56 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
   const name = card.querySelector('h2'), role = card.querySelector('.profile-role');
   const description = card.querySelector('p'), stats = card.querySelector('dl'), image = card.querySelector('img');
   const buttons = [...card.querySelectorAll('[data-profile]')], images = {};
-  let selected = 'marine', hovered = null, visible, prepareId = 0, inFlight = false, opening = false;
+  let selected = 'marine', hovered = null, visible, prepareId = 0, opening = false;
+  let gpuStill=null, encoding=null, contextLost=false;
   const shared = options && createSharedDossier(renderer, panel, image, options.modelFor);
   shared?.configure(null,quality()==='high');
+  function dropStill() {
+    const old=gpuStill;
+    gpuStill=null;
+    if(old) {
+      shared.staticTarget(old.kind,null);
+      if(old!==encoding)old.target.dispose();
+    }
+  }
+  const panelVisible=()=>!document.hidden && !card.hidden && panel.open && !contextLost;
+  function cacheStill() {
+    // Live high never encodes PNGs. Standard has one pending GPU read total,
+    // separate from the currently selected, immediately composited texture.
+    if (!gpuStill || encoding || !panelVisible() || quality()==='high' ||
+      gpuStill.failed || images[gpuStill.key]) return;
+    const shot=encoding=gpuStill;
+    encodeStill(renderer,shot.target).then(async url=>{
+      images[shot.key]=url;
+      if(visible===shot.kind && panelVisible()) {
+        applyStill(shot.kind,url);
+        await image.decode().catch(()=>{});
+      }
+      if(gpuStill===shot) dropStill();
+    }).catch(()=>{shot.failed=true;}) // keep the real static GPU portrait as fallback
+      .finally(()=>{
+        encoding=null;
+        if(gpuStill!==shot)shot.target.dispose();
+        prepareStill();
+      });
+  }
   function prepareStill() {
-    if (!shared || prepareId || inFlight || card.hidden || !panel.open || !visible || Object.hasOwn(images,'std:'+visible)) return;
+    if (!shared || prepareId || !panelVisible() || !visible) return;
+    if(gpuStill && gpuStill.kind!==visible)dropStill();
+    if(Object.hasOwn(images,'std:'+visible)) return;
+    if(gpuStill?.kind===visible) {cacheStill();return;}
     prepareId=requestAnimationFrame(()=>{
       prepareId=0;
-      if (document.hidden || card.hidden || !panel.open || !visible || Object.hasOwn(images,'std:'+visible)) return;
+      if (!panelVisible() || !visible || Object.hasOwn(images,'std:'+visible)) return;
       const kind=visible, key='std:'+kind;
-      inFlight=true;
-      Promise.resolve().then(()=>portrait(renderer,kind,profiles[kind],'std',art,compact,artPass,{
-        target:frame=>shared.staticTarget(kind,frame),
-        publish:async url=>{
-          images[key]=url;
-          if(visible===kind && panel.open && !card.hidden) {
-            applyStill(kind,url);
-            await image.decode().catch(()=>{});
-          }
-        },
-      })).catch(()=>{
-        images[key]=null;
-        if(visible===kind) {image.dataset.stillError='true';shared.stillFailed(kind);}
-      })
-        .finally(()=>{inFlight=false;if(visible!==kind)prepareStill();});
+      try {
+        const target=portrait(renderer,kind,profiles[kind],'std',art,compact,artPass,true);
+        gpuStill={kind,key,target};
+        shared.staticTarget(kind,target);
+        cacheStill();
+      } catch {
+        images[key]=null;image.dataset.stillError='true';shared.stillFailed(kind);
+      }
     });
   }
   function applyStill(kind,url) { image.src=url;image.dataset.stillUnit=kind;delete image.dataset.stillError; }
@@ -225,6 +244,7 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const tier = shared ? 'std' : quality();
     const key = `${tier}:${kind}`;
     if(shared) {
+      if(gpuStill?.kind!==kind)dropStill();
       if(images[key])applyStill(kind,images[key]);
       else {
         image.removeAttribute('src');delete image.dataset.stillUnit;
@@ -248,13 +268,18 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     if(shared && !panel.open)opening=true;
   });
   panel.addEventListener('toggle', () => {
-    if (!panel.open) { selected = 'marine'; hovered = null; }
+    if (!panel.open) {
+      selected = 'marine'; hovered = null;
+      if(shared)dropStill();
+    }
     const explicit=opening && panel.open;
     opening=false; update(explicit);
   });
   if (shared) {
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)prepareStill();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)dropStill();else prepareStill();});
+    renderer.domElement.addEventListener('webglcontextlost',()=>{contextLost=true;dropStill();});
     renderer.domElement.addEventListener('webglcontextrestored',()=>{
+      contextLost=false;
       for(const [key,url] of Object.entries(images))if(url===null)delete images[key];
       delete image.dataset.stillError;prepareStill();
     });
