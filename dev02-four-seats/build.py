@@ -221,3 +221,12 @@ finish_release.write_text(dossier_release.read_text()
                           .replace('v6-20', 'v6-21')
                           .replace('data-shared-dossier="true"', 'data-shared-dossier="true" data-dossier-finish="r4"'))
 print(f'{finish_release} ({finish_release.stat().st_size:,} bytes)')
+
+# v6-22 aligns locomotion only; earlier pages and replays keep their rate.
+motion_release = ROOT / 'battle_craft-v6-22.html'
+motion_release.write_text(finish_release.read_text()
+                         .replace('v6-21', 'v6-22')
+                         .replace('data-match="37"', 'data-match="44"')
+                         .replace('BattleCraft v6-22｜四席 2v2', 'BattleCraft v6-22｜十字對衝')
+                         .replace('四席 2v2 · 十五兵種', '十五兵種'))
+print(f'{motion_release} ({motion_release.stat().st_size:,} bytes)')
