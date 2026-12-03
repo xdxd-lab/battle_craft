@@ -13,6 +13,18 @@
 
 [v6-24 改版紀錄](research/BC-V6-24-TIMING.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
 
+## 原作引用與致謝（References & Acknowledgements）
+
+BaattleCraft《十字對衝》是參考《星海爭霸：怒火燎原》玩家自製地圖 **BattleCraft FastBlack SPEED** 的非官方同人復刻，並非暴雪娛樂的官方作品，也未獲其背書。
+
+- **原始地圖作者：Spikes10012、BlackLabel（Darkstar）**。兩人共同署名於原附件的地圖說明和任務目標。
+- **地圖修改與平衡：Milbauer、Lights-Out**。原附件有致謝署名，未細分各自的改動。
+- **2009 年教學與附件分享：williamchong007**。感謝在[鐵之狂傲原帖第 11 則](https://www.gamez.com.tw/t/topic/374947#post_11)保留地圖與觸發器操作示範；此為史料分享，不是地圖作者署名。
+
+[2009 原圖署名、史料摘要與檔案雜湊](research/BC-SPEED-2009-SOURCE-NOTES.md) · [BattleCraft 原作歷史與參考資料](research/battle_craft-research.md)
+
+> **禁止商用。** 本專案僅供非商業遊玩、研究與交流。對涉及暴雪娛樂（Blizzard Entertainment）權利的內容，本專案不提供任何商用授權。任何人若擬商用，須自行向暴雪娛樂及其他相關權利人取得所需許可；未經許可擅自商用者，須自行對暴雪娛樂及其他權利人負責，並承擔相關責任。第三方元件各自適用原授權，見下方「資料來源與素材授權」。
+
 ## 歷史原型
 
 | 版本 | 本輪主要變更 |
