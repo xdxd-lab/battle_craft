@@ -1,7 +1,8 @@
 // Candidate v9 ground locomotion. Not a port of Brood War pathfinding; only the
 // ground body dimensions below are from its data. Do not call in older simulations.
 import { SEATS } from '../dev05-layout/layout.mjs';
-import { WORLD_PER_PX } from './motion.mjs';
+import { WORLD_PER_PX, SPEED_ROAD_PX, SPEED_WEB_PX } from './motion.mjs';
+export { SPEED_ROAD_PX, SPEED_WEB_PX };
 
 const EPS = 1e-9;
 // units.dat pixel extents: left, up, right, down, measured from the unit centre.
@@ -22,12 +23,13 @@ const shapeOf = u => groundExtents(u.kind);
 const DRAGOON_LANE_EXTENTS=Object.freeze(shapes.dragoon.map(v=>v * (.89 / (32 * WORLD_PER_PX))));
 const WIDER_DRAGOON_EXTENTS = Object.freeze(DRAGOON_LANE_EXTENTS.map(v=>v*1.2));
 // 320 walkable source pixels map to the Web corridor's 9.5 units.
-export const SPEED_ROAD_PX = 320;
-export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
+const meleeShapes = Object.freeze(Object.fromEntries(Object.entries({
+  zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
+}).map(([kind,box])=>[kind,Object.freeze(box.map(v=>(v+.5)*SPEED_WEB_PX))])));
 const ratioShapes = Object.freeze(Object.fromEntries(Object.entries(shapes).map(([kind,box]) =>
   [kind,Object.freeze(box.map(v=>v * (SPEED_WEB_PX / WORLD_PER_PX)))])));
 const MAX_RATIO_EXTENT = Math.max(...Object.values(ratioShapes).flat());
-export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??null : dim?.dragoonLaneClearance && kind==='dragoon'
+export const movementExtents = (kind,dim) => dim?.speedRoadRatio ? ratioShapes[kind]??(dim.meleeTrio ? meleeShapes[kind]??null : null) : dim?.dragoonLaneClearance && kind==='dragoon'
   ? (dim.dragoonClearanceScale===1.2 ? WIDER_DRAGOON_EXTENTS : DRAGOON_LANE_EXTENTS) : groundExtents(kind);
 const alive = u => u.hp === undefined || u.hp > 0;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
@@ -55,17 +57,20 @@ export function groundOverlap(a, b, dim) {
 export function createGroundTerrain(dim, rules) {
   const C = dim.coreDistance, half = dim.laneHalf ?? rules.laneHalf;
   const platform = dim.platformWalkRadius ?? rules.platform;
-  const platforms = SEATS.map(({ dir: [x, z] }) => [x * C, z * C]);
+  const platforms = SEATS.map(({ dir: [x, z] }) => [x * C, z * C, x, z]);
   const dims = [-C, -half, half, C];
   const inRect = (l,t,r,b) => (l >= -half - EPS && r <= half + EPS && t >= -C - EPS && b <= C + EPS) ||
     (t >= -half - EPS && b <= half + EPS && l >= -C - EPS && r <= C + EPS);
   const insideDisk = (l,t,r,b,x,z,radius) => sq(Math.max(Math.abs(l-x),Math.abs(r-x))) +
     sq(Math.max(Math.abs(t-z),Math.abs(b-z))) <= sq(radius) + EPS;
   const inDisk = (l,t,r,b) => insideDisk(l,t,r,b,0,0,rules.junction) ||
-    platforms.some(([x,z]) => insideDisk(l,t,r,b,x,z,platform));
+    platforms.some(([x,z,dx,dz]) => {
+      const outer=(dx>0?r-x:dx<0?x-l:dz>0?b-z:z-t);
+      return (dim.coreOuterCut==null || outer<=dim.coreOuterCut+EPS) && insideDisk(l,t,r,b,x,z,platform);
+    });
   const cuts = (a,b) => [a,...dims.filter(v => v>a && v<b),b];
   function contains(l,t,r,b) {
-    if (platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;
+    if (!dim.speedFixedDefense && platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;
     if (inRect(l,t,r,b) || inDisk(l,t,r,b)) return true;
     const xs = cuts(l,r), zs = cuts(t,b);
     for (let i=0; i<xs.length-1; i++) for (let j=0; j<zs.length-1; j++) {
@@ -103,10 +108,11 @@ const STEER = [
 ];
 // New positions are private. Callers choose which actually apply; for simultaneous
 // resolution they must apply the whole returned batch, not just winners.
-export function createGroundOccupancy(units, dim, rules) {
+export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
-  const usedShape = u => movementExtents(u.kind,dim);
-  const maxExtent = dim.speedRoadRatio ? MAX_RATIO_EXTENT : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
+  const unitMax = dim.speedRoadRatio ? (dim.meleeTrio ? 19.5*SPEED_WEB_PX : MAX_RATIO_EXTENT) : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+  const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
   const key = (cx,cz) => `${cx},${cz}`;
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
   function put(u) {
@@ -151,6 +157,7 @@ export function createGroundOccupancy(units, dim, rules) {
     const box = envelope(m,x,z,dx,dz);
     return terrain.contains(...box) && !blocked(m,x,z,dx,dz,box);
   }
+  for (const b of buildings) put(b);
   for (const u of units) if (usedShape(u) && alive(u)) put(u);
 
   function result(u,dx,dz,side,isBlocked,mode) {
@@ -192,7 +199,7 @@ export function createGroundOccupancy(units, dim, rules) {
     terrain,
     // All-or-nothing wave placement. The caller should debit and allocate IDs only
     // after success; failed waves stay unpurchased and can retry on later ticks.
-    reserveWave(drafts) {
+    reserveWave(drafts,overflow=[]) {
       const reserved = [], placed = [];
       const rollback = () => { for (const u of reserved) { leaveCell(u); bodies.delete(u.id); } return null; };
       const ids = new Set();
@@ -219,6 +226,7 @@ export function createGroundOccupancy(units, dim, rules) {
             if (clear({shape},x,z,0,0)) found={x,z};
           }
         }
+        if (!found) found=overflow.find(({x,z})=>clear({shape},x,z,0,0));
         if (!found) return rollback();
         reserved.push(put({...d,...found}));
         placed.push(found);

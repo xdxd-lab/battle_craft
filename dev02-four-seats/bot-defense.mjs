@@ -4,7 +4,7 @@ import { BOT_TACTICS_VERSION } from './bot-special.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, worldGap } from './combat-reach.mjs';
 import { MOTION, WORLD_PER_PX } from './motion.mjs';
 import { deliveryFor, SCOURGE_CONTACT } from './weapon-delivery.mjs';
-import { ATTACKS, FRAME_MS, KINDS, PLATE, canTarget, weaponOf } from './roster.mjs';
+import { ATTACKS, FRAME_MS, KINDS, kindFor, plateFor, canTarget, weaponOf } from './roster.mjs';
 
 export const DEFENSE_RADIUS = 12;
 const TICK_PER_FRAME = 30 * FRAME_MS / 1000;
@@ -16,9 +16,9 @@ const SPEED = Object.fromEntries(Object.entries(MOTION).map(([kind, m]) => [
 ]));
 const finitePoint = p => Number.isFinite(p?.x) && Number.isFinite(p?.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-const nominal = kind => KINDS[kind].hp + KINDS[kind].shield;
+const nominal = (kind,version) => kindFor(kind,version).hp + kindFor(kind,version).shield;
 
-const EXPANSION_FIRST_FRAME = { guardian: 1, valkyrie: 1, warbringer: 1 };
+const EXPANSION_FIRST_FRAME = {zealot:4,firebat:6,ultralisk:5, guardian: 1, valkyrie: 1, warbringer: 1 };
 
 function firstHitTicks(kind, air, range, version) {
   const delivery = deliveryFor(10, kind, air);
@@ -45,10 +45,10 @@ function firstHitTicks(kind, air, range, version) {
 }
 
 // Estimate a publicly known full-health matchup, not enemy HP or cooldown at this moment.
-function volley(weapon, kind) {
-  const target = KINDS[kind], hpHit = Math.max(.5, Math.max(0, weapon.damage - PLATE[kind])
+function volley(weapon,kind,version) {
+  const target = kindFor(kind,version), hpHit = Math.max(.5, Math.max(0, weapon.damage - plateFor(kind,version))
     * ATTACKS[weapon.attack].mult[target.armor] / 256);
-  const hpShare = target.hp / nominal(kind);
+  const hpShare = target.hp / nominal(kind,version);
   return (hpShare * hpHit + (1 - hpShare) * weapon.damage) * (weapon.hits ?? 1);
 }
 
@@ -68,29 +68,29 @@ function coreThreats(threats, core, coreRadius, radius, version) {
     // Air-only attackers cannot hit the core; do not commit gold to a lone Scourge.
     if (!threatensCore(unit, core, radius)) continue;
     const range = distance(unit, core);
-    const weapon = weaponOf(unit.kind, false), eta = Math.max(0, range - coreRadius - (version>=UNIFIED_ATTACK_RANGE_FROM ? effectiveWeaponRange(version,unit.kind) : weapon.range)) / SPEED[unit.kind];
+    const weapon = weaponOf(unit.kind,false,version), eta = Math.max(0, range - coreRadius - (version>=UNIFIED_ATTACK_RANGE_FROM ? effectiveWeaponRange(version,unit.kind) : weapon.range)) / SPEED[unit.kind];
     ranked.push({ unit, eta, range, dps: weapon.damage / Math.max(weapon.cooldown, 1) });
   }
   return ranked.sort((a, b) => a.eta - b.eta || b.dps - a.dps || a.range - b.range || a.unit.id - b.unit.id);
 }
 
-function matchup(kind, threat, near) {
+function matchup(kind,threat,near,version) {
   const target = KINDS[threat.kind], self = KINDS[kind];
   if (!canTarget(self, target.air)) return 0;
-  const weapon = weaponOf(kind, target.air);
-  const retaliation = canTarget(target, self.air) ? weaponOf(threat.kind, self.air) : null;
-  const life = retaliation ? nominal(kind) / volley(retaliation, kind) : 12;
+  const weapon = weaponOf(kind,target.air,version);
+  const retaliation = canTarget(target, self.air) ? weaponOf(threat.kind,self.air,version) : null;
+  const life = retaliation ? nominal(kind,version) / volley(retaliation,kind,version) : 12;
   const durability = .7 + .3 * Math.min(1.6, Math.sqrt(life / 3));
   if (self.suicide) {
     // An expendable purchase represents one firing opportunity, not 110 damage/frame.
     // An enemy that can kill it before contact is a worse matchup than a slower/weak one.
     const exposure = retaliation && life <= 1 && retaliation.range > weapon.range ? .16 : 1;
-    return Math.min(nominal(threat.kind), volley(weapon, threat.kind)) / 42 * exposure;
+    return Math.min(nominal(threat.kind,version), volley(weapon,threat.kind,version)) / 42 * exposure;
   }
   const splashRange = weapon.splash?.radii.at(-1) ?? (weapon.bounces ? 1.5 : 0);
   const neighbors = !splashRange ? 0 : near.filter(o => o.id !== threat.id && distance(o, threat) <= splashRange).length;
   const areaBenefit = 1 + Math.min(2, neighbors) * (weapon.splash ? .40 : .22);
-  return volley(weapon, threat.kind) / Math.max(1, weapon.cooldown) * durability * areaBenefit;
+  return volley(weapon,threat.kind,version) / Math.max(1, weapon.cooldown) * durability * areaBenefit;
 }
 
 /**
@@ -121,7 +121,7 @@ export function chooseDefense({
     if (!canTarget(me, target.air)) return;
     const distanceToPad = Math.max(0, distance(commander, p) - padRadius);
     const walk = Number.isFinite(p.ticksToPad) && p.ticksToPad >= 0 ? p.ticksToPad : distanceToPad / commanderSpeed;
-    const weapon = weaponOf(kind, target.air);
+    const weapon = weaponOf(kind,target.air,version);
     const center = distance(entry, main), boxed = version>=UNIFIED_ATTACK_RANGE_FROM;
     const gap = boxed ? worldGap({kind,x:entry.x,z:entry.z},main,version) : center;
     const range = boxed ? effectiveWeaponRange(version,kind,target.air) : me.suicide ? SCOURGE_CONTACT : weapon.range;
@@ -133,9 +133,9 @@ export function chooseDefense({
     const late = Math.max(0, reaction - primary.eta);
     // Per-gold efficiency favors affordable responses over hoarding; formations get
     // credit for extra bodies with diminishing returns rather than assuming all fire.
-    const attack = matchup(kind, main, nearby);
+    const attack = matchup(kind,main,nearby,version);
     const coverage = urgent.length <= 1 ? attack : urgent.slice(1)
-      .reduce((sum, t) => sum + matchup(kind, t.unit, nearby), 0) / (urgent.length - 1);
+      .reduce((sum, t) => sum + matchup(kind,t.unit,nearby,version), 0) / (urgent.length - 1);
     const score = (.76 * attack + .24 * coverage)
       * (1 + .68 * Math.sqrt(p.count - 1)) / (p.cost ** .66)
       / (1 + reaction / 120 + late / 28);

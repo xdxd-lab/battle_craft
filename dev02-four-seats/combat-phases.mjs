@@ -1,3 +1,4 @@
+import { usesSourceCadence, nextSourceCooldown, SOURCE_WINDUP } from './source-attack-cadence.mjs';
 // Candidate v9. Animation wind-up, flight, and damage are separate clocks.
 // Values are the first lock -> release interval observed in the OpenBW open-field
 // probe, not verified native-client frame data nor a universal lock rule.
@@ -9,20 +10,23 @@ const WINDUP = {
 };
 
 export const shotTarget = p => p.hit?.id ?? (p.tower ? 'tower:' + p.core + (p.towerId===undefined?'':':'+p.towerId) : p.core) ?? null;
-const EXPANSION_WINDUP = {guardian:{first:1,repeat:1,stationary:false},valkyrie:{first:1,repeat:1,stationary:false},warbringer:{first:1,repeat:1,stationary:true}};
+const EXPANSION_WINDUP = {zealot:{first:4,repeat:3,stationary:true},firebat:{first:1,repeat:1,stationary:true},ultralisk:{first:5,repeat:5,stationary:true},guardian:{first:1,repeat:1,stationary:false},valkyrie:{first:1,repeat:1,stationary:false},warbringer:{first:1,repeat:1,stationary:true}};
 const FLYING_WINDUP = { first:1, repeat:1, stationary:false };
-export function attackReady(u, p, frame, hasFrame, version=9) {
+export function attackReady(u, p, frame, hasFrame, version=9, seed=0) {
   if (p.dragoonHold !== undefined) {
     // Keep turning and pause accumulated wind-up on a short loss of reach.
     // No shot can be started or released while this hold intent is active.
     if (hasFrame && u.fight?.target === p.dragoonHold) u.fight.due++;
     return false;
   }
+  const fromStart=usesSourceCadence(u.kind,version);
   const target = shotTarget(p), profile = WINDUP[u.kind] ?? EXPANSION_WINDUP[u.kind] ?? (version>=10&&(u.kind==='battlecruiser'||u.kind==='wraith'||u.kind==='scout'||u.kind==='mutalisk') ? FLYING_WINDUP : null);
   if (u.fight?.target != null && (u.fight.target !== target || (profile?.stationary && u.motion?.speed > .001))) {
     u.fight.target = null;
+    if(fromStart)u.fight.lastTarget=null;
   }
-  if (!hasFrame || target === null || u.cd > 0) return false;
+  if(fromStart&&hasFrame&&target===null&&u.fight)u.fight.lastTarget=null;
+  if (!hasFrame || target === null || (u.cd > 0 && (!fromStart || u.fight?.target!==target))) return false;
   if (!profile) return true; // do not guess wind-ups for the other weapons.
   if(profile.stationary && u.motion?.speed > .001) return false;
   if(version>=10){
@@ -32,7 +36,9 @@ export function attackReady(u, p, frame, hasFrame, version=9) {
   const fight = u.fight ??= {target:null,lastTarget:null,at:-1,due:-1,fired:-1};
   if (fight.target !== target) {
     const continuous = fight.lastTarget === target && frame-fight.fired <= p.interval+8;
-    fight.target = target; fight.at = frame; fight.due = frame+(continuous ? profile.repeat : profile.first);
+    fight.target = target; fight.at = frame;
+    fight.due = frame + (fromStart ? SOURCE_WINDUP[u.kind][+continuous] : continuous ? profile.repeat : profile.first);
+    if(fromStart)u.cd=nextSourceCooldown(u,p.interval,seed);
   }
   return frame >= fight.due;
 }

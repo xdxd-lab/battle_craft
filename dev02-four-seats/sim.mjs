@@ -3,23 +3,31 @@
 import { SPEED_OFFERS } from './speed-offers.mjs';
 import * as L from '../dev05-layout/layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
-import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, unitStats, rosterFor, EXPANSION_VERSION } from './roster.mjs';
+import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
+import { SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
+export { SOURCE_ATTACK_VERSION };
+import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
+export { SPEED_LOCOMOTION_VERSION };
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 
-import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, buyTower } from './defense-tower.mjs';
+import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
 export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
-import { SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
+import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
 import { shopRetreatPath } from './shop-retreat.mjs';
 import { WARBRINGER_CAPACITY } from './expansion-weapons.mjs';
+import { refillSpeedScarabs, speedScarabRefillFrame, SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
+import { SPEED_FIXED_DEFENSE_FROM } from './speed-fixed-defense.mjs';
+export { SPEED_FIXED_DEFENSE_FROM };
 
 export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
+export const RESERVE_SPAWN_VERSION = 36;
 export const LONG_SHOP_VERSION = 20;
 export const SPEED_SHOP_VERSION = 22;
 export const SPEED_INCOME_VERSION = 23;
@@ -94,13 +102,16 @@ const SHOP_ROW_PITCH=4.8;
 const LONG_PAD_POSITIONS=[7.2,2.4,-2.4,-7.2].flatMap(z=>[3,0,-3].map(x=>[x,z]));
 const PADS_V20=place(rosterFor(LONG_SHOP_VERSION).map(kind=>rosterPad(LONG_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
 const PADS_V22=place(rosterFor(SPEED_SHOP_VERSION).map(kind=>rosterPad(SPEED_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
-export const padsFor = version => version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
+// Centre moves one half pitch out so all existing world beacons stay put.
+const MELEE_PAD_POSITIONS=[...LONG_PAD_POSITIONS.map(([x,z])=>[x,z+2.4]),...[3,0,-3].map(x=>[x,-9.6])];
+const PADS_V37=place(rosterFor(MELEE_TRIO_VERSION).map(kind=>rosterPad(MELEE_TRIO_VERSION,kind)),MELEE_PAD_POSITIONS);
+export const padsFor = version => version >= MELEE_TRIO_VERSION ? PADS_V37 : version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
 export const PADS = padsFor(VERSION); // 新對局使用
-export { PYLON_CORE_FROM };
+export { PYLON_CORE_FROM, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION };
 export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.shield : 0;
 export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
-const homeFor = version => version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
+const homeFor = version => version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
 const GEOMETRY = {
   1: { dim: L.DIM, shopBounds: [-4, 5.8, -4.2, 4.2] },
   2: { dim: ARENA, shopBounds: [
@@ -139,6 +150,47 @@ GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
   dim:{...GEOMETRY[BONUS_INCOME_VERSION].dim,dragoonLaneClearance:false,speedRoadRatio:true,speedAirCrowd:true}};
 GEOMETRY[ROAD_WEAPON_SCALE_FROM] = GEOMETRY[OCCUPANCY_VERSION];
 GEOMETRY[PYLON_CORE_FROM] = {...GEOMETRY[ROAD_WEAPON_SCALE_FROM],dim:{...GEOMETRY[ROAD_WEAPON_SCALE_FROM].dim,pylonCore:true}};
+GEOMETRY[GLOBAL_SPECIAL_POWER_FROM] = GEOMETRY[PYLON_CORE_FROM];
+GEOMETRY[SPEED_COMBAT_STATS_FROM] = GEOMETRY[GLOBAL_SPECIAL_POWER_FROM];
+GEOMETRY[SPEED_FIXED_DEFENSE_FROM] = {...GEOMETRY[SPEED_COMBAT_STATS_FROM],
+  dim:{...GEOMETRY[SPEED_COMBAT_STATS_FROM].dim,speedFixedDefense:true}};
+const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDepth:LONG_SHOP_DIM.shopDepth+SHOP_ROW_PITCH,
+  shopRadial:LONG_SHOP_DIM.shopRadial+SHOP_ROW_PITCH/2,shopPadPositions:MELEE_PAD_POSITIONS};
+GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
+  shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
+GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
+GEOMETRY[SPEED_PURCHASED_TOWERS_FROM]={...GEOMETRY[MELEE_TRIO_VERSION],
+  dim:{...GEOMETRY[MELEE_TRIO_VERSION].dim,speedPurchasedTowers:true}};
+export { SPEED_PURCHASED_TOWERS_FROM };
+// New trial only: shift the entire court inward by half a beacon row.
+// Keep local paths, bounds, and pad positions unchanged for old replays.
+export const INSET_SHOP_VERSION = 40;
+const insetShopBase = GEOMETRY[SPEED_PURCHASED_TOWERS_FROM];
+GEOMETRY[INSET_SHOP_VERSION] = {...insetShopBase,
+  dim:{...insetShopBase.dim,shopRadial:insetShopBase.dim.shopRadial-SHOP_ROW_PITCH/2}};
+// Separate trial revision: eight units total from the v39 court origins.
+export const DEEP_INSET_SHOP_VERSION = 41;
+GEOMETRY[DEEP_INSET_SHOP_VERSION] = {...insetShopBase,
+  dim:{...insetShopBase.dim,shopRadial:insetShopBase.dim.shopRadial-8}};
+// Keep the road deck's existing end so the relocated octagon fills its shoulders.
+export const INSET_CORE_VERSION = 42;
+const coreInsetBase = GEOMETRY[DEEP_INSET_SHOP_VERSION];
+GEOMETRY[INSET_CORE_VERSION] = {...coreInsetBase, dim:{...coreInsetBase.dim,
+  roadDeckDistance:coreInsetBase.dim.coreDistance,
+  coreDistance:coreInsetBase.dim.coreDistance-2.3}};
+// Private mobile layout experiment; no changes to the road length or locomotion.
+export const CLIPPED_PLATFORM_VERSION = 43;
+const clipBase = GEOMETRY[INSET_CORE_VERSION];
+GEOMETRY[CLIPPED_PLATFORM_VERSION] = {...clipBase, dim:{...clipBase.dim,
+  shopRadial:clipBase.dim.shopRadial-4,
+  coreOuterCut:clipBase.dim.corePlatformRadius/2,
+  cornerFixtureInset:5.8}};
+// Public v6-22 keeps its original battlefield. This release combines the
+// tested v43 battlefield with v6-22's source-aligned locomotion.
+GEOMETRY[SPEED_LOCOMOTION_VERSION]=GEOMETRY[MELEE_TRIO_VERSION];
+export const PORTRAIT_FIELD_VERSION=45;
+GEOMETRY[PORTRAIT_FIELD_VERSION]=GEOMETRY[CLIPPED_PLATFORM_VERSION];
+GEOMETRY[SOURCE_ATTACK_VERSION]=GEOMETRY[PORTRAIT_FIELD_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -169,6 +221,7 @@ export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {})
     const home = homeFor(version), [x, z] = toWorld(s.id, home.x, home.z, dim);
     state.seats[s.id] = { id: s.id, team: s.team, alive: true, gold: economyFor(version).startGold, hp: coreMax(version), commander: { x, z, dx: 0, dz: 0 }, goal: null, dir: null, pad: -1, nextBuy: 0, waiting: false, buys: 0, spent: 0, deployed: 0, lost: 0, kills: 0 };
     if (version>=PYLON_CORE_FROM) state.seats[s.id].sh=coreShieldMax(version);
+    if (version>=SPEED_FIXED_DEFENSE_FROM) state.seats[s.id].fixedTowers=openingTowers(s.id,dim,version);
     if (version >= FIELD_CONTROLS_VERSION) Object.assign(state.seats[s.id],{shopChoice:null,shopPath:null});
   }
   if (version >= 3) Object.assign(state, { shots: [], shotSerial: 0 });
@@ -295,7 +348,23 @@ function recruit(state, s, p, emit, dim) {
     });
     // Do not spend, increment serials or start the cooldown when the whole wave
     // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
-    spots = createGroundOccupancy(state.units,dim,RULES).reserveWave(drafts);
+    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim));
+    spots = occupancy.reserveWave(drafts);
+    if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
+      // Only after normal placement fails: try a short strip toward this
+      // seat's Pylon, stopping before the innermost pair of cannon footprints.
+      // The same terrain and collision check applies to each fallback centre.
+      const extra = [];
+      for (let row=0;row<7;row++) {
+        const radial=dim.spawnRadial+3.225+row*.43;
+        for (let col=0;col<=14;col++) {
+          const side=col===0?0:Math.ceil(col/2)*(col%2?1:-1)*.43;
+          const [x,z]=turn([side,-radial],index);
+          extra.push({x,z});
+        }
+      }
+      spots=occupancy.reserveWave(drafts,extra);
+    }
     if (!spots) return false;
   }
   s.gold -= p.cost; s.spent += p.cost; s.buys++;
@@ -305,7 +374,7 @@ function recruit(state, s, p, emit, dim) {
     const airDraft=state.version>=SPEED_SHOP_VERSION
       ? [i%5*1.25-2.5,-dim.spawnRadial+Math.floor(i/5)*.4] : [lat,-dim.spawnRadial-i*.4];
     const [x, z] = spots ? [spots[i].x,spots[i].z] : turn(airDraft, index);
-    state.units.push({ id, seat: s.id, team: s.team, x, z, hp: RULES.unitHp, cd: 0, lat, target, foe: 0, dx: 0, dz: 0, ...(p.kind ? unitStats(p.kind) : {}), ...(p.kind==='warbringer' ? {scarabs:WARBRINGER_CAPACITY,scarabDue:null} : {}) });
+    state.units.push({ id, seat: s.id, team: s.team, x, z, hp: RULES.unitHp, cd: 0, lat, target, foe: 0, dx: 0, dz: 0, ...(p.kind ? unitStats(p.kind,state.version) : {}), ...(p.kind==='warbringer' ? (state.version>=SPEED_SCARAB_REFILL_FROM ? {scarabs:0} : {scarabs:WARBRINGER_CAPACITY,scarabDue:null}) : {}) });
     ids.push(id);
   }
   emit('buy', s.id, { cost: p.cost, count: p.count, gold: s.gold, label: p.label, units: ids, ...(p.kind ? { kind: p.kind } : {}) });
@@ -362,7 +431,7 @@ function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核
   const R = RULES, C = dim.coreDistance, half = dim.laneHalf ?? R.laneHalf;
   for (const s of L.SEATS) {
     const cx = s.dir[0] * C, cz = s.dir[1] * C, d = dist(x, z, cx, cz);
-    if (d < R.platform) { if (d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
+    if (d < R.platform && (dim.coreOuterCut==null || s.dir[0]*(x-cx)+s.dir[1]*(z-cz)<=dim.coreOuterCut)) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
   }
   const r = dist(x, z, 0, 0), ax = Math.abs(x), az = Math.abs(z);
   if (r <= R.junction || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
@@ -374,6 +443,7 @@ function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核
 function waypoint(u, dim) { // 已在目標核心的軸線走廊就直行，否則先經中央折向
   const [tx, tz] = L.corePos(u.target, dim), [ox, oz] = L.ccw(L.seatById(u.target).dir);
   const off = u.x * ox + u.z * oz;
+  if(dim.speedFixedDefense&&Math.hypot(u.x-tx,u.z-tz)<dim.platformWalkRadius)return [tx + ox * u.lat, tz + oz * u.lat];
   if (Math.abs(off) > (dim.laneHalf ?? RULES.laneHalf) + .3) return [0, 0];
   return [tx + ox * u.lat, tz + oz * u.lat];
 }
@@ -498,9 +568,16 @@ export function step(state, commands = []) {
       if (power) applySpecialPower(state,s.id,power,dim,targetOf,emit,{allowBot:true});
     }
   }
+  const beforePurchases=state.serial;
   for (const s of live) checkBeacon(state, s, emit, dim);
   if (state.version >= 3) stepCores(state, stepRoster(state, emit, dim, { RULES, waypoint, clampWalk }), emit);
   else stepUnits(state, emit, dim);
+  if (state.version>=SPEED_SCARAB_REFILL_FROM) {
+    const frame=framesAt(state.tick);
+    // #4 follows combat, but precedes the original purchase trigger #35.
+    if(frame!==framesAt(state.tick-1)&&speedScarabRefillFrame(frame))
+      refillSpeedScarabs(state,beforePurchases,WARBRINGER_CAPACITY);
+  }
   return events;
 }
 

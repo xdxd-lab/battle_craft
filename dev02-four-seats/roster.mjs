@@ -1,7 +1,11 @@
 // BC01（模擬版本 3）兵種與傷害規則。純資料與純函式，不碰 DOM、亂數或三角函式。
 // 規格與證據：../research/BC01-ROSTER-DAMAGE.md。標「引擎」者沿用原版引擎預設，標「暫定」者尚未定案。
 
+import { SPEED_COMBAT_STATS, SPEED_COMBAT_STATS_FROM,speedAttackParts,speedArmorParts } from './speed-combat-stats.mjs';
+
+export { SPEED_COMBAT_STATS_FROM };
 export const EXPANSION_VERSION = 19;
+export const MELEE_TRIO_VERSION = 37;
 export const FRAME_MS = 42;        // 暫定：以 Fastest 的 42 ms／frame 換算 30 Hz，未驗證
 export const framesAt = tick => Math.floor(tick * 1000 / (30 * FRAME_MS));
 export const SHIELD_REGEN = 7;     // 引擎：每 frame 回 7/256 點，受擊不中斷
@@ -12,6 +16,7 @@ export const PYLON_CORE = Object.freeze({hp:9999, shield:9999, plate:100, armor:
 
 // 三種攻擊標籤。B（彈跳）的倍率暫定同 N；E 對輕／中／重本體為 50／75／100%（定案）
 export const ATTACKS = {
+  C: { name: '震盪', mult: { light: 256, medium: 128, heavy: 64 } },
   N: { name: '普通', mult: { light: 256, medium: 256, heavy: 256 } },
   E: { name: '指向性爆炸', mult: { light: 128, medium: 192, heavy: 256 } },
   B: { name: '彈跳', mult: { light: 256, medium: 256, heavy: 256 } },
@@ -47,24 +52,37 @@ export const KINDS = {
   // 試玩數值和現有九兵種同尺度，原地圖的自訂傷害與每批數量不直接搬入。
   guardian: {name:'守護者',source:'Guardian',armor:'heavy',attack:'N',hp:150,shield:0,damage:20,cooldown:30,range:3.24,air:true,targets:['ground'],projectile:.2,bounces:0,cost:50,count:1},
   valkyrie: {name:'女武神',source:'Valkyrie',armor:'heavy',attack:'E',hp:200,shield:0,damage:6,cooldown:64,range:2.43,air:true,targets:['air'],projectile:.2,bounces:0,cost:32.5,count:1},
+  zealot: {name:'狂戰士',source:'Fenix (Zealot)',armor:'light',attack:'N',hp:800,shield:0,damage:100,hits:2,cooldown:22,range:15*1.62/128,air:false,targets:['ground'],projectile:0,bounces:0,cost:100,count:12},
+  firebat: {name:'火蝙蝠',source:'Gui Montag (Firebat)',armor:'light',attack:'C',hp:600,shield:0,damage:75,cooldown:22,range:32*1.62/128,air:false,targets:['ground'],projectile:0,bounces:0,cost:150,count:12},
+  ultralisk: {name:'雷獸',source:'Torrasque (Ultralisk)',armor:'heavy',attack:'N',hp:1200,shield:0,damage:200,cooldown:15,range:25*1.62/128,air:false,targets:['ground'],projectile:0,bounces:0,cost:200,count:12},
   warbringer: {name:'掠奪者 ★',source:'Warbringer (Reaver)',armor:'heavy',attack:'N',hp:200,shield:400,damage:100,cooldown:60,range:3.24,air:false,targets:['ground'],projectile:.2,bounces:0,cost:30,count:1},
 };
 // 基礎護甲（BWAPI defaultArmor），只在模擬版本 7 起生效；版本 3–6 不扣護甲以保持重播
-export const PLATE = { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0, guardian: 2, valkyrie: 2, warbringer: 3 };
+export const PLATE = { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0, guardian: 2, valkyrie: 2, warbringer: 3, zealot:0, firebat:0, ultralisk:0 };
 export const KIND_IDS = Object.keys(KINDS);
 export const canTarget = (spec, air) => spec.targets.includes(air ? 'air' : 'ground');
 // 依目標所在高度層選武器；沒有 vsAir 的兵種一律用本體數值（版本 3–5 行為不變）
-const AIR_WEAPON = {};
-export const weaponOf = (kind, air) => {
-  const spec = KINDS[kind];
+const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,r])=>{
+  const baseline=KINDS[kind];
+  const { hp,shield,ground,air }=r;
+  const plate=speedArmorParts(r).effective;
+  const vsAir=air?Object.freeze({attack:baseline.attack,...baseline.vsAir,...air,damage:speedAttackParts(air).effective}):undefined;
+  return [kind,Object.freeze({...baseline,hp,shield,plate,...ground,...(baseline.attack==='B'?{attack:'B'}:{}),damage:speedAttackParts(ground).effective,...(vsAir?{vsAir}:{})})];
+})));
+export const kindFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
+export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind].plate : PLATE[kind];
+const AIR_WEAPON = [{},{}];
+export const weaponOf = (kind, air, version=0) => {
+  const spec = kindFor(kind,version);
   if (!air || !spec.vsAir) return spec;
-  return AIR_WEAPON[kind] ??= { ...spec, ...spec.vsAir };
+  return AIR_WEAPON[+(version>=SPEED_COMBAT_STATS_FROM)][kind] ??= { ...spec, ...spec.vsAir };
 };
 // 各模擬版本開放的兵種（購兵區順序）
 export const ROSTER = { 3: ['marine', 'dragoon', 'mutalisk'], 6: ['marine', 'dragoon', 'mutalisk', 'hydralisk', 'archon', 'wraith'] };
 ROSTER[7] = [...ROSTER[6], 'battlecruiser', 'scout', 'scourge'];
 ROSTER[EXPANSION_VERSION] = [...ROSTER[7], 'guardian', 'valkyrie', 'warbringer'];
-export const rosterFor = version => version >= EXPANSION_VERSION ? ROSTER[EXPANSION_VERSION] : version >= 7 ? ROSTER[7] : version >= 6 ? ROSTER[6] : ROSTER[3];
+ROSTER[MELEE_TRIO_VERSION] = [...ROSTER[EXPANSION_VERSION], "zealot", "firebat", "ultralisk"];
+export const rosterFor = version => version >= MELEE_TRIO_VERSION ? ROSTER[MELEE_TRIO_VERSION] : version >= EXPANSION_VERSION ? ROSTER[EXPANSION_VERSION] : version >= 7 ? ROSTER[7] : version >= 6 ? ROSTER[6] : ROSTER[3];
 
 // 一發傷害，依原版引擎順序；內部全用 1/256 定點整數。target 的 hp、sh 是 1/256 的整數倍。
 // 彈跳除數 → 整發下限 0.5 → 盾 ≥ 1 才吸收原始傷害 → 剩餘扣基礎護甲 plate（版本 7 起）→ 乘本體倍率（捨去）→ 完全沒扣到盾時本體下限 0.5
@@ -79,4 +97,4 @@ export function applyDamage(target, damage, attack, divisor = 1, plate = 0) {
   return { shield: shield / 256, body: body / 256 };
 }
 
-export const unitStats = kind => ({ kind, hp: KINDS[kind].hp, sh: KINDS[kind].shield });
+export const unitStats = (kind,version=0) => ({ kind, hp:kindFor(kind,version).hp, sh:kindFor(kind,version).shield });

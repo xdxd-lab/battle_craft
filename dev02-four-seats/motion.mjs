@@ -1,8 +1,14 @@
 // v6-0: isolated 42 ms motion lab profiles. Only locomotion changes here;
 // target selection, attack permissions, separation and walkability stay in combat.mjs.
 import * as L from '../dev05-layout/layout.mjs';
+import { SPEED_COMBAT_STATS_FROM } from './speed-combat-stats.mjs';
 
-export const WORLD_PER_PX = 1.62 / 128; // Existing range scale: 128 source px = 1.62 arena units.
+// Legacy length must stay exported for older replays and projectile offsets.
+export const WORLD_PER_PX = 1.62 / 128;
+export const SPEED_ROAD_PX = 320;
+export const SPEED_WEB_PX = 9.5 / SPEED_ROAD_PX;
+export const SPEED_LOCOMOTION_VERSION = 44;
+export const movementScaleFor = (version=0) => version>=SPEED_LOCOMOTION_VERSION ? SPEED_WEB_PX : WORLD_PER_PX;
 const TAU = 2 * Math.PI;
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const angleDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -25,8 +31,22 @@ export const MOTION = {
   scourge: inertia(1707, 107, 13616, 40),
   guardian: inertia(640,27,7585,20),
   valkyrie: inertia(1690,65,21901,30),
+  zealot: walk([6],40), // Fenix iscript 4 px, with intrinsic speed increase.
+  firebat: walk([4],40),
+  ultralisk: walk([2,6,4,3,2,7,8,7,8,7],40),
   warbringer: walk([1,2,2,2,2],20),
 };
+
+// Hunter Killer and Artanis get their own speed flags in OpenBW. Applied to
+// the existing web motion model, not advertised as native pathfinding.
+const hunterStride = s => Math.max(853,Math.floor(s*256*1.5))/256;
+const upgradedAccel=MOTION.scout.accel*2, artanisTop=1707/256;
+const speedMotion=Object.freeze({
+  hydralisk:Object.freeze({...MOTION.hydralisk,stride:MOTION.hydralisk.stride.map(hunterStride)}),
+  scout:Object.freeze({...MOTION.scout,max:artanisTop,accel:upgradedAccel,halt:artanisTop**2/(2*upgradedAccel),turn:MOTION.scout.turn*2}),
+});
+export const motionFor = (kind,version=0) =>
+  (version>=SPEED_COMBAT_STATS_FROM ? speedMotion[kind] : null) ?? MOTION[kind];
 
 export function brakingDistance(profile, speed) {
   return speed === profile.max ? profile.halt : speed * speed / (2 * profile.accel);
@@ -34,15 +54,15 @@ export function brakingDistance(profile, speed) {
 
 // Only called for a whole source frame (0 or 1 per 30 Hz web tick; no fractional walk stride).
 // Return the displacement; the caller still applies legacy formation offsets, bounds and phase order.
-export function motionDisplacement(u, p, frames) {
+export function motionDisplacement(u, p, frames,version=0) {
   if (!frames) return [0, 0];
-  const k = MOTION[u.kind];
+  const k = motionFor(u.kind,version), scale=movementScaleFor(version);
   if (!u.motion) {
     const [x, z] = L.seatById(u.seat).dir;
     const face = u.dx || u.dz ? Math.atan2(u.dz, u.dx) : Math.atan2(-z, -x);
     u.motion = { heading: (face + TAU) % TAU, direction: (face + TAU) % TAU, speed: 0, phase: 0 };
   }
-  const m = u.motion, dist = Math.hypot(p.mx, p.mz) / WORLD_PER_PX;
+  const m = u.motion, dist = Math.hypot(p.mx, p.mz) / scale;
   const aim = dist > 0 ? Math.atan2(p.mz, p.mx)
     : p.attackAngle !== undefined ? p.attackAngle : p.hit && (u.x !== p.hit.x || u.z !== p.hit.z) ? Math.atan2(p.hit.z - u.z, p.hit.x - u.x) : m.heading;
   m.heading = turnToward(m.heading, aim, k.turn);
@@ -75,6 +95,6 @@ export function motionDisplacement(u, p, frames) {
     m.speed = 0; m.phase = 0;
     return [p.mx, p.mz];
   }
-  const stride = m.speed * WORLD_PER_PX;
+  const stride = m.speed * scale;
   return [Math.cos(m.direction) * stride, Math.sin(m.direction) * stride];
 }

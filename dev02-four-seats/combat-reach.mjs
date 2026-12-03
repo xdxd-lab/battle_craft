@@ -3,6 +3,7 @@
 import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { KINDS, canTarget, weaponOf } from './roster.mjs';
+import { SPEED_COMBAT_STATS,SPEED_COMBAT_STATS_FROM,speedRangeParts } from './speed-combat-stats.mjs';
 export const UNIFIED_ATTACK_RANGE_FROM = 17;
 export const DRAGOON_RANGE_TRIAL_FROM = 15;
 export const DRAGOON_TRIAL_RANGE = 3.204;
@@ -12,10 +13,11 @@ export const weaponScaleFor = (version=0) => version>=ROAD_WEAPON_SCALE_FROM ? S
 const speedRanges = Object.freeze(Object.fromEntries(Object.entries({
   marine:[160,160], dragoon:[192,192], mutalisk:[96,96], hydralisk:[160,160],
   archon:[64,64], wraith:[160,160], battlecruiser:[192,192], scout:[128,128],
+  zealot:[15,0], firebat:[32,0], ultralisk:[25,0],
   scourge:[0,3], guardian:[256,0], valkyrie:[0,192], warbringer:[256,0],
 }).map(([kind,px])=>[kind,Object.freeze(px)])));
 export const effectiveWeaponRange = (version, kind, air = false) =>
-  version >= ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air]*weaponScaleFor(version) :
+  version >= ROAD_WEAPON_SCALE_FROM ? reachPx(kind,air,version)*weaponScaleFor(version) :
   version >= UNIFIED_ATTACK_RANGE_FROM && kind === 'scourge' ? (air ? SCOURGE_CONTACT_PX * WORLD_PER_PX : 0) :
   version >= DRAGOON_RANGE_TRIAL_FROM && kind === 'dragoon' ? DRAGOON_TRIAL_RANGE : weaponOf(kind, air).range;
 
@@ -25,6 +27,7 @@ export const DAT_EXTENTS = Object.freeze(Object.fromEntries(Object.entries({
   marine:[8,9,8,10], dragoon:[15,15,16,16], mutalisk:[22,22,21,21],
   hydralisk:[10,10,10,12], archon:[16,16,15,15], wraith:[19,15,18,14],
   battlecruiser:[37,29,37,29], scout:[18,16,17,15], scourge:[12,12,11,11],
+  zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
   guardian:[22,22,21,21], valkyrie:[24,16,24,20], warbringer:[16,16,15,15],
 }).map(([kind, d]) => [kind, Object.freeze(d)])));
 
@@ -58,7 +61,9 @@ export const worldGap = (a,b,version) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z,
 
 const mobileThresholds = Object.fromEntries(Object.keys(KINDS).map(kind => [kind,
   [false,true].map(air => rangeInPixels(effectiveWeaponRange(UNIFIED_ATTACK_RANGE_FROM,kind,air)))]));
-export const reachPx = (kind, air, version=0) => version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
+const speedSourceReach=Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,s])=>
+  [kind,[speedRangeParts(s.unitId,false).effectivePx,speedRangeParts(s.unitId,true).effectivePx]])));
+export const reachPx = (kind, air, version=0) => version>=SPEED_COMBAT_STATS_FROM ? speedSourceReach[kind][+air] : version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
 export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=0) {
   const spec=KINDS[u.kind], here=boxes.get(u.id);
   // Hold a reachable wind-up. For a new target choose nearest reachable box

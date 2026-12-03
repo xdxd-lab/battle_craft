@@ -1,7 +1,12 @@
+import {clipPlatformGeometry} from './clip-platform.mjs';
+import {platformEdgeTrim} from './core-edge-trim.mjs';
+import {junctionTrim} from './junction-trim.mjs';
 // 四席戰場的共用場景：DEV05 版面預覽與 DEV02 可玩原型都由此建立。不含介面與規則。
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/utils/BufferGeometryUtils.js';
 import * as L from './layout.mjs';
+import { mountFixedPylonArt, PYLON_FIELD_HEIGHT_SCALE } from './pylon-field-art.js';
+export { PYLON_FIELD_STATUS } from './pylon-field-art.js';
 
 const D = L.DIM;
 let seedState = 20261126;
@@ -72,6 +77,7 @@ export const seatMats = Object.fromEntries(L.SEATS.map(s => [s.id, {
 
 // ---------- 靜態幾何依材質合批 ----------
 export const scene = new THREE.Scene();
+
 class Batch {
   constructor(parent = scene) { this.parent = parent; this.map = new Map(); this.base = new THREE.Matrix4(); }
   add(geo, mat, x, y, z, ry = 0, rx = 0, rz = 0) {
@@ -87,12 +93,17 @@ class Batch {
     for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) uv.setXY(f * 4 + i, uv.getX(f * 4 + i) * faces[f][0] * k, uv.getY(f * 4 + i) * faces[f][1] * k);
     return this.add(g, mat, x, y, z, ry, rx, rz);
   }
-  cyl(mat, r1, r2, h, x, y, z, n = 24, ry = 0, rx = 0, rz = 0) {
+  cyl(mat, r1, r2, h, x, y, z, n = 24, ry = 0, rx = 0, rz = 0, cut = null) {
     const g = new THREE.CylinderGeometry(r1, r2, h, n), uv = g.attributes.uv, p = g.attributes.position, nn = g.attributes.normal;
     for (let i = 0; i < uv.count; i++) Math.abs(nn.getY(i)) > .9 ? uv.setXY(i, p.getX(i) / 7, p.getZ(i) / 7) : uv.setXY(i, uv.getX(i) * Math.max(1, Math.round((r1 + r2) * .45)), uv.getY(i) * h / 7);
+    if(cut!=null) return this.add(clipPlatformGeometry(THREE,g.rotateY(ry),cut,true),mat,x,y,z);
     return this.add(g, mat, x, y, z, ry, rx, rz);
   }
-  ring(mat, r, tube, x, y, z, n = 48) { return this.add(new THREE.TorusGeometry(r, tube, 6, n), mat, x, y, z, 0, Math.PI / 2); }
+  ring(mat, r, tube, x, y, z, n = 48, cut = null) {
+    const g=new THREE.TorusGeometry(r,tube,6,n);
+    if(cut!=null)return this.add(clipPlatformGeometry(THREE,g.rotateX(Math.PI/2),cut),mat,x,y,z);
+    return this.add(g,mat,x,y,z,0,Math.PI/2);
+  }
   pipe(mat, r, a, b) {
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), v = B.clone().sub(A);
     const g = new THREE.CylinderGeometry(r, r, v.length(), 12);
@@ -108,6 +119,29 @@ class Batch {
   }
 }
 const batch = new Batch();
+
+// A coplanar fascia; polygon offset avoids adding any depth beyond the cut.
+const coreFaceMats = new WeakMap();
+function edgeFaceMat(source,layer) {
+  let layers=coreFaceMats.get(source);
+  if(!layers){layers=[];coreFaceMats.set(source,layers);}
+  if(!layers[layer]){
+    const face=source.clone();
+    face.polygonOffset=true;face.polygonOffsetFactor=-1;face.polygonOffsetUnits=-2*(layer+1);
+    layers[layer]=face;
+  }
+  return layers[layer];
+}
+function buildCoreEdgeTrim(b,M,radius,cut,coreDistance){
+  for(const p of platformEdgeTrim(radius,cut)){
+    const mat=p.mat==='trim'?M.trim:MAT[p.mat], z=p.z-coreDistance;
+    if(p.type==='box'){b.box(mat,p.w,p.h,p.d,p.x,p.y,z);continue;}
+    const g=new THREE.PlaneGeometry(p.w,p.h), uv=g.getAttribute('uv');
+    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*p.w/7,uv.getY(i)*p.h/7);
+    const layer=p.mat==='trim'?2:p.mat==='dark'?1:0;
+    b.add(g,edgeFaceMat(mat,layer),p.x,p.y,z,Math.PI);
+  }
+}
 const pylonGold = new THREE.MeshStandardMaterial({color:0xd6b369,metalness:.55,roughness:.32});
 const pylonDark = new THREE.MeshStandardMaterial({color:0x37434e,metalness:.55,roughness:.4});
 const pylonBlue = new THREE.MeshStandardMaterial({color:0x43b8ff,emissive:0x1185ed,emissiveIntensity:.85,roughness:.23,flatShading:true});
@@ -130,12 +164,12 @@ function buildPylon(b,M,R) {
 }
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
-function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
+function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false } = {}) {
   const M = seatMats[s.id], R = D.coreDistance, W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
   // 道路
-  const z0 = -(R - D.corePlatformRadius + 1), z1 = -(J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
+  const z0 = -((D.roadDeckDistance??R) - D.corePlatformRadius + 1), z1 = -(J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
   b.box(MAT.deck, W, 1.2, len, 0, -.6, zc);
   if (W > L.DIM.laneWidth) { // 加寬後路面兩角超出八角交會台的斜邊，補到斜邊交點；略低避免重疊面閃爍
     const fill = -z1 - (J * Math.cos(Math.PI / 8) * Math.SQRT2 - W / 2); if (fill > 0) b.box(MAT.deck, W, 1.19, fill, 0, -.605, z1 + fill / 2);
@@ -160,11 +194,25 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
 
   // 核心：反應爐塔（原創造型）
   const cr = D.corePlatformRadius;
-  b.cyl(MAT.deck, cr, cr + .6, 1.6, 0, -.6, -R, 8, Math.PI / 8); b.cyl(MAT.dark, cr - 1, 2.5, 9, 0, -6, -R, 8, Math.PI / 8);
-  b.ring(M.glow, cr - .7, .12, 0, .24, -R);
+  b.cyl(MAT.deck, cr, cr + .6, 1.6, 0, -.6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut); b.cyl(MAT.dark, cr - 1, 2.5, 9, 0, -6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut);
+  b.ring(M.glow, cr - .7, .12, 0, .24, -R,48,D.coreOuterCut);
+  if(D.coreOuterCut!=null)buildCoreEdgeTrim(b,M,cr,D.coreOuterCut,R);
   if(D.pylonCore){
     const core=new THREE.Group();core.name=`pylon-core-${s.id}`;scene.add(core);
-    const parts=new Batch(core);parts.base.copy(b.base);buildPylon(parts,M,R);parts.flush();
+    const parts=new Batch(core);parts.base.copy(b.base);
+    if(D.speedFixedDefense){
+      // Keep the vertical beacon readable, but leave the walkable aisles
+      // visible instead of drawing the old ~8.5-unit circular pedestal.
+      const [x,z]=L.corePos(s.id,D);
+      core.position.set(x,0,z);core.scale.set(.116,.86,.116);
+      if(pylonArt){
+        core.rotation.y=L.seatYaw(s.id);
+        if(pylonFieldProportions)core.scale.y=PYLON_FIELD_HEIGHT_SCALE;
+        mountFixedPylonArt(core,M.glow,pylonFieldProportions);
+        core.userData.pylonArt='blender';
+      }else buildPylon(parts,M,0);
+    }else buildPylon(parts,M,R);
+    parts.flush();
   }
   else {
   b.cyl(MAT.dark, 4.1, 4.6, .9, 0, .6, -R, 16); b.cyl(M.paint, 3.4, 4, 1, 0, 1.5, -R, 16);
@@ -209,7 +257,8 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
 
   // 與逆時鐘鄰席之間的內角：隊友為聯管橋架，敵方為防爆牆
   const next = L.nextCcw(s.id), mate = next.team === s.team;
-  const a = [-(W / 2 + .9), -14.5], e = [-14.5, -(W / 2 + .9)], mx = (a[0] + e[0]) / 2, mz = (a[1] + e[1]) / 2;
+  const arm = -14.5 + (D.cornerFixtureInset??0);
+  const a = [-(W / 2 + .9), arm], e = [arm, -(W / 2 + .9)], mx = (a[0] + e[0]) / 2, mz = (a[1] + e[1]) / 2;
   if (mate) {
     const N = seatMats[next.id];
     const m = [mx, 0, mz];
@@ -225,11 +274,22 @@ function buildSeat(s, { commander = true, dim: D = L.DIM } = {}) {
   batch.base.identity();
 }
 
-function buildJunction() {
-  const J = D.junctionRadius, b = batch;
+function buildJunction(dim=D) {
+  const J = dim.junctionRadius, b = batch;
   b.cyl(MAT.deck, J, J + .4, 1.2, 0, -.6, 0, 8, Math.PI / 8); b.cyl(MAT.dark, J - 1.5, 4, 12, 0, -7, 0, 8, Math.PI / 8);
-  b.ring(MAT.steel, 5.6, .14, 0, .02, 0, 64); b.ring(MAT.neutral, 4.9, .07, 0, .04, 0, 64);
-  b.cyl(MAT.dark, 2.6, 2.6, .06, 0, .02, 0, 32); b.ring(MAT.neutral, 2.6, .07, 0, .05, 0, 48);
+  b.cyl(MAT.dark, 2.6, 2.6, .06, 0, .02, 0, 32);
+  if(dim.coreOuterCut!=null){
+    const {sectors,fasteners}=junctionTrim();
+    for(const {mat,inner,outer,start,sweep,segments,y} of sectors) {
+      const g=new THREE.RingGeometry(inner,outer,segments,1,start,sweep), uv=g.getAttribute('uv'), p=g.getAttribute('position');
+      for(let i=0;i<uv.count;i++)uv.setXY(i,p.getX(i)/7,p.getY(i)/7);
+      b.add(g,MAT[mat],0,y,0,0,-Math.PI/2);
+    }
+    for(const t of fasteners)b.box(MAT.steel,t.w,.018,t.d,t.x,.022,t.z,t.yaw);
+  } else {
+    b.ring(MAT.steel, 5.6, .14, 0, .02, 0, 64); b.ring(MAT.neutral, 4.9, .07, 0, .04, 0, 64);
+    b.ring(MAT.neutral, 2.6, .07, 0, .05, 0, 48);
+  }
   for (let i = 0; i < 4; i++) {
     const a = Math.PI / 4 + i * Math.PI / 2, x = Math.cos(a) * 7.4, z = Math.sin(a) * 7.4;
     b.box(MAT.dark, 1.7, 1.2, 1.7, x, .5, z, -a); b.box(MAT.steel, 1, 2.6, 1, x, 1.7, z, -a); b.box(MAT.neutral, .6, .3, 1.1, x, 2.7, z, -a); b.box(MAT.hazard, 1.8, .35, 1.8, x, 1, z, -a);
@@ -285,7 +345,7 @@ export function relationShape(g, kind, x, y, r) {
   g.closePath(); g.fill();
 }
 export function clear(group) { for (const o of [...group.children]) { o.material.map?.dispose(); o.material.dispose(); if (!o.isSprite) o.geometry?.dispose(); group.remove(o); } }
-export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM) {
+export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM, {hideAllShopLabels=false}={}) {
   clear(markerGroup);
   for (const s of L.SEATS) {
     const rel = L.relation(view, s.id), R = rel && L.RELATIONS[rel], team = L.TEAMS[s.team];
@@ -303,7 +363,7 @@ export function buildMarkers(markerGroup, view, hideShop = null, dim = L.DIM) {
       else { g.font = `800 46px ${FONT}`; g.fillText('核心', 292, 120); }
     });
     m.position.set(...L.markerPos(s.id, dim)); m.scale.set(L.MARKER_SIZE.w, L.MARKER_SIZE.h, 1); markerGroup.add(m);
-    if (s.id === hideShop) continue;
+    if (hideAllShopLabels || s.id === hideShop) continue;
     const tag = dim.shopLabel ?? L.SHOP_LABEL;
     const p = label(330, 84, (g, w, h) => {
       g.fillStyle = 'rgba(7,11,15,.82)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, 14); g.fill(); g.lineWidth = 5; g.strokeStyle = s.secondary; g.stroke();
@@ -330,7 +390,7 @@ export function createWorld(canvas, options) {
   const key = new THREE.DirectionalLight(0xffe2bd, 2.9); key.position.set(-30, 62, 24); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, { left: -56, right: 56, top: 56, bottom: -56, near: 10, far: 150 }); key.shadow.bias = -.0006; key.shadow.normalBias = .04; scene.add(key);
   const rim = new THREE.DirectionalLight(0x86b4e6, .9); rim.position.set(30, 30, -40); scene.add(rim);
-  buildJunction(); L.SEATS.forEach(s => buildSeat(s, options)); buildSurroundings(); batch.flush();
+  buildJunction(options?.dim); L.SEATS.forEach(s => buildSeat(s, options)); buildSurroundings(); batch.flush();
   return { renderer, camera };
 }
 

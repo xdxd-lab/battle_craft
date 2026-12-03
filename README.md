@@ -1,17 +1,31 @@
-![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
+**[立即遊玩｜最新正式版 v6-24](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-24.html)**
 
-**最新版本：[v6-11 線上遊玩](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-11.html)** · [收入規則：+35、+75 與採礦提案](research/BC-INCOME-GUIDE.md) · [神民主城](research/BC-V6-11-PYLON.md) · [v6-10](dev02-four-seats/battle_craft-v6-10.html) · [射程換算](research/BC-V6-10-WEAPON-SCALE.md) · [v6-9](dev02-four-seats/battle_craft-v6-9.html) · [佔位換算](research/BC-V6-9-OCCUPANCY.md) · [v6-8](dev02-four-seats/battle_craft-v6-8.html) · [+75 額外發礦](research/BC-V6-8-BONUS-INCOME.md) · [v6-7](dev02-four-seats/battle_craft-v6-7.html) · [v6-7 電腦防守](research/BC-V6-7-BOT-TACTICS.md) · [v6-6](dev02-four-seats/battle_craft-v6-6.html) · [v6-6 礦量與節奏](research/BC-V6-6-SPEED-INCOME.md) · [正式兵價與武器資料](research/BC-V6-6-LIVE-ARSENAL.md) · [v6-5](dev02-four-seats/battle_craft-v6-5.html) · [2009 SPEED 礦價與批量](research/BC-V6-5-SPEED-OFFERS.md) · [v6-4](dev02-four-seats/battle_craft-v6-4.html) · [v6-4 改動](research/BC-V6-4-WEAPONS.md) · [v6-3](dev02-four-seats/battle_craft-v6-3.html) · [v6-2](dev02-four-seats/battle_craft-v6-2.html) · [v6-1](dev02-four-seats/battle_craft-v6-1.html) · [v6-0](dev02-four-seats/battle_craft-v6-0.html) · [v5-9](dev02-four-seats/battle_craft-dev02.html)
+![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
 [守城試驗：NPC、砲塔與三種兵外觀](research/BC-V6-DEFENSE-LAB.md)。暫存試驗：[特殊信標與九兵種售價試算](research/BC-V6-PRICING-COMPARISON.md)。
 # BaattleCraft｜十字對衝
 
-[在 GitHub Pages 遊玩](https://xdxd-lab.github.io/battle_craft/) · [目前狀態與待辦](research/STATUS.md) · [開放議題](https://github.com/xdxd-lab/battle_craft/issues) · [開發交接](research/DEVELOPMENT.md) · [原作歷史、SCX Trigger 與素材調查](research/battle_craft-research.md)
+[目前狀態與待辦](research/STATUS.md) · [開放議題](https://github.com/xdxd-lab/battle_craft/issues) · [開發交接](research/DEVELOPMENT.md) · [原作歷史、SCX Trigger 與素材調查](research/battle_craft-research.md)
 
-BaattleCraft 目前有六個單機試作。長期方向是四人 2v2、場外購兵與部隊沿十字路線自動交戰；四人連線和戰爭迷霧尚待開發。
+單機版以場外購兵、部隊沿十字路線自動交戰為核心。四人連線尚待開發。
 
 橫幅是原創場景概念圖，供儲存庫展示及後續美術方向討論；遊戲內畫面以各版試作為準。
 
-## 版本紀錄
+[v6-24 改版紀錄](research/BC-V6-24-TIMING.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
+
+## 原作引用與致謝（References & Acknowledgements）
+
+BaattleCraft《十字對衝》是參考《星海爭霸：怒火燎原》玩家自製地圖 **BattleCraft FastBlack SPEED** 的非官方同人復刻，並非暴雪娛樂的官方作品，也未獲其背書。
+
+- **原始地圖作者：Spikes10012、BlackLabel（Darkstar）**。兩人共同署名於原附件的地圖說明和任務目標。
+- **地圖修改與平衡：Milbauer、Lights-Out**。原附件有致謝署名，未細分各自的改動。
+- **2009 年教學與附件分享：williamchong007**。感謝在[鐵之狂傲原帖第 11 則](https://www.gamez.com.tw/t/topic/374947#post_11)保留地圖與觸發器操作示範；此為史料分享，不是地圖作者署名。
+
+[2009 原圖署名、史料摘要與檔案雜湊](research/BC-SPEED-2009-SOURCE-NOTES.md) · [BattleCraft 原作歷史與參考資料](research/battle_craft-research.md)
+
+> **禁止商用。** 本專案僅供非商業遊玩、研究與交流。對涉及暴雪娛樂（Blizzard Entertainment）權利的內容，本專案不提供任何商用授權。任何人若擬商用，須自行向暴雪娛樂及其他相關權利人取得所需許可；未經許可擅自商用者，須自行對暴雪娛樂及其他權利人負責，並承擔相關責任。第三方元件各自適用原授權，見下方「資料來源與素材授權」。
+
+## 歷史原型
 
 | 版本 | 本輪主要變更 |
 | --- | --- |
@@ -19,11 +33,11 @@ BaattleCraft 目前有六個單機試作。長期方向是四人 2v2、場外購
 | [v2](v2/battle_craft-v2.html) | 信標移到戰區外，站著等到金幣足夠會購買；每次停留只買一次。 |
 | [v3](v3/battle_craft-v3.html) | [3D Garden 裝飾試作](v3/README.md)，含紙板樹、木桶與 2D 回退。此版可站著等金幣買一次；[最初快照](research/archive/battle_craft-v3-original.html)須重新踏入。 |
 | [v4](v4/battle_craft-v4.html) | [傾斜 3D 星際戰場](v4/README.md)，加入寫實燈具與畫質切換。每次停留只買一次。 |
-| [v5](v5/battle_craft-v5.html) | [提高俯角、持續自動購兵、血條與分色事件紀錄](v5/README.md)。建議從此版試玩。 |
+| [v5](v5/battle_craft-v5.html) | [提高俯角、持續自動購兵、血條與分色事件紀錄](v5/README.md)。 |
 | [v5-2](v5-2/battle_craft-v5-2.html) | 保留歷史 HTML 快照。 |
 | [四席 2v2](dev02-four-seats/battle_craft-dev02.html) | [單人加三電腦，陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲](dev02-four-seats/README.md)；[九兵種與九信標](research/BC-NINE-UNITS.md)、[六兵種與六信標](research/BC-SIX-UNITS.md)、[傷害規則與暫定值](research/BC01-ROSTER-DAMAGE.md)、[受損外觀與道路依據](research/BC-SURFACE-HUD.md)、[經濟與聲音](research/BC-AUDIO-ROSTER.md)。 |
 
-各版 HTML 可下載後雙擊離線遊玩。3D 版本需要支援 WebGL 的瀏覽器。
+歷史單檔版可下載後離線遊玩；新版從上方連結開啟。3D 版本需要支援 WebGL 的瀏覽器。
 
 ## 本機建置
 
@@ -35,12 +49,7 @@ npm run build
 npm test
 ```
 
-建置會重新產生 v3、v4、v5 的獨立 HTML。測試檢查 v5 信標持續購兵規則。v1、v2 和 v5-2 是歷史快照，直接開啟 HTML 即可。
-
-## 致謝
-
-- 原版《BattleCraft》地圖：**Spikes10012、BlackLabel（Darkstar）**；SPEED 附件的修改與平衡署名：**Milbauer、Lights-Out**。
-- 感謝 **williamchong007** 在鐵之狂傲留下 [2009 年 SCMDraft2 教學、截圖與原圖附件](https://www.gamez.com.tw/t/topic/374947#post_11)。[來源、原作說明與查證筆記](research/BC-SPEED-2009-SOURCE-NOTES.md)分列地圖作者、修改者與論壇分享者。
+建置會更新歷史單檔和由範本生成的網頁。基礎測試涵蓋購兵、戰場、兵種、移動與音效。v1、v2 和 v5-2 是歷史快照，直接開啟 HTML 即可。
 
 ## 資料來源與素材授權
 

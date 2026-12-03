@@ -1,6 +1,6 @@
 // v11 keeps its prototype turret. v18 adds three independently tuned SPEED-inspired variants.
 import { ccw, corePos, seatById } from '../dev05-layout/layout.mjs';
-import { KINDS, PLATE, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
+import { KINDS, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
@@ -9,7 +9,18 @@ import { scaleCoins } from './special-powers.mjs';
 export const DEFENSE_VERSION = 11;
 export const VISIBILITY_VERSION = 12;
 export const DEFENSE_TUNING_VERSION = 13;
+import { SPEED_COMBAT_STATS_FROM,SPEED_TOWER_STATS,SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
+import { SPEED_WEB_PX } from './ground-occupancy.mjs';
+import { SPEED_FIXED_DEFENSE_FROM, fixedCannonPositions, SPEED_PHOTON_EXTENTS } from './speed-fixed-defense.mjs';
+
 export const TOWER_VARIANTS_VERSION = 18;
+// v38 is reserved by the separate source-attack trial; do not reuse it.
+import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
+export const SPEED_PURCHASED_TOWERS_FROM = 39;
+const usesSourceTower = version => version >= SPEED_PURCHASED_TOWERS_FROM && version !== SPEED_LOCOMOTION_VERSION;
+// CHK UNIT Pylons vs MRGN #50/#52/#54/#56: exactly 64 original
+// pixels directly outward (the opposite direction from the junction).
+export const SPEED_PURCHASED_TOWER_OUTWARD_PX = 64;
 export const TOWER = Object.freeze({ cost: 70, hp: 180, range: 3.2, hitRadius: .50, damage: 55, period: 34, plate: 1 });
 
 // 500 is the original 2009 purchase cost in the v16+ mineral denomination.
@@ -19,20 +30,56 @@ const variant = (name, hp, shield, plate, damage, attack, period, ground, air, e
 const home = (speed,accel,turn,lifetime,muzzle,muzzleUp=0) =>
   ({mode:'home',speed,accel,turn:turn*Math.PI/128,lifetime,muzzle,muzzleUp,offset:0});
 export const TOWER_VARIANTS = Object.freeze({
-  photon: variant('光子砲臺',300,300,3,60,'N',22,true,true,[20,16,20,16],6,home(17067,850,127,255,0,20)),
+  photon: variant('光子砲臺',300,300,3,60,'N',22,true,true,SPEED_PHOTON_EXTENTS,6,home(17067,850,127,255,0,20)),
   spore: variant('孢子殖體',300,0,3,80,'N',15,false,true,[24,24,23,23],0,home(8533,667,40,60,5)),
   sunken: variant('沉沒殖體',300,0,3,120,'E',32,true,false,[24,24,23,23],10,{mode:'atTarget',delay:5}),
 });
+const speedTowers=Object.freeze(Object.fromEntries(Object.entries(SPEED_TOWER_STATS).map(([kind,s])=>[
+  kind,Object.freeze({...TOWER_VARIANTS[kind],...s}),
+])));
+const roadScaleTowers=Object.freeze(Object.fromEntries(Object.entries(speedTowers).map(([kind,s])=>[
+  kind,Object.freeze({...s,range:s.rangePx*SPEED_WEB_PX}),
+])));
 export const towerSpec = (version, kind) =>
+  usesSourceTower(version) ? (Object.hasOwn(roadScaleTowers,kind)?roadScaleTowers[kind]:null) :
+  version>=SPEED_COMBAT_STATS_FROM ? (Object.hasOwn(speedTowers,kind)?speedTowers[kind]:null) :
   version < TOWER_VARIANTS_VERSION ? TOWER : Object.hasOwn(TOWER_VARIANTS,kind) ? TOWER_VARIANTS[kind] : null;
 export const towerCost = (version, kind) =>
   version < TOWER_VARIANTS_VERSION ? scaleCoins(version,TOWER.cost) : towerSpec(version,kind)?.cost ?? TOWER_VARIANTS.photon.cost;
 export const towerWeaponBox = (t,version) => weaponBoxFromExtents(TOWER_VARIANTS[t.kind].extents,t.x,t.z,version);
 
 export function towerPosition(id, dim) {
-  const [cx,cz] = corePos(id,dim), [dx,dz] = seatById(id).dir, [sx,sz]=ccw([dx,dz]);
+  const [cx,cz]=corePos(id,dim), [dx,dz]=seatById(id).dir;
+  if(dim.speedPurchasedTowers) {
+    const offset=SPEED_PURCHASED_TOWER_OUTWARD_PX*SPEED_WEB_PX;
+    return [cx+dx*offset,cz+dz*offset];
+  }
+  const [sx,sz]=ccw([dx,dz]);
   const [front,side] = dim.visibleTower ? [6,3.15] : [4.7,1.9];
   return [cx-dx*front+sx*side,cz-dz*front+sz*side];
+}
+
+// Fixed IDs are negative within a seat; repeatedly purchased tower IDs are positive.
+export const towerForHit = (seat,towerId) => towerId<0
+  ? seat?.fixedTowers?.[-towerId-1] : seat?.tower;
+export const seatTowers = seat => seat.fixedTowers ? [...seat.fixedTowers,seat.tower] : [seat.tower];
+export function openingTowers(id,dim,version) {
+  if(version<SPEED_FIXED_DEFENSE_FROM)return undefined;
+  const {hp,shield}=towerSpec(version,'photon');
+  return fixedCannonPositions(id,dim,SPEED_WEB_PX).map(t=>({...t,kind:'photon',hp,sh:shield,next:0}));
+}
+const moveShape = extents => Object.freeze(extents.map(px=>(px+.5)*SPEED_WEB_PX));
+const coreShape = moveShape(SPEED_PYLON_EXTENTS), cannonShape = moveShape(SPEED_PHOTON_EXTENTS);
+export function fixedGroundBuildings(state,dim) {
+  if(state.version<SPEED_FIXED_DEFENSE_FROM)return [];
+  const out=[];
+  for(const seat of Object.values(state.seats)) {
+    if(!seat.alive)continue;
+    const [x,z]=corePos(seat.id,dim);
+    out.push({id:'core:'+seat.id,x,z,shape:coreShape});
+    for(const t of seat.fixedTowers)if(t.hp>0)out.push({id:seat.id+':'+t.id,x:t.x,z:t.z,shape:cannonShape});
+  }
+  return out;
 }
 
 export function buyTower(state, seat, dim, emit, kind) {
@@ -58,7 +105,7 @@ export function buyTower(state, seat, dim, emit, kind) {
 }
 
 export function hitTower(state, id, damage, attack, divisor, emit, expectedTowerId) {
-  const s=state.seats[id], t=s?.tower;
+  const s=state.seats[id], t=towerForHit(s,expectedTowerId);
   if(!s?.alive||!t||t.hp<=0)return null;
   const modern=state.version>=TOWER_VARIANTS_VERSION;
   if(modern && expectedTowerId!==undefined && t.id!==expectedTowerId)return null;
@@ -70,8 +117,8 @@ export function hitTower(state, id, damage, attack, divisor, emit, expectedTower
   return dealt;
 }
 
-export function fireTowers(state, units, killer, emit, boxes, frame, frames) {
-  if(state.version>=TOWER_VARIANTS_VERSION)return fireVariantTowers(state,units,killer,emit,boxes,frame,frames);
+export function fireTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes) {
+  if(state.version>=TOWER_VARIANTS_VERSION)return fireVariantTowers(state,units,killer,emit,boxes,frame,frames,scaledBoxes);
   for (const s of Object.values(state.seats)) {
     const t=s.tower;
     if(!s.alive||!t||t.hp<=0||state.tick<t.next)continue;
@@ -95,10 +142,12 @@ export function fireTowers(state, units, killer, emit, boxes, frame, frames) {
 export function regenerateTowerShields(state, frames) {
   if(state.version<TOWER_VARIANTS_VERSION || !frames)return;
   for(const seat of Object.values(state.seats)){
-    const t=seat.tower;
-    if(!seat.alive||!t||t.hp<=0)continue;
-    const max=towerSpec(state.version,t.kind).shield;
-    if(t.sh<max)t.sh=Math.min(max,t.sh+SHIELD_REGEN*frames/256);
+    if(!seat.alive)continue;
+    for(const t of seatTowers(seat)){
+      if(!t||t.hp<=0)continue;
+      const max=towerSpec(state.version,t.kind).shield;
+      if(t.sh<max)t.sh=Math.min(max,t.sh+SHIELD_REGEN*frames/256);
+    }
   }
 }
 
@@ -107,7 +156,7 @@ const shotEvent = shot => ({
   targetAir:shot.air, delivery:shot.delivery,
 });
 
-function fireVariantTowers(state, units, killer, emit, boxes, frame, frames) {
+function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes) {
   if(!frames)return;
   const byId=new Map(units.map(u=>[u.id,u]));
   function impact(shot, t) {
@@ -117,7 +166,7 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames) {
     }
     const spec=towerSpec(state.version,shot.kind);
     const body={hp:t.hp,sh:t.sh,armor:t.armor??KINDS[t.kind].armor};
-    const dealt=applyDamage(body,spec.damage,spec.attack,1,PLATE[t.kind]);
+    const dealt=applyDamage(body,spec.damage,spec.attack,1,plateFor(t.kind,state.version));
     t.hp=body.hp;t.sh=body.sh;
     if(t.hp<=0)killer.set(t.id,shot.seat);
     emit('tower-impact',shot.seat,{...shotEvent(shot),...dealt},true);
@@ -136,14 +185,15 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames) {
     impact(shot,t);
     return false;
   });
-  for(const seat of Object.values(state.seats)){
-    const t=seat.tower;
+  for(const seat of Object.values(state.seats)) for(const t of seatTowers(seat)){
     if(!seat.alive||!t||t.hp<=0)continue;
-    const spec=towerSpec(state.version,t.kind), box=towerWeaponBox(t);
+    const sameScale=t.id<0 || usesSourceTower(state.version);
+    const targetBoxes=sameScale?scaledBoxes:boxes;
+    const spec=towerSpec(state.version,t.kind), box=towerWeaponBox(t,sameScale?state.version:undefined);
     let best=null, bestGap=spec.rangePx;
     for(const u of units){
       if(u.hp<=0||u.team===seat.team||!(KINDS[u.kind].air?spec.air:spec.ground))continue;
-      const gap=weaponGapPx(box,boxes.get(u.id));
+      const gap=weaponGapPx(box,targetBoxes.get(u.id));
       if(gap>spec.rangePx)continue;
       if(u.id===t.lock){best=u;break;}
       if(gap<bestGap||(gap===bestGap&&(!best||u.id<best.id))){best=u;bestGap=gap;}

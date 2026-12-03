@@ -119,7 +119,9 @@ export function boundsPoints(dim = DIM) {
     const [x, z] = corePos(s.id, dim);
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4, r = dim.corePlatformRadius;
-      pts.push([x + Math.cos(a) * r, 0, z + Math.sin(a) * r]);
+      const [dx,dz]=s.dir, px=Math.cos(a)*r,pz=Math.sin(a)*r;
+      const overshoot=dim.coreOuterCut==null?0:Math.max(0,px*dx+pz*dz-dim.coreOuterCut);
+      pts.push([x+px-dx*overshoot,0,z+pz-dz*overshoot]);
     }
     pts.push([x, dim.coreHeight, z]);
     for (const [cx, cz] of shopCorners(s.id, dim)) pts.push([cx, 0, cz], [cx, 4, cz]);
