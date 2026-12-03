@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const source=read('./main.js');
-const consts=source.match(/const SPEEDS = \[.*DEFAULT_SPEED = [^\n]+;/)[0];
+const consts=source.slice(source.indexOf('const absoluteSpeed ='),source.indexOf('const matchClock ='));
 const label=source.match(/const label = `\$\{SPEEDS\[speed\].+?\x60;/)[0];
 const advance=source.slice(source.indexOf('function advance(dt)'),source.indexOf('function frame(now)'));
 for(const [path,shown,rates] of [

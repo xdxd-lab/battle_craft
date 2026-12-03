@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as L from '../dev05-layout/layout.mjs';
 import * as W from '../dev05-layout/world.js';
 import * as S from './sim.mjs';
+import { createMatchClock } from './match-clock.mjs';
 import { ARENA_V8 as ARENA, fitArenaCamera, fitNearCamera } from './arena.mjs';
 import { roadRegions, roadRegionAt, focusRoadCamera } from './road-zoom.mjs';
 import * as SF from './surfaces.js';
@@ -89,13 +90,21 @@ const towerNames=GLOBAL_POWERS?CURRENT_FIELD_TOWER_LABELS:FIELD_TOWER_LABELS;
 const towerColours={photon:'#aeeaff',spore:'#bbf480',sunken:'#f4a090'};
 const specialDeckPowers=SCENE_SPECIAL_DECK&&ACTIVE_SPECIAL?Object.fromEntries(Object.entries(SPECIAL_POWER_COSTS)
   .map(([key,cost])=>[key,{label:SPECIAL_POWER_LABELS[key],price:price(cost)}])):null;
-const SPEEDS = [1, 2, 4], DEFAULT_SPEED = document.documentElement.dataset.absoluteSpeed==='true' ? 0 : 1;
+const absoluteSpeed = document.documentElement.dataset.absoluteSpeed === 'true';
+const CLOCK_RECOVERY = document.documentElement.dataset.clockRecovery === 'true';
+const HALF_SPEED = absoluteSpeed && document.documentElement.dataset.halfSpeed === 'true';
+const SPEEDS = HALF_SPEED ? [1, 2, 4, 0.5] : [1, 2, 4], DEFAULT_SPEED = absoluteSpeed ? 0 : 1;
+const matchClock = CLOCK_RECOVERY ? createMatchClock({hz:S.HZ}) : null;
+const creditClock = (now = performance.now()) => {
+  if (mode === 'play' && !document.hidden) matchClock?.sample(now, SPEEDS[speed]);
+};
 let inBattle = false, state = null, record = null, seat = null, queue = [], mode = 'menu', speed = DEFAULT_SPEED, accumulator = 0, previous = 0, logRows = [];
 let renderer, camera, dossier, towers, specialPowerUi, view = L.parseView('team:A'), angles = L.viewAngles(view), from = null, anim = 1, safe = { l: 0, t: 0, w: 16, h: 9 };
 
 // ---------- 場景物件 ----------
 const deploymentUnit = kind => ['battlecruiser','valkyrie'].includes(kind) ? '艘' : ['guardian','warbringer','ultralisk'].includes(kind) ? '隻' : '名';
 const MAX = 128, CORE_MAX = S.coreMax(MATCH_VERSION), CORE_SHIELD = S.coreShieldMax(MATCH_VERSION), dummy = new THREE.Object3D(), markerGroup = new THREE.Group(), padGroup = new THREE.Group(), fallGroup = new THREE.Group();
+const FIXED_SHOP_MODELS = document.documentElement.dataset.shopStatic === 'true';
 const padModels = new THREE.Group(); // 信標上的兵種展示模型：不在單位點選清單內；點到時視同走向該信標
 scene.add(markerGroup, padGroup, fallGroup, padModels);
 // 各兵種呈現參數：點選球心高度與半徑、血條高度（不含飛行高度）、命中煙團高度與大小
@@ -204,6 +213,7 @@ function buildPads() {
     const [wx, wz] = S.toWorld(id, lx, lz, MATCH_DIM), home = L.seatById(id).dir;
     g.position.set(wx, .42 + (spec.air ? .5 : spec.hover ? .2 : 0), wz); g.scale.setScalar(compactPadLabels ? 1.4 : 1.15); // 橫式矮螢幕再放大，維持可辨
     g.userData.facing = Math.atan2(-home[0], -home[1]); g.userData.pad = i; g.userData.seat = id; padModels.add(g);
+    if (FIXED_SHOP_MODELS) g.rotation.y = g.userData.facing;
   });
   if (!seat) return;
   MATCH_PADS.forEach((p, i) => {
@@ -530,6 +540,18 @@ function stopBackgroundClock() {
 }
 document.addEventListener('visibilitychange', () => {
   audio.sync();
+  if (CLOCK_RECOVERY) {
+    const now = performance.now();
+    if (document.hidden) {
+      if (mode === 'play') matchClock.sample(now, SPEEDS[speed]);
+      matchClock.rebase();
+      loseFocus();
+    } else {
+      previous = 0;
+      matchClock.rebase(mode === 'play' ? now : null);
+    }
+    return;
+  }
   if (!document.hidden) {
     stopBackgroundClock();
     previous = 0;
@@ -546,6 +568,10 @@ document.addEventListener('visibilitychange', () => {
     if (mode !== 'play') stopBackgroundClock();
   }, 250);
 });
+if (CLOCK_RECOVERY) {
+  addEventListener('pagehide', () => { creditClock(); matchClock.rebase(); previous = 0; });
+  addEventListener('pageshow', () => { matchClock.rebase(!document.hidden && mode === 'play' ? performance.now() : null); previous = 0; });
+}
 function gotoPad(i) { if (!seat) return; const [x, z] = S.padWorld(seat, i, MATCH_DIM); command({ type: 'goal', x, z }); }
 function toggleShopPad(index) {
   if (!FIELD_CONTROLS) return gotoPad(index);
@@ -598,10 +624,16 @@ function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
   $('log').replaceChildren(); W.clear(fallGroup); shots.live = []; puffs.live = []; prevPos = new Map(); gaitTravel.clear(); flightBank.clear(); prevShots = new Map(); prevTurretShots = new Map();
   buildPads(); setFraming(false); setView(L.parseView(seat ? `seat:${seat}` : 'team:A'), true); shopUi(); $('cover').hidden = true; canvas.focus(); hud();
   if(FIELD_CONTROLS)resize(); // Pack the first frame after the dock becomes visible.
+  matchClock?.reset(document.hidden ? null : performance.now());
 }
 function pause() { if(COMPACT_SPECIAL)specialPowerUi?.close(); if (mode === 'play') {
+  if (CLOCK_RECOVERY) { creditClock(); matchClock.rebase(); }
   mode = 'paused'; releaseInput(false);
-  say('已暫停。', 'info'); } else if (mode === 'paused') { mode = 'play'; say('繼續。', 'info'); } accumulator = 0; hud(); }
+  say('已暫停。', 'info'); } else if (mode === 'paused') {
+    mode = 'play';
+    matchClock?.rebase(document.hidden ? null : performance.now());
+    say('繼續。', 'info');
+  } accumulator = 0; hud(); }
 let prevPos = new Map(), prevShots = new Map(), prevTurretShots=new Map();
 const gaitTravel=new Map(), gaitPoseScratch=[0,0], flightBank=new Map();
 const heightOf = u => u && KINDS[u.kind].air ? FLY_HEIGHT + .6 : u && KINDS[u.kind].hover ? HOVER_HEIGHT + 1.05 : .8;
@@ -698,6 +730,7 @@ function menu() {
   roadPress = null;
   setRoadFocus(null);
   specialPowerUi?.close();
+  matchClock?.reset();
   mode = 'menu'; audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
   $('card').innerHTML = `<h3>選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
@@ -1099,7 +1132,7 @@ function draw(dt, k) {
   }
   for (const g of padModels.children) {
     const {seat:id,pad,facing}=g.userData;
-    g.rotation.y = facing + ((state?.tick ?? 0) + k) * .017;
+    if (!FIXED_SHOP_MODELS) g.rotation.y = facing + ((state?.tick ?? 0) + k) * .017;
     const veiled = shopFog?.hidden(id) ?? false;
     // A hostile shelf remains visible, but never reveals its active beacon via an empty slot.
     g.visible = veiled || state?.seats[id]?.pad !== pad;
@@ -1130,9 +1163,15 @@ function frame(now) {
   const frameMs = previous ? now - previous : 0;
   const dt = Math.min(.1, frameMs / 1000);
   previous = now;
-  advance(dt);
+  if (CLOCK_RECOVERY) {
+    if (mode === 'play') {
+      creditClock();
+      matchClock.drain({step:tick, playing:()=>mode === 'play'});
+      hud();
+    }
+  } else advance(dt);
   if (anim < 1) anim = Math.min(1, anim + dt / .7);
-  pose(); draw(dt, mode === 'play' ? Math.min(1, accumulator * S.HZ) : 1);
+  pose(); draw(dt, mode === 'play' ? Math.min(1, CLOCK_RECOVERY ? matchClock.debtTicks : accumulator * S.HZ) : 1);
   dossier?.frame?.(now,frameMs);
   if (mouse && state && mode !== 'menu' && !display.engineering && (!NEW_FIELD || $('panel').open) && now >= hoverAt) {
     const moved = hoverAt === 0;
@@ -1145,13 +1184,15 @@ function frame(now) {
 }
 
 $('pause').onclick = () => { pause(); canvas.focus(); };
-$('speed').onclick = () => { speed = (speed + 1) % SPEEDS.length; hud(); canvas.focus(); };
+$('speed').onclick = () => { if (CLOCK_RECOVERY) creditClock(); speed = (speed + 1) % SPEEDS.length; hud(); canvas.focus(); };
 $('view').onclick = () => { nextView(); canvas.focus(); };
 $('framing').onclick = e => { setFraming(!overview); if (e.detail) canvas.focus(); };
 $('again').onclick = () => { if (mode === 'play') pause(); menu(); };
 $('save').onclick = () => { if (!record) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...record, ticks: state.tick, digest: S.digest(state) })], { type: 'application/json' })); a.download = `battle_craft-dev02-${record.seed}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 const battlecruiserPad = MATCH_PADS.find(p => p.kind === 'battlecruiser');
 $('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_COMBAT_STATS_FROM?'兵價、批量、兵種與砲塔耐久、護盾、護甲及武器基礎傷害採 2009 SPEED；待定細節不宣稱已還原。':MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', `版本 7：每席九座信標，加${unitName('battlecruiser')}（基礎護甲 ${kindFor('battlecruiser',MATCH_VERSION).plate??3}，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。`, `${MINERALS?'':'版本 8：'}${unitName('battlecruiser')}每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, CORE_SHIELD ? `神民${pylonName}：${CORE_MAX} 耐久、${CORE_SHIELD} 可回復護盾、100 基礎護甲。無過載扣血。` : `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.entries(ATTACKS).filter(([k])=>k!=='C'||MATCH_VERSION>=S.MELEE_TRIO_VERSION).map(([,a])=>a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', ...(!CORE_SHIELD?[`8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`]:[]), MATCH_VERSION>=S.INSET_SHOP_VERSION?'敵方購兵區有半透明黑霧，可隔著霧看見移動的指揮官與旋轉的候選兵模；友方購兵區和戰場道路不遮。尚未做房間連線。':'迷霧、房間連線未做；四席購買區皆可見。',...(MATCH_VERSION>=S.SPEED_FIXED_DEFENSE_FROM?['每席開局 6 座固定光砲；加購砲塔使用獨立位置。雙方地面部隊可走進輸送塔旁，但不能穿過建築。','英雄掠奪者按地圖節拍免費補滿 10 發聖甲蟲。']:[]),...(MATCH_VERSION>=S.INSET_SHOP_VERSION?['個人視角：點道路地面可放大該路段至 1.5 倍；再點另一段換焦點，按「切到下路」可直達下方道路，點路外空地或按「返回原視角」可復原。點部隊仍優先看說明；隊伍視角不使用這個縮放。']:[]),...(MATCH_VERSION>=S.SPEED_PURCHASED_TOWERS_FROM?['三種加購砲塔共用一格，位於輸送塔背向中央道路的一側。四席都照 2009 原圖的 64 px 偏移。']:[]),...(MATCH_VERSION>=S.RESERVE_SPAWN_VERSION?['地面出兵區放不下整批時，會朝己方輸送塔找最近的備用空位；仍放不下就等候，不扣礦。']:[]),...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。${GLOBAL_POWERS?'作用於全地圖的非免疫敵方地面及空中部隊，不影響友軍、主城、砲塔或指揮官。無可用目標或礦量不足時不扣礦。':'只選中央與道路上的敵方部隊，控制為主路長度的 70%。'}`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
+if (CLOCK_RECOVERY) $('rules').insertAdjacentHTML('afterbegin',
+  '<li>倍速：1× → 2× → 4× → 0.5×。前景畫面卡頓會分幀補跑對局步數；暫停或切到背景時不推進、不發礦。</li>');
 try {
   ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM, pylonArt: document.documentElement.dataset.pylonArt === "true", pylonFieldProportions:NEW_FIELD }));
   if(NEW_FIELD)shopFog=createShopFog(scene,MATCH_DIM);
