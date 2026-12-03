@@ -13,7 +13,7 @@ data = {name: 'data:image/jpeg;base64,' + base64.b64encode((PH / file).read_byte
     'floor_diff_512': 'painted_concrete_02_diff_512.jpg', 'floor_rough_512': 'painted_concrete_02_rough_512.jpg',
     'ground_diff_1k': 'aerial_asphalt_01_diff_1k.jpg',
     'floor_diff_2k': 'hi/floor_diff_2k.jpg', 'floor_rough_2k': 'hi/floor_rough_2k.jpg', 'floor_nor_2k': 'hi/floor_nor_gl_2k.jpg', 'ground_diff_4k': 'hi/ground_diff_4k.jpg'}.items()}
-(ROOT / 'surface-data.generated.js').write_text('export default ' + json.dumps(data) + ';\n')
+(ROOT / 'surface-data.generated.js').write_text('export default ' + json.dumps(data) + ';\nexport const assetBytes = ' + json.dumps({k: len(base64.b64decode(v.split(',', 1)[1])) for k, v in data.items()}) + ';\n')
 VEND = VENDOR
 # 背景音樂：music-tracks.mjs 列出的循環曲（來源與處理見 assets/music/README.md），以 base64 內嵌供離線單檔使用
 MUSIC = ROOT.parent / 'assets/music'
@@ -38,6 +38,195 @@ subprocess.run(
 inline = bundle.read_text().replace('</script', '<\\/script')
 template = (ROOT / 'template.html').read_text()
 assert template.count('<script>/* BUNDLE */</script>') == 1
-dest = ROOT / 'battle_craft-dev02.html'
-dest.write_text(template.replace('<script>/* BUNDLE */</script>', '<script>' + inline + '</script>'))
-print(f'{dest} ({dest.stat().st_size:,} bytes)')
+# Pages 載入同一份原始模組；依畫質與音樂階段分批抓圖檔，不改歷史 v5-9 離線檔。
+web_imports = {
+    'three': '../vendor/three.module.js',
+    './surface-data.generated.js': './web-surfaces.mjs',
+    './music-data.generated.js': './web-music.mjs',
+    './prop-data.generated.js': './web-props.mjs',
+    './DRACOLoader.local.js': '../vendor/addons/loaders/DRACOLoader.js',
+}
+scripts = '<script type="importmap">' + json.dumps({'imports': web_imports}, indent=2) + '</script>\n<script type="module" src="./main.js"></script>'
+for version in ('v6-0', 'v6-1'):
+    page = template if version == 'v6-0' else template.replace('v6-0', version).replace('data-match="8"', 'data-match="10"')
+    for suffix, body in (('', scripts), ('-offline', '<script>' + inline + '</script>')):
+        dest = ROOT / f'battle_craft-{version}{suffix}.html'
+        dest.write_text(page.replace('<script>/* BUNDLE */</script>', body))
+        print(f'{dest} ({dest.stat().st_size:,} bytes)')
+
+# A separate entry point for layout and pricing review; the main v6-1 entry never enables the beacons.
+lab = ROOT / 'battle_craft-special-lab.html'
+lab.write_text(template.replace('BaattleCraft v6-0', 'BaattleCraft 特殊信標試驗')
+               .replace('data-match="8"', 'data-match="10" data-special-lab="true"')
+               .replace('<script>/* BUNDLE */</script>', scripts))
+print(f'{lab} ({lab.stat().st_size:,} bytes)')
+
+defense = ROOT / 'battle_craft-defense-lab.html'
+defense.write_text(template.replace('BaattleCraft v6-0', 'BaattleCraft 守城試驗 8')
+                   .replace('data-match="8"', 'data-match="17" data-special-lab="true" data-special-controls="direct"')
+                   .replace('<div id="now-playing"', '<button id="tower-buy" hidden></button><div id="now-playing"')
+                   .replace('<div id="msg"', '<div id="tower-marker" hidden>砲塔</div><div id="msg"')
+                   .replace('</style>', '#tower-marker{position:fixed;z-index:2;pointer-events:none;transform:translate(-50%,-112%);font-size:12px;line-height:1.1;font-weight:750;color:#d9fbff;background:#102931;border:1px solid #92e7ef;border-radius:4px;padding:3px 5px;white-space:nowrap;}#tower-marker:after{content:"";position:absolute;top:100%;left:50%;width:1px;height:5px;background:#92e7ef;}#tower-marker[hidden]{display:none}</style>')
+                   .replace('<script>/* BUNDLE */</script>', scripts))
+print(f'{defense} ({defense.stat().st_size:,} bytes)')
+
+# The official v6-2 entry uses the vetted direct map beacons. Keep both
+# historical versions and the preview entry independently addressable.
+release = ROOT / 'battle_craft-v6-2.html'
+release.write_text(re.sub(r'BaattleCraft 守城試驗 8', 'BaattleCraft v6-2', defense.read_text()))
+print(f'{release} ({release.stat().st_size:,} bytes)')
+
+# Keep the tested sim-18 preview and the official link independently addressable.
+field = ROOT / 'battle_craft-v6-3-lab.html'
+field.write_text(release.read_text()
+                 .replace('BaattleCraft v6-2', 'BaattleCraft v6-3 戰地試玩')
+                 .replace('data-match="17" data-special-lab="true" data-special-controls="direct"',
+                          'data-match="18" data-special-lab="true" data-special-controls="dock"'))
+print(f'{field} ({field.stat().st_size:,} bytes)')
+
+field_release = ROOT / 'battle_craft-v6-3.html'
+field_release.write_text(field.read_text().replace('BaattleCraft v6-3 戰地試玩', 'BaattleCraft v6-3'))
+print(f'{field_release} ({field_release.stat().st_size:,} bytes)')
+
+# Keep v6-4 preview and official entries independently addressable.
+expansion = ROOT / 'battle_craft-v6-4-lab.html'
+expansion.write_text(field.read_text().replace('BaattleCraft v6-3 戰地試玩','BaattleCraft v6-4 新兵種試玩')
+                     .replace('data-match="18"','data-match="20"')
+                     .replace('四席 2v2 · 九兵種','四席 2v2 · 十二兵種')
+                     .replace('</style>','@media(orientation:landscape){#v18-field-dock > #shop{grid-template-columns:repeat(6,minmax(0,1fr))}} #v18-field-dock > #shop button{touch-action:manipulation}</style>')
+                     .replace('</nav>','<button data-profile="guardian">守護者</button><button data-profile="valkyrie">女武神</button><button data-profile="warbringer">掠奪者</button></nav>',1))
+print(f'{expansion} ({expansion.stat().st_size:,} bytes)')
+
+expansion_release = ROOT / 'battle_craft-v6-4.html'
+expansion_release.write_text(expansion.read_text().replace('BaattleCraft v6-4 新兵種試玩','BaattleCraft v6-4'))
+print(f'{expansion_release} ({expansion_release.stat().st_size:,} bytes)')
+
+# v6-5 price/quantity update; existing URLs retain their match version.
+speed_release = ROOT / 'battle_craft-v6-5.html'
+speed_release.write_text(expansion_release.read_text()
+                         .replace('BaattleCraft v6-4','BaattleCraft v6-5')
+                         .replace('data-match="20"','data-match="22"'))
+print(f'{speed_release} ({speed_release.stat().st_size:,} bytes)')
+
+# v6-6 only changes the economy clock. Keep sim 22 at the v6-5 URL.
+income_release = ROOT / 'battle_craft-v6-6.html'
+income_release.write_text(speed_release.read_text()
+                          .replace('BaattleCraft v6-5','BaattleCraft v6-6')
+                          .replace('data-match="22"','data-match="23"'))
+print(f'{income_release} ({income_release.stat().st_size:,} bytes)')
+
+# v6-7 improves NPC tactics without changing the v6-6 replay simulation.
+tactics_release = ROOT / 'battle_craft-v6-7.html'
+tactics_release.write_text(income_release.read_text()
+                           .replace('BaattleCraft v6-6','BaattleCraft v6-7')
+                           .replace('data-match="23"','data-match="24"'))
+print(f'{tactics_release} ({tactics_release.stat().st_size:,} bytes)')
+
+# v6-8 adds the separate +75 clock; older entries are untouched.
+bonus_release = ROOT / 'battle_craft-v6-8.html'
+bonus_release.write_text(tactics_release.read_text()
+                         .replace('BaattleCraft v6-7','BaattleCraft v6-8')
+                         .replace('data-match="24"','data-match="25"'))
+print(f'{bonus_release} ({bonus_release.stat().st_size:,} bytes)')
+
+# v6-9 adopts the road ratio for movement, not the experimental weapon table.
+occupancy_release = ROOT / 'battle_craft-v6-9.html'
+occupancy_release.write_text(bonus_release.read_text()
+                             .replace('BaattleCraft v6-8','BaattleCraft v6-9')
+                             .replace('data-match="25"','data-match="28"'))
+print(f'{occupancy_release} ({occupancy_release.stat().st_size:,} bytes)')
+
+weapon_release = ROOT / 'battle_craft-v6-10.html'
+weapon_release.write_text(occupancy_release.read_text()
+                          .replace('BaattleCraft v6-9','BaattleCraft v6-10')
+                          .replace('data-match="28"','data-match="29"'))
+print(f'{weapon_release} ({weapon_release.stat().st_size:,} bytes)')
+
+pylon_release = ROOT / 'battle_craft-v6-11.html'
+pylon_release.write_text(weapon_release.read_text()
+                         .replace('BaattleCraft v6-10','BaattleCraft v6-11')
+                         .replace('data-match="29"','data-match="30"')
+                         .replace('</style>', '.core.pylon-hud .hp{height:13px;display:grid;gap:1px;padding:1px}.core.pylon-hud .hp i{height:4px}.core.pylon-hud .hp .shield{background:#72e9ff}.core.pylon-hud small{display:block;color:#72e9ff;font-size:10px;line-height:1.15}</style>',1))
+print(f'{pylon_release} ({pylon_release.stat().st_size:,} bytes)')
+
+global_powers_release = ROOT / 'battle_craft-v6-12.html'
+global_powers_release.write_text(pylon_release.read_text()
+                                 .replace('BaattleCraft v6-11','BaattleCraft v6-12')
+                                 .replace('data-match="30"','data-match="31"')
+                                 .replace('戰鬥巡洋艦','末日巨獸戰巡艦')
+                                 .replace('守護者','守護者飛螳')
+                                 .replace('女武神','女武神飛彈艇'))
+print(f'{global_powers_release} ({global_powers_release.stat().st_size:,} bytes)')
+
+speed_stats_lab = ROOT / 'battle_craft-v6-13-lab.html'
+speed_stats_lab.write_text(global_powers_release.read_text()
+                          .replace('BaattleCraft v6-12','BaattleCraft v6-13 原圖數值試玩')
+                          .replace('data-match="31"','data-match="32"'))
+print(f'{speed_stats_lab} ({speed_stats_lab.stat().st_size:,} bytes)')
+
+# v6-14 keeps the tested v33 preview independently addressable.
+opening_defense_lab = ROOT / 'battle_craft-v6-14-lab.html'
+opening_defense_lab.write_text(speed_stats_lab.read_text()
+                               .replace('BaattleCraft v6-13 原圖數值試玩', 'BattleCraft v6-14 守城與補彈試玩')
+                               .replace('data-match="32"', 'data-match="33"'))
+opening_defense_release = ROOT / 'battle_craft-v6-14.html'
+opening_defense_release.write_text(opening_defense_lab.read_text()
+                                   .replace('BattleCraft v6-14 守城與補彈試玩', 'BattleCraft v6-14'))
+print(f'{opening_defense_release} ({opening_defense_release.stat().st_size:,} bytes)')
+
+# v6-15 official: battlefield HUD and overflow, retains the twelve-unit roster.
+field_hud_release = ROOT / 'battle_craft-v6-15.html'
+field_hud_release.write_text(opening_defense_release.read_text()
+                            .replace('data-match="33"', 'data-match="36"')
+                            .replace('v6-14', 'v6-15')
+                            .replace('aria-pressed="true">血條</button>', 'aria-pressed="true">部隊血條</button>', 1))
+print(f'{field_hud_release} ({field_hud_release.stat().st_size:,} bytes)')
+
+# v6-16 enables the fifteen-unit roster and R12 art without altering older entries.
+art_release = ROOT / 'battle_craft-v6-16.html'
+art_release.write_text(field_hud_release.read_text()
+                       .replace('v6-15', 'v6-16')
+                       .replace('data-match="36"', 'data-match="37" data-art615="true" data-field-size="true"')
+                       .replace('四席 2v2 · 十二兵種', '四席 2v2 · 十五兵種')
+                       .replace('</style>', '@media(orientation:landscape){:root[data-match="37"] #v18-field-dock > #shop{grid-template-columns:repeat(5,minmax(0,1fr))}}\n</style>')
+                       .replace('</nav>', '<button data-profile="zealot">狂戰士</button><button data-profile="firebat">火蝙蝠</button><button data-profile="ultralisk">雷獸</button></nav>', 1))
+print(f'{art_release} ({art_release.stat().st_size:,} bytes)')
+
+# v6-17 promotes the R18 presentation pass; simulation stays at v37.
+art_polish_release = ROOT / 'battle_craft-v6-17.html'
+art_polish_release.write_text(art_release.read_text()
+                              .replace('v6-16', 'v6-17')
+                              .replace('data-field-size="true"', 'data-field-size="true" data-visual-polish="r13"')
+                              .replace('</style>', '/* Faction accents identify the button, never the combat seat; no row/column geometry changes. */\n#shop button[data-faction="terran"]{--faction-edge:#91b8d3}\n#shop button[data-faction="protoss"]{--faction-edge:#e0c088}\n#shop button[data-faction="zerg"]{--faction-edge:#d5a080}\n#shop button[data-faction]{border-inline-start:3px solid var(--faction-edge)}\n#shop button[data-faction] small i{color:#c5d1d7}\n' + '</style>', 1))
+print(f'{art_polish_release} ({art_polish_release.stat().st_size:,} bytes)')
+
+# Presentation-only: same v37 simulation, opt in only on this entry.
+blender_release = ROOT / 'battle_craft-v6-19.html'
+blender_release.write_text(art_polish_release.read_text()
+                          .replace('v6-17', 'v6-19')
+                          .replace('data-visual-polish="r13"', 'data-visual-polish="r13" data-pylon-art="true"'))
+print(f'{blender_release} ({blender_release.stat().st_size:,} bytes)')
+
+# v6-20 keeps sim 37 and adds a high-only portrait using the battlefield renderer.
+dossier_release = ROOT / 'battle_craft-v6-20.html'
+dossier_release.write_text(blender_release.read_text()
+                          .replace('v6-19', 'v6-20')
+                          .replace('data-pylon-art="true"', 'data-pylon-art="true" data-shared-dossier="true"')
+                          .replace('</head>', '<link rel="stylesheet" href="./dossier-shared.css">\n</head>'))
+print(f'{dossier_release} ({dossier_release.stat().st_size:,} bytes)')
+
+# v6-21 opts into the R4 near-view art without changing the world models or sim 37.
+finish_release = ROOT / 'battle_craft-v6-21.html'
+finish_release.write_text(dossier_release.read_text()
+                          .replace('v6-20', 'v6-21')
+                          .replace('data-shared-dossier="true"', 'data-shared-dossier="true" data-dossier-finish="r4"'))
+print(f'{finish_release} ({finish_release.stat().st_size:,} bytes)')
+
+# v6-22 aligns locomotion only; earlier pages and replays keep their rate.
+motion_release = ROOT / 'battle_craft-v6-22.html'
+motion_release.write_text(finish_release.read_text()
+                         .replace('v6-21', 'v6-22')
+                         .replace('data-match="37"', 'data-match="44"')
+                         .replace('BattleCraft v6-22｜四席 2v2', 'BattleCraft v6-22｜十字對衝')
+                         .replace('四席 2v2 · 十五兵種', '十五兵種'))
+print(f'{motion_release} ({motion_release.stat().st_size:,} bytes)')

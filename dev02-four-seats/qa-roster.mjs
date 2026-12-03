@@ -1,8 +1,8 @@
-// BC01 兵種（模擬版本 3 起）、版本 4 道路寬、版本 5 經濟與版本 6 六兵種、版本 7 九兵種驗收：傷害、護盾、投射物、彈跳、購兵與完整終局。純 Node，可重跑。
+// BC01 兵種（模擬版本 3 起）、版本 4 道路寬、版本 5 經濟與版本 6 六兵種、版本 7 九兵種、版本 8 經濟與部署驗收：傷害、護盾、投射物、彈跳、購兵與完整終局。純 Node，可重跑。
 import assert from 'node:assert/strict';
 import * as L from '../dev05-layout/layout.mjs';
 import * as S from './sim.mjs';
-import { KINDS, CORE, PLATE, ROSTER, SPLASH, applyDamage, canTarget, framesAt, unitStats, weaponOf } from './roster.mjs';
+import { KINDS, CORE, PLATE, ROSTER, rosterFor, SPLASH, applyDamage, canTarget, framesAt, unitStats, weaponOf } from './roster.mjs';
 import { ARENA, corePos } from './arena.mjs';
 
 const rows = [], test = (name, fn) => rows.push({ 案例: name, 摘要: fn() ?? '' });
@@ -86,7 +86,7 @@ test('彈跳：中間一跳目標死亡仍續跳；射手死亡後不續彈', ()
   const c = cluster(); c.st.units = c.st.units.filter(u => u !== c.a); assert.equal(run(c.st, 30).filter(e => e.type === 'impact').length, 1);
 });
 test('合法目標：三兵種可打地面與空中；僅對地規格會濾掉空中', () => {
-  for (const a of Object.keys(KINDS)) for (const b of ['marine', 'mutalisk']) {
+  for (const a of rosterFor(7)) for (const b of ['marine', 'mutalisk']) {
     if (!canTarget(KINDS[a], KINDS[b].air)) { assert.equal(a, 'scourge'); continue; } // 只有自殺蟲不打地面
     const st = none(); unit(st, 'N', a, 0, -.5); const t = unit(st, 'S', b, 0, .5, idle); run(st, 12); assert(t.hp < KINDS[b].hp, `${a} → ${b}`);
   }
@@ -98,7 +98,7 @@ test('同 tick 多發打同一目標：只陣亡一次、擊殺不重複', () =>
   const log = S.step(st); assert.equal(log.filter(e => e.type === 'death').length, 1); assert.equal(st.seats.N.kills + st.seats.W.kills, 1);
 });
 test('核心：六兵種可攻擊，視為重裝甲', () => {
-  for (const kind of Object.keys(KINDS).filter(k => canTarget(KINDS[k], false))) { const st = none(), [x, z] = corePos('S'), d = L.seatById('S').dir, r = S.RULES.coreRadius + KINDS[kind].range - .05; const a = unit(st, 'N', kind, x - d[0] * r, z - d[1] * r, { target: 'S' }); S.step(st); a.cd = 1e9; run(st, 20); assert.equal(CORE.hp - st.seats.S.hp, KINDS[kind].damage, kind); }
+  for (const kind of rosterFor(7).filter(k => canTarget(KINDS[k], false))) { const st = none(), [x, z] = corePos('S'), d = L.seatById('S').dir, r = S.RULES.coreRadius + KINDS[kind].range - .05; const a = unit(st, 'N', kind, x - d[0] * r, z - d[1] * r, { target: 'S' }); S.step(st); a.cd = 1e9; run(st, 20); assert.equal(CORE.hp - st.seats.S.hp, KINDS[kind].damage, kind); }
 });
 test('四席信標：版本 5 三兵種＋未開放、版本 6 六兵種、版本 7 九兵種；扣款、兵種與數值正確；每次一隻', () => [5, 6, 7].map(version => {
   for (const id of S.SEAT_IDS) S.padsFor(version).forEach((p, i) => {
@@ -164,11 +164,46 @@ test('版本 4 全電腦 60 局：皆終局，部隊不出道路、交會區與�
   return `勝場 ${JSON.stringify(wins)}；最寬 ${widest.toFixed(2)}；${a.final} ${a.events}`;
 });
 test('版本 5 經濟：48 金起、每秒 2 金、陸戰隊 7.5；舊版維持 12／每秒 1／5', () => {
-  assert.equal(S.VERSION, 7); assert.deepEqual(S.ECONOMY, { startGold: 48, incomeEvery: 15, costs: { marine: 7.5 } });
+  assert.equal(S.VERSION, 10); assert.deepEqual(S.ECONOMY, { startGold: 48, incomeEvery: 15, costs: { marine: 7.5 } });
   for (const [version, start, perSecond, costs] of [[1, 12, 1, [5, 12]], [2, 12, 1, [5, 12]], [3, 12, 1, [5, 12, 14]], [4, 12, 1, [5, 12, 14]], [5, 48, 2, [7.5, 12, 14]], [6, 48, 2, [7.5, 12, 14, 9, 28, 17]], [7, 48, 6, [7.5, 12, 14, 9, 28, 17, 40, 24, 6]]]) {
     const st = S.createSim({ version, bots: [] }); assert(S.SEAT_IDS.every(id => st.seats[id].gold === start), `v${version}`);
     run(st, 14); assert.equal(st.seats.N.gold, start); run(st, 1); assert.equal(st.seats.N.gold, version >= 7 ? start + 3 : version >= 5 ? start + 1 : start, `v${version} 每次收入`); run(st, 285); assert.equal(st.seats.N.gold, start + perSecond * 10);
     assert.deepEqual(S.padsFor(version).filter(p => !p.locked).map(p => p.cost), costs, `v${version}`);
+  }
+});
+test('版本 8 每次 4.5 金：30 Hz 上每 75 步恰四次，舊核心不變', () => {
+  const st = none(8), { N, W } = st.seats;
+  assert.deepEqual(S.SEAT_IDS.map(id => [st.seats[id].gold, st.seats[id].hp]), Array(4).fill([48, 2700]));
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map(S.coreMax), [120, 120, 900, 900, 900, 900, 900, 2700]);
+  W.alive = false;
+  const first = [];
+  for (let tick = 1; tick <= 7500; tick++) {
+    const previous = N.gold;
+    S.step(st);
+    assert.equal(N.gold, 48 + 4.5 * Math.floor(tick * 4 / 75), `tick ${tick}`);
+    if (tick <= 150 && N.gold !== previous) first.push(tick);
+  }
+  assert.deepEqual(first, [19, 38, 57, 75, 94, 113, 132, 150]);
+  assert.equal(N.gold, 1848);
+  assert.equal(W.gold, 48, '失守席不領收入');
+});
+test('版本 8 戰鬥巡洋艦：單筆 40 金生出 3 艘；發錢的同一步可成交；舊版仍 1 艘', () => {
+  const legacyPads = S.padsFor(7), pads = S.padsFor(8), i = pads.findIndex(p => p.kind === 'battlecruiser');
+  assert(i >= 0); assert.deepEqual(legacyPads.filter((_, j) => i !== j), pads.filter((_, j) => i !== j));
+  for (const [version, startGold, tick, count] of [[7, 37, 15, 1], [8, 35.5, 19, 3]]) {
+    const st = none(version), [x, z] = S.padWorld('S', i, S.dimFor(version));
+    const s = st.seats.S;
+    Object.assign(s.commander, { x, z }); s.gold = startGold;
+    const pre = run(st, tick - 1);
+    assert(pre.some(e => e.type === 'wait' && e.cost === 40));
+    assert(!pre.some(e => e.type === 'buy')); assert.equal(s.gold, startGold);
+    const buys = S.step(st).filter(e => e.type === 'buy');
+    assert.equal(buys.length, 1);
+    const [buy] = buys;
+    assert.deepEqual([buy.tick, buy.cost, buy.count, buy.gold, s.buys, s.spent, s.deployed], [tick, 40, count, 0, 1, 40, count]);
+    assert.deepEqual(st.units.map(u => [u.id, u.kind, u.hp]), buy.units.map(id => [id, 'battlecruiser', KINDS.battlecruiser.hp]));
+    assert.equal(new Set(buy.units).size, count);
+    assert(!S.step(st).some(e => e.type === 'buy'));
   }
 });
 test('半金門檻：7 金不能買、湊到 7.5 以上才成交，餘額保留半金', () => {
@@ -201,7 +236,7 @@ test('版本 6 三新兵種：BWAPI 原版 hp／盾／傷害／冷卻／射程 p
   assert.deepEqual(Object.values(weaponOf('wraith', true)).length && ['attack', 'damage', 'cooldown', 'range'].map(f => weaponOf('wraith', true)[f]), ['E', 20, 22, px(160)]);
   for (const k of ['marine', 'dragoon', 'mutalisk', 'hydralisk', 'archon']) assert.equal(weaponOf(k, true), KINDS[k], k);
   assert.deepEqual(ROSTER[3], ['marine', 'dragoon', 'mutalisk']);
-  return '刺蛇 80／E10、破壞能 10＋350／N30 濺射、死靈戰機 120／對地 N8、對空 E20';
+  return '刺蛇 80／E10、破壞能 10＋350／N30 濺射、死靈式戰機 120／對地 N8、對空 E20';
 });
 test('刺蛇 E 依體型 50／75／100%；E 不濺射', () => {
   const out = ['marine', 'hydralisk', 'dragoon'].map(kind => {
@@ -213,13 +248,13 @@ test('刺蛇 E 依體型 50／75／100%；E 不濺射', () => {
   assert.deepEqual([t.hp, side.hp], [30, 40]);
   return '輕 5／中 7.5／重 10；鄰兵 0';
 });
-test('死靈戰機：對地即時 N 8、對空投射物 E 20（打輕甲 10），冷卻依武器', () => {
+test('死靈式戰機：對地即時 N 8、對空投射物 E 20（打輕甲 10），冷卻依武器', () => {
   const g = none(), a = unit(g, 'N', 'wraith', 0, 0), m = near(g, 'S', 'marine', 1.5, 0); const e = S.step(g);
   assert(e.some(v => v.type === 'shot') && !e.some(v => v.type === 'launch')); assert.deepEqual([m.hp, a.cd], [32, 30]);
   const f = none(), b = unit(f, 'N', 'wraith', 0, 0), mu = near(f, 'S', 'mutalisk', 1.5, 0); assert(S.step(f).some(v => v.type === 'launch')); assert.equal(b.cd, 22);
   until(f, 'impact'); assert.equal(mu.hp, 110);
   const h = none(); unit(h, 'N', 'hydralisk', 0, 0); const w = near(h, 'S', 'wraith', 1.5, 0); until(h, 'impact'); assert.equal(w.hp, 110);
-  return '對地 8、對空 10、刺蛇打死靈戰機 10';
+  return '對地 8、對空 10、刺蛇打死靈式戰機 10';
 });
 test('破壞能：主目標整發，濺射 100／50／25% 依距離；不傷己席，可傷隊友；盾先扣不套體型', () => {
   const [r0, r1, r2] = SPLASH.archon.radii, st = none(), a = unit(st, 'N', 'archon', 0, 0);
@@ -247,7 +282,7 @@ test('版本 7 三新兵種：BWAPI 原版 hp／盾／護甲／傷害／冷卻�
   for (const [k, hp, sh, plate, armor, attack, damage, cooldown, range, targets] of [['battlecruiser', 500, 0, 3, 'heavy', 'N', 25, 30, 192, ['ground', 'air']], ['scout', 150, 100, 0, 'heavy', 'N', 8, 30, 128, ['ground', 'air']], ['scourge', 25, 0, 0, 'light', 'N', 110, 0, null, ['air']]])
     assert.deepEqual([KINDS[k].hp, KINDS[k].shield, PLATE[k], KINDS[k].armor, KINDS[k].attack, KINDS[k].damage, KINDS[k].cooldown, range === null ? null : KINDS[k].range, KINDS[k].targets, KINDS[k].air, KINDS[k].count], [hp, sh, plate, armor, attack, damage, cooldown, range === null ? null : px(range), targets, true, 1], k);
   assert.deepEqual(['attack', 'damage', 'hits', 'cooldown', 'range'].map(f => weaponOf('scout', true)[f]), ['E', 14, 2, 22, px(128)]);
-  assert.deepEqual(PLATE, { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0 });
+  assert.deepEqual(Object.fromEntries(rosterFor(7).map(k=>[k,PLATE[k]])), { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0 });
   assert.deepEqual(ROSTER[7].slice(6), ['battlecruiser', 'scout', 'scourge']);
 });
 test('基礎護甲：版本 7 才生效；先扣盾、再扣護甲、再乘體型，下限 0.5', () => {
@@ -273,7 +308,7 @@ test('自殺蟲：只打空中、接觸自爆（自己陣亡、不算對方擊�
   const k = none(7); unit(k, 'N', 'scourge', 0, 0); near(k, 'S', 'mutalisk', .4, 0, { hp: 100 }); const d = run(k, 5).filter(e => e.type === 'death').map(e => [e.kind, e.by]); assert.deepEqual(d, [['scourge', []], ['mutalisk', ['N']]]); assert.deepEqual([k.seats.N.kills, k.seats.N.lost], [1, 1]);
   const c = none(7), [x, z] = corePos('S'), dir = L.seatById('S').dir, r = S.RULES.coreRadius + .2, s2 = unit(c, 'N', 'scourge', x - dir[0] * r, z - dir[1] * r, { target: 'S' }); run(c, 60);
   assert.deepEqual([c.seats.S.hp, s2.hp], [CORE.hp, 25], '核心不受傷、自殺蟲待命');
-  return '打死靈戰機 110（剩 10）、殘血飛螳擊殺計自殺蟲席';
+  return '打死靈式戰機 110（剩 10）、殘血飛螳擊殺計自殺蟲席';
 });
-test('玩家全程不動也會終局', () => S.SEAT_IDS.map(id => { const st = S.createSim({ seed: 5, bots: S.SEAT_IDS.filter(x => x !== id) }); run(st, 30 * 60 * 13); assert.equal(st.mode, 'end'); return (st.tick / 30).toFixed(0); }).join('、') + ' 秒');
+test('玩家全程不動也會終局', () => S.SEAT_IDS.map(id => { const st = S.createSim({ seed: 5, bots: S.SEAT_IDS.filter(x => x !== id) }); run(st, S.HZ * 60 * 30); assert.equal(st.mode, 'end'); return (st.tick / 30).toFixed(0); }).join('、') + ' 秒');
 console.table(rows); console.log('BC01 roster QA: OK');
