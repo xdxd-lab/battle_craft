@@ -230,3 +230,11 @@ motion_release.write_text(finish_release.read_text()
                          .replace('BattleCraft v6-22｜四席 2v2', 'BattleCraft v6-22｜十字對衝')
                          .replace('四席 2v2 · 十五兵種', '十五兵種'))
 print(f'{motion_release} ({motion_release.stat().st_size:,} bytes)')
+
+# v6-25 opts into the v46 foreground clock and presentation settings only.
+clock_release = ROOT / 'battle_craft-v6-25.html'
+clock_release.write_text((ROOT / 'battle_craft-v6-24.html').read_text()
+                         .replace('v6-24', 'v6-25')
+                         .replace('data-absolute-speed="true"',
+                                  'data-absolute-speed="true" data-clock-recovery="true" data-half-speed="true" data-shop-static="true"'))
+print(f'{clock_release} ({clock_release.stat().st_size:,} bytes)')
