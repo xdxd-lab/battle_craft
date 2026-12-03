@@ -5,8 +5,8 @@
 - 遊戲顯示名稱為 **BaattleCraft**，儲存庫與檔名使用 `battle_craft`。研究原作時保留來源名稱 `BattleCraft`。
 - [兵種中文名稱對照](research/BC-UNIT-NAMES.md) 是專案自寫說明與兵種表的用語基準。
 - 種族用語：Protoss 中文統一使用「神民」，英文 Protoss 保留。引用外部原文、Trigger／CHK 字串、第三方授權與歷史快照時照原文保留，不追改。後續三兵種中文名已確認：刺蛇（Hydralisk）、破壞能（Archon）、死靈式戰機（Wraith），尚未實作。
-- v5 是目前可玩基準。玩家在場外信標上金幣足夠就會購兵，錢不足時站著等會在存夠後自動購買，持續站著則再次購買。早期各版行為不同，特別是 [v3 原始快照](research/archive/battle_craft-v3-original.html)與目前可玩 v3 的缺錢處理。
-- 四人 2v2、戰爭迷霧、飛行兵、正式平衡與多人同步尚未在本遊戲完成。原作 SC1、SC2 重製版與 Web 原型數值應分別標示來源。[研究報告](research/battle_craft-research.md)已整理 SCX 樣本雜湊、Trigger 判讀及取得限制。
+- 線上正式版依根目錄 README；v5 與 v5-9 是歷史回歸基準，v5-9 使用重播格式 7 並自 v6-0 接續。
+- 原作 SC1、SC2 重製版與 Web 原型的規則應分別標示來源。[研究報告](research/battle_craft-research.md)保留來源界線。
 - 3D Garden 模型是遊戲素材來源，`3d_garden` 是其他專案和技術試作位置。本專案的工作目錄是此儲存庫。現有模型的來源與條款見 [assets/3dgarden/README.md](assets/3dgarden/README.md)。
 - 在根目錄執行 `npm ci`、`npm run build`、`npm test`。建置產生 v3～v5 的單檔 HTML；請核對來源腳本與輸出。GitHub Pages 使用根目錄的 `index.html`。
 
