@@ -2,7 +2,7 @@
 // Evidence and intentional differences from the trigger map: ../research/BC-V6-4-WEAPONS.md.
 import { WORLD_PER_PX as PX } from './motion.mjs';
 import { curvedRocketStep } from './source-rocket-motion.mjs';
-import { pointWeaponGapPx } from './combat-reach.mjs';
+import { pointWeaponGapPx, weaponBoxFromExtents, weaponGapPx, weaponScaleFor } from './combat-reach.mjs';
 
 export const WARBRINGER_CAPACITY = 10;
 export const SCARAB_BUILD = 105; // preview: single-file refill slower than a 60-frame attack
@@ -27,17 +27,35 @@ export function launchScarab(u,frame) {
   return true;
 }
 
-export function advanceScarab(s,target,box,frame,clampWalk) {
+// OpenBW Scarab fighter: 25 px spawn offset (caller), first motion four
+// source frames after release, a 16 px straight stride, box-gap contact
+// at 10 px and five frames until damage. The web terrain resolver remains.
+const SCARAB_EXTENTS=[2,2,2,2];
+export function advanceSourceScarab(s,target,box,frame,clampWalk,version) {
+  if(s.detonate!==undefined)return frame>=s.detonate?'explode':'fly';
+  if(frame>=s.expires||!target||!box)return 'fizzle';
+  if(frame<s.moveFrom)return 'fly';
+  const scale=weaponScaleFor(version);
+  const touching=()=>weaponGapPx(weaponBoxFromExtents(SCARAB_EXTENTS,s.x,s.z,version),box)<=10;
+  if(!touching()){
+    const dx=target.x-s.x,dz=target.z-s.z,n=Math.hypot(dx,dz);
+    s.tx=target.x;s.tz=target.z;
+    if(n){const step=Math.min(16*scale,n);[s.x,s.z]=clampWalk(s.x+dx/n*step,s.z+dz/n*step);}
+  }
+  if(touching())s.detonate=frame+5;
+  return 'fly';
+}
+export function advanceScarab(s,target,box,frame,clampWalk,pixelScale=PX) {
   if (s.detonate!==undefined) return frame>=s.detonate ? 'explode' : 'fly';
   if (frame>=s.expires || !target) return 'fizzle';
-  if (box && pointWeaponGapPx(box,s.x,s.z)<=10) {
+  if (box && pointWeaponGapPx(box,s.x,s.z,pixelScale)<=10) {
     s.detonate=frame+5; // separate contact and blast clocks; grounded effect stays put
     return 'fly';
   }
   const n=Math.hypot(target.x-s.x,target.z-s.z);
   const radius=target.radius??0;
-  if(n<=radius+10*PX){s.detonate=frame+5;return 'fly';}
-  const step=Math.min(16*PX,n-radius);
+  if(n<=radius+10*pixelScale){s.detonate=frame+5;return 'fly';}
+  const step=Math.min(16*pixelScale,n-radius);
   s.tx=target.x;s.tz=target.z;
   const x=s.x+(s.tx-s.x)/n*step,z=s.z+(s.tz-s.z)/n*step;
   [s.x,s.z]=clampWalk(x,z);

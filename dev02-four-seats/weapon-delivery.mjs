@@ -1,6 +1,7 @@
 // Simulation 10 weapon delivery only. Raw flingy.dat positions use 1/256 px.
 // Direct and homing effects outside this pass continue on their older models.
 import { curvedRocketStep } from './source-rocket-motion.mjs';
+import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
 import { DAT_EXTENTS as EXTENTS, UNIFIED_ATTACK_RANGE_FROM, pointWeaponGapPx, weaponBoxPx, weaponScaleFor } from './combat-reach.mjs';
@@ -48,8 +49,8 @@ export function advanceFixedShot(shot,profile,frames) {
 }
 
 // Historical v10 delivery geometry (not the v17 firing-range metric).
-const box = (u,q=1) => {
-  const [l,t,r,b]=EXTENTS[u.kind], k=q*WORLD_PER_PX;
+const box = (u,q=1,scale=WORLD_PER_PX) => {
+  const [l,t,r,b]=EXTENTS[u.kind], k=q*scale;
   return [u.x-l*k,u.z-t*k,u.x+r*k,u.z+b*k];
 };
 const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
@@ -61,15 +62,16 @@ export function hitboxDistance(u,x,z) {
   const [l,t,r,b]=box(u);
   return Math.hypot(x-clamp(x,l,r),z-clamp(z,t,b));
 }
-export function targetPoint(shooter,target) {
-  const [l,t,r,b]=box(target,.5);
+export function targetPoint(shooter,target,version=0) {
+  const [l,t,r,b]=box(target,.5,version>=PIXEL_COHERENCE_VERSION?weaponScaleFor(version):WORLD_PER_PX);
   return [clamp(shooter.x,l,r),clamp(shooter.z,t,b)];
 }
 export const SCOURGE_CONTACT = 3*WORLD_PER_PX;
 const ARCHON_RINGS = [3,15,30].map(px=>px*WORLD_PER_PX);
 export function shockwaveRing(u,x,z,version=10) {
   if (version < UNIFIED_ATTACK_RANGE_FROM) return ARCHON_RINGS.findIndex(r=>hitboxDistance(u,x,z)<=r+1e-9);
-  const gap=pointWeaponGapPx(weaponBoxPx(u.kind,u.x,u.z),x,z);
+  const scaled=version>=PIXEL_COHERENCE_VERSION;
+  const gap=pointWeaponGapPx(weaponBoxPx(u.kind,u.x,u.z,scaled?version:undefined),x,z,scaled?weaponScaleFor(version):undefined);
   return gap<=3 ? 0 : gap<=15 ? 1 : gap<=30 ? 2 : -1;
 }
 
@@ -111,14 +113,21 @@ export function advanceSeekingShot(shot,profile,frames){
   shot.x+=Math.cos(shot.turns)*d;shot.z+=Math.sin(shot.turns)*d;
   return false;
 }
-export function firstBounceTarget(units,shot,eligible){
-  const r=96*WORLD_PER_PX, left=shot.x-r,right=shot.x+r;
+function innerBoxPx(u,version){
+  const {l,t,r,b}=weaponBoxPx(u.kind,u.x,u.z,version);
+  return [l,t,r-1,b-1]; // unit_finder's inner bounds, not firing-range outer bounds
+}
+export function firstBounceTarget(units,shot,eligible,version=0){
+  const accurate=version>=PIXEL_COHERENCE_VERSION, scale=accurate?weaponScaleFor(version):WORLD_PER_PX;
+  const r=accurate?96:96*scale;
+  const at=accurate?Math.floor(shot.x/scale+1e-10):shot.x, az=accurate?Math.floor(shot.z/scale+1e-10):shot.z;
+  const left=at-r,right=at+r;
   let first=null,least=Infinity;
   for(const u of units){
     if(!eligible(u)) continue;
-    const [l,t,rEdge,b]=box(u);
+    let [l,t,rEdge,b]=accurate?innerBoxPx(u,version):box(u);
     const entry=l>=left&&l<right ? l : rEdge>=left&&rEdge<right ? rEdge : Infinity;
-    if(!Number.isFinite(entry)||t>=shot.z+r||b<shot.z-r) continue;
+    if(!Number.isFinite(entry)||t>=az+r||b<az-r) continue;
     if(entry<least||(entry===least&&u.id<first.id)) {least=entry;first=u;}
   }
   return first;

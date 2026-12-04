@@ -277,3 +277,9 @@ print(f'{probe_curve_release} ({probe_curve_release.stat().st_size:,} bytes)')
 attack_timing_release = ROOT / 'battle_craft-v6-30.html'
 attack_timing_release.write_text(probe_curve_release.read_text().replace('v6-29','v6-30').replace('data-match="51"','data-match="52"'))
 print(f'{attack_timing_release} ({attack_timing_release.stat().st_size:,} bytes)')
+
+
+# v6-31 switches only the verified residual scale paths; v6-30 stays sim 52.
+coherent_release = ROOT / 'battle_craft-v6-31.html'
+coherent_release.write_text(attack_timing_release.read_text().replace('v6-30','v6-31').replace('data-match="52"','data-match="53"'))
+print(f'{coherent_release} ({coherent_release.stat().st_size:,} bytes)')

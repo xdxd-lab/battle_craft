@@ -11,7 +11,8 @@ import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanc
 import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
-import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
@@ -61,6 +62,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const boxes = unified ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z,reachVersion)])) : null;
   // Area-hit radii and the towers' own defensive weapons are separate balance rules.
   const impactBoxes = scaled ? new Map(units.map(u=>[u.id,weaponBoxPx(u.kind,u.x,u.z)])) : boxes;
+  const coherent=state.version>=PIXEL_COHERENCE_VERSION, playPx=coherent?weaponScaleFor(state.version):WORLD_PER_PX;
   const fixed=!!dim.speedFixedDefense, physicalCoreRadius= fixed ? 16.5*weaponScaleFor(reachVersion) : R.coreRadius;
   const newStructures = fixed ? Object.fromEntries(Object.values(state.seats).map(s=>{
     if(!s.alive)return [s.id,null];
@@ -224,9 +226,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
           : state.seats[s.core]?.alive?{x:s.tx,z:s.tz,radius:physicalCoreRadius}:null
         : t?.hp>0&&t.team!==s.team?t:null;
       const scarabBox=fixed&&destination&&s.core
-        ? tower ? towerWeaponBox(tower) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz)
-        : t&&impactBoxes?.get(t.id);
-      const end = advanceScarab(s,destination, scarabBox,frame,(x,z)=>clampWalk(x,z,dim));
+        ? tower ? towerWeaponBox(tower,coherent?state.version:undefined) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz,coherent?state.version:undefined)
+        : t&&(coherent?boxes:impactBoxes)?.get(t.id);
+      const clip=(x,z)=>clampWalk(x,z,dim);
+      const end=coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
+        :advanceScarab(s,destination,scarabBox,frame,clip);
       if(end==='fly')flying.push(s);
       else if(end==='explode')arrived.push(s);
       else emit('fizzle',s.seat,{shot:s.id,kind:s.kind,x:s.x,z:s.z,target:s.target},true);
@@ -313,10 +317,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       if(state.version>=SPEED_SCARAB_REFILL_FROM) u.scarabs--;
       else launchScarab(u,frame);
       const id=++state.shotSerial;
-      const lead=Math.min(25*WORLD_PER_PX,Math.max(0,Math.hypot(x-u.x,z-u.z)-radius-10*WORLD_PER_PX));
+      const lead=Math.min(25*playPx,Math.max(0,Math.hypot(x-u.x,z-u.z)-radius-10*playPx));
       const [sx,sz]=clampWalk(u.x+Math.cos(p.attackAngle)*lead,u.z+Math.sin(p.attackAngle)*lead,dim);
       state.shots.push({id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,
-        specialFlight:'scarab',expires:frame+90,x:sx,z:sz,tx:x,tz:z});
+        specialFlight:'scarab',expires:frame+90,...(coherent?{moveFrom:frame+4}:{}),x:sx,z:sz,tx:x,tz:z});
       emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
     } else if (delivery?.mode === 'latched') {
       const shot = {id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,prev:null,...(vsAir?{w:1}:{})};
@@ -336,7 +340,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         else state.shots.push(shot);
       }
     } else if(delivery?.mode==='effect'||delivery?.mode==='suicide'){
-      const [ix,iz]=delivery.mode==='suicide' ? [u.x,u.z] : p.core?[x,z]:targetPoint(u,p.hit);
+      const [ix,iz]=delivery.mode==='suicide' ? [u.x,u.z] : p.core?[x,z]:targetPoint(u,p.hit,state.version);
       const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,effect:delivery.mode,x:ix,z:iz,due:frame+delivery.delay};
       if (ownershipChanges && delivery.mode === 'effect') shot.launchTick = state.tick;
       state.shots.push(shot);
@@ -403,10 +407,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
         // Keep a previously hostile target from being hit after a control transfer.
         if(t.id===h.target&&t.team===h.team)continue;
-        // Correct direct-rocket arrival without enlarging collateral damage.
-        // The older blast footprint is a separate balance rule.
-        const primaryAtSourceScale=air&&h.pixelScale!==undefined&&t.id===h.target;
-        const gap=pointWeaponGapPx(primaryAtSourceScale?boxes.get(t.id):impactBoxes.get(t.id),h.x,h.z,primaryAtSourceScale?h.pixelScale:undefined);
+        // v52 corrected only the primary Halo target. v53 opts into aligned
+        // special-effect radii on all targets; older replays retain their boxes.
+        const impactScale=coherent?playPx:air&&t.id===h.target?h.pixelScale:undefined;
+        const gap=pointWeaponGapPx((impactScale?boxes:impactBoxes).get(t.id),h.x,h.z,impactScale);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));
@@ -462,7 +466,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const here = s.core || s.target;
     let next = null, best = Infinity;
     if(s.seekingFlight==='bounce'){
-      const o=firstBounceTarget(units,s,t=>t.team!==s.team&&t.hp>0&&t.id!==here&&t.id!==s.prev&&canTarget(spec,KINDS[t.kind].air));
+      const o=firstBounceTarget(units,s,t=>t.team!==s.team&&t.hp>0&&t.id!==here&&t.id!==s.prev&&canTarget(spec,KINDS[t.kind].air),state.version);
       if(o)next={target:o.id,core:null,tx:o.x,tz:o.z};
     }
     if(!s.seekingFlight) for (const o of units) {

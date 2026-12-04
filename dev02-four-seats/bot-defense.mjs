@@ -1,8 +1,11 @@
 // Pure local defense policy. The caller supplies only visible hostile units and own
 // shop information; no enemy state (commands, speed, HP, buffs, or gold) is needed.
 import { BOT_TACTICS_VERSION } from './bot-special.mjs';
-import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, worldGap } from './combat-reach.mjs';
-import { MOTION, WORLD_PER_PX } from './motion.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, worldGap, weaponScaleFor, weaponBoxPx, weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
+import { MOTION, WORLD_PER_PX, motionFor, movementScaleFor } from './motion.mjs';
+import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
+import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
+import { sourceWindupFor } from './source-attack-cadence.mjs';
 import { deliveryFor, SCOURGE_CONTACT } from './weapon-delivery.mjs';
 import { ATTACKS, FRAME_MS, KINDS, kindFor, plateFor, canTarget, weaponOf } from './roster.mjs';
 
@@ -14,6 +17,12 @@ const SPEED = Object.fromEntries(Object.entries(MOTION).map(([kind, m]) => [
   (m.stride ? m.stride.reduce((sum, stride) => sum + stride, 0) / m.stride.length : m.max)
     * WORLD_PER_PX / TICK_PER_FRAME,
 ]));
+function sourceSpeed(kind) {
+  const m=motionFor(kind,PIXEL_COHERENCE_VERSION), scale=movementScaleFor(PIXEL_COHERENCE_VERSION);
+  return (m.stride ? m.stride.reduce((a,b)=>a+b,0)/m.stride.length : m.max)*scale/TICK_PER_FRAME;
+}
+const coherentSpeeds=Object.freeze(Object.fromEntries(Object.keys(MOTION).map(kind=>[kind,sourceSpeed(kind)])));
+export const defenseTravelSpeed=(kind,version)=>version>=PIXEL_COHERENCE_VERSION?coherentSpeeds[kind]:SPEED[kind];
 const finitePoint = p => Number.isFinite(p?.x) && Number.isFinite(p?.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const nominal = (kind,version) => kindFor(kind,version).hp + kindFor(kind,version).shield;
@@ -21,25 +30,27 @@ const nominal = (kind,version) => kindFor(kind,version).hp + kindFor(kind,versio
 const EXPANSION_FIRST_FRAME = {zealot:4,firebat:6,ultralisk:5, guardian: 1, valkyrie: 1, warbringer: 1 };
 
 function firstHitTicks(kind, air, range, version) {
-  const delivery = deliveryFor(10, kind, air);
-  let frames = (FIRST_FRAME[kind] ?? (version>=BOT_TACTICS_VERSION ? EXPANSION_FIRST_FRAME[kind] : undefined)) + (delivery?.delay ?? 0);
+  const coherent=version>=PIXEL_COHERENCE_VERSION, px=coherent?weaponScaleFor(version):WORLD_PER_PX;
+  const delivery = deliveryFor(coherent?version:10, kind, air);
+  const fallback=FIRST_FRAME[kind] ?? (version>=BOT_TACTICS_VERSION ? EXPANSION_FIRST_FRAME[kind] : undefined);
+  let frames=(coherent?(sourceWindupFor(kind,version)?.[0]??fallback):fallback)+(delivery?.delay??0);
   if (version>=BOT_TACTICS_VERSION && kind==='warbringer') {
     // Nominal straight-line travel plus the contact fuse, not a pathfinder.
-    frames += 5 + Math.ceil(Math.max(0, range/WORLD_PER_PX-35)/16);
+    frames += (coherent?8:5) + Math.ceil(Math.max(0, range/px-(coherent?38:35))/16);
   } else if (version>=BOT_TACTICS_VERSION && kind==='valkyrie') {
     // First rocket only: acceleration from rest and an allowance to turn in.
-    frames += 4 + Math.ceil(Math.sqrt(2 * Math.max(0, range/WORLD_PER_PX) * 256 / 267));
+    frames += 4 + Math.ceil(Math.sqrt(2 * Math.max(0, range/px) * 256 / 267));
   } else if (delivery?.speed && delivery.accel) {
     // Lower-bound travel estimate; fixed launch and tracker turning are still
     // handled by combat. Give spread launches a short steering allowance.
-    let left = Math.max(0, range / WORLD_PER_PX - delivery.muzzle) * 256;
+    let left = Math.max(0, range / px - delivery.muzzle) * 256;
     let speed = 0;
     while (left > 0 && speed < delivery.speed) {
       speed = Math.min(delivery.speed, speed + delivery.accel);
       left -= speed; frames++;
     }
     if (left > 0) frames += Math.ceil(left / delivery.speed);
-    if (delivery.offset && range > WORLD_PER_PX) frames += 4;
+    if (delivery.offset && range > px) frames += 4;
   }
   return frames * TICK_PER_FRAME;
 }
@@ -63,12 +74,15 @@ export function hasDefenseThreat({ core, threats = [], radius = DEFENSE_RADIUS }
 }
 
 function coreThreats(threats, core, coreRadius, radius, version) {
-  const ranked = [];
+  const ranked = [], coherent=version>=PIXEL_COHERENCE_VERSION;
+  const coreBox=coherent?weaponBoxFromExtents(SPEED_PYLON_EXTENTS,core.x,core.z,version):null;
   for (const unit of threats) {
     // Air-only attackers cannot hit the core; do not commit gold to a lone Scourge.
     if (!threatensCore(unit, core, radius)) continue;
     const range = distance(unit, core);
-    const weapon = weaponOf(unit.kind,false,version), eta = Math.max(0, range - coreRadius - (version>=UNIFIED_ATTACK_RANGE_FROM ? effectiveWeaponRange(version,unit.kind) : weapon.range)) / SPEED[unit.kind];
+    const weapon = weaponOf(unit.kind,false,version);
+    const separation=coherent?weaponGapPx(weaponBoxPx(unit.kind,unit.x,unit.z,version),coreBox)*weaponScaleFor(version):range-coreRadius;
+    const eta=Math.max(0,separation-(version>=UNIFIED_ATTACK_RANGE_FROM?effectiveWeaponRange(version,unit.kind):weapon.range))/defenseTravelSpeed(unit.kind,version);
     ranked.push({ unit, eta, range, dps: weapon.damage / Math.max(weapon.cooldown, 1) });
   }
   return ranked.sort((a, b) => a.eta - b.eta || b.dps - a.dps || a.range - b.range || a.unit.id - b.unit.id);
@@ -87,7 +101,9 @@ function matchup(kind,threat,near,version) {
     const exposure = retaliation && life <= 1 && retaliation.range > weapon.range ? .16 : 1;
     return Math.min(nominal(threat.kind,version), volley(weapon,threat.kind,version)) / 42 * exposure;
   }
-  const splashRange = weapon.splash?.radii.at(-1) ?? (weapon.bounces ? 1.5 : 0);
+  const splashRange = version>=PIXEL_COHERENCE_VERSION && (kind==='archon'||kind==='mutalisk') ?
+    (kind==='archon'?30:96)*weaponScaleFor(version) :
+    weapon.splash?.radii.at(-1) ?? (weapon.bounces ? 1.5 : 0);
   const neighbors = !splashRange ? 0 : near.filter(o => o.id !== threat.id && distance(o, threat) <= splashRange).length;
   const areaBenefit = 1 + Math.min(2, neighbors) * (weapon.splash ? .40 : .22);
   return volley(weapon,threat.kind,version) / Math.max(1, weapon.cooldown) * durability * areaBenefit;
@@ -128,7 +144,7 @@ export function chooseDefense({
     const advance = Math.max(0,gap-range);
     // Gap controls when the defender can launch; travel of the launched shot
     // is separately estimated to the target's position (not the gap).
-    const intercept = advance / SPEED[kind] + firstHitTicks(kind, target.air, boxed ? Math.max(0,center-advance) : Math.min(gap,range), version);
+    const intercept = advance / defenseTravelSpeed(kind,version) + firstHitTicks(kind, target.air, boxed ? Math.max(0,center-advance) : Math.min(gap,range), version);
     const reaction = walk + intercept;
     const late = Math.max(0, reaction - primary.eta);
     // Per-gold efficiency favors affordable responses over hoarding; formations get
