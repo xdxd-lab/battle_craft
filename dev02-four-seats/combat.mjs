@@ -12,6 +12,7 @@ import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, p
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
@@ -204,6 +205,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   });
   // 第二階段：飛行中的投射物前進
   const arrived = [], flying = [];
+  const routed=state.version>=SCARAB_ROUTING_VERSION;
+  const scarabTerrain=routed&&state.shots.some(s=>s.specialFlight==='scarab')?
+    scarabObstacles(Object.entries(newStructures??{}).flatMap(([id,q])=>q?
+      [{id,box:q.core},...q.towers.map(({t,box})=>({id:id+':'+t.id,box}))]:[]),state.version):null;
   for (const s of state.shots) {
     if (s.specialFlight==='halo') {
       if(frames&&frame>=s.releaseFrame&&!s.visible){
@@ -229,7 +234,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         ? tower ? towerWeaponBox(tower,coherent?state.version:undefined) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz,coherent?state.version:undefined)
         : t&&(coherent?boxes:impactBoxes)?.get(t.id);
       const clip=(x,z)=>clampWalk(x,z,dim);
-      const end=coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
+      const end=routed?stepRoutedScarab(s,destination,scarabBox,frame,clip,state.version,scarabTerrain,
+        s.tower?s.core+':'+s.towerId:s.core)
+        :coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
         :advanceScarab(s,destination,scarabBox,frame,clip);
       if(end==='fly')flying.push(s);
       else if(end==='explode')arrived.push(s);
@@ -278,7 +285,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     if (experimental) {
       p.attackAngle = Math.atan2(z-u.z,x-u.x);
       p.interval = spec.cooldown;
-      if(faithful) p.attackArc=u.kind==='valkyrie'?Math.PI/4:delivery?.angle;
+      if(routed&&u.kind==='warbringer')p.attackArc=Math.PI/128 + 1e-9;
+      else if(faithful) p.attackArc=u.kind==='valkyrie'?Math.PI/4:delivery?.angle;
       if (!attackReady(u,p,frame,frames,state.version,state.seed)) return;
       noteAttackFired(u,p,frame);
     } else if (u.cd) return;
@@ -319,8 +327,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const id=++state.shotSerial;
       const lead=Math.min(25*playPx,Math.max(0,Math.hypot(x-u.x,z-u.z)-radius-10*playPx));
       const [sx,sz]=clampWalk(u.x+Math.cos(p.attackAngle)*lead,u.z+Math.sin(p.attackAngle)*lead,dim);
+      const initialBox=routed?(tower?towerWeaponBox(tower,state.version):p.core
+        ? weaponBoxFromExtents(SPEED_PYLON_EXTENTS,x,z,state.version):boxes.get(p.hit.id)):null;
       state.shots.push({id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,
-        specialFlight:'scarab',expires:frame+90,...(coherent?{moveFrom:frame+4}:{}),x:sx,z:sz,tx:x,tz:z});
+        specialFlight:'scarab',...(routed?{scarabGoal:scarabGoalByBox([sx,sz],initialBox,playPx),scarabHeading:Math.PI/2-p.attackAngle}:{}),expires:frame+90,...(coherent?{moveFrom:frame+4}:{}),x:sx,z:sz,tx:x,tz:z});
       emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
     } else if (delivery?.mode === 'latched') {
       const shot = {id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,prev:null,...(vsAir?{w:1}:{})};
@@ -421,8 +431,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
         dealt??=d;
       }
-      if(!air&&h.tower)dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
-      else if(!air&&h.core)dealt=damageCore(h.core,spec,1)??dealt;
+      if(!air&&h.tower&&(!routed||!h.lost))dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
+      else if(!air&&!h.tower&&h.core&&(!routed||!h.lost))dealt=damageCore(h.core,spec,1)??dealt;
     } else if (h.tower) {
       dealt=hitTower(state,h.core,spec.damage,spec.attack,divisor,emit,h.towerId);
     } else if (h.core) {
@@ -453,7 +463,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if (spec.splash) splash(units, t, h, spec, killer, plateOf);
       }
     }
-    if (h.id) emit(dealt ? 'impact' : 'fizzle', h.seat, { shot: h.id, kind: h.kind, hop: h.hop, x: h.x, z: h.z, target: h.core || h.target, ...(h.tower?{tower:true}:{}), ...(dealt ?? {}) }, true);
+    if (h.id) emit(dealt || (routed&&h.specialFlight==='scarab') ? 'impact' : 'fizzle', h.seat, { shot: h.id, kind: h.kind, hop: h.hop, x: h.x, z: h.z, target: h.core || h.target, ...(h.tower?{tower:true}:{}), ...(dealt ?? {}) }, true);
   }
   // 第五階段：彈跳。射手仍存活才續彈；排除本跳與上一跳目標，取最近者，同距取小編號
   for (const s of arrived) {

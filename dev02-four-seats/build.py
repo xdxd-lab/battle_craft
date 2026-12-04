@@ -283,3 +283,8 @@ print(f'{attack_timing_release} ({attack_timing_release.stat().st_size:,} bytes)
 coherent_release = ROOT / 'battle_craft-v6-31.html'
 coherent_release.write_text(attack_timing_release.read_text().replace('v6-30','v6-31').replace('data-match="52"','data-match="53"'))
 print(f'{coherent_release} ({coherent_release.stat().st_size:,} bytes)')
+
+# v6-32 keeps old battles on their original simulator and gives Scarabs ground routing.
+scarab_release = ROOT / 'battle_craft-v6-32.html'
+scarab_release.write_text(coherent_release.read_text().replace('v6-31','v6-32').replace('data-match="53"','data-match="54"'))
+print(f'{scarab_release} ({scarab_release.stat().st_size:,} bytes)')
