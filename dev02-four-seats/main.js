@@ -41,8 +41,8 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
-const NEW_FIELD=MATCH_VERSION===S.PORTRAIT_FIELD_VERSION || MATCH_VERSION===S.SOURCE_ATTACK_VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
 // Keep old bindings; use the free right-hand home row for the three new units.
@@ -85,7 +85,7 @@ const COMPACT_SPECIAL = !FIELD_CONTROLS && !DIRECT_SPECIAL && ACTIVE_SPECIAL && 
 const liveEconomy=S.economyFor(MATCH_VERSION), matchTowerCost=towerCost(MATCH_VERSION,FIELD_CONTROLS?'photon':undefined);
 const currency=MINERALS?'礦':'金', amount=MINERALS?formatMinerals:String;
 const price = value => `${amount(value)} ${currency}`;
-const speedIncomeText = `開局無預存礦，首輪發 ${price(liveEconomy.income)}，之後平均每 ${liveEconomy.incomeEvery / S.HZ} 秒發放一次${liveEconomy.bonusIncome ? `；約 ${(liveEconomy.bonusFirstMs/1000).toFixed(1)} 秒首發額外 ${price(liveEconomy.bonusIncome)}，之後約每 ${(liveEconomy.bonusEveryMs/1000).toFixed(1)} 秒追加` : ''}`;
+const speedIncomeText = `開局無預存礦，首輪發 ${price(liveEconomy.income)}，之後平均每 ${liveEconomy.incomeEvery / S.HZ} 秒發放一次${liveEconomy.bonusIncome ? `；約 ${(liveEconomy.bonusFirstMs/1000).toFixed(1)} 秒首發額外 ${price(liveEconomy.bonusIncome)}，之後約每 ${(liveEconomy.bonusEveryMs/1000).toFixed(1)} 秒追加` : ''}${liveEconomy.probeIncome ? `；工兵採礦折算：對局第 ${liveEconomy.probeFirstTick / S.HZ} 秒起每 ${liveEconomy.probeEveryTicks / S.HZ} 秒加 ${price(liveEconomy.probeIncome)}（2009 採礦實測的固定近似）` : ''}`;
 const towerNames=GLOBAL_POWERS?CURRENT_FIELD_TOWER_LABELS:FIELD_TOWER_LABELS;
 const towerColours={photon:'#aeeaff',spore:'#bbf480',sunken:'#f4a090'};
 const specialDeckPowers=SCENE_SPECIAL_DECK&&ACTIVE_SPECIAL?Object.fromEntries(Object.entries(SPECIAL_POWER_COSTS)
