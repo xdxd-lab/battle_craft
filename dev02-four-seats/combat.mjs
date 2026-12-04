@@ -403,7 +403,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
         // Keep a previously hostile target from being hit after a control transfer.
         if(t.id===h.target&&t.team===h.team)continue;
-        const gap=pointWeaponGapPx(air&&h.pixelScale!==undefined?boxes.get(t.id):impactBoxes.get(t.id),h.x,h.z,h.pixelScale);
+        // Correct direct-rocket arrival without enlarging collateral damage.
+        // The older blast footprint is a separate balance rule.
+        const primaryAtSourceScale=air&&h.pixelScale!==undefined&&t.id===h.target;
+        const gap=pointWeaponGapPx(primaryAtSourceScale?boxes.get(t.id):impactBoxes.get(t.id),h.x,h.z,primaryAtSourceScale?h.pixelScale:undefined);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));

@@ -29,3 +29,22 @@ for(const f of ref){
 }
 assert.equal(aggregate.still,153);assert.equal(aggregate.moving,27);assert.equal(aggregate.haloBursts,9);
 console.log(JSON.stringify(aggregate));
+
+// At a fixed detonation point, extra air units are still judged with the old
+// collateral footprint, independently of source-scale primary rocket landing.
+{
+  const {createSim,step}=await import('./sim.mjs');
+  const {unitStats}=await import('./roster.mjs');
+  const {weaponScaleFor}=await import('./combat-reach.mjs');
+  const s=createSim({version:V,bots:[]}), z=-7.5;
+  const make=(id,x)=>({id,kind:'scout',seat:'S',team:s.seats.S.team,x,z,cd:1000,lat:0,dx:1,dz:0,...unitStats('scout',V)});
+  const primary=make(1,0), near=make(2,.7), outsideOld=make(3,1.8);
+  s.units.push(primary,near,outsideOld); s.serial=3; s.shotSerial=1; s.tick=1;
+  const health=u=>u.hp+u.sh;
+  const before=s.units.map(health);
+  s.shots.push({id:1,kind:'valkyrie',from:9,seat:'N',team:s.seats.N.team,target:1,core:null,hop:0,w:1,
+    specialFlight:'halo',offset:0,visible:true,releaseFrame:0,expires:0,side:1,heading:0,speed:0,pixelScale:weaponScaleFor(V),x:0,z,tx:0,tz:z});
+  step(s);
+  assert(health(primary)<before[0]&&health(near)<before[1],'primary and existing nearby effect are active');
+  assert.equal(health(outsideOld),before[2],'flight correction must not expand collateral splash radius');
+}
