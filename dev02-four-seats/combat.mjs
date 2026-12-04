@@ -1,7 +1,7 @@
 // 版本 3 的部隊步進：索敵、移動、投射物、彈跳與回盾。傷害順序固定：先抵達的投射物（依編號），再即時攻擊（依射手編號）。
 import * as L from '../dev05-layout/layout.mjs';
 import { motionDisplacement, WORLD_PER_PX } from './motion.mjs';
-import { usesSourceCadence } from './source-attack-cadence.mjs';
+import { EXTENDED_SOURCE_ATTACK_VERSION, usesSourceCadence } from './source-attack-cadence.mjs';
 import { attackReady, noteAttackFired } from './combat-phases.mjs';
 import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mjs';
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
@@ -208,7 +208,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         const launcher=alive.get(s.from);
         if(!launcher || launcher.hp<=0 || launcher.seat!==s.seat)continue;
         const a=launcher.motion?.heading??Math.atan2(s.tz-launcher.z,s.tx-launcher.x);
-        s.x=launcher.x+Math.cos(a)*20*WORLD_PER_PX;s.z=launcher.z+Math.sin(a)*20*WORLD_PER_PX;
+        const px=s.pixelScale??WORLD_PER_PX;
+        s.x=launcher.x+Math.cos(a)*20*px;s.z=launcher.z+Math.sin(a)*20*px;
         s.heading=a+s.side*Math.PI/2;
       }
       const t=alive.get(s.target);
@@ -295,13 +296,16 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       });
     } else if(u.kind==='valkyrie'){
       const next=u.haloIndex??0;
+      const scaled=state.version>=EXTENDED_SOURCE_ATTACK_VERSION, px=scaled?weaponScaleFor(state.version):WORLD_PER_PX;
       for(let k=0;k<HALO_RELEASE_FRAMES.length;k++){
         const offset=(next+k)%HALO_OFFSETS.length, [dx,dz]=HALO_OFFSETS[offset];
         const releaseFrame=frame+HALO_RELEASE_FRAMES[k], id=++state.shotSerial;
-        const side=k%2?-1:1, bearing=u.motion?.heading??p.attackAngle;
-        state.shots.push({id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,specialFlight:'halo',offset,
-          visible:releaseFrame===frame,releaseFrame,expires:releaseFrame+255,side,heading:bearing+side*Math.PI/2,speed:0,
-          x:u.x+Math.cos(bearing)*20*WORLD_PER_PX,z:u.z+Math.sin(bearing)*20*WORLD_PER_PX,tx:x+dx*WORLD_PER_PX,tz:z+dz*WORLD_PER_PX,airTarget:true});
+        const side=(k%2?-1:1)*(scaled&&((u.attackRng>>>17)&1)?-1:1), bearing=u.motion?.heading??p.attackAngle;
+        const rocket={id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,specialFlight:'halo',offset,
+          visible:releaseFrame===frame,releaseFrame,expires:releaseFrame+255,side,heading:bearing+side*Math.PI/2,...(scaled?{pixelScale:px}:{}),speed:0,
+          x:u.x+Math.cos(bearing)*20*px,z:u.z+Math.sin(bearing)*20*px,tx:x+dx*px,tz:z+dz*px,airTarget:true};
+        if(scaled&&frames&&releaseFrame===frame&&advanceHalo(rocket,p.hit,frame))arrived.push(rocket);
+        else state.shots.push(rocket);
         if(k===0)emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
       }
       u.haloIndex=(next+HALO_RELEASE_FRAMES.length)%HALO_OFFSETS.length;
@@ -399,7 +403,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
         // Keep a previously hostile target from being hit after a control transfer.
         if(t.id===h.target&&t.team===h.team)continue;
-        const gap=pointWeaponGapPx(impactBoxes.get(t.id),h.x,h.z);
+        const gap=pointWeaponGapPx(air&&h.pixelScale!==undefined?boxes.get(t.id):impactBoxes.get(t.id),h.x,h.z,h.pixelScale);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));

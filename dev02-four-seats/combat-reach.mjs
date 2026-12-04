@@ -52,8 +52,8 @@ export function bwLengthPx(dx, dz) {
 export function weaponGapPx(a,b) {
   return bwLengthPx(Math.max(0, a.l-b.r, b.l-a.r), Math.max(0, a.t-b.b, b.t-a.b));
 }
-export function pointWeaponGapPx(box,x,z) {
-  const px=pixel(x), pz=pixel(z);
+export function pointWeaponGapPx(box,x,z,scale=WORLD_PER_PX) {
+  const px=pixel(x,scale), pz=pixel(z,scale);
   return bwLengthPx(Math.max(0, box.l-px, px-box.r), Math.max(0, box.t-pz, pz-box.b));
 }
 export const rangeInPixels = (range,version) => Math.floor(range / weaponScaleFor(version) + 1e-10);

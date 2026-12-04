@@ -1,6 +1,7 @@
 // v19 only: target-relative Halo Rockets and the Warbringer's private magazine.
 // Evidence and intentional differences from the trigger map: ../research/BC-V6-4-WEAPONS.md.
 import { WORLD_PER_PX as PX } from './motion.mjs';
+import { curvedRocketStep } from './source-rocket-motion.mjs';
 import { pointWeaponGapPx } from './combat-reach.mjs';
 
 export const WARBRINGER_CAPACITY = 10;
@@ -43,21 +44,25 @@ export function advanceScarab(s,target,box,frame,clampWalk) {
   return 'fly';
 }
 
+const HALO_ROCKET=Object.freeze({turn:13,accel:267,speed:8533});
 export function advanceHalo(s,target,frame) {
+  const px=s.pixelScale??PX;
   if (frame<s.releaseFrame) return false;
   if (target) {
     const [ox,oz]=HALO_OFFSETS[s.offset];
-    s.tx=target.x+ox*PX;s.tz=target.z+oz*PX;
+    s.tx=target.x+ox*px;s.tz=target.z+oz*px;
   }
   s.visible=true;
+  if(s.pixelScale!==undefined)
+    return curvedRocketStep(s,px,HALO_ROCKET) || frame>=s.expires;
   const dx=s.tx-s.x,dz=s.tz-s.z,n=Math.hypot(dx,dz),aim=Math.atan2(dz,dx);
   const err=Math.atan2(Math.sin(aim-s.heading),Math.cos(aim-s.heading)), turn=13*Math.PI/128;
   s.heading+=Math.max(-turn,Math.min(turn,err));
   // Slow at the destination when the turn is still tight: a rocket released
   // crosswise at point-blank range must not orbit its landing point.
-  const speedLimit=Math.abs(err)>turn ? Math.max(267,n*256/PX*turn*.55) : 8533;
+  const speedLimit=Math.abs(err)>turn ? Math.max(267,n*256/px*turn*.55) : 8533;
   s.speed=Math.min(8533,s.speed+267,speedLimit);
-  const step=s.speed*PX/256;
+  const step=s.speed*px/256;
   if (n<=step || frame>=s.expires) {
     if(n<=step){s.x=s.tx;s.z=s.tz;}
     return true;

@@ -1,0 +1,908 @@
+{
+  "baseline": "dbb156c3f721aa6e96d24444fbe7f09e05249ef4 game/source tree identical to local 81dd9c4",
+  "cases": [
+    {
+      "record": {
+        "version": 1,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "9859cec3",
+        "events": "e4f5878b",
+        "hash": "878917883c0b72c29da672ba9cf8d7ba7e3c8585ae8b805b158f5e904789ffb7",
+        "tick": 420,
+        "buys": 9
+      }
+    },
+    {
+      "record": {
+        "version": 2,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "8cd9914e",
+        "events": "427a9052",
+        "hash": "199612a55a069407ba4aa22c2fcc3c0cbab25c4057c56a990a96517134b6ea07",
+        "tick": 420,
+        "buys": 9
+      }
+    },
+    {
+      "record": {
+        "version": 3,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "1e9875fa",
+        "events": "a24e8871",
+        "hash": "681561113234a5123cfe85e6d4296136cb89900fe4388b4b4ec2c72b92b1e06f",
+        "tick": 420,
+        "buys": 9
+      }
+    },
+    {
+      "record": {
+        "version": 4,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "8d4aae53",
+        "events": "a24e8871",
+        "hash": "e5184aee76b4319783810a6efde08a7b8ed469a4eaf6a5c521d93a7f81bc17d9",
+        "tick": 420,
+        "buys": 9
+      }
+    },
+    {
+      "record": {
+        "version": 5,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "5f836119",
+        "events": "f47f28db",
+        "hash": "2ebed9bb0c3dc089d4a7e0bac5b1329537f5f499d092aa01dc9710627546b0b1",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 6,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "d0ca80f0",
+        "events": "968719f9",
+        "hash": "37fbb19ba3dd0c7a947197dc3a7b8e5b715b2ee6d5a077a6df6c069d8a24121c",
+        "tick": 420,
+        "buys": 27
+      }
+    },
+    {
+      "record": {
+        "version": 7,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "0f0422cf",
+        "events": "9db4496e",
+        "hash": "c17130ab5588b4674a3d77ef582187564130107708ae12651b51461ffe404552",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 8,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "cc793272",
+        "events": "139d7c43",
+        "hash": "3a3853707c23b6e66ca52ad008c3665546aa5c5cfb7dd5c5553df1faef1465e8",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 9,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "5c7cd497",
+        "events": "139d7c43",
+        "hash": "cedbe3293eac6fa15b0e2b1f01f3b4bfa7f2c7d74a61ab6cad484cfd6d11b36d",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 10,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "f0bd7859",
+        "events": "9bbefdc1",
+        "hash": "6f67138f2b951791730f14c8751fe94a80efc9a52617347d7fd2d4f44fe5c48d",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 11,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "f0edd7f8",
+        "events": "9bbefdc1",
+        "hash": "66e3ef7b6a41305a9d4f5352642cc2b6a76f72c84eb6e22710b2410c30d91ef5",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 12,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "33306a59",
+        "events": "9bbefdc1",
+        "hash": "304417b58d66c92868b13e5d7373791612fb9caa9db9bbc5fb979d1bec8bfddb",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 13,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "59a191ee",
+        "events": "9bbefdc1",
+        "hash": "4d3f4bc836df4b8a585b606a2b774b06a43ec74e4cd95ceed4190c15b938773d",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 14,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "face85cf",
+        "events": "9bbefdc1",
+        "hash": "390bc0d4f50c4677bdd950a542b6b70880007d5f9bc55843c70aff407c08e6e6",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 15,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "3d9ccb9c",
+        "events": "9bbefdc1",
+        "hash": "5c07933c336d4e1c72f961b6070059693984fe75b0b5d2658ecb8e2313539b66",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 16,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "07f849f6",
+        "events": "756cc71f",
+        "hash": "05f107eb9052e09f5fc7e1d0949934dc54d6df47d802905d6943e242f546f097",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 17,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "74fd3faf",
+        "events": "756cc71f",
+        "hash": "b9102caec8713b5c1e72ea0984a10877e9022ac22e444915c5e4cb147b62060b",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 18,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "0c0869a0",
+        "events": "756cc71f",
+        "hash": "3c2b743b86f661c1606856ad8f247b01e6fc4ae40be2e0b00019fe6e7fba643c",
+        "tick": 420,
+        "buys": 28
+      }
+    },
+    {
+      "record": {
+        "version": 19,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "151a4465",
+        "events": "a37805b5",
+        "hash": "1e7325c095a863249234ba0bc3c56be0ca9bed44455fc90896cb0a5d6dd7ca63",
+        "tick": 420,
+        "buys": 25
+      }
+    },
+    {
+      "record": {
+        "version": 20,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "a3a03697",
+        "events": "7610bc2c",
+        "hash": "a707954607807049b18c85da449c8a96a947c933b1157d39da7a849a3fe23b4b",
+        "tick": 420,
+        "buys": 0
+      }
+    },
+    {
+      "record": {
+        "version": 21,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "0f09cbcb",
+        "events": "016f889e",
+        "hash": "79dd65e5dbbc987722ef8132df583807b3d016b2672e2b5aea1f5d5ddb75e3e8",
+        "tick": 420,
+        "buys": 25
+      }
+    },
+    {
+      "record": {
+        "version": 22,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "c978d7ee",
+        "events": "27bb46f5",
+        "hash": "6481101ae09e0cf33c5fdc4a63eac969ace2934bd2eca8532626eab06c0a2ce6",
+        "tick": 420,
+        "buys": 35
+      }
+    },
+    {
+      "record": {
+        "version": 23,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "6f51b3d6",
+        "events": "53ea4052",
+        "hash": "d2b466d66347e9ec31e61b9f64fb73b93c616beab8a4aa3f6c90d6c2fac29afb",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 24,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "83a8d859",
+        "events": "53ea4052",
+        "hash": "d118f3b0e5a48879266001a0ad10bd8eb73b5a7afe04bfc7d22cb60c4e18115f",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 25,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "34f12068",
+        "events": "53ea4052",
+        "hash": "728b47fa7ba92ad0962b845e2859250e56da7e8f4bb550b6090c9630e7270c0a",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 28,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "8f3bbe8b",
+        "events": "53ea4052",
+        "hash": "86018c40abcac887947cdcb931a4e29fa5828e37b3c24e17510701199bb37963",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 29,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "21e92bf4",
+        "events": "53ea4052",
+        "hash": "f1433fa68e582de79ceaab1e4c4165f68dbfa311e736f6d2d86c91cf18a27ff3",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 30,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "1ade40ee",
+        "events": "53ea4052",
+        "hash": "aa64fb2ccf3f6df323846816741b4caea96da6951380015809a8a80e8b7ef608",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 31,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "e89ed535",
+        "events": "53ea4052",
+        "hash": "a62cb29be137294836f21c41c64687b9e800c6fba248d5b98ebe6aa920143395",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 32,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "d979d0a0",
+        "events": "53ea4052",
+        "hash": "5162099569baac4120188968ac920ac3169f28444502816df9274d8fbf920782",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 33,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "5e089615",
+        "events": "53ea4052",
+        "hash": "0ec0276381562f4a8334c7e0c245e20113352cc1ab5605b78c506b158e202109",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 36,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "143e1156",
+        "events": "53ea4052",
+        "hash": "a5d9422de655ed0a8b1a22526f2df0b0e574f76dade5c65c821da02508c808bc",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 37,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "455476b2",
+        "events": "53ea4052",
+        "hash": "f630f0972bdf2c729f8b1ae758d56e9dc73368c3681dd7e5d191c1b3df17fc0f",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 39,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "41c79008",
+        "events": "53ea4052",
+        "hash": "057fd7e6adbbd8c979f287f8b28a27b46d9f5757d30069120b24ec6e46d99e10",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 40,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "76fbc874",
+        "events": "53ea4052",
+        "hash": "d1ad2855b06385a8e1ab454dba0048df126413b3a18f10dd39a7a0dbd9745041",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 41,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "219f0313",
+        "events": "53ea4052",
+        "hash": "5036f13c7b55e2cf05317ed45fd3655e6c664601f40fd95eba0b0ac597806dae",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 42,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "93a14c56",
+        "events": "53ea4052",
+        "hash": "dc309999ea930cdc63d2e918d8a10cf539d622d1fa6b3c6d81a36006a223d0dd",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 43,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "4ae11ec5",
+        "events": "53ea4052",
+        "hash": "3d37f19a57e4633dce72082fe4c4bef18e9e822b3a0ead76102a1e1c858a6f89",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 44,
+        "seed": 20261203,
+        "ticks": 420,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "0ca6e4b7",
+        "events": "53ea4052",
+        "hash": "4a8d515c96d029dff52b43a262793fcc1ed91f5bf23e0ab026281fb7ec08daf2",
+        "tick": 420,
+        "buys": 3
+      }
+    },
+    {
+      "record": {
+        "version": 45,
+        "seed": 20261203,
+        "ticks": 2100,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "1a95cc1c",
+        "events": "3b1e474a",
+        "hash": "d6ebf8e8e3ab85b6bf3d7cd6c4068e9fb9b4337d6b00853d138c1b24d69130ad",
+        "tick": 2100,
+        "buys": 23
+      }
+    },
+    {
+      "record": {
+        "version": 45,
+        "seed": 1017,
+        "ticks": 2100,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "b2843a0e",
+        "events": "3785386f",
+        "hash": "e4568f2ada45e9e39a195aac0280876948b6bcd29754d82b9550510272119619",
+        "tick": 2100,
+        "buys": 41
+      }
+    },
+    {
+      "record": {
+        "version": 46,
+        "seed": 20261203,
+        "ticks": 2100,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "e326d42b",
+        "events": "ee1505b0",
+        "hash": "19ebe109d145a3333ae297a0fe8630274ac16fbe25b0276e8af06d48d3b321db",
+        "tick": 2100,
+        "buys": 23
+      }
+    },
+    {
+      "record": {
+        "version": 46,
+        "seed": 1017,
+        "ticks": 2100,
+        "bots": [
+          "N",
+          "W",
+          "S",
+          "E"
+        ],
+        "commands": []
+      },
+      "result": {
+        "final": "6d6bf0d7",
+        "events": "3785386f",
+        "hash": "fdec2e9c0acc10fdc116273c7ad10fcb3450b44fb3c54ca4cc8d60cc51e8c957",
+        "tick": 2100,
+        "buys": 41
+      }
+    }
+  ]
+}
