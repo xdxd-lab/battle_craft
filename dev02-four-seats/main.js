@@ -92,6 +92,7 @@ const specialDeckPowers=SCENE_SPECIAL_DECK&&ACTIVE_SPECIAL?Object.fromEntries(Ob
   .map(([key,cost])=>[key,{label:SPECIAL_POWER_LABELS[key],price:price(cost)}])):null;
 const absoluteSpeed = document.documentElement.dataset.absoluteSpeed === 'true';
 const CLOCK_RECOVERY = document.documentElement.dataset.clockRecovery === 'true';
+const STABLE_PAUSE = document.documentElement.dataset.stablePause === 'true';
 const HALF_SPEED = absoluteSpeed && document.documentElement.dataset.halfSpeed === 'true';
 const SPEEDS = HALF_SPEED ? [1, 2, 4, 0.5] : [1, 2, 4], DEFAULT_SPEED = absoluteSpeed ? 0 : 1;
 const matchClock = CLOCK_RECOVERY ? createMatchClock({hz:S.HZ}) : null;
@@ -508,7 +509,18 @@ canvas.addEventListener('pointerdown', e => {
 addEventListener('keydown', e => {
   if(specialPowerUi?.isOpen?.())return;
   const k = e.key.toLowerCase();
-  if (k === ' ' && mode !== 'menu' && !document.activeElement?.closest('button, summary')) { e.preventDefault(); return pause(); }
+  if (STABLE_PAUSE) {
+    const active = document.activeElement;
+    const pauseKey = (k === 'escape' || e.code === 'Escape')
+      || ((k === ' ' || k === 'spacebar' || e.code === 'Space') && !active?.closest('button, summary, a[href], [role="button"]'));
+    if ((mode === 'play' || mode === 'paused') && pauseKey && !e.defaultPrevented && !e.isComposing
+        && !e.ctrlKey && !e.metaKey && !e.altKey && !active?.isContentEditable
+        && !active?.closest('input, textarea, select, [role="textbox"]')) {
+      e.preventDefault();
+      if (!e.repeat) pause();
+      return;
+    }
+  } else if (k === ' ' && mode !== 'menu' && !document.activeElement?.closest('button, summary')) { e.preventDefault(); return pause(); }
   if (mode !== 'play' || document.activeElement?.closest('#panel')) return;
   if (KEY[k]) { e.preventDefault(); if (!e.repeat && !keys.has(k)) { keys.add(k); sendKeys(); } }
   else if (k === 'v' && !e.repeat) { if(COMPACT_SPECIAL)specialPowerUi?.close(); nextView(); }
@@ -788,7 +800,11 @@ function hud() {
     if(FIELD_CONTROLS&&b.getAttribute('aria-pressed')!==String(selected))b.setAttribute('aria-pressed',String(selected));
     b.disabled=!own.alive||(FIELD_CONTROLS?mode!=='play':mode==='end');
   }
-  $('pause').textContent = mode === 'paused' ? '繼續' : '暫停'; $('pause').disabled = mode === 'end' || mode === 'menu';
+  const pauseButton = $('pause'), pauseLabel = mode === 'paused' ? '繼續' : '暫停';
+  const pauseDisabled = mode === 'end' || mode === 'menu';
+  // Keep the native button's label and disabled state stable between input events.
+  if (!STABLE_PAUSE || pauseButton.textContent !== pauseLabel) pauseButton.textContent = pauseLabel;
+  if (!STABLE_PAUSE || pauseButton.disabled !== pauseDisabled) pauseButton.disabled = pauseDisabled;
   const label = `${SPEEDS[speed] / SPEEDS[DEFAULT_SPEED]}×`;
   $('speed').textContent = label;
   $('speed').setAttribute('aria-label', `遊戲速度 ${label}，切換速度`);
@@ -1183,7 +1199,37 @@ function frame(now) {
   }
 }
 
-$('pause').onclick = () => { pause(); canvas.focus(); };
+const pauseControl = $('pause');
+let pauseMouseId = null, pauseMouseHandled = false;
+if (STABLE_PAUSE) {
+  // A completed primary mouse gesture can still toggle pause if WebKit
+  // does not synthesize a click. Do not activate on down, drag-out or cancel.
+  addEventListener('pointerdown', e => {
+    pauseMouseHandled = false;
+    pauseMouseId = e.isPrimary && e.pointerType === 'mouse' && e.button === 0 &&
+      !pauseControl.disabled && pauseControl.contains(e.target) ? e.pointerId : null;
+  }, true);
+  addEventListener('pointerup', e => {
+    if (pauseMouseId !== e.pointerId) return;
+    pauseMouseId = null;
+    if (e.button !== 0 || pauseControl.disabled ||
+        !pauseControl.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+    pauseMouseHandled = true;
+    pause();
+  }, true);
+  addEventListener('pointercancel', e => { if (pauseMouseId === e.pointerId) pauseMouseId = null; }, true);
+  addEventListener('blur', () => { pauseMouseId = null; });
+}
+pauseControl.onclick = e => {
+  if (STABLE_PAUSE && e.detail > 0 && pauseMouseHandled) {
+    pauseMouseHandled = false;
+    canvas.focus();
+    return; // The preceding mouse release toggled exactly once.
+  }
+  pause();
+  // A keyboard/assistive-technology click keeps focus on the same control.
+  if (!STABLE_PAUSE || e.detail) canvas.focus();
+};
 $('speed').onclick = () => { if (CLOCK_RECOVERY) creditClock(); speed = (speed + 1) % SPEEDS.length; hud(); canvas.focus(); };
 $('view').onclick = () => { nextView(); canvas.focus(); };
 $('framing').onclick = e => { setFraming(!overview); if (e.detail) canvas.focus(); };
