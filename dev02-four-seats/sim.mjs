@@ -24,6 +24,8 @@ import { WARBRINGER_CAPACITY } from './expansion-weapons.mjs';
 import { refillSpeedScarabs, speedScarabRefillFrame, SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPEED_FIXED_DEFENSE_FROM } from './speed-fixed-defense.mjs';
 export { SPEED_FIXED_DEFENSE_FROM };
+import { BUILDING_REPAIR_VERSION, repairBuildings } from './building-repair.mjs';
+export { BUILDING_REPAIR_VERSION };
 
 export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
@@ -195,6 +197,7 @@ export const PORTRAIT_FIELD_VERSION=45;
 GEOMETRY[PORTRAIT_FIELD_VERSION]=GEOMETRY[CLIPPED_PLATFORM_VERSION];
 GEOMETRY[SOURCE_ATTACK_VERSION]=GEOMETRY[PORTRAIT_FIELD_VERSION];
 GEOMETRY[PROBE_INCOME_VERSION]=GEOMETRY[SOURCE_ATTACK_VERSION];
+GEOMETRY[BUILDING_REPAIR_VERSION]=GEOMETRY[PROBE_INCOME_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -563,6 +566,8 @@ export function step(state, commands = []) {
   }
   if (state.version >= DEFENSE_VERSION) for (const c of commands) {
     if (c?.type === 'tower') buyTower(state,state.seats[c.seat],dim,emit,c.kind);
+    else if (c?.type === 'repair' && state.version >= BUILDING_REPAIR_VERSION)
+      repairBuildings(state,state.seats[c.seat],{hp:coreMax(state.version),shield:coreShieldMax(state.version)},emit);
     else if (state.version >= SPECIAL_POWER_VERSION && c?.type === 'special')
       applySpecialPower(state,c.seat,c.power,dim,targetOf,emit);
   }
