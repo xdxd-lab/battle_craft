@@ -247,3 +247,9 @@ pause_lab.write_text(clock_release.read_text()
                      .replace('data-clock-recovery="true"', 'data-clock-recovery="true" data-stable-pause="true"')
                      .replace('<button id="pause">', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
 print(f'{pause_lab} ({pause_lab.stat().st_size:,} bytes)')
+
+
+# v6-26 promotes the tested pause controls; simulation remains v46.
+pause_release = ROOT / 'battle_craft-v6-26.html'
+pause_release.write_text(pause_lab.read_text().replace('v6-26 暫停試玩','v6-26'))
+print(f'{pause_release} ({pause_release.stat().st_size:,} bytes)')
