@@ -259,3 +259,9 @@ print(f'{pause_release} ({pause_release.stat().st_size:,} bytes)')
 probe_release = ROOT / 'battle_craft-v6-27.html'
 probe_release.write_text(pause_release.read_text().replace('v6-26','v6-27').replace('data-match="46"','data-match="48"'))
 print(f'{probe_release} ({probe_release.stat().st_size:,} bytes)')
+
+
+# v6-28 adds original SPEED's purchased building repair (sim/replay 49).
+repair_release = ROOT / 'battle_craft-v6-28.html'
+repair_release.write_text(probe_release.read_text().replace('v6-27','v6-28').replace('data-match="48"','data-match="49"'))
+print(f'{repair_release} ({repair_release.stat().st_size:,} bytes)')

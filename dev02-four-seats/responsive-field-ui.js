@@ -30,7 +30,7 @@ const CSS = `
  background:#15202ded;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
 #v18-field-actions [role=group] {display:grid;gap:calc(3px * var(--field-ui));grid-template-columns:repeat(2,minmax(0,1fr))}
-#v18-field-actions [data-tower-row] {grid-template-columns:repeat(3,minmax(0,1fr))}
+#v18-field-actions [data-tower-row], #v18-field-actions [data-power-row][data-repair] {grid-template-columns:repeat(3,minmax(0,1fr))}
 #v18-field-actions button {
  min-width:0;min-height:calc(39px * var(--field-ui));white-space:normal;touch-action:none;
  display:flex;align-items:center;justify-content:space-between;gap:calc(3px * var(--field-ui));
@@ -107,7 +107,7 @@ const CSS = `
 }
 `;
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,onPointerAction,scale=()=>1}) {
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
@@ -160,6 +160,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       if(!globalPowers)showTap(button);
       if(!affordable){notice(`${label}需要 ${costText(cost)}，還差 ${costText(cost-c.gold)}。`);return;}
       if(tower)purchaseTower(key);
+      else if(key==='repair')repair();
       else cast(key);
     };
     button.onclick=e=>{
@@ -172,6 +173,11 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
   }
   for(const [key,label] of Object.entries(SPECIAL_POWER_LABELS))
     makeButton(powerRow,{key,label,cost:costs[key],detail:globalPowers?(key==='clear'?'清除全地圖非免疫敵軍':'接管全地圖非免疫敵軍'):POWER_SCOPE[key],tower:false});
+  if (Number.isFinite(repairCost) && typeof repair==='function') {
+    powerRow.dataset.repair='';
+    makeButton(powerRow,{key:'repair',label:'建築修復',cost:repairCost,
+      detail:'本席尚存建築回滿生命與原有護盾，不修盟友、不復活；滿血滿盾不扣礦',tower:false});
+  }
   for(const [key,label] of Object.entries(towerLabels))
     makeButton(towerRow,{key,label,cost:towerCosts[key],detail:towerLabels===CURRENT_FIELD_TOWER_LABELS?`${CURRENT_TOWER_CAPTIONS[key]}｜${TOWER_SCOPE[key]}`:TOWER_SCOPE[key],tower:true});
 
