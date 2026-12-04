@@ -238,3 +238,12 @@ clock_release.write_text((ROOT / 'battle_craft-v6-24.html').read_text()
                          .replace('data-absolute-speed="true"',
                                   'data-absolute-speed="true" data-clock-recovery="true" data-half-speed="true" data-shop-static="true"'))
 print(f'{clock_release} ({clock_release.stat().st_size:,} bytes)')
+
+
+# A pause-input candidate only; no change to the v6-25 entry or sim 46.
+pause_lab = ROOT / 'battle_craft-v6-26-pause-lab.html'
+pause_lab.write_text(clock_release.read_text()
+                     .replace('v6-25', 'v6-26 暫停試玩')
+                     .replace('data-clock-recovery="true"', 'data-clock-recovery="true" data-stable-pause="true"')
+                     .replace('<button id="pause">', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
+print(f'{pause_lab} ({pause_lab.stat().st_size:,} bytes)')
