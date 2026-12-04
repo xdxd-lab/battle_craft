@@ -1,4 +1,4 @@
-import { usesSourceCadence, nextSourceCooldown, SOURCE_WINDUP } from './source-attack-cadence.mjs';
+import { sourceWindupFor, nextSourceCooldown } from './source-attack-cadence.mjs';
 // Candidate v9. Animation wind-up, flight, and damage are separate clocks.
 // Values are the first lock -> release interval observed in the OpenBW open-field
 // probe, not verified native-client frame data nor a universal lock rule.
@@ -19,7 +19,7 @@ export function attackReady(u, p, frame, hasFrame, version=9, seed=0) {
     if (hasFrame && u.fight?.target === p.dragoonHold) u.fight.due++;
     return false;
   }
-  const fromStart=usesSourceCadence(u.kind,version);
+  const sourceWindup=sourceWindupFor(u.kind,version), fromStart=!!sourceWindup;
   const target = shotTarget(p), profile = WINDUP[u.kind] ?? EXPANSION_WINDUP[u.kind] ?? (version>=10&&(u.kind==='battlecruiser'||u.kind==='wraith'||u.kind==='scout'||u.kind==='mutalisk') ? FLYING_WINDUP : null);
   if (u.fight?.target != null && (u.fight.target !== target || (profile?.stationary && u.motion?.speed > .001))) {
     u.fight.target = null;
@@ -37,7 +37,7 @@ export function attackReady(u, p, frame, hasFrame, version=9, seed=0) {
   if (fight.target !== target) {
     const continuous = fight.lastTarget === target && frame-fight.fired <= p.interval+8;
     fight.target = target; fight.at = frame;
-    fight.due = frame + (fromStart ? SOURCE_WINDUP[u.kind][+continuous] : continuous ? profile.repeat : profile.first);
+    fight.due = frame + (fromStart ? sourceWindup[+continuous] : continuous ? profile.repeat : profile.first);
     if(fromStart)u.cd=nextSourceCooldown(u,p.interval,seed);
   }
   return frame >= fight.due;
