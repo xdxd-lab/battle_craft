@@ -26,6 +26,8 @@ import { SPEED_FIXED_DEFENSE_FROM } from './speed-fixed-defense.mjs';
 export { SPEED_FIXED_DEFENSE_FROM };
 import { BUILDING_REPAIR_VERSION, repairBuildings } from './building-repair.mjs';
 export { BUILDING_REPAIR_VERSION };
+import { PROBE_CURVE_VERSION, curveDeposit } from './probe-income-curve.mjs';
+export { PROBE_CURVE_VERSION };
 
 export const HZ = 30;
 export const FIELD_CONTROLS_VERSION = 18;
@@ -86,7 +88,8 @@ const ECONOMY_V25 = {...ECONOMY_V23, bonusIncome:75, bonusFirstMs:1083*42, bonus
 // The 2009 OpenBW grouped probe mean is approximated uniformly per seat.
 const ECONOMY_V48 = Object.freeze({...ECONOMY_V25, probeIncome:23, probeFirstTick:6*HZ, probeEveryTicks:HZ});
 export { EXPANSION_VERSION };
-export const economyFor = version => version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+const ECONOMY_V51 = Object.freeze({...ECONOMY_V25, probeCurve:true});
+export const economyFor = version => version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
 export const padRadiusFor = version => version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
 const LEGACY_WRAITH = '死靈戰機'; // 保留 v1–9 歷史重播的事件字串
 const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? SPEED_OFFERS[kind].count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
@@ -198,6 +201,7 @@ GEOMETRY[PORTRAIT_FIELD_VERSION]=GEOMETRY[CLIPPED_PLATFORM_VERSION];
 GEOMETRY[SOURCE_ATTACK_VERSION]=GEOMETRY[PORTRAIT_FIELD_VERSION];
 GEOMETRY[PROBE_INCOME_VERSION]=GEOMETRY[SOURCE_ATTACK_VERSION];
 GEOMETRY[BUILDING_REPAIR_VERSION]=GEOMETRY[PROBE_INCOME_VERSION];
+GEOMETRY[PROBE_CURVE_VERSION]=GEOMETRY[BUILDING_REPAIR_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -560,7 +564,9 @@ export function step(state, commands = []) {
       for (const s of live) s.gold += econ.bonusIncome;
     }
   }
-  if (econ.probeIncome !== undefined && state.tick >= econ.probeFirstTick &&
+  if (econ.probeCurve && state.tick % HZ === 0) {
+    for (const s of live) s.gold += curveDeposit(s.id, state.tick / HZ);
+  } else if (econ.probeIncome !== undefined && state.tick >= econ.probeFirstTick &&
       (state.tick - econ.probeFirstTick) % econ.probeEveryTicks === 0) {
     for (const s of live) s.gold += econ.probeIncome;
   }

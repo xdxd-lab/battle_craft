@@ -1,4 +1,4 @@
-**[立即遊玩｜最新正式版 v6-28](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-28.html)**
+**[立即遊玩｜最新正式版 v6-29](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-29.html)**
 
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
@@ -11,7 +11,7 @@
 
 橫幅是原創場景概念圖，供儲存庫展示及後續美術方向討論；遊戲內畫面以各版試作為準。
 
-[v6-28 改版紀錄](research/BC-V6-28-BUILDING-REPAIR.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
+[v6-29 改版紀錄](research/BC-V6-29-PROBE-CURVE.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
 
 ## 原作引用與致謝（References & Acknowledgements）
 

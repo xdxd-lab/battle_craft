@@ -265,3 +265,9 @@ print(f'{probe_release} ({probe_release.stat().st_size:,} bytes)')
 repair_release = ROOT / 'battle_craft-v6-28.html'
 repair_release.write_text(probe_release.read_text().replace('v6-27','v6-28').replace('data-match="48"','data-match="49"'))
 print(f'{repair_release} ({repair_release.stat().st_size:,} bytes)')
+
+
+# v6-29 promotes the measured Probe curve; previous replays keep fixed +23.
+probe_curve_release = ROOT / 'battle_craft-v6-29.html'
+probe_curve_release.write_text(repair_release.read_text().replace('v6-28','v6-29').replace('data-match="49"','data-match="51"'))
+print(f'{probe_curve_release} ({probe_curve_release.stat().st_size:,} bytes)')
