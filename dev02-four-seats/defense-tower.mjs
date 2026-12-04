@@ -1,6 +1,7 @@
 // v11 keeps its prototype turret. v18 adds three independently tuned SPEED-inspired variants.
 import { ccw, corePos, seatById } from '../dev05-layout/layout.mjs';
 import { KINDS, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
+import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
@@ -40,7 +41,12 @@ const speedTowers=Object.freeze(Object.fromEntries(Object.entries(SPEED_TOWER_ST
 const roadScaleTowers=Object.freeze(Object.fromEntries(Object.entries(speedTowers).map(([kind,s])=>[
   kind,Object.freeze({...s,range:s.rangePx*SPEED_WEB_PX}),
 ])));
+const coherentTowers=Object.freeze(Object.fromEntries(Object.entries(roadScaleTowers).map(([kind,s])=>[
+  kind, s.delivery.mode==='home'?
+    Object.freeze({...s,delivery:Object.freeze({...s.delivery,pixelScale:SPEED_WEB_PX})}):s,
+])));
 export const towerSpec = (version, kind) =>
+  version>=PIXEL_COHERENCE_VERSION ? (Object.hasOwn(coherentTowers,kind)?coherentTowers[kind]:null) :
   usesSourceTower(version) ? (Object.hasOwn(roadScaleTowers,kind)?roadScaleTowers[kind]:null) :
   version>=SPEED_COMBAT_STATS_FROM ? (Object.hasOwn(speedTowers,kind)?speedTowers[kind]:null) :
   version < TOWER_VARIANTS_VERSION ? TOWER : Object.hasOwn(TOWER_VARIANTS,kind) ? TOWER_VARIANTS[kind] : null;
@@ -210,7 +216,7 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, sca
       Object.assign(shot,{x,z,tx:x,tz:z,due:frame+delivery.delay});
       state.towerShots.push(shot);
     }else{
-      const muzzle={x:t.x,z:t.z-delivery.muzzleUp*WORLD_PER_PX};
+      const muzzle={x:t.x,z:t.z-delivery.muzzleUp*(delivery.pixelScale??WORLD_PER_PX)};
       placeSeekingShot(shot,delivery,muzzle,best.x,best.z,0);
     }
     emit('tower-fire',seat.id,{...shotEvent(shot),x:t.x,z:t.z},true);
