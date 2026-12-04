@@ -1,0 +1,577 @@
+{
+  "scope": "Web v6-27 deterministic CPU paired scenarios. Each seat can arm a purchase every 20 game seconds, with no repeated buying after its first batch until re-armed. This paces test workload and is not a crowd stress test, handset FPS or original map rerun.",
+  "variants": {
+    "A": "+35 first tick 2, 1302 ms thereafter; current +75 and +23",
+    "B": "+35 first at 84 ms, then 754 ms on next fixed tick; same +75 and +23"
+  },
+  "limitSeconds": 240,
+  "seeds": [
+    421,
+    943
+  ],
+  "anchors": {
+    "A": {
+      "totals": {
+        "60": 2985,
+        "120": 6050,
+        "240": 12255
+      },
+      "crossed": {
+        "150": 5.3,
+        "200": 6.6,
+        "300": 8,
+        "500": 12,
+        "4500": 91,
+        "6000": 119.86666666666666
+      }
+    },
+    "B": {
+      "totals": {
+        "60": 4140,
+        "120": 8395,
+        "240": 16945
+      },
+      "crossed": {
+        "150": 3.1,
+        "200": 3.8666666666666667,
+        "300": 6,
+        "500": 9,
+        "4500": 65,
+        "6000": 87
+      }
+    }
+  },
+  "pairs": [
+    {
+      "scenario": "marine-vs-firebat",
+      "seed": 421,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "W": 5.3,
+          "S": 5.3,
+          "E": 5.3
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 72,
+        "meanUnits": 37,
+        "unitCheckpoints": {
+          "60": 12,
+          "120": 22,
+          "240": 24
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 576,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 19998
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "W": 3.1,
+          "S": 3.1,
+          "E": 3.1
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 73,
+        "meanUnits": 36.8,
+        "unitCheckpoints": {
+          "60": 17,
+          "120": 20,
+          "240": 24
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 576,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "marine-vs-firebat",
+      "seed": 943,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "W": 5.3,
+          "S": 5.3,
+          "E": 5.3
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 72,
+        "meanUnits": 37,
+        "unitCheckpoints": {
+          "60": 12,
+          "120": 22,
+          "240": 24
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 576,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 19998
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "W": 3.1,
+          "S": 3.1,
+          "E": 3.1
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 73,
+        "meanUnits": 36.8,
+        "unitCheckpoints": {
+          "60": 17,
+          "120": 20,
+          "240": 24
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 576,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "ground-vs-air",
+      "seed": 421,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "W": 6.6,
+          "E": 8,
+          "S": 22.233333333333334
+        },
+        "purchases": {
+          "N": 6,
+          "W": 7,
+          "S": 6,
+          "E": 7
+        },
+        "peak": 72,
+        "meanUnits": 39.7,
+        "unitCheckpoints": {
+          "60": 14,
+          "120": 34
+        },
+        "time": 138.83333333333334,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 300,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19998
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "W": 3.8666666666666667,
+          "E": 6,
+          "S": 15.933333333333334
+        },
+        "purchases": {
+          "N": 5,
+          "W": 7,
+          "S": 7,
+          "E": 7
+        },
+        "peak": 76,
+        "meanUnits": 44,
+        "unitCheckpoints": {
+          "60": 20,
+          "120": 35
+        },
+        "time": 129.76666666666668,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 298,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "ground-vs-air",
+      "seed": 943,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "W": 6.6,
+          "E": 8,
+          "S": 22.233333333333334
+        },
+        "purchases": {
+          "N": 7,
+          "W": 8,
+          "S": 7,
+          "E": 8
+        },
+        "peak": 71,
+        "meanUnits": 38.7,
+        "unitCheckpoints": {
+          "60": 16,
+          "120": 21
+        },
+        "time": 159.36666666666667,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 346,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19998
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "W": 3.8666666666666667,
+          "E": 6,
+          "S": 15.933333333333334
+        },
+        "purchases": {
+          "N": 5,
+          "W": 6,
+          "S": 6,
+          "E": 6
+        },
+        "peak": 77,
+        "meanUnits": 44.9,
+        "unitCheckpoints": {
+          "60": 22
+        },
+        "time": 119.76666666666667,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 264,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "alternating",
+      "seed": 421,
+      "A": {
+        "first": {
+          "W": 2.7,
+          "N": 5.3,
+          "S": 5.3,
+          "E": 5.3
+        },
+        "purchases": {
+          "N": 9,
+          "W": 11,
+          "S": 11,
+          "E": 11
+        },
+        "peak": 113,
+        "meanUnits": 48.9,
+        "unitCheckpoints": {
+          "60": 6,
+          "120": 45
+        },
+        "time": 219.1,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 557,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19716
+        }
+      },
+      "B": {
+        "first": {
+          "W": 2.433333333333333,
+          "N": 3.1,
+          "S": 3.1,
+          "E": 3.1
+        },
+        "purchases": {
+          "N": 9,
+          "W": 11,
+          "S": 11,
+          "E": 11
+        },
+        "peak": 140,
+        "meanUnits": 54.4,
+        "unitCheckpoints": {
+          "60": 10,
+          "120": 70
+        },
+        "time": 218,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 557,
+        "health": {
+          "N": 0,
+          "W": 0,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "alternating",
+      "seed": 943,
+      "A": {
+        "first": {
+          "W": 2.7,
+          "N": 5.3,
+          "S": 5.3,
+          "E": 5.3
+        },
+        "purchases": {
+          "N": 9,
+          "W": 11,
+          "S": 11,
+          "E": 11
+        },
+        "peak": 114,
+        "meanUnits": 48.6,
+        "unitCheckpoints": {
+          "60": 6,
+          "120": 45
+        },
+        "time": 218.3,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 557,
+        "health": {
+          "N": 1,
+          "W": 1,
+          "S": 19998,
+          "E": 19715
+        }
+      },
+      "B": {
+        "first": {
+          "W": 2.433333333333333,
+          "N": 3.1,
+          "S": 3.1,
+          "E": 3.1
+        },
+        "purchases": {
+          "N": 8,
+          "W": 10,
+          "S": 10,
+          "E": 10
+        },
+        "peak": 154,
+        "meanUnits": 61.4,
+        "unitCheckpoints": {
+          "60": 10,
+          "120": 99
+        },
+        "time": 189.43333333333334,
+        "winner": "B",
+        "mode": "end",
+        "deployed": 511,
+        "health": {
+          "N": 0,
+          "W": 1,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    },
+    {
+      "scenario": "mixed-late-game",
+      "seed": 421,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "S": 5.3,
+          "E": 5.3,
+          "W": 8
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 8
+        },
+        "peak": 108,
+        "meanUnits": 36.1,
+        "unitCheckpoints": {
+          "60": 18,
+          "120": 39,
+          "240": 9
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 550,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 0
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "S": 3.1,
+          "E": 3.1,
+          "W": 6
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 110,
+        "meanUnits": 35.8,
+        "unitCheckpoints": {
+          "60": 11,
+          "120": 41,
+          "240": 1
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 690,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 15262
+        }
+      }
+    },
+    {
+      "scenario": "mixed-late-game",
+      "seed": 943,
+      "A": {
+        "first": {
+          "N": 5.3,
+          "S": 5.3,
+          "E": 5.3,
+          "W": 8
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 104,
+        "meanUnits": 35,
+        "unitCheckpoints": {
+          "60": 9,
+          "120": 37,
+          "240": 3
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 690,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 9963
+        }
+      },
+      "B": {
+        "first": {
+          "N": 3.1,
+          "S": 3.1,
+          "E": 3.1,
+          "W": 6
+        },
+        "purchases": {
+          "N": 12,
+          "W": 12,
+          "S": 12,
+          "E": 12
+        },
+        "peak": 99,
+        "meanUnits": 35.9,
+        "unitCheckpoints": {
+          "60": 24,
+          "120": 30,
+          "240": 0
+        },
+        "time": 240,
+        "winner": null,
+        "mode": "play",
+        "deployed": 690,
+        "health": {
+          "N": 19998,
+          "W": 19998,
+          "S": 19998,
+          "E": 19998
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "pairedSeatFirstPurchaseMeanDeltaSeconds": -2.34,
+    "peakMeanA": 90.75,
+    "peakMeanB": 100.25,
+    "deployedMeanA": 519,
+    "deployedMeanB": 520.25,
+    "meanOnFieldA": 40.13,
+    "meanOnFieldB": 43.75,
+    "finishedA": 4,
+    "finishedB": 4,
+    "endResultChanges": 0
+  }
+}
