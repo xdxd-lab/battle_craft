@@ -1199,7 +1199,33 @@ function frame(now) {
   }
 }
 
-$('pause').onclick = e => {
+const pauseControl = $('pause');
+let pauseMouseId = null, pauseMouseHandled = false;
+if (STABLE_PAUSE) {
+  // A completed primary mouse gesture can still toggle pause if WebKit
+  // does not synthesize a click. Do not activate on down, drag-out or cancel.
+  addEventListener('pointerdown', e => {
+    pauseMouseHandled = false;
+    pauseMouseId = e.isPrimary && e.pointerType === 'mouse' && e.button === 0 &&
+      !pauseControl.disabled && pauseControl.contains(e.target) ? e.pointerId : null;
+  }, true);
+  addEventListener('pointerup', e => {
+    if (pauseMouseId !== e.pointerId) return;
+    pauseMouseId = null;
+    if (e.button !== 0 || pauseControl.disabled ||
+        !pauseControl.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+    pauseMouseHandled = true;
+    pause();
+  }, true);
+  addEventListener('pointercancel', e => { if (pauseMouseId === e.pointerId) pauseMouseId = null; }, true);
+  addEventListener('blur', () => { pauseMouseId = null; });
+}
+pauseControl.onclick = e => {
+  if (STABLE_PAUSE && e.detail > 0 && pauseMouseHandled) {
+    pauseMouseHandled = false;
+    canvas.focus();
+    return; // The preceding mouse release toggled exactly once.
+  }
   pause();
   // A keyboard/assistive-technology click keeps focus on the same control.
   if (!STABLE_PAUSE || e.detail) canvas.focus();

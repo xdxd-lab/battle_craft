@@ -15,13 +15,17 @@ try {
     localStorage.setItem('battle_craft.dev02.display', JSON.stringify({ music: 0, sfx: 0 }));
   });
   await page.goto(base + '#seed=42&quality=std');
-  const click = async selector => {
+  const hitPoint = async selector => {
     const point = await page.locator(selector).first().evaluate(node => {
       const r = node.getBoundingClientRect();
       const x = r.x + r.width / 2, y = r.y + r.height / 2;
       return { x, y, hit: node.contains(document.elementFromPoint(x, y)) };
     });
     assert(point.hit, selector + ' must receive pointer clicks');
+    return point;
+  };
+  const click = async selector => {
+    const point = await hitPoint(selector);
     await page.mouse.click(point.x, point.y);
   };
   const state = () => page.evaluate(() => ({
@@ -39,8 +43,31 @@ try {
   };
   await click('#pick [data-seat="N"]');
   await playing();
+  const point = await hitPoint('#pause');
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await playing(); // Mouse down alone is not activation.
+  await page.mouse.move(400, 10);
+  await page.mouse.up();
+  await playing(); // A release outside the control must not activate it.
+  await page.evaluate(() => {
+    window.pauseMouseTrace = [];
+    for (const type of ['pointerup', 'click']) window.addEventListener(type, e => {
+      if (e.target.id === 'pause') window.pauseMouseTrace.push([type, __dev02.mode()]);
+    });
+  });
   await click('#pause');
   await paused();
+  const trace = await page.evaluate(() => window.pauseMouseTrace);
+  assert.deepEqual(trace[0], ['pointerup', 'paused'], 'Release activates even before click');
+  if (!trace.some(([type]) => type === 'click')) {
+    // Some WebKit configurations omit the native click. Deliver a compatibility
+    // click to exercise the same deduplication path in that case.
+    await page.locator('#pause').dispatchEvent('click', { detail: 1 });
+  }
+  await paused(); // A compatibility click must never undo the pause.
+  assert.deepEqual(await page.evaluate(() => window.pauseMouseTrace),
+    [['pointerup', 'paused'], ['click', 'paused']]);
   await click('#pause');
   await playing();
   await page.keyboard.down('Space');
