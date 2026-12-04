@@ -253,3 +253,9 @@ print(f'{pause_lab} ({pause_lab.stat().st_size:,} bytes)')
 pause_release = ROOT / 'battle_craft-v6-26.html'
 pause_release.write_text(pause_lab.read_text().replace('v6-26 暫停試玩','v6-26'))
 print(f'{pause_release} ({pause_release.stat().st_size:,} bytes)')
+
+
+# v6-27 adds a third income source only for economy/replay v48.
+probe_release = ROOT / 'battle_craft-v6-27.html'
+probe_release.write_text(pause_release.read_text().replace('v6-26','v6-27').replace('data-match="46"','data-match="48"'))
+print(f'{probe_release} ({probe_release.stat().st_size:,} bytes)')
