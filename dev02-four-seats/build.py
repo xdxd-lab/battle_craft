@@ -293,3 +293,8 @@ print(f'{scarab_release} ({scarab_release.stat().st_size:,} bytes)')
 scarab_prediction_release = ROOT / 'battle_craft-v6-33.html'
 scarab_prediction_release.write_text(scarab_release.read_text().replace('v6-32','v6-33').replace('data-match="54"','data-match="55"'))
 print(f'{scarab_prediction_release} ({scarab_prediction_release.stat().st_size:,} bytes)')
+
+# v6-34 applies existing Scarab splash bands to live buildings (sim56).
+scarab_building_release = ROOT / 'battle_craft-v6-34.html'
+scarab_building_release.write_text(scarab_prediction_release.read_text().replace('v6-33','v6-34').replace('data-match="55"','data-match="56"'))
+print(f'{scarab_building_release} ({scarab_building_release.stat().st_size:,} bytes)')

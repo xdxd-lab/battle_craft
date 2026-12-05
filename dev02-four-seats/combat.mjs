@@ -24,6 +24,7 @@ import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
+export const SCARAB_BUILDING_SPLASH_VERSION = 56;
 const DRAGOON_TRACK_FRAMES = 6, DRAGOON_TRACK_MARGIN = .12; // keep stance, never permission to shoot
 const inDragoonRange = (u, o, range, gap = unitGap(u,o)) => gap <= range + 1e-9;
 export const armorOf = u => u.armor ?? KINDS[u.kind].armor;
@@ -437,7 +438,26 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
         dealt??=d;
       }
-      if(!air&&h.tower&&(!routed||!h.lost))dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
+      if(!air&&state.version>=SCARAB_BUILDING_SPLASH_VERSION){
+        // Same launch-owner exclusion as Scarab unit splash. Different-seat
+        // allies are eligible. Resolve the live boxes, not the old target ID:
+        // the direct target is included once, and a replacement can only be
+        // hurt by having its own box inside the blast.
+        for(const [id,structures] of Object.entries(newStructures)){
+          if(id===h.seat||!structures)continue;
+          const corePart=ringDamageDivisor(pointWeaponGapPx(structures.core,h.x,h.z,playPx),[20,40,60]);
+          if(corePart){
+            const hit=damageCore(id,spec,corePart);
+            if(hit&&(dealt===null||(id===h.core&&!h.tower)))dealt=hit;
+          }
+          for(const {t,box} of structures.towers){
+            const part=ringDamageDivisor(pointWeaponGapPx(box,h.x,h.z,playPx),[20,40,60]);
+            if(!part)continue;
+            const hit=hitTower(state,id,spec.damage,spec.attack,part,emit,t.id);
+            if(hit&&(dealt===null||(id===h.core&&h.tower&&t.id===h.towerId)))dealt=hit;
+          }
+        }
+      }else if(!air&&h.tower&&(!routed||!h.lost))dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
       else if(!air&&!h.tower&&h.core&&(!routed||!h.lost))dealt=damageCore(h.core,spec,1)??dealt;
     } else if (h.tower) {
       dealt=hitTower(state,h.core,spec.damage,spec.attack,divisor,emit,h.towerId);
