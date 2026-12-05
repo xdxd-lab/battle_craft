@@ -12,6 +12,7 @@ import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, p
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { SCARAB_PREDICTION_VERSION, scarabTargetMotion } from './scarab-prediction.mjs';
 import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
@@ -209,6 +210,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const scarabTerrain=routed&&state.shots.some(s=>s.specialFlight==='scarab')?
     scarabObstacles(Object.entries(newStructures??{}).flatMap(([id,q])=>q?
       [{id,box:q.core},...q.towers.map(({t,box})=>({id:id+':'+t.id,box}))]:[]),state.version):null;
+  const predictScarabs=frames && state.version>=SCARAB_PREDICTION_VERSION && scarabTerrain;
+  const pursuitInputs=predictScarabs ? new Map() : null;
+  const unitPlans=predictScarabs ? new Map(units.map((u,i)=>[u.id,plan[i]])) : null;
   for (const s of state.shots) {
     if (s.specialFlight==='halo') {
       if(frames&&frame>=s.releaseFrame&&!s.visible){
@@ -234,8 +238,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         ? tower ? towerWeaponBox(tower,coherent?state.version:undefined) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz,coherent?state.version:undefined)
         : t&&(coherent?boxes:impactBoxes)?.get(t.id);
       const clip=(x,z)=>clampWalk(x,z,dim);
+      if(pursuitInputs && !s.core && destination && !pursuitInputs.has(t.id))
+        pursuitInputs.set(t.id,scarabTargetMotion(t,unitPlans.get(t.id),state.version));
       const end=routed?stepRoutedScarab(s,destination,scarabBox,frame,clip,state.version,scarabTerrain,
-        s.tower?s.core+':'+s.towerId:s.core)
+        s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target))
         :coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
         :advanceScarab(s,destination,scarabBox,frame,clip);
       if(end==='fly')flying.push(s);

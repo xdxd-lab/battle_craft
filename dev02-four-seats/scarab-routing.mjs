@@ -1,5 +1,6 @@
 // Web ground routing for the SPEED Scarab, not a general unit movement change.
 // Source: OpenBW order_ScarabAttack; web routing follows walkable terrain and structure boxes.
+import { predictedScarabGoal } from './scarab-prediction.mjs';
 import { weaponBoxFromExtents, weaponGapPx, weaponScaleFor } from './combat-reach.mjs';
 
 export const SCARAB_ROUTING_VERSION = 54;
@@ -64,7 +65,7 @@ function route(start,goal,solids,clip,budget){
     }
   }
 }
-export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targetStructure){
+export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targetStructure,targetMotion=null){
   if(s.detonate!==undefined)return frame>=s.detonate?'explode':'fly';
   if(frame>=s.expires)return 'fizzle';
   const px=weaponScaleFor(version), stride=16*px, pos=[s.x,s.z];
@@ -72,13 +73,16 @@ export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targe
   if(!s.lost){
     s.tx=target.x;s.tz=target.z;
     // The original retains its last movement destination, not a target ID.
-    s.scarabGoal=scarabGoalByBox(pos,box,px);
+    const intercept=predictedScarabGoal(s,box,version,targetMotion,frame);
+    // Project the intended point onto this web map's existing walkable field.
+    // The impact/contact checks still use the actual target, never its projection.
+    s.scarabGoal=intercept?clip(...intercept):scarabGoalByBox(pos,box,px);
   }
   if(!s.scarabGoal)return 'fizzle';
   if(frame<s.moveFrom)return 'fly';
   const budget=(s.expires-frame)*stride;
   const solids=obstacles.filter(r=>distance(pos,[Math.min(r.r,Math.max(r.l,s.x)),Math.min(r.b,Math.max(r.t,s.z))])<=budget);
-  const clearContact=(p)=>visible(p,s.scarabGoal,solids.filter(r=>r.id!==targetStructure),clip);
+  const clearContact=(p)=>visible(p,targetMotion&&!s.lost?scarabGoalByBox(p,box,px):s.scarabGoal,solids.filter(r=>r.id!==targetStructure),clip);
   const touching=(p)=>!s.lost&&weaponGapPx(weaponBoxFromExtents(extents,...p,version),box)<=10&&clearContact(p);
   if(touching(pos)){s.detonate=frame+5;return 'fly';}
   const goal=s.scarabGoal;
