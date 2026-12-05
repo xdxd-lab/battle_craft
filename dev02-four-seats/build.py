@@ -289,7 +289,7 @@ scarab_release = ROOT / 'battle_craft-v6-32.html'
 scarab_release.write_text(coherent_release.read_text().replace('v6-31','v6-32').replace('data-match="53"','data-match="54"'))
 print(f'{scarab_release} ({scarab_release.stat().st_size:,} bytes)')
 
-# Development preview only. The repository entry point still points to v6-32.
-scarab_prediction_preview = ROOT / 'battle_craft-v6-33-preview.html'
-scarab_prediction_preview.write_text(scarab_release.read_text().replace('v6-32','v6-33 試玩').replace('data-match="54"','data-match="55"'))
-print(f'{scarab_prediction_preview} ({scarab_prediction_preview.stat().st_size:,} bytes)')
+# v6-33 applies source-like Scarab intercepts to new matches (sim55).
+scarab_prediction_release = ROOT / 'battle_craft-v6-33.html'
+scarab_prediction_release.write_text(scarab_release.read_text().replace('v6-32','v6-33').replace('data-match="54"','data-match="55"'))
+print(f'{scarab_prediction_release} ({scarab_prediction_release.stat().st_size:,} bytes)')

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BattleCraft v6-33 試玩｜十字對衝</title>
+<title>BattleCraft v6-33｜十字對衝</title>
 <style>
 :root{color-scheme:dark;--ink:#e9edf0;--muted:#9eabb4;--panel:#10161be6;--line:#3a464e;--hot:#ffe9a8}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0f14;color:var(--ink);font:14px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
@@ -80,7 +80,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
 <body>
 <canvas id="stage" tabindex="0" aria-label="四席十字戰場。點購買區地面或用方向鍵移動指揮官，站上信標自動購兵"></canvas>
 <div id="bar">
-  <h1>BattleCraft v6-33 試玩<small>十五兵種</small></h1>
+  <h1>BattleCraft v6-33<small>十五兵種</small></h1>
   <div class="box"><div class="row"><div><small>時間</small><span id="clock">00:00</span></div><div><small id="gold-label">金幣</small><span id="gold">48</span></div></div></div>
   <div class="box"><div class="row"><button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">暫停</button><button id="speed" aria-label="遊戲速度 1×，切換速度">1×</button></div><div class="row"><button id="framing" title="在近景與四席全景間切換">切全景</button><button id="opt-bars" aria-pressed="true">部隊血條</button></div><div class="row"><button id="view">隊伍視角</button><button id="again">重新選席</button></div><div class="row" id="road-zoom-nav" role="group" aria-label="道路近景" hidden><button id="road-zoom-lower" type="button">切到下路</button><button id="road-zoom-reset" type="button">返回原視角</button></div></div>
   <div class="box" role="group" aria-label="顯示與聲音設定"><div class="row"><button id="opt-quality" aria-pressed="true" title="高與標準：模型、地表、遠景、配件、解析度">畫質：高</button><button id="opt-engineering" aria-pressed="false" aria-controls="panel" title="開啟後切換視窗或分頁會暫停">工程模式</button></div><div class="row"><button id="opt-music" aria-pressed="true" title="背景音樂音量：關／小／中／大">音樂：中</button><button id="opt-sfx" aria-pressed="true" title="攻擊音效音量：關／小／中／大">音效：中</button></div><button id="tower-buy" hidden></button><div id="now-playing" role="status" aria-live="polite" hidden></div></div>

@@ -1,6 +1,6 @@
-# v6-33 試玩：聖甲蟲的移動目標預判
+# v6-33：聖甲蟲的移動目標預判
 
-2026-12-05（台灣時間）。基於正式 v6-32、sim54（主線 b3a216d1381243a603edbfe253b94e7d35fde36b），試作使用 sim55；正式入口不變。
+2026-12-05（台灣時間）。基於正式 v6-32、sim54（主線 b3a216d1381243a603edbfe253b94e7d35fde36b），新版對局使用 sim55，v6-32 的對局與重播保留 sim54。
 
 - 依 [OpenBW 的 ScarabAttack 分支](https://github.com/OpenBW/openbw/blob/4b046d5f65302b10cb0a745f0fecd37ec85b20a8/bwgame.h#L7437-L7472)，只對現有鎖定、正在移動且框邊距不超過 256 原圖像素的目標預判。保留同一個目標，不增加「改追鄰兵」。
 - 依 [OpenBW 的追趕算式](https://raw.githubusercontent.com/OpenBW/openbw/4b046d5f65302b10cb0a745f0fecd37ec85b20a8/bwgame.h) 使用整數近似距離、方向表與目標上限速度。聖甲蟲的預判時間以本身速度欄位的兩倍計算；OpenBW 實測欄位出艙早期為 16 px／幀，走路腳本從出艙後第 3 幀改為 8，實際步幅仍為 16。方向表的 256 組定點分量已與 OpenBW 原表比對，沒有用額外追趕係數。
