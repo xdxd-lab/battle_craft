@@ -4,7 +4,7 @@
   "scripts": {
     "build": "python3 v3/build.py && python3 v4/build.py && python3 v5/build.py && python3 dev05-layout/build.py && python3 dev02-four-seats/build.py",
     "test": "node v5/qa-exact-functions.cjs && node dev05-layout/qa-layout.mjs && node dev02-four-seats/qa-sim.mjs && node dev02-four-seats/qa-roster.mjs && node dev02-four-seats/qa-motion.mjs && node dev02-four-seats/qa-audio.mjs && node dev02-four-seats/qa-audio-play.mjs",
-    "test:scarab": "node dev02-four-seats/qa-scarab-routing-v632.mjs && node dev02-four-seats/qa-scarab-prediction-v633.mjs",
+    "test:scarab": "node dev02-four-seats/qa-scarab-routing-v632.mjs && node dev02-four-seats/qa-scarab-prediction-v633.mjs && node dev02-four-seats/qa-scarab-building-splash-v634.mjs",
     "test:clock": "node dev02-four-seats/qa-v624-clock-lab.mjs && node dev02-four-seats/qa-clock-recovery-v625.mjs",
     "test:combat": "node dev02-four-seats/qa-combat-v9.mjs && node dev02-four-seats/qa-ground-occupancy.mjs && node dev02-four-seats/qa-weapon-delivery.mjs",
     "test:defense": "node dev02-four-seats/qa-bot-defense.mjs && node dev02-four-seats/qa-defense-integration.mjs && node dev02-four-seats/qa-defense-tower.mjs && node dev02-four-seats/qa-unit-art-refresh.mjs && node dev02-four-seats/qa-compact-dragoon.mjs && node dev02-four-seats/qa-defense-visibility.mjs && node dev02-four-seats/qa-dragoon-attack-v13.mjs && node dev02-four-seats/qa-dragoon-tracking-v14.mjs && node dev02-four-seats/qa-dragoon-range-v15.mjs && node dev02-four-seats/qa-special-powers-v16.mjs && node dev02-four-seats/qa-special-power-ui.mjs && node dev02-four-seats/qa-portrait-overview.mjs && node dev02-four-seats/qa-weapon-boxes-v17.mjs",
