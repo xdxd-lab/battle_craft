@@ -15,6 +15,7 @@ import { advanceFlightBank, flightBankPose, usesFlightBank } from './flight-bank
 import { fieldUnitShape } from './field-unit-size.mjs';
 import { createShopFog } from './shop-fog.js';
 import { artShopSlots } from './art-shop-order.mjs';
+import { trioShopSlots } from './shop-trio-layout.mjs';
 import { shopFaction, initialSquadCapacity, uploadActiveInstances, firebatVisual, advanceEffectBatch, airShadowAlpha, airShadowOffset, createFrameCounters } from './visual-polish.mjs';
 import { createDossier } from './dossier.js';
 import { detailCommander, detailMaterials, triangles } from './detail-models.js';
@@ -25,7 +26,7 @@ import { createAudio, LEVEL_NAMES } from './audio.js';
 import { createCombatAudio, viewportSound } from './combat-audio.mjs';
 import MUSIC_DATA from './music-data.generated.js';
 import { TRACKS, PHASE_NAMES, MUSIC_CREDITS, CREDIT_LINKS, battleDue } from './music-tracks.mjs';
-import { KINDS, kindFor, rosterFor, ATTACKS, CORE, FRAME_MS } from './roster.mjs';
+import { KINDS, kindFor, rosterFor, ATTACKS, CORE, FRAME_MS, SHOP_TRIO_VERSION } from './roster.mjs';
 import * as HS from './high-scene.js';
 import { createCoreStatus } from './core-status.js';
 import { attackPose } from './combat-phases.mjs';
@@ -49,11 +50,12 @@ const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSea
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
-// Keep old bindings; use the free right-hand home row for the three new units.
+// Retain the old page bindings only; the new court uses buttons / beacons.
+const TRIO_SHOP = MATCH_VERSION >= SHOP_TRIO_VERSION;
 const USE_MELEE_KEYS = MATCH_VERSION >= S.MELEE_TRIO_VERSION;
 const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
 const ART_PASS = document.documentElement.dataset.art615 === 'true';
@@ -72,7 +74,7 @@ const MATCH_DIM = S.dimFor(MATCH_VERSION);
 const CAMERA_DIM=MATCH_VERSION>=S.LONG_SHOP_VERSION?MATCH_DIM:ARENA;
 const TOWER_MUZZLE = MATCH_DIM.visibleTower ? 1.54 : 1.25;
 const classicDisplayNames = GLOBAL_POWERS ? Object.freeze({
-  battlecruiser:'末日巨獸戰巡艦', guardian:'守護者飛螳', valkyrie:'女武神飛彈艇',
+  battlecruiser:'末日巨獸戰巡艦', guardian:'守護者飛螳', valkyrie:'女武神飛彈艇', ...(TRIO_SHOP?{warbringer:'掠奪者'}:{}),
 }) : {};
 const unitName = kind => classicDisplayNames[kind] ?? KINDS[kind].name;
 const renamedEventLabels = new Map([['死靈戰機',unitName('wraith')],
@@ -80,8 +82,9 @@ const renamedEventLabels = new Map([['死靈戰機',unitName('wraith')],
 const MATCH_PADS = S.padsFor(MATCH_VERSION).map(p => p.kind === 'wraith' || Object.hasOwn(classicDisplayNames,p.kind)
   ? {...p,label:unitName(p.kind)} : p);
 const ART_SHOP = ART_PASS && USE_MELEE_KEYS;
-const shopWide = ART_SHOP ? matchMedia('(orientation: landscape)') : null;
-const shopSlots = () => ART_SHOP ? artShopSlots(MATCH_PADS,SHOP_HOTKEYS,shopWide.matches?5:3)
+const shopWide = ART_SHOP && !TRIO_SHOP ? matchMedia('(orientation: landscape)') : null;
+const trioSlots=TRIO_SHOP ? trioShopSlots(MATCH_PADS) : null;
+const shopSlots = () => TRIO_SHOP ? trioSlots : ART_SHOP ? artShopSlots(MATCH_PADS,SHOP_HOTKEYS,shopWide.matches?5:3)
   : MATCH_PADS.map((p,index)=>({kind:p.kind,index,key:SHOP_HOTKEYS[index]}));
 const artShortcut = index => shopSlots().find(p=>p.index===index)?.key?.toUpperCase();
 
@@ -111,7 +114,7 @@ let inBattle = false, state = null, record = null, seat = null, queue = [], mode
 let renderer, camera, dossier, towers, specialPowerUi, view = L.parseView('team:A'), angles = L.viewAngles(view), from = null, anim = 1, safe = { l: 0, t: 0, w: 16, h: 9 };
 
 // ---------- 場景物件 ----------
-const deploymentUnit = kind => ['battlecruiser','valkyrie'].includes(kind) ? '艘' : ['guardian','warbringer','ultralisk'].includes(kind) ? '隻' : '名';
+const deploymentUnit = kind => ['battlecruiser','valkyrie','corsair'].includes(kind) ? '艘' : ['guardian','warbringer','ultralisk','zergling'].includes(kind) ? '隻' : kind==='goliath'?'台':'名';
 const MAX = 128, CORE_MAX = S.coreMax(MATCH_VERSION), CORE_SHIELD = S.coreShieldMax(MATCH_VERSION), dummy = new THREE.Object3D(), markerGroup = new THREE.Group(), padGroup = new THREE.Group(), fallGroup = new THREE.Group();
 const FIXED_SHOP_MODELS = document.documentElement.dataset.shopStatic === 'true';
 const padModels = new THREE.Group(); // 信標上的兵種展示模型：不在單位點選清單內；點到時視同走向該信標
@@ -127,11 +130,14 @@ const LOOK = {
   firebat: {pick:[.9,1.45],top:2.15,puff:[.5,.5]},
   ultralisk: {pick:[1.0,2.2],top:2.5,puff:[.75,.55]},
   warbringer: {pick:[.7,1.85],top:1.78,puff:[.28,.76]},
+  corsair:{pick:[.50,1.55],top:1.25,puff:[FLY_HEIGHT+.35,.42]},
+  goliath:{pick:[.9,1.36],top:2.05,puff:[.8,.40]},
+  zergling:{pick:[.48,1.0],top:1.1,puff:[.52,.27]},
 };
 // Flight height comes from existing render rules; shadow scale is visual only.
 const flightShadow = {
   mutalisk:[1.6,.76], wraith:[1.45,1.02], battlecruiser:[2.25,1.48],
-  scout:[1.56,1.04], scourge:[.87,.71], guardian:[1.24,1.05], valkyrie:[1.8,1.0],
+  scout:[1.56,1.04], scourge:[.87,.71], guardian:[1.24,1.05], valkyrie:[1.8,1.0],corsair:[1.62,.94],
 };
 const [airShadowX,airShadowZ]=airShadowOffset(FLY_HEIGHT);
 function makeAirShadowAlphaMap(){
@@ -145,7 +151,7 @@ function makeAirShadowAlphaMap(){
   return map;
 }
 const liftOf = (spec, t = 0, id = 0) => spec.air ? FLY_HEIGHT : spec.hover ? HOVER_HEIGHT + Math.sin(t * .12 + id) * .06 : 0;
-let pylonModels, coreStatus, shopFog, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab;
+let pylonModels, coreStatus, shopFog, squads, commanders, barBack, barFill, shots, puffs, orbs, orbGlow, glaives, darts, missiles, bolts, cruiserPulse, shadows, turretOrbs, acid, halo, scarab, goliathRocket;
 const inst = (geo, mat, n = MAX) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
 let bodyTriangles;
 const looks = {}, wingedKinds = new Set();
@@ -204,6 +210,7 @@ function buildActors() {
     halo=inst(new THREE.CapsuleGeometry(.065,.27,3,6).rotateX(Math.PI/2),mat(),384);
     scarab=inst(new THREE.CapsuleGeometry(.14,.26,4,7).rotateX(Math.PI/2),mat());
   }
+  if(TRIO_SHOP) goliathRocket=inst(new THREE.CapsuleGeometry(.065,.27,3,6).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({toneMapped:false}),192);
   shadows = inst(new THREE.CircleGeometry(.55, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x02060a, transparent: true, opacity: .42, depthWrite: false, ...(VISUAL_POLISH?{alphaMap:makeAirShadowAlphaMap()}:{}) }), 256);
 }
 const relOf = id => L.relation(view.kind === 'plan' || !seat ? view : { kind: 'seat', id: seat }, id);
@@ -220,7 +227,7 @@ function buildPads() {
     const M = W.seatMats[id], g = new THREE.Group(), [lx, lz] = MATCH_DIM.shopPadPositions[i], spec = KINDS[p.kind];
     for (const [part, geo] of Object.entries(looks.std[p.kind])) { const m = new THREE.Mesh(geo, (artMaterials(p.kind,id) || { hull: M.paint, dark: W.MAT.black, lamp: M.glow })[part.split(':')[0]]); m.castShadow = !(DEFENSE_LAB&&p.kind==='archon'); m.userData.pad = i; m.userData.clearMaterial = m.material; m.userData.clearShadow = m.castShadow; g.add(m); }
     const [wx, wz] = S.toWorld(id, lx, lz, MATCH_DIM), home = L.seatById(id).dir;
-    g.position.set(wx, .42 + (spec.air ? .5 : spec.hover ? .2 : 0), wz); g.scale.setScalar(compactPadLabels ? 1.4 : 1.15); // 橫式矮螢幕再放大，維持可辨
+    g.position.set(wx, .42 + (spec.air ? .5 : spec.hover ? .2 : 0), wz); g.scale.setScalar(TRIO_SHOP ? .77 : compactPadLabels ? 1.4 : 1.15); // 橫式矮螢幕再放大，維持可辨
     g.userData.facing = Math.atan2(-home[0], -home[1]); g.userData.pad = i; g.userData.seat = id; padModels.add(g);
     if (FIXED_SHOP_MODELS) g.rotation.y = g.userData.facing;
   });
@@ -228,18 +235,19 @@ function buildPads() {
   MATCH_PADS.forEach((p, i) => {
     const [x, z] = S.padWorld(seat, i, MATCH_DIM);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(S.padRadiusFor(MATCH_VERSION), .09, 6, 32), new THREE.MeshBasicMaterial({ color: p.locked ? 0x6a747c : 0xffe9a8, toneMapped: false })); ring.rotation.x = Math.PI / 2; ring.position.set(x, .42, z); ring.userData.pad = i; padGroup.add(ring);
-    const t = W.label(compactPadLabels ? 108 : 300, 108, (g, w, h) => {
+    const t = W.label(compactPadLabels && !TRIO_SHOP ? 108 : 300, 108, (g, w, h) => {
       g.fillStyle = 'rgba(7,11,15,.84)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, 14); g.fill(); g.lineWidth = 5; g.strokeStyle = p.locked ? '#6a747c' : '#ffe9a8'; g.stroke();
       const code = ART_SHOP ? artShortcut(i) : String(i + 1);
-      const lines = compactPadLabels ? [p.locked ? '—' : code]
+      const lines = TRIO_SHOP ? (compactPadLabels ? [p.label] : [p.label,price(p.cost)]) : compactPadLabels ? [p.locked ? '—' : code]
         : p.locked ? ['未開放'] : [`${code}｜${p.label}`, price(p.cost)];
       g.fillStyle = p.locked ? '#9eabb4' : '#fff';
-      g.font = `800 ${compactPadLabels ? 76 : 42}px ${W.FONT}`;
-      lines.forEach((line, n) => g.fillText(line, w / 2, h / 2 + 2 + (n - (lines.length - 1) / 2) * 46));
+      g.font = `800 ${compactPadLabels && !TRIO_SHOP ? 76 : 42}px ${W.FONT}`;
+      lines.forEach((line,n)=>{const y=h/2+2+(n-(lines.length-1)/2)*46;if(TRIO_SHOP)g.fillText(line,w/2,y,w-20);else g.fillText(line,w/2,y);});
     });
     const six = MATCH_PADS.length > 4, nine = MATCH_PADS.length > 6; // 六信標排三列：標籤放低、縮小；九信標三欄欄距 3，標籤再縮到 2.76 寬，左右不重疊
     t.position.set(x, six ? 2.8 : 3.4, z);
-    if (compactPadLabels) t.scale.set(2.65, 2.55, 1).multiplyScalar(nine ? .62 : six ? .7 : 1);
+    if (TRIO_SHOP) t.scale.set(2.35, .89, 1);
+    else if (compactPadLabels) t.scale.set(2.65, 2.55, 1).multiplyScalar(nine ? .62 : six ? .7 : 1);
     else t.scale.set(p.locked ? 2.9 : 4.6, p.locked ? 1.05 : 1.66, 1).multiplyScalar(nine ? .6 : six ? .8 : 1);
     padGroup.add(t);
   });
@@ -537,7 +545,7 @@ addEventListener('keydown', e => {
   if (mode !== 'play' || document.activeElement?.closest('#panel')) return;
   if (KEY[k]) { e.preventDefault(); if (!e.repeat && !keys.has(k)) { keys.add(k); sendKeys(); } }
   else if (k === 'v' && !e.repeat) { if(COMPACT_SPECIAL)specialPowerUi?.close(); nextView(); }
-  else if (!e.repeat && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && k.length===1) {
+  else if (!TRIO_SHOP && !e.repeat && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && k.length===1) {
     const i=ART_SHOP ? shopSlots().find(slot=>slot.key===k)?.index : SHOP_HOTKEYS.indexOf(k);
     if(MATCH_PADS[i]&&!MATCH_PADS[i].locked){ e.preventDefault(); if (ART_SHOP || (USE_MELEE_KEYS && i >= 12)) toggleShopPad(i); else gotoPad(i); }
   }
@@ -698,6 +706,7 @@ function tick() {
         const u=before.get(e.from);
         if(u)puffs.live.push({x:u.x+(u.dx||0)*.44,z:u.z+(u.dz||0)*.44,y:1.30,size:.40,life:.18,color:'#beedff'});
       }
+      if(e.effect==='corsair-flare')puffs.live.push({x:e.x,z:e.z,y:FLY_HEIGHT+.4,size:.60,life:.16,color:'#bdc8ff'});
       if(e.effect==='effect')puffs.live.push({x:e.x,z:e.z,y:heightOf(before.get(e.target)),size:LOOK[e.kind].puff[1]*.48,life:.13,color:L.seatById(e.seat).secondary});
     }
     if (e.type === 'shot') {
@@ -705,8 +714,12 @@ function tick() {
       if (u) {
         if(!combatAudio)audio.play(({zealot:'dragoon',ultralisk:'scourge'})[u.kind]??u.kind);
         const y = e.tower ? TOWER_MUZZLE : e.core ? 2.5 : heightOf(before.get(e.to)), ink=L.seatById(e.seat).secondary;
-        if (u.kind==='zealot'||u.kind==='ultralisk') {
+        if (u.kind==='zealot'||u.kind==='ultralisk'||u.kind==='zergling') {
           puffs.live.push({x:e.x,z:e.z,y,size:LOOK[u.kind].puff[1],life:.15,color:u.kind==='zealot'?'#99f9ff':'#e1c4ae'});
+        } else if (u.kind==='goliath' && e.atTarget) {
+          const dx=e.x-u.x,dz=e.z-u.z,n=Math.hypot(dx,dz)||1;
+          for(const side of [-.22,.22]) shots.live.push({a:[u.x-dz/n*side,1.42,u.z+dx/n*side],b:[u.x+dx/n*.76-dz/n*side,1.40,u.z+dz/n*.76+dx/n*side],life:.1,color:'#ffc26e'});
+          puffs.live.push({x:e.x,z:e.z,y,size:.31,life:.17,color:'#ffc26e'});
         } else if (e.atTarget) {
           // Needle Spines: a brief muzzle visual plus target effect, not a beam spanning the gap.
           const dx=e.x-u.x,dz=e.z-u.z,n=Math.hypot(dx,dz)||1;
@@ -725,7 +738,7 @@ function tick() {
     }
     if (e.type === 'impact') {
       const y=e.tower?TOWER_MUZZLE:e.kind==='battlecruiser'||(e.kind==='wraith'&&MATCH_VERSION>=10) ? (typeof e.target==='string'?2.5:heightOf(before.get(e.target))) : LOOK[e.kind].puff[0];
-      puffs.live.push({x:e.x,z:e.z,y,size:LOOK[e.kind].puff[1],life:.25,color:DRAGOON_FX&&e.kind==='dragoon'?'#a7ebff':e.kind==='firebat'?'#ffa34a':L.seatById(e.seat).secondary});
+      puffs.live.push({x:e.x,z:e.z,y,size:LOOK[e.kind].puff[1],life:.25,color:DRAGOON_FX&&e.kind==='dragoon'?'#a7ebff':e.kind==='firebat'?'#ffa34a':e.kind==='corsair'?'#b7c2ff':e.kind==='goliath'?'#ffc26e':L.seatById(e.seat).secondary});
       continue;
     }
     if (e.transient) continue;
@@ -767,13 +780,14 @@ function menu() {
   matchClock?.reset();
   mode = 'menu'; combatAudio?.clear(); audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
   if (ORBIT_CAMERA) { setFraming(false); setView(prepView, true); }
-  $('card').innerHTML = `<h3>${ORBIT_CAMERA?'預備視角｜':''}選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
+  $('card').innerHTML = `<h3>${ORBIT_CAMERA?'預備視角｜':''}選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${TRIO_SHOP?'十八個購兵信標，新增海盜攻擊機、巨人與異形蟲。':USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>${TRIO_SHOP?'點下方的兵種按鈕或場上的信標選兵，也可用 WASD／方向鍵移動指揮官':`點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官`}；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
 }
 function shopButtons() {
   $('shop').innerHTML = seat ? shopSlots().map(({index:i,key}) => {
     const p=MATCH_PADS[i];
     if(p.locked)return '';
+    if (TRIO_SHOP) return `<button type="button" data-pad="${i}" data-faction="${shopFaction[p.kind]}" aria-label="${p.label} ${price(p.cost)}，每批 ${p.count} ${deploymentUnit(p.kind)}"><b>${p.label}</b><small><span>${amount(p.cost)}礦</span><i>×${p.count}${deploymentUnit(p.kind)}</i></small></button>`;
     const code=key.toUpperCase();
     return `<button data-pad="${i}"${VISUAL_POLISH ? ` data-faction="${shopFaction[p.kind]}"` : ''} aria-keyshortcuts="${code}"><b>${code}　${p.label}</b><small>${price(p.cost)}<i> → ${p.count} ${deploymentUnit(p.kind)}</i></small></button>`;
   }).join('') : '';
@@ -858,7 +872,7 @@ function projectCombatSound(x,z,kind){
 const combatAudioMode=document.documentElement.dataset.combatAudio;
 const combatAudioFocus=combatAudioMode==='focus';
 const combatAudio=combatAudioMode?createCombatAudio({focus:combatAudioFocus}):null;
-const audio = createAudio(display, { grouped:!!combatAudio, focus:combatAudioFocus, tracks: TRACKS.map(t => {
+const audio = createAudio(display, { trio:TRIO_SHOP, grouped:!!combatAudio, focus:combatAudioFocus, tracks: TRACKS.map(t => {
   const asset = MUSIC_DATA[t.id];
   return asset.startsWith('../') ? { ...t, load: async () => {
     const result = await fetch(asset);
@@ -927,7 +941,7 @@ function applyQuality() {
       mesh.material = mesh.instanceColor ? withGroundGait(base,k) : base; }
     for (const [i, part, mat] of [[0, 'hull', ch], [1, 'dark', cd], [2, 'lamp', M.glow]]) { const m = commanders[s.id].children[i]; m.geometry = look.commander[part]; m.userData.clearMaterial = mat; m.material = mat; }
   }
-  HS.setHighScene(high,{orbit:ORBIT_LAB,dim:MATCH_DIM,compactAnnex:document.documentElement.dataset.orbitAnnex === 'compact'}); dossier?.refresh();
+  HS.setHighScene(high,{orbit:ORBIT_LAB,dim:MATCH_DIM,omitAnnex:TRIO_SHOP,compactAnnex:document.documentElement.dataset.orbitAnnex === 'compact'}); dossier?.refresh();
   $('opt-quality').textContent = `畫質：${high ? '高' : '標準'}`; $('opt-quality').setAttribute('aria-pressed', high);
 }
 // 高細節在低密度螢幕以 1.5 倍超取樣，上限 2
@@ -1116,26 +1130,28 @@ function draw(dt, k) {
   uploadDrawn(shadows,shade);
   const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
   if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
+  if(goliathRocket){PROJ.goliath=[goliathRocket,1.40];flying.goliath=0;}
   for (const s of mode === 'end' ? [] : state?.shots ?? []) { // 終局後模擬停止，飛行中的投射物不再畫出
     if(s.effect||s.visible===false)continue;
+    if(!PROJ[s.kind])continue;
     const [mesh, y] = PROJ[s.kind], i = flying[s.kind]; if (i >= mesh.instanceMatrix.count) continue; flying[s.kind]++;
     const p = prevShots.get(s.id) ?? [s.x, s.z], x = p[0] + (s.x - p[0]) * k, z = p[1] + (s.z - p[1]) * k;
     const pct=s.fixedFlight && s.length>0 ? 1-s.remaining/s.length : 0;
     const targetY=s.tower?TOWER_MUZZLE:s.airTarget ? FLY_HEIGHT+.6 : s.core ? 2.5 : .8;
     const drop=s.kind==='guardian'?Math.min(1,Math.hypot(s.tx-x,s.tz-z)/2):null;
-    const height=s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
+    const height=s.kind==='goliath' ? THREE.MathUtils.lerp(y,targetY,Math.max(pct,Math.min(1,(s.age??0)/5))) : s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
     if (orbGlow && mesh===orbs) {
       // The hit simulation begins at the centre; visibly present the orb at the
       // raised muzzle, fading that offset as it leaves the model.
       const dx=s.tx-x,dz=s.tz-z,n=Math.hypot(dx,dz),offset=Math.min(n*.45,.36)*Math.max(0,1-(s.age??0)/6);
       dummy.position.set(x+(n?dx/n*offset:0),height+.17,z+(n?dz/n*offset:0));
     } else dummy.position.set(x,height,z);
-    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab;
+    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab||mesh===goliathRocket;
     dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,followsDirection?(s.scarabHeading??Math.atan2(s.tx-s.x,s.tz-s.z)):(state.tick+k)*.7);
     if (s.fixedFlight && s.kind==='wraith' && !s.airTarget) dummy.scale.set(.45,.45,1.35);
     else dummy.scale.setScalar(s.hop ? 1-s.hop*.22 : 1);
     dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
-    mesh.setColorAt(i,color.set(orbGlow&&mesh===orbs ? '#d2f8ff' : s.kind==='guardian'?'#b1ed6e':s.kind==='valkyrie'?'#ffc16b':s.kind==='warbringer'?'#9cfff8':L.seatById(s.seat).secondary));
+    mesh.setColorAt(i,color.set(orbGlow&&mesh===orbs ? '#d2f8ff' : s.kind==='guardian'?'#b1ed6e':s.kind==='valkyrie'?'#ffc16b':s.kind==='warbringer'?'#9cfff8':s.kind==='goliath'?'#ffc26e':L.seatById(s.seat).secondary));
     if(orbGlow&&mesh===orbs)orbGlow.setMatrixAt(i,dummy.matrix);
   }
   if(orbGlow)uploadDrawn(orbGlow,flying.dragoon);
@@ -1281,6 +1297,7 @@ $('again').onclick = () => { if (mode === 'play') pause(); menu(); };
 $('save').onclick = () => { if (!record) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...record, ticks: state.tick, digest: S.digest(state) })], { type: 'application/json' })); a.download = `battle_craft-dev02-${record.seed}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 const battlecruiserPad = MATCH_PADS.find(p => p.kind === 'battlecruiser');
 $('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 ${price(liveEconomy.startGold)}、每 ${liveEconomy.incomeEvery / S.HZ} 秒 ${MINERALS?'+':''}${price(liveEconomy.income)}`}；陸戰隊 ${price(MATCH_PADS.find(p=>p.kind==='marine').cost)}；購買間隔 0.5 秒沿用 v5。${MATCH_VERSION >= S.SPEED_COMBAT_STATS_FROM?'兵價、批量、兵種與砲塔耐久、護盾、護甲及武器基礎傷害採 2009 SPEED；待定細節不宣稱已還原。':MATCH_VERSION >= S.SPEED_SHOP_VERSION ? '兵價與批量採 2009 SPEED 主購買信標；兵種戰鬥屬性未整套替換成原圖客製英雄值。' : '兵價與批量以此版本為準。'}`, '版本 6：每席六座信標，加刺蛇、破壞能、死靈式戰機。破壞能濺射依距離 100／50／25%，不傷己席、可傷隊友（暫定）；死靈式戰機對地普通、對空指向性爆炸，隱形未實作。', `版本 7：每席九座信標，加${unitName('battlecruiser')}（基礎護甲 ${kindFor('battlecruiser',MATCH_VERSION).plate??3}，大和砲未實作）、斥候（對空兩發飛彈）、自殺蟲（只打空中，接觸自爆、不算對方擊殺）；基礎護甲先扣在盾之後、體型倍率之前，至少 0.5。`, `${MINERALS?'':'版本 8：'}${unitName('battlecruiser')}每次花 ${price(battlecruiserPad.cost)}部署 ${battlecruiserPad.count} 艘，核心耐久為版本 7 的 3 倍；舊重播依原版規則計算。`, CORE_SHIELD ? `神民${pylonName}：${CORE_MAX} 耐久、${CORE_SHIELD} 可回復護盾、100 基礎護甲。無過載扣血。` : `核心 ${CORE_MAX}，視為重裝甲；損壞外觀依血量分 75／50／25% 三段（暫定，純視覺，不燃燒扣血）。部隊射程與名義武器冷卻見單位介紹。冷卻不等於命中間隔，起手、飛行和齊射各有自己的時間。`, `攻擊標籤：${Object.entries(ATTACKS).filter(([k])=>k!=='C'||MATCH_VERSION>=S.MELEE_TRIO_VERSION).map(([,a])=>a.name).join('、')}。指向性爆炸對小／中／大（輕／中／重）本體 50／75／100%，盾先扣且不套體型倍率；範圍傷害另計，指向性爆炸本身不濺射；彈跳倍率暫同普通，跳兩次為 1/3、1/9。`, '護盾先吸收原始傷害且至少 1 點才吸收；回盾每原版 frame 7/256 點（以 42 毫秒換算，未驗證），受擊不中斷。', MATCH_VERSION>=S.ROAD_WEAPON_SCALE_FROM?'部隊沿原軸攻向對側；框距 5 內主動追擊，已在武器射程內的敵兵不受此限。':'部隊沿原軸攻向對側；平面距離 5 內主動接敵。', FIELD_CONTROLS?'對側核心失守後，地面部隊經中央改道，空軍可斜飛去攻另一座敵方核心。':'對側核心失守後，存活部隊經中央改攻另一座敵方核心。', '失守席停止購兵，存活部隊續戰。', '兩隊最後核心同一步失守為平手。', ...(!CORE_SHIELD?[`8 分鐘起所有核心每 2 秒過載扣 ${CORE.overtimeDamage}；過載不清護盾。`]:[]), MATCH_VERSION>=S.INSET_SHOP_VERSION?'敵方購兵區有半透明黑霧，可隔著霧看見移動的指揮官與旋轉的候選兵模；友方購兵區和戰場道路不遮。尚未做房間連線。':'迷霧、房間連線未做；四席購買區皆可見。',...(MATCH_VERSION>=S.SPEED_FIXED_DEFENSE_FROM?['每席開局 6 座固定光砲；加購砲塔使用獨立位置。雙方地面部隊可走進輸送塔旁，但不能穿過建築。','英雄掠奪者按地圖節拍免費補滿 10 發聖甲蟲。']:[]),...(MATCH_VERSION>=S.INSET_SHOP_VERSION?['個人視角：點道路地面可放大該路段至 1.5 倍；再點另一段換焦點，按「切到下路」可直達下方道路，點路外空地或按「返回原視角」可復原。點部隊仍優先看說明；隊伍視角不使用這個縮放。']:[]),...(MATCH_VERSION>=S.SPEED_PURCHASED_TOWERS_FROM?['三種加購砲塔共用一格，位於輸送塔背向中央道路的一側。四席都照 2009 原圖的 64 px 偏移。']:[]),...(MATCH_VERSION>=S.RESERVE_SPAWN_VERSION?['地面出兵區放不下整批時，會朝己方輸送塔找最近的備用空位；仍放不下就等候，不扣礦。']:[]),...(ACTIVE_SPECIAL?[`${FIELD_CONTROLS?'特殊能力（直接按下方的按鈕，礦量足夠就發動）':DIRECT_SPECIAL?'特殊信標（點本席主城旁的信標，礦量足夠就直接發動）':COMPACT_SPECIAL?'特殊信標（3 秒後自動確認，亦可按確認、連按同一招或取消）':'特殊信標需手動確認'}：敵對兵清除 ${price(SPECIAL_POWER_COSTS.clear)}，敵對兵控制 ${price(SPECIAL_POWER_COSTS.control)}。${GLOBAL_POWERS?'作用於全地圖的非免疫敵方地面及空中部隊，不影響友軍、主城、砲塔或指揮官。無可用目標或礦量不足時不扣礦。':'只選中央與道路上的敵方部隊，控制為主路長度的 70%。'}`]:SPECIAL_LAB?['特殊信標（未開放）：各席主城順時鐘側有「全場清除」與「控制單位」。兩招都未定價，不能購買或發動。']:[])].map(t => `<li>${t}</li>`).join('');
+if (TRIO_SHOP) $('rules').insertAdjacentHTML('afterbegin','<li>購兵區和按鈕為 5 欄 4 列，兩格留空。點兵種選兵，再點同一個停止；本版不設選兵快捷鍵。</li>');
 if (MATCH_VERSION>=S.SPEED_AIR_SPAWN_VERSION) $('rules').insertAdjacentHTML('beforeend', '<li>空軍從出兵區中央向外找空位；整批放不下時等待、不扣礦。地面部隊仍沿用原規則。</li>');
 if (MATCH_VERSION>=S.SCOURGE_PURSUIT_VERSION) $('rules').insertAdjacentHTML('beforeend', '<li>自殺蟲追移動目標時會朝前方航點飛；實際靠近才自爆。</li>');
 if (MATCH_VERSION>=S.BUILDING_REPAIR_VERSION) $('rules').insertAdjacentHTML('beforeend',
@@ -1355,7 +1372,7 @@ try {
     const {polishedDossierModelAsync} = await import('./dossier-model-finish.js');
     return polishedDossierModelAsync(kind, base, {stale:()=>seq!==portraitRequest});
   } : basePortrait;
-  dossier = createDossier(renderer, $('dossier'), $('panel'), () => display.quality, MATCH_VERSION>=10, DEFENSE_LAB, MATCH_VERSION>=VISIBILITY_VERSION, MATCH_PADS.map((p,i)=>ART_SHOP?{...p,shortcut:()=>artShortcut(i)}:USE_MELEE_KEYS&&i>=12?{...p,shortcut:SHOP_HOTKEYS[i].toUpperCase()}:p),currency,MATCH_VERSION,ART_PASS,
+  dossier = createDossier(renderer, $('dossier'), $('panel'), () => display.quality, MATCH_VERSION>=10, DEFENSE_LAB, MATCH_VERSION>=VISIBILITY_VERSION, MATCH_PADS.map((p,i)=>TRIO_SHOP ? p : ART_SHOP?{...p,shortcut:()=>artShortcut(i)}:USE_MELEE_KEYS&&i>=12?{...p,shortcut:SHOP_HOTKEYS[i].toUpperCase()}:p),currency,MATCH_VERSION,ART_PASS,
     document.documentElement.dataset.sharedDossier==='true' ? {
       dense:NEW_FIELD,
       async modelFor(kind,{stale=()=>false}={}) {

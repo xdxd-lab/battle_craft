@@ -1,5 +1,5 @@
 // Visual motion only: do not couple rolls to targeting, weapon delivery or state.
-const limits={wraith:.19,scout:.154,valkyrie:.072,battlecruiser:.052};
+const limits={wraith:.19,scout:.154,valkyrie:.072,battlecruiser:.052,corsair:.175};
 export const usesFlightBank=kind=>Object.hasOwn(limits,kind);
 const bound=(v,l)=>Math.max(-l,Math.min(l,v));
 export function advanceFlightBank(kind,prev,dx,dz,seat){

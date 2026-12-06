@@ -344,3 +344,9 @@ print(f'{camera_view_release} ({camera_view_release.stat().st_size:,} bytes)')
 paired_income_release = ROOT / 'battle_craft-v6-42.html'
 paired_income_release.write_text(camera_view_release.read_text().replace('v6-41','v6-42').replace('data-match="59"','data-match="60"'))
 print(f'{paired_income_release} ({paired_income_release.stat().st_size:,} bytes)')
+
+
+# v6-43: 18 units with a 5-by-4 shop; keep the v6-42 page untouched.
+expanded_shop_release = ROOT / 'battle_craft-v6-43.html'
+expanded_shop_release.write_text(paired_income_release.read_text().replace('v6-42','v6-43').replace('data-match="60"','data-match="61"').replace(' data-orbit-annex="compact"','').replace('十五兵種','十八兵種').replace('</nav>','<button data-profile="corsair">海盜攻擊機</button><button data-profile="goliath">巨人</button><button data-profile="zergling">異形蟲</button></nav>',1))
+print(f'{expanded_shop_release} ({expanded_shop_release.stat().st_size:,} bytes)')

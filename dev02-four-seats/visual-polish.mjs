@@ -2,6 +2,7 @@
 export const shopFaction = Object.freeze({
   marine:'terran',wraith:'terran',battlecruiser:'terran',firebat:'terran',valkyrie:'terran',
   dragoon:'protoss',archon:'protoss',scout:'protoss',warbringer:'protoss',zealot:'protoss',
+  corsair:'protoss',goliath:'terran',zergling:'zerg',
   mutalisk:'zerg',hydralisk:'zerg',scourge:'zerg',guardian:'zerg',ultralisk:'zerg',
 });
 export const initialSquadCapacity = kind => kind === 'scourge' ? 48 : 16;

@@ -28,6 +28,9 @@ const describe = {
   valkyrie: ['飛行防空', '四次齊射共八枚火箭，追蹤空中目標附近不同落點。逐枚濺射，不能攻擊地面。', [3.7, 2.7, 4.6], .52, 25],
   zealot: ['神民・地面近戰', '以雙刃攻擊地面目標，兩擊各自扣護甲。採 Fenix 的內建移速加成，本圖無護盾。', [3.35,2.8,4.2], .88, 25],
   firebat: ['人類・近距群攻', '沿正前方連放三段火焰，濺射地面。震盪傷害：小／中／大型本體 100／50／25%。這版未啟用戰鬥藥。', [3.3,2.7,4.25], .86, 25],
+  corsair: ['神民・飛行防空', '快速空中攔截機。空對空武器有範圍傷害，適合打密集空軍；無法攻擊地面。', [2.8,3.3,4.1], .44, 25],
+  goliath: ['人類・地面機甲', '對地以自動砲射擊，對空分別發射兩枚追蹤彈。數值取自 2009 SPEED 的英雄巨人。', [2.65,2.48,3.55], .80, 24],
+  zergling: ['異形・地面近戰', '小型地面突擊兵，只能近身攻擊地面。數值取自 2009 SPEED 的英雄異形蟲。', [2.3,2.1,3.4], .38, 24],
   ultralisk: ['異形・大型地面近戰', '用鐮狀巨牙劈擊地面目標。攻擊為單體，無法攻擊空中。2009 原圖開場已研發幾丁質甲殼，基礎護甲 0＋科技 2。', [5.0,4.1,5.7], .91, 25],
   warbringer: ['英雄・地面攻城', '掠奪者的英雄型，以聖甲蟲攻擊地面目標。出場有 10 枚聖甲蟲；每次發射一枚，在地面追到目標旁爆炸。金色細條是庫存，能一邊打、一邊較慢地補產。', [3.7, 3.2, 4.9], .72, 25],
 };
@@ -40,7 +43,7 @@ const rangeText = (kind, air, version) => {
   const from=info?.intrinsicPx?`；基礎 ${info.basePx}＋英雄自帶 ${info.intrinsicPx} px`:info?.researchPx?`；基礎 ${info.basePx}＋科技 ${info.researchPx} px`:'';
   return `${px} px（${(px * weaponScaleFor(version)).toFixed(4)}${from}）`;
 };
-const sourceHeroes={marine:"Jim Raynor (Marine)",dragoon:"Fenix (Dragoon)",mutalisk:"Kukulza (Mutalisk)",hydralisk:"Hunter Killer",archon:"Tassadar/Zeratul (Archon)",wraith:"Tom Kazansky",battlecruiser:"Hyperion",scout:"Artanis"};
+const sourceHeroes={marine:"Jim Raynor (Marine)",dragoon:"Fenix (Dragoon)",mutalisk:"Kukulza (Mutalisk)",hydralisk:"Hunter Killer",archon:"Tassadar/Zeratul (Archon)",wraith:"Tom Kazansky",battlecruiser:"Hyperion",scout:"Artanis",corsair:"Corsair",goliath:"Alan Schezar (Goliath)",zergling:"Devouring One (Zergling)"};
 const sourceDelivery={dragoon:"站定後發射追蹤光球，抵達才扣血。2009 SPEED 的 Fenix 沒有護盾。",archon:"靈能衝擊擴散到地空單位；2009 SPEED 的英雄破壞能以本體耐久承傷。",battlecruiser:"2009 SPEED 的 Hyperion。對地與對空使用不同武器，先飛行再結算。"};
 const unitProfile = (pad,currency,version) => {
   const speed=version>=SPEED_COMBAT_STATS_FROM;
@@ -50,7 +53,7 @@ const unitProfile = (pad,currency,version) => {
     : (speed && sourceDelivery[kind]) || baseDescription;
   return {
     name: pad.label ?? k.name, english: (version>=SPEED_COMBAT_STATS_FROM&&sourceHeroes[kind]) || k.source, role, description, camera, aim, fov,
-    stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${(kind === 'battlecruiser'||kind === 'valkyrie') ? '艘' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(speed&&kind==='ultralisk'?[['護甲', `${plateFor(kind,version)}（基礎 0）`]]:[['基礎護甲', plateFor(kind,version)]]), ...dossierTechRows(kind,version), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
+    stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${['battlecruiser','valkyrie','corsair'].includes(kind) ? '艘' : kind==='goliath' ? '台' : kind==='zergling' ? '隻' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(speed&&kind==='ultralisk'?[['護甲', `${plateFor(kind,version)}（基礎 0）`]]:[['基礎護甲', plateFor(kind,version)]]), ...dossierTechRows(kind,version), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind,air,version).cooldown;
       return `${frames} 源幀（${(frames * FRAME_MS / 1000).toFixed(3)} 秒）`;
     })], ...(k.splash?.parts ? [['濺射', k.splash.parts.map(f=>Math.round(f*100)).join('／')+'%']] : [])],

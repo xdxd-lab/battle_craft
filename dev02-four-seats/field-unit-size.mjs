@@ -45,5 +45,8 @@ export const CLASSIC_FIELD_SCALE = Object.freeze({
   dragoon: Object.freeze([1, 1, 1]),
   warbringer: Object.freeze([0.8908, 0.8908, 0.9315]),
 });
+// These three use art-direction estimates until corresponding classic
+// opaque sprite bounds can be measured. They do not set gameplay occupancy.
+const TRIO_DISPLAY_SCALE=Object.freeze({corsair:Object.freeze([.95,.95,.95]),goliath:Object.freeze([.95,.95,.95]),zergling:Object.freeze([.82,.82,.82])});
 const unscaled=Object.freeze([1,1,1]);
-export const fieldUnitShape = (kind,enabled) => enabled ? CLASSIC_FIELD_SCALE[kind] ?? unscaled : unscaled;
+export const fieldUnitShape = (kind,enabled) => enabled ? CLASSIC_FIELD_SCALE[kind] ?? TRIO_DISPLAY_SCALE[kind] ?? unscaled : unscaled;

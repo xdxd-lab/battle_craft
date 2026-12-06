@@ -7,7 +7,7 @@ import {polishedDossierModelAsync} from './dossier-model-finish.js';
 export const DOSSIER_ULTRA_MAX_TRIANGLES=60000;
 const TAU=2*Math.PI, SIDES=[-1,1], V=p=>new T.Vector3(...p);
 const METAL=0x889da4, DARK=0x35424c, LIGHT=0xbededc, BRASS=0xd4b076, TEAL=0x679593, BONE=0xccac7e, WINE=0x93564a, MOSS=0x8ea68a;
-const ORGANIC=new Set(['hydralisk','ultralisk','mutalisk','scourge','guardian']);
+const ORGANIC=new Set(['hydralisk','ultralisk','mutalisk','scourge','guardian','zergling']);
 
 // Raised/indented forms are kept deliberately sparse, visible from a second
 // angle and sized for the existing small portrait. Each comes from the actual

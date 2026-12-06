@@ -7,8 +7,8 @@ import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mj
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
-  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint } from './weapon-delivery.mjs';
-import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
+  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint, sourceAtTargetPoint } from './weapon-delivery.mjs';
+import { EXPANSION_VERSION, SHOP_TRIO_VERSION, SHOP_TRIO_KINDS, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
@@ -50,7 +50,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const plateOf = state.version >= 7 ? u => plateFor(u.kind,state.version) : () => 0; // 基礎護甲自版本 7 起生效
   for (const u of units) {
     if(state.version<SPEED_SCARAB_REFILL_FROM && u.kind==='warbringer' && frames)refillScarab(u,frame);
-    const max = kindFor(u.kind,state.version).shield;
+    const body=kindFor(u.kind,state.version), max=body.shield;
+    if(body.regenHpPerFrame256 && u.hp>0 && u.hp<body.hp && frames)
+      u.hp=Math.min(body.hp,u.hp+body.regenHpPerFrame256*frames/256);
     if (u.sh < max) u.sh = Math.min(max, u.sh + SHIELD_REGEN * frames / 256);
     u.cd = Math.max(0, u.cd - frames);
   }
@@ -354,7 +356,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       if (advanceFixedShot(shot,delivery,frames)) arrived.push(shot);
       else state.shots.push(shot);
     } else if(delivery?.mode==='home'||delivery?.mode==='bounce'){
-      const sideOptions=u.kind==='scout'&&vsAir ? [-1,1] : [0], pair=state.shotSerial+1;
+      const sideOptions=(u.kind==='scout'||(state.version>=SHOP_TRIO_VERSION&&u.kind==='goliath'))&&vsAir ? [-1,1] : [0], pair=state.shotSerial+1;
       for(const side of sideOptions){
         const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,prev:null,...(vsAir?{w:1}:{}),...(side?{salvo:pair,side,hits:1}:{})};
         if (ownershipChanges && delivery.mode === 'bounce') shot.launchTick = state.tick;
@@ -363,6 +365,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(advanceSeekingShot(shot,delivery,frames)) arrived.push(shot);
         else state.shots.push(shot);
       }
+    } else if(delivery?.mode==='corsair-flare'){
+      // Neutron Flare appears inside the targeted air unit and deals damage
+      // on release, with no travelling projectile or extra impact tick.
+      const [ix,iz]=sourceAtTargetPoint(u,p.hit,state.version);
+      const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,effect:'corsair-flare',x:ix,z:iz};
+      emit('launch',u.seat,{from:u.id,shot:shot.id,kind:u.kind,effect:shot.effect,x:ix,z:iz,target:shot.target},true);
+      instant.push(shot);
     } else if(delivery?.mode==='effect'||delivery?.mode==='suicide'){
       const [ix,iz]=delivery.mode==='suicide' ? [u.x,u.z] : p.core?[x,z]:targetPoint(u,p.hit,state.version);
       const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,effect:delivery.mode,x:ix,z:iz,due:frame+delivery.delay};
@@ -385,8 +394,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     } else {
       instant.push({ from: u.id, kind: u.kind, seat: u.seat, team: u.team, target: p.core ? 0 : p.hit.id, core: p.core, ...mark, hop: 0 });
       if (spec.suicide) { u.hp = 0; u.boom = 1; } // 自殺蟲：出手即自爆，同步其他對它的攻擊落空；計入己席損失、不算對方擊殺
-      const [ix,iz]=delivery?.mode==='atTarget'&&!p.core ? targetPoint(u,p.hit) : [x,z];
-      emit('shot', u.seat, { from: u.id, x:ix, z:iz, ...(p.core ? { core: p.core, ...mark } : { to: p.hit.id }), ...(delivery?.mode === 'atTarget' ? {atTarget:true} : {}) }, true);
+      const shopTrio=state.version>=SHOP_TRIO_VERSION&&SHOP_TRIO_KINDS.includes(u.kind);
+      const [ix,iz]=delivery?.mode==='atTarget'&&!p.core
+        ? u.kind==='goliath'&&shopTrio?sourceAtTargetPoint(u,p.hit,state.version):targetPoint(u,p.hit)
+        : [x,z];
+      emit('shot', u.seat, { from: u.id, x:ix, z:iz, ...(p.core ? { core: p.core, ...mark } : { to: p.hit.id }), ...(delivery?.mode === 'atTarget' ? {atTarget:true} : {}), ...(shopTrio?{kind:u.kind}:{}) }, true);
     }
   });
   // 第四階段：依固定順序結算傷害
@@ -403,6 +415,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   for (const h of [...arrived, ...instant.sort((a, b) => a.from - b.from)]) {
     const spec = weaponOf(h.kind, !!h.w,state.version), divisor = 3 ** h.hop;
     let dealt = null;
+    if(h.expired){
+      emit('fizzle',h.seat,{shot:h.id,kind:h.kind,hop:h.hop,x:h.x,z:h.z,target:h.target},true);
+      continue;
+    }
     if(h.effect==='flame'){
       const spot=weaponBoxFromExtents([0,0,0,0],h.x,h.z,state.version);
       spot.r=spot.l;spot.b=spot.t;
@@ -470,6 +486,31 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       dealt=hitTower(state,h.core,spec.damage,spec.attack,divisor,emit,h.towerId);
     } else if (h.core) {
       dealt=damageCore(h.core,spec,divisor);
+    } else if(h.effect==='corsair-flare'){
+      // OpenBW weapon 100's air-splash: the direct hit appears within the
+      // 5-px inner ring; other air units only take half/quarter damage.
+      // Own seat is excluded, but a different allied seat is not.
+      const [inner,mid,outer]=spec.airSplashPx;
+      const eligibility=t=>t.hp>0&&t.seat!==h.seat&&KINDS[t.kind].air;
+      const gap=t=>pointWeaponGapPx(boxes.get(t.id),h.x,h.z,playPx);
+      const hit=(t,div)=>{
+        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
+        const d=applyDamage(body,spec.damage,spec.attack,div,plateOf(t));
+        t.hp=body.hp;t.sh=body.sh;
+        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
+        return d;
+      };
+      const primary=alive.get(h.target);
+      // The visual target point is in this box. Even if an earlier attack
+      // killed the primary during this damage batch, the blast still reaches neighbors.
+      if(primary&&eligibility(primary)&&gap(primary)<=inner)dealt=hit(primary,1);
+      for(const t of units){
+        if(t.id===h.target||!eligibility(t))continue;
+        const d=gap(t);
+        if(d>outer)continue;
+        const damage=hit(t,d<=mid?2:4);
+        if(!dealt)dealt=damage;
+      }
     } else if(h.effect==='effect'){
       // The impact point stays put during the 3-frame effect, and the damage test
       // uses geometry, not a mandatory full hit on the original target.
@@ -496,7 +537,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if (spec.splash) splash(units, t, h, spec, killer, plateOf);
       }
     }
-    if (h.id) emit(dealt || (routed&&h.specialFlight==='scarab') ? 'impact' : 'fizzle', h.seat, { shot: h.id, kind: h.kind, hop: h.hop, x: h.x, z: h.z, target: h.core || h.target, ...(h.tower?{tower:true}:{}), ...(dealt ?? {}) }, true);
+    if (h.id) emit(dealt || (routed&&h.specialFlight==='scarab') ? 'impact' : 'fizzle', h.seat, { shot: h.id, kind: h.kind, hop: h.hop, x: h.x, z: h.z, target: h.core || h.target, ...(h.tower?{tower:true}:{}), ...(h.effect==='corsair-flare'?{effect:h.effect}:{}), ...(dealt ?? {}) }, true);
   }
   // 第五階段：彈跳。射手仍存活才續彈；排除本跳與上一跳目標，取最近者，同距取小編號
   for (const s of arrived) {

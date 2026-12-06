@@ -1,5 +1,6 @@
 // Simulation 10 weapon delivery only. Raw flingy.dat positions use 1/256 px.
 // Direct and homing effects outside this pass continue on their older models.
+import { SHOP_TRIO_VERSION } from './new-shop-trio-stats.mjs';
 import { curvedRocketStep } from './source-rocket-motion.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
@@ -13,6 +14,11 @@ const HYDRA = { mode:'atTarget', angle:Math.PI/8 };         // Needle Spines, we
 
 export function deliveryFor(version,kind,air) {
   if(version<10) return null;
+  if(version>=SHOP_TRIO_VERSION){
+    if(kind==='corsair')return air?CORSAIR_FLARE:null;
+    if(kind==='goliath')return air?GOLIATH_AIR:SCOUT_GROUND;
+    if(kind==='zergling')return air?null:SCOUT_GROUND;
+  }
   const source = version>=EXTENDED_SOURCE_ATTACK_VERSION;
   if(kind==='zealot'||kind==='firebat'||kind==='ultralisk') return {mode:'atTarget',angle:Math.PI/8};
   if(kind==='guardian') return source?SOURCE_GUARDIAN:GUARDIAN;
@@ -66,6 +72,24 @@ export function targetPoint(shooter,target,version=0) {
   const [l,t,r,b]=box(target,.5,version>=PIXEL_COHERENCE_VERSION?weaponScaleFor(version):WORLD_PER_PX);
   return [clamp(shooter.x,l,r),clamp(shooter.z,t,b)];
 }
+// OpenBW get_bullet_appear_at_target_pos clips a line from the middle of
+// the inner DAT bounds to the shooter; shrink those bounds by integer quarters.
+export function sourceAtTargetPoint(shooter,target,version){
+  const scale=weaponScaleFor(version), bounds=weaponBoxPx(target.kind,target.x,target.z,version);
+  const {l,t}=bounds, r=bounds.r-1,b=bounds.b-1;
+  const mx=Math.floor((r-l)/4),mz=Math.floor((b-t)/4);
+  const x0=l+Math.floor((r-l)/2),z0=t+Math.floor((b-t)/2);
+  let x=Math.floor(shooter.x/scale+1e-10), z=Math.floor(shooter.z/scale+1e-10);
+  while(true){
+    if(z<t+mz||z>b-mz){
+      const edge=z<t+mz?t+mz:b-mz;
+      x=x0+Math.trunc((edge-z0)*(x-x0)/(z-z0)); z=edge;
+    }else if(x<l+mx||x>r-mx){
+      const edge=x<l+mx?l+mx:r-mx;
+      z=z0+Math.trunc((edge-x0)*(z-z0)/(x-x0)); x=edge;
+    }else return [x*scale,z*scale];
+  }
+}
 export const SCOURGE_CONTACT = 3*WORLD_PER_PX;
 const ARCHON_RINGS = [3,15,30].map(px=>px*WORLD_PER_PX);
 export function shockwaveRing(u,x,z,version=10) {
@@ -87,6 +111,8 @@ const SCOUT_GROUND = {mode:'atTarget',angle:Math.PI/8};
 const onSourceScale = p => Object.freeze({...p,pixelScale:weaponScaleFor(EXTENDED_SOURCE_ATTACK_VERSION)});
 const SOURCE_GUARDIAN=onSourceScale(GUARDIAN), SOURCE_GLAIVE=onSourceScale(GLAIVE);
 const SOURCE_SCOUT_AIR=onSourceScale({...SCOUT_AIR,rocketCurve:true});
+const GOLIATH_AIR=Object.freeze({...SOURCE_SCOUT_AIR,fizzleOnExpiry:true});
+const CORSAIR_FLARE=Object.freeze({mode:'corsair-flare',angle:Math.PI/8});
 const SOURCE_WRAITH_AIR=onSourceScale(WRAITH_AIR), SOURCE_WRAITH_GROUND=onSourceScale(WRAITH_GROUND);
 const SOURCE_CRUISER=onSourceScale(CRUISER);
 const SCOUT_ROCKET=Object.freeze({turn:13,accel:SCOUT_AIR.accel,speed:SCOUT_AIR.speed});
@@ -100,8 +126,12 @@ export function placeSeekingShot(shot,profile,u,x,z,coreRadius,side=0){
 export function advanceSeekingShot(shot,profile,frames){
   if(!frames)return false;
   shot.age++;
-  if(profile.rocketCurve)return curvedRocketStep(shot,profile.pixelScale,SCOUT_ROCKET)||
-    shot.age>profile.lifetime;
+  if(profile.rocketCurve){
+    if(curvedRocketStep(shot,profile.pixelScale,SCOUT_ROCKET))return true;
+    if(shot.age<=profile.lifetime)return false;
+    if(profile.fizzleOnExpiry)shot.expired=true;
+    return true;
+  }
   const dx=shot.tx-shot.x,dz=shot.tz-shot.z,n=Math.hypot(dx,dz);
   const aimed=Math.atan2(dz,dx);
   const error=Math.atan2(Math.sin(aimed-shot.turns),Math.cos(aimed-shot.turns));
