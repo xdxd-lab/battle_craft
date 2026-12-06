@@ -13,6 +13,21 @@
 
 [v6-36 改版紀錄](research/BC-V6-36-COMBAT-AUDIO-FOCUS.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
 
+## 太空站之下｜軌道背景
+
+十字戰場是一座懸浮的太空站。同一座站往下望，有時是燃燒的行星，有時是鋪展在夜色裡的星際都市，也可能直接望進銀河。以下是軌道背景圖鑑，點圖可看高解析版。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="dev02-four-seats/orbit-art/earth-max.webp"><img src="dev02-four-seats/orbit-art/earth-std.webp" width="380" alt="地球型行星的薄藍大氣、夜色海岸與零星火光"></a><br><strong>烽火地球</strong><br>地球型行星的薄藍大氣、夜色海岸與零星火光</td>
+    <td width="50%" align="center"><a href="dev02-four-seats/orbit-art/volcanic-max.webp"><img src="dev02-four-seats/orbit-art/volcanic-std.webp" width="380" alt="無人居住的黑色岩殼與橘紅熔岩"></a><br><strong>熔岩行星</strong><br>無人居住的黑色岩殼與橘紅熔岩</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="dev02-four-seats/orbit-art/nebula-max.webp"><img src="dev02-four-seats/orbit-art/nebula-std.webp" width="380" alt="背向行星的藍紫星雲與遠方恆星"></a><br><strong>銀河星雲</strong><br>背向行星的藍紫星雲與遠方恆星</td>
+    <td width="50%" align="center"><a href="dev02-four-seats/orbit-art/city-max.webp"><img src="dev02-four-seats/orbit-art/city-std.webp" width="380" alt="冷藍街廓與發光交通網"></a><br><strong>星際都市</strong><br>冷藍街廓與發光交通網</td>
+  </tr>
+</table>
+
 ## 原作引用與致謝（References & Acknowledgements）
 
 BaattleCraft《十字對衝》是參考《星海爭霸：怒火燎原》玩家自製地圖 **BattleCraft FastBlack SPEED** 的非官方同人復刻，並非暴雪娛樂的官方作品，也未獲其背書。
