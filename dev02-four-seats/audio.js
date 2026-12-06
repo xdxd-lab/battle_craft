@@ -1,6 +1,6 @@
 // 瀏覽器端播放：互動後才建立 AudioContext；音樂、音效分開調整；限制同時聲部與觸發間隔。只讀事件，不影響模擬。
 // 背景音樂：內嵌曲檔（呼叫端傳入 base64 MP3），分開場／激戰兩階段，各階段隨機選一首；換曲交叉淡入。音樂關閉時不解碼、不播放。
-import { RATE, SOUNDS, renderSound } from './audio-synth.mjs';
+import { RATE, SOUNDS, GROUPED_SOUNDS, renderSound } from './audio-synth.mjs';
 
 export const LEVEL_NAMES = ['關', '小', '中', '大'];
 const GAIN = [0, .3, .6, 1];
@@ -15,11 +15,12 @@ export function loopRange(channels, limit = TRIM_LIMIT, floor = 1e-4) {
   let a = 0, b = n; while (a < Math.min(limit, n) && !loud(a)) a++; while (b > Math.max(n - limit, a + 1) && !loud(b - 1)) b--;
   return [a, b];
 }
-export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {} } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
+export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {}, grouped = false } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
   const Context = window.AudioContext || window.webkitAudioContext;
-  const played = Object.fromEntries(Object.keys(SOUNDS).map(k => [k, 0])), last = {}, live = new Set(); // live：發聲中的戰鬥音效
+  const palette=grouped?{...SOUNDS,...GROUPED_SOUNDS}:SOUNDS;
+  const played = Object.fromEntries(Object.keys(palette).map(k => [k, 0])), last = {}, live = new Set(); // live：發聲中的戰鬥音效
   let context = null, gains = null, buffers = null, paused = false, failed = !Context, peak = 0, dropped = 0, stolen = 0, musicStarted = false;
-  const release = voice => { if (live.delete(voice)) voice.gain.disconnect(); };
+  const release = voice => { if (live.delete(voice)) {voice.gain.disconnect();voice.panner?.disconnect();} };
   // 立刻斷開並停掉：暫停中的 context 不會前進，若只靠 suspend，恢復時會接著播完舊音效
   function stopEffects() { for (const voice of [...live]) { release(voice); voice.source.stop(); } }
   const buffer = data => { const b = context.createBuffer(1, data.length, RATE); b.getChannelData(0).set(data); return b; };
@@ -72,34 +73,43 @@ export function createAudio(levels, { tracks = [], random = Math.random, onTrack
     syncMusic();
   }
   return {
-    sync, stopEffects, setPhase,
+    sync, stopEffects, setPhase, effectsEnabled:()=>!!context&&!quiet()&&context.state==='running'&&levels.sfx>0,
     unlock() {
       if (failed || (!levels.music && !levels.sfx)) return;
       if (!context) try {
         context = new Context();
         context.onstatechange = () => { if (context.state !== 'running') stopEffects(); }; // 系統或瀏覽器自行中斷
         gains = Object.fromEntries(['music', 'sfx'].map(k => { const g = context.createGain(); g.connect(context.destination); return [k, g]; }));
-        buffers = Object.fromEntries(Object.keys(SOUNDS).map(k => [k, buffer(renderSound(k))]));
+        buffers = Object.fromEntries(Object.keys(palette).map(k => [k, buffer(renderSound(k))]));
       } catch (error) { console.warn('聲音無法啟動', error); failed = true; context = null; return; }
       sync();
     },
     setPaused(value) { if (value !== paused) { paused = value; sync(); } },
-    play(kind) {
+    play(kind,{priority=0,pan=0}={}) {
       // suspend() 完成前 state 仍是 running，所以暫停與隱藏要直接判斷
       if (!context || quiet() || context.state !== 'running' || !levels.sfx || !buffers[kind]) return;
       const now = performance.now() / 1000;
       const voices = [...live], mine = voices.filter(v => v.kind === kind).length;
-      if (mine >= LIMIT.perKind || now - (last[kind] ?? -9) < LIMIT.gap) { dropped++; return; }
-      if (live.size >= LIMIT.total) { // 滿載：尚未發聲的兵種搶占最擁擠兵種的最舊聲部，避免常見兵種把少見兵種餓死
-        const count = k => voices.filter(v => v.kind === k).length, crowded = voices.reduce((m, v) => count(v.kind) > count(m.kind) ? v : m, voices[0]);
-        if (mine > 0 || count(crowded.kind) < 2) { dropped++; return; }
+      if (!priority && (mine >= LIMIT.perKind || (!grouped && now - (last[kind] ?? -9) < LIMIT.gap))) { dropped++; return false; }
+      if(grouped && priority && live.size>=LIMIT.total){
+        const replace=voices.reduce((best,v)=>(v.priority<priority||(v.priority===priority&&now-v.started>=LIMIT.gap))&&(!best||v.priority<best.priority)?v:best,null);
+        if(!replace){dropped++;return false;}
+        release(replace);replace.source.stop();stolen++;
+      }else if (live.size >= (grouped&&!priority?LIMIT.total-1:LIMIT.total)) { // 滿載：尚未發聲的兵種搶占最擁擠兵種的最舊聲部，避免常見兵種把少見兵種餓死
+        const eligible=voices.filter(v=>!v.priority);
+        const count = k => eligible.filter(v => v.kind === k).length, crowded = eligible.reduce((m, v) => !m||count(v.kind)>count(m.kind) ? v : m, null);
+        if (mine > 0 || !crowded || count(crowded.kind) < 2) { dropped++; return false; }
         release(crowded); crowded.source.stop(); stolen++;
       }
       const source = context.createBufferSource(), gain = context.createGain();
-      source.buffer = buffers[kind]; source.playbackRate.value = .94 + (played[kind] % 5) * .03; gain.gain.value = SOUNDS[kind].gain;
-      const voice = { kind, source, gain };
-      source.connect(gain).connect(gains.sfx); source.onended = () => release(voice);
-      last[kind] = now; live.add(voice); played[kind]++; peak = Math.max(peak, live.size); source.start();
+      source.buffer = buffers[kind]; source.playbackRate.value = .94 + (played[kind] % 5) * .03; gain.gain.value = palette[kind].gain;
+      const panner=grouped&&pan&&context.createStereoPanner?context.createStereoPanner():null;
+      const voice = { kind, source, gain, panner, priority, started:now };
+      source.connect(gain);
+      if(panner){panner.pan.value=pan;gain.connect(panner).connect(gains.sfx);}
+      else gain.connect(gains.sfx);
+      source.onended = () => release(voice);
+      last[kind] = now; live.add(voice); played[kind]++; peak = Math.max(peak, live.size); source.start();return true;
     },
     info: () => ({ state: failed ? 'unavailable' : context?.state ?? 'locked', music: gains?.music.gain.value ?? 0, sfx: gains?.sfx.gain.value ?? 0, musicStarted, musicSource: !levels.music ? 'off' : current ? 'track' : want ? 'pending' : 'none', phase, track: current?.track.id ?? null, wanted: want?.id ?? null, decoded: [...decoded.keys()], switches, voices: live.size, peak, dropped, stolen, played: { ...played } }),
   };

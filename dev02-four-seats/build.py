@@ -298,3 +298,9 @@ print(f'{scarab_prediction_release} ({scarab_prediction_release.stat().st_size:,
 scarab_building_release = ROOT / 'battle_craft-v6-34.html'
 scarab_building_release.write_text(scarab_prediction_release.read_text().replace('v6-33','v6-34').replace('data-match="55"','data-match="56"'))
 print(f'{scarab_building_release} ({scarab_building_release.stat().st_size:,} bytes)')
+
+
+# v6-35 changes the mixer only, keeping simulation/replay format 56.
+combat_audio_release = ROOT / 'battle_craft-v6-35.html'
+combat_audio_release.write_text(scarab_building_release.read_text().replace('v6-34','v6-35').replace('data-match="56"','data-match="56" data-combat-audio="grouped"'))
+print(f'{combat_audio_release} ({combat_audio_release.stat().st_size:,} bytes)')
