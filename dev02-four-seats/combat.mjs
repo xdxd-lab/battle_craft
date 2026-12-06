@@ -17,6 +17,7 @@ import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedSca
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
+import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './scourge-pursuit.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
@@ -87,7 +88,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const locked = experimental && typeof u.fight?.target === 'number' ? alive.get(u.fight.target) : null;
     let foe = null, best = Infinity, reachable = null, reachableGap = Infinity, reachableCenter = Infinity, inReachByBox = false;
     if (unified) {
-      ({foe, inReach:inReachByBox} = scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
+      ({foe, inReach:inReachByBox} = state.version>=SCOURGE_PURSUIT_VERSION && u.kind==='scourge'
+        ? scourgeTarget(u,units,alive,boxes,frame,frames,playPx,state.version)
+        : scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
     } else { // Exact pre-v17 lock and selection rules for historical replays.
       for (const o of units) {
         if (o.team === u.team || !canTarget(spec,KINDS[o.kind].air)) continue;
@@ -193,6 +196,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       else if(airShortcut)approachAirCore(p,u,cx,cz,dim.platformWalkRadius,R.coreRadius,groundRange);
       else if (dist(u.x, u.z, cx, cz) <= R.coreRadius + groundRange) { if (canTarget(spec, false)) p.core = u.target; } // 只打空中者（自殺蟲）到核心旁待命
       else { const [wx, wz] = waypoint(u, dim); p.mx = wx - u.x; p.mz = wz - u.z; }
+    }
+    if (state.version>=SCOURGE_PURSUIT_VERSION && u.kind==='scourge') {
+      const follow=scourgePursuitPoint(u,foe,frame,frames,playPx,dim.coreDistance+dim.platformWalkRadius,state.version);
+      if (follow) { p.mx=follow.x-u.x; p.mz=follow.z-u.z; }
     }
     if (airCrowd && spec.air) [p.sx,p.sz] = airCrowd(u);
     else if (!airCrowd || !experimental) for (const o of units) { // 歷史版保留舊隊形分離

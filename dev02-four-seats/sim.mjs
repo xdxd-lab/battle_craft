@@ -41,6 +41,8 @@ export const BONUS_INCOME_VERSION = 25;
 export const PROBE_INCOME_VERSION = 48; // 47 was used for an unpublished attack candidate.
 export const OCCUPANCY_VERSION = 28; // 26/27 only identify the A/B range-lab experiments
 export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
+import { SCOURGE_PURSUIT_VERSION } from './scourge-pursuit.mjs';
+export { SCOURGE_PURSUIT_VERSION };
 import { SCARAB_ROUTING_VERSION } from './scarab-routing.mjs';
 export { SCARAB_ROUTING_VERSION };
 import { SCARAB_PREDICTION_VERSION } from './scarab-prediction.mjs';
@@ -216,6 +218,7 @@ GEOMETRY[SCARAB_ROUTING_VERSION]=GEOMETRY[PIXEL_COHERENCE_VERSION];
 GEOMETRY[SCARAB_PREDICTION_VERSION]=GEOMETRY[SCARAB_ROUTING_VERSION];
 GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION]=GEOMETRY[SCARAB_PREDICTION_VERSION];
 GEOMETRY[SPEED_AIR_SPAWN_VERSION]=GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION];
+GEOMETRY[SCOURGE_PURSUIT_VERSION]=GEOMETRY[SPEED_AIR_SPAWN_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
