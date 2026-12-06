@@ -328,6 +328,32 @@ function artists(id,a,{sweep,plate,sphere,rod,hoop,bodyScute,opticalStrip,bladeI
       glow('acid',sphere([s*.151,.504,.300],[.025,.018,.036]));
       solid('bone',sweep([[s*.17,.46,.34],[s*.182,.494,.49],[s*.138,.529,.615]],[.037,.030,.004],.8,8));
     }
+  }else if(id==='corsair'){
+    // Protoss inset wing chevrons and collar-mounted glow, not a conventional jet canopy.
+    for(const s of BOTH){
+      solid('gold',sweep([[s*.56,.523,.06],[s*.728,.550,.11],[s*.79,.554,.17],[s*.86,.552,.30]],[.008,.018,.017,.006],.63,6,5));
+      solid('champagne',sweep([[s*.832,.532,.391],[s*.96,.516,.526],[s*1.049,.492,.68]],[.009,.018,.006],.70,6,5));
+      glow('ice',sweep([[s*.109,.548,-.25],[s*.140,.584,.033],[s*.124,.608,.213]],[.006,.011,.005],.64,5,5));
+      solid('charcoal',plate(s*.43,.463,-.375,.07,.047,.12,s*.24,-s*.20));
+    }
+  }else if(id==='goliath'){
+    // Distinguishable missile wells, feet with inset tread plates, fastener seams.
+    for(const s of BOTH){
+      for(const t of BOTH)for(const u of BOTH)
+        solid('steel',hoop([s*.65+t*.075,1.185+u*.051,.348],[0,0,1],.036,.010));
+      solid('titanium',plate(s*.35,.246,.311,.128,.023,.116));
+      for(const z of [-.24,-.107,.025])
+        solid('charcoal',rod([s*.483,1.253,z],[s*.513,1.254,z],.020,.020,6));
+      glow('signal',sweep([[s*.219,1.238,.483],[s*.209,1.254,.485],[s*.209,1.270,.485]],[.005,.009,.004],.88,4,5));
+    }
+  }else if(id==='zergling'){
+    // Overlapping chitin seams and twin curved fangs. Keep the tiny field model unburdened.
+    for(const s of BOTH){
+      for(const [z,y] of [[-.44,.542],[-.21,.598],[.04,.590],[.26,.574]])
+        solid('rind',sweep([[s*.043,y,z+.033],[s*.139,y-.017,z],[s*.223,y-.069,z-.04]],[.007,.021,.008],.73,5,5));
+      solid('bone',sweep([[s*.133,.273,.718],[s*.178,.253,.793],[s*.168,.219,.868]],[.022,.015,.004],.80,6,6));
+      glow('signal',sphere([s*.153,.471,.590],[.036,.023,.018]));
+    }
   }else if(id==='ultralisk'){
     for(const s of BOTH){
       // Tusk collars seat the ivory in its cheek instead of a floating
@@ -366,7 +392,7 @@ export function polishedDossierModel(kind,base) {
 }
 function finish(kind,base,parts,lights){
   const geometries={...base.geometries},materials={...base.materials},own=[];
-  const biological=['guardian','hydralisk','mutalisk','scourge','ultralisk'].includes(kind);
+  const biological=['guardian','hydralisk','mutalisk','scourge','ultralisk','zergling'].includes(kind);
   for(const [id,entries] of [['studioDetail',parts],['studioLight',lights]]){
     const g=batch(entries);if(!g)continue;
     const m=id==='studioLight'?new T.MeshBasicMaterial({vertexColors:true}):

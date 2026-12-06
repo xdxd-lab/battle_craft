@@ -1,5 +1,6 @@
 // Pure local defense policy. The caller supplies only visible hostile units and own
 // shop information; no enemy state (commands, speed, HP, buffs, or gold) is needed.
+import { SHOP_TRIO_VERSION, SHOP_TRIO_STATS } from './new-shop-trio-stats.mjs';
 import { BOT_TACTICS_VERSION } from './bot-special.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, effectiveWeaponRange, worldGap, weaponScaleFor, weaponBoxPx, weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { MOTION, WORLD_PER_PX, motionFor, movementScaleFor } from './motion.mjs';
@@ -17,12 +18,14 @@ const SPEED = Object.fromEntries(Object.entries(MOTION).map(([kind, m]) => [
   (m.stride ? m.stride.reduce((sum, stride) => sum + stride, 0) / m.stride.length : m.max)
     * WORLD_PER_PX / TICK_PER_FRAME,
 ]));
-function sourceSpeed(kind) {
-  const m=motionFor(kind,PIXEL_COHERENCE_VERSION), scale=movementScaleFor(PIXEL_COHERENCE_VERSION);
+function sourceSpeed(kind,version=PIXEL_COHERENCE_VERSION) {
+  const m=motionFor(kind,version), scale=movementScaleFor(version);
   return (m.stride ? m.stride.reduce((a,b)=>a+b,0)/m.stride.length : m.max)*scale/TICK_PER_FRAME;
 }
 const coherentSpeeds=Object.freeze(Object.fromEntries(Object.keys(MOTION).map(kind=>[kind,sourceSpeed(kind)])));
-export const defenseTravelSpeed=(kind,version)=>version>=PIXEL_COHERENCE_VERSION?coherentSpeeds[kind]:SPEED[kind];
+const trioSpeeds=Object.freeze(Object.fromEntries(Object.keys(SHOP_TRIO_STATS).map(kind=>[kind,sourceSpeed(kind,SHOP_TRIO_VERSION)])));
+export const defenseTravelSpeed=(kind,version)=>version>=PIXEL_COHERENCE_VERSION
+  ? coherentSpeeds[kind] ?? (version>=SHOP_TRIO_VERSION?trioSpeeds[kind]:undefined) : SPEED[kind];
 const finitePoint = p => Number.isFinite(p?.x) && Number.isFinite(p?.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const nominal = (kind,version) => kindFor(kind,version).hp + kindFor(kind,version).shield;

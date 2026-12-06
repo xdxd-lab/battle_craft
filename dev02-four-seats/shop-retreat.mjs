@@ -9,9 +9,14 @@ export function shopRetreatPath(start,pads,r,expanded=false) {
   const gaps=rows.slice(1).map((z,i)=>(z+rows[i])/2);
   const edge=long?expanded.shopDepth/2-.7:0;
   const Zs=long?[-edge,...gaps,edge]:expanded?[-6.85,-3.6,0,3.6,6.85]:Z;
-  const inner=(x,z)=>Math.abs(x)===1.5&&(long?gaps.includes(z):expanded?Math.abs(z)<=3.6:Math.abs(z)===2.4);
-  const nodes=[start,...X.flatMap(x=>Zs.map(z=>[x,z])),
-    ...X.map(x=>[x,start[1]]),...Zs.map(z=>[start[0],z])];
+  const tight=long&&expanded.shopGridColumns===5;
+  const cols=tight?[...new Set(pads.map(([x])=>x))].sort((a,b)=>a-b):[];
+  const xGaps=cols.slice(1).map((x,i)=>(x+cols[i])/2);
+  const xEdge=tight?expanded.shopWidth/2-.7:0;
+  const xWays=tight?[-xEdge,...xGaps,xEdge]:X;
+  const inner=(x,z)=>(tight?xGaps.includes(x):Math.abs(x)===1.5)&&(long?gaps.includes(z):expanded?Math.abs(z)<=3.6:Math.abs(z)===2.4);
+  const nodes=[start,...xWays.flatMap(x=>Zs.map(z=>[x,z])),
+    ...xWays.map(x=>[x,start[1]]),...Zs.map(z=>[start[0],z])];
   const clear=(a,b,first)=>{
     const x=b[0]-a[0], z=b[1]-a[1], d=x*x+z*z;
     return pads.every(([px,pz])=>{
@@ -42,5 +47,5 @@ export function shopRetreatPath(start,pads,r,expanded=false) {
   }
   // Even an unsupported future pad arrangement must still cancel purchases
   // immediately; the engine suppresses purchases throughout this retreat.
-  return [[start[0]<0?-1.5:1.5,expanded?0:start[1]<0?-2.4:2.4]];
+  return [[tight ? (start[0]<0?xGaps[1]:xGaps[2]) : start[0]<0?-1.5:1.5,expanded?0:start[1]<0?-2.4:2.4]];
 }

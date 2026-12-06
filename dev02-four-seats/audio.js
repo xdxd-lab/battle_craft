@@ -1,6 +1,6 @@
 // 瀏覽器端播放：互動後才建立 AudioContext；音樂、音效分開調整；限制同時聲部與觸發間隔。只讀事件，不影響模擬。
 // 背景音樂：內嵌曲檔（呼叫端傳入 base64 MP3），分開場／激戰兩階段，各階段隨機選一首；換曲交叉淡入。音樂關閉時不解碼、不播放。
-import { RATE, SOUNDS, GROUPED_SOUNDS, renderSound } from './audio-synth.mjs';
+import { RATE, SOUNDS, TRIO_SOUNDS, GROUPED_SOUNDS, renderSound } from './audio-synth.mjs';
 
 export const LEVEL_NAMES = ['關', '小', '中', '大'];
 const GAIN = [0, .3, .6, 1];
@@ -15,9 +15,10 @@ export function loopRange(channels, limit = TRIM_LIMIT, floor = 1e-4) {
   let a = 0, b = n; while (a < Math.min(limit, n) && !loud(a)) a++; while (b > Math.max(n - limit, a + 1) && !loud(b - 1)) b--;
   return [a, b];
 }
-export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {}, grouped = false, focus = false } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
+export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {}, grouped = false, focus = false, trio = false } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
   const Context = window.AudioContext || window.webkitAudioContext;
-  const palette=grouped?{...SOUNDS,...GROUPED_SOUNDS}:SOUNDS;
+  const base=trio?{...SOUNDS,...TRIO_SOUNDS}:SOUNDS;
+  const palette=grouped?{...base,...GROUPED_SOUNDS}:base;
   const played = Object.fromEntries(Object.keys(palette).map(k => [k, 0])), last = {}, live = new Set(); // live：發聲中的戰鬥音效
   let context = null, gains = null, buffers = null, paused = false, failed = !Context, peak = 0, dropped = 0, stolen = 0, musicStarted = false;
   const release = voice => { if (live.delete(voice)) {voice.gain.disconnect();voice.panner?.disconnect();} };

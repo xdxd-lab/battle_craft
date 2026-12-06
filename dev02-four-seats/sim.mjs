@@ -1,9 +1,9 @@
 // DEV02 四席固定步模擬。純資料：不碰 DOM、Three.js、Math.random、Date。版本 8 的移動才使用三角函式。
 // 同一組設定與指令在任何地方重跑都得到相同狀態；呈現層只讀不寫。
-import { SPEED_OFFERS } from './speed-offers.mjs';
+import { SPEED_OFFERS, SPEED_TRIO_OFFERS } from './speed-offers.mjs';
 import * as L from '../dev05-layout/layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
-import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION } from './roster.mjs';
+import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION, SHOP_TRIO_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
@@ -22,6 +22,8 @@ export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
 import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, PLAYABLE_JUNCTION_RADIUS, scaleCoins, applySpecialPower } from './special-powers.mjs';
 import { shopRetreatPath } from './shop-retreat.mjs';
+import { TRIO_SHOP_HOME, TRIO_SHOP_PAD_RADIUS, trioShopPositions, trioShopDim } from './shop-trio-layout.mjs';
+export { SHOP_TRIO_VERSION };
 import { WARBRINGER_CAPACITY } from './expansion-weapons.mjs';
 import { refillSpeedScarabs, speedScarabRefillFrame, SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SPEED_FIXED_DEFENSE_FROM } from './speed-fixed-defense.mjs';
@@ -112,10 +114,13 @@ function pairedIncomeDue(tick) {
   const second = SPEED_PAIRED_SECOND_MS * HZ;
   return phase < 1000 || (phase >= second && phase < second + 1000);
 }
-export const economyFor = version => version >= SPEED_PAIRED_INCOME_VERSION ? ECONOMY_V60 : version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
-export const padRadiusFor = version => version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
+const ECONOMY_V61 = Object.freeze({...ECONOMY_V60, costs:Object.freeze({
+  ...ECONOMY_V60.costs, ...Object.fromEntries(Object.entries(SPEED_TRIO_OFFERS).map(([kind,p])=>[kind,p.cost])),
+})});
+export const economyFor = version => version >= SHOP_TRIO_VERSION ? ECONOMY_V61 : version >= SPEED_PAIRED_INCOME_VERSION ? ECONOMY_V60 : version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+export const padRadiusFor = version => version >= SHOP_TRIO_VERSION ? TRIO_SHOP_PAD_RADIUS : version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
 const LEGACY_WRAITH = '死靈戰機'; // 保留 v1–9 歷史重播的事件字串
-const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? SPEED_OFFERS[kind].count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
+const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? (SPEED_OFFERS[kind] ?? SPEED_TRIO_OFFERS[kind]).count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
 // 版本 6：購買區 9×15 內兩欄三列，信標中心相距 4.4／4.8（大於兩倍 padRadius），皆在指揮官可走範圍內（暫定）
 export const SIX_PAD_POSITIONS = [[2.2, 4.8], [-2.2, 4.8], [2.2, 0], [-2.2, 0], [2.2, -4.8], [-2.2, -4.8]];
 // 版本 7：三欄三列，欄 x＝3／0／−3、列 z＝4.8／0／−4.8（由上而下、由左而右），中心相距 3／4.8（暫定）
@@ -136,13 +141,16 @@ const PADS_V22=place(rosterFor(SPEED_SHOP_VERSION).map(kind=>rosterPad(SPEED_SHO
 // Centre moves one half pitch out so all existing world beacons stay put.
 const MELEE_PAD_POSITIONS=[...LONG_PAD_POSITIONS.map(([x,z])=>[x,z+2.4]),...[3,0,-3].map(x=>[x,-9.6])];
 const PADS_V37=place(rosterFor(MELEE_TRIO_VERSION).map(kind=>rosterPad(MELEE_TRIO_VERSION,kind)),MELEE_PAD_POSITIONS);
-export const padsFor = version => version >= MELEE_TRIO_VERSION ? PADS_V37 : version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
+const TRIO_SHOP_PADS=rosterFor(SHOP_TRIO_VERSION).map(kind=>rosterPad(SHOP_TRIO_VERSION,kind));
+const TRIO_SHOP_POSITIONS=trioShopPositions(TRIO_SHOP_PADS);
+const PADS_V61=place(TRIO_SHOP_PADS,TRIO_SHOP_POSITIONS);
+export const padsFor = version => version >= SHOP_TRIO_VERSION ? PADS_V61 : version >= MELEE_TRIO_VERSION ? PADS_V37 : version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
 export const PADS = padsFor(VERSION); // 新對局使用
 export { PYLON_CORE_FROM, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION };
 export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.shield : 0;
 export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
-const homeFor = version => version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
+const homeFor = version => version >= SHOP_TRIO_VERSION ? TRIO_SHOP_HOME : version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
 const GEOMETRY = {
   1: { dim: L.DIM, shopBounds: [-4, 5.8, -4.2, 4.2] },
   2: { dim: ARENA, shopBounds: [
@@ -233,6 +241,10 @@ GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION]=GEOMETRY[SCARAB_PREDICTION_VERSION];
 GEOMETRY[SPEED_AIR_SPAWN_VERSION]=GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION];
 GEOMETRY[SCOURGE_PURSUIT_VERSION]=GEOMETRY[SPEED_AIR_SPAWN_VERSION];
 GEOMETRY[SPEED_PAIRED_INCOME_VERSION]=GEOMETRY[SCOURGE_PURSUIT_VERSION];
+const trioDim=trioShopDim(GEOMETRY[SPEED_PAIRED_INCOME_VERSION].dim,TRIO_SHOP_POSITIONS);
+GEOMETRY[SHOP_TRIO_VERSION]={dim:trioDim,shopBounds:[
+  .6-trioDim.shopWidth/2,trioDim.shopWidth/2-.6,.6-trioDim.shopDepth/2,trioDim.shopDepth/2-.6,
+]};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -295,10 +307,17 @@ function apply(state, c, geometry) {
     s.dir = null;
     return;
   }
-  if (c.type === 'stop') { s.goal = s.dir = null; if(state.version >= FIELD_CONTROLS_VERSION)s.shopPath=null; return; }
+  if (c.type === 'stop') { s.goal = s.dir = null; if(state.version >= FIELD_CONTROLS_VERSION)s.shopPath=null; if(state.version>=SHOP_TRIO_VERSION)s.shopChoice=-1; return; }
   if (!Number.isFinite(c.x) || !Number.isFinite(c.z)) return;
   if(state.version >= FIELD_CONTROLS_VERSION && (c.type==='goal' || (c.type==='dir' && (c.x || c.z)))) s.shopChoice=s.shopPath=null;
-  if (c.type === 'goal') { const [x, z] = clampShop(s.id, c.x, c.z, geometry); s.goal = { x, z }; s.dir = null; }
+  if (c.type === 'goal') {
+    const [x,z]=clampShop(s.id,c.x,c.z,geometry);
+    s.goal={x,z};s.dir=null;
+    // Pointing at a cell (or at bare floor) may cross other beacons.
+    // Only the destination beacon may buy; manual directional walking
+    // keeps the standard walk-through behaviour.
+    if(state.version>=SHOP_TRIO_VERSION)s.shopChoice=beaconAt(s.id,x,z,padsFor(state.version),geometry.dim,padRadiusFor(state.version));
+  }
   if (c.type === 'dir') { const n = dist(c.x, c.z, 0, 0); s.dir = n ? { x: c.x / n, z: c.z / n } : null; if (n) s.goal = null; } // 放開方向鍵不取消點擊目標
 }
 
@@ -308,6 +327,9 @@ const BOT_V6 = [26, 42, 56, 76, 86, 100];
 // 版本 7（暫定）：陸戰隊 18、重騎兵 12、飛螳 10、刺蛇 14、破壞能 8、死靈式戰機 10、戰鬥巡洋艦 6、斥候 10、自殺蟲 12
 const BOT_V7 = [18, 30, 40, 54, 62, 72, 78, 88, 100];
 const BOT_V19 = [15,25,34,45,52,60,66,75,84,89,95,100];
+// Version 61 can use every available pad, not only the former 12.
+// Air-only Corsair purchases remain uncommon in untargeted attacks.
+const BOT_V61 = [12,20,27,36,41,47,52,59,66,70,74,78,81,84,87,91,96,100];
 function defenseOrder(state, s, b, dim, emit) {
   const now=state.tick;
   if(now>=(b.checkDefense??0)){
@@ -353,7 +375,7 @@ function botCommands(state, dim, emit) {
       b.pad = -1; b.until = state.tick + roll(60);
       const home = homeFor(state.version), [x, z] = toWorld(id, home.x, home.z, dim); out.push({ seat: id, type: 'goal', x, z });
     } else if (state.tick >= b.until) {
-      if (state.version >= 6) { const n = roll(100); b.pad = (state.version >= EXPANSION_VERSION ? BOT_V19 : state.version >= 7 ? BOT_V7 : BOT_V6).findIndex(c => n < c); b.left = b.pad ? 1 : 1 + roll(3); }
+      if (state.version >= 6) { const n = roll(100); b.pad = (state.version >= SHOP_TRIO_VERSION ? BOT_V61 : state.version >= EXPANSION_VERSION ? BOT_V19 : state.version >= 7 ? BOT_V7 : BOT_V6).findIndex(c => n < c); b.left = b.pad ? 1 : 1 + roll(3); }
       else if (state.version >= 3) { const n = roll(100); b.pad = n < 45 ? 0 : n < 73 ? 1 : 2; b.left = b.pad ? 1 : 1 + roll(3); }
       else { b.pad = roll(100) < 35 ? 0 : 1; b.left = b.pad ? 1 + roll(2) : 1 + roll(3); }
       b.seen = s.buys;
@@ -432,10 +454,15 @@ function recruit(state, s, p, emit, dim) {
   emit('buy', s.id, { cost: p.cost, count: p.count, gold: s.gold, label: p.label, units: ids, ...(p.kind ? { kind: p.kind } : {}) });
   return true;
 }
-function padAt(s, PADS, dim, r) {
-  for (let i = 0; i < PADS.length; i++) { if (PADS[i].locked) continue; const [x, z] = padWorld(s.id, i, dim); if (dist(x, z, s.commander.x, s.commander.z) <= r) return i; }
+function beaconAt(seat,px,pz,PADS,dim,r) {
+  for (let i=0;i<PADS.length;i++) {
+    if (PADS[i].locked) continue;
+    const [x,z]=padWorld(seat,i,dim);
+    if(dist(x,z,px,pz)<=r)return i;
+  }
   return -1;
 }
+const padAt=(s,PADS,dim,r)=>beaconAt(s.id,s.commander.x,s.commander.z,PADS,dim,r);
 function checkBeacon(state, s, emit, dim) {
   const PADS = padsFor(state.version);
   // Cancel takes effect before the commander moves. Even if the straight path

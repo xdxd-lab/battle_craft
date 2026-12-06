@@ -1,5 +1,6 @@
 // OpenBW + the 2009 SPEED SCX. Regular weapon attacks start their clock at animation entry.
 // Special orders (Scourge and the Scarab launcher) keep separate rules.
+import { SHOP_TRIO_VERSION, SHOP_TRIO_WINDUP } from './new-shop-trio-stats.mjs';
 export const SOURCE_ATTACK_VERSION=46;
 // CLI-only candidate. Existing pages still select their original version.
 export const EXTENDED_SOURCE_ATTACK_VERSION=52;
@@ -17,6 +18,7 @@ export const EXTENDED_SOURCE_WINDUP=Object.freeze({
 });
 export function sourceWindupFor(kind,version) {
   if(version<SOURCE_ATTACK_VERSION)return undefined;
+  if(version>=SHOP_TRIO_VERSION&&Object.hasOwn(SHOP_TRIO_WINDUP,kind))return SHOP_TRIO_WINDUP[kind];
   if(Object.hasOwn(SOURCE_WINDUP,kind))return SOURCE_WINDUP[kind];
   if(version>=EXTENDED_SOURCE_ATTACK_VERSION && Object.hasOwn(EXTENDED_SOURCE_WINDUP,kind))
     return EXTENDED_SOURCE_WINDUP[kind];

@@ -27,7 +27,7 @@ for(const kind of artModels) {
  p.dispose();assert.equal(baseDisposed,0);assert.equal(disposed,2*n.length);
  console.log(kind,JSON.stringify({added,total:tris,extraBatches:n.length}));total+=added;
 }
-console.log('All 15 passed finite/budget, ownership, dispose and base identity;',total,'triangles across entire roster');
+console.log(`All ${artModels.length} passed finite/budget, ownership, dispose and base identity;`,total,'triangles across entire roster');
 // Call ordering must never change the geometry. Test interleaving and
 // cancellation without requiring a GPU or a full game match.
 const {polishedDossierModelAsync}=await import('../dev02-four-seats/dossier-model-finish.js');
@@ -44,4 +44,4 @@ for(const kind of artModels) {
 }
 let stale=false,fake=0;
 await assert.rejects(polishedDossierModelAsync('guardian',{geometries:{},materials:{}},{sliceMs:1,now:()=>++fake,yieldWork:async()=>{stale=true;},stale:()=>stale}),/superseded/);
-console.log('15 split-task builds byte-identical; superseded request canceled.');
+console.log(`${artModels.length} split-task builds byte-identical; superseded request canceled.`);

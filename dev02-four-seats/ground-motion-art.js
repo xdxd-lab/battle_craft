@@ -1,12 +1,13 @@
 // Private look experiment: deformation of existing vertices, not simulation.
 // The same two values are shared by every material batch for this seat/kind.
 import * as THREE from 'three';
-export const usesGroundGait = kind => kind === 'dragoon' || kind === 'hydralisk';
+const cycles={dragoon:1.1,hydralisk:.97,goliath:.88,zergling:.72};
+export const usesGroundGait = kind => Object.hasOwn(cycles,kind);
 export const groundGaitBuffer = count => new THREE.InstancedBufferAttribute(new Float32Array(count*3),3).setUsage(THREE.DynamicDrawUsage);
 export const groundGaitVisible = {value:1};
 const cache=new WeakMap();
 export function advanceGroundGait(kind,prior,step){
-  const cycle=kind==='dragoon'?1.1:.97;
+  const cycle=cycles[kind]??.97;
   step=step>.002?step:0;
   const from=prior?.total??0, fromWeight=prior?.weight??0;
   const goal=THREE.MathUtils.smoothstep(step,.002,.055);
@@ -15,7 +16,7 @@ export function advanceGroundGait(kind,prior,step){
   return {from,total:(from+step)%(128*cycle),step,fromWeight,weight};
 }
 export function groundGaitPose(kind,id,motion,k,out=[0,0]){
-  const cycle=kind==='dragoon'?1.1:.97,step=motion?.step??0;
+  const cycle=cycles[kind]??.97,step=motion?.step??0;
   // The old synthetic fixture provides a step without an envelope.
   const weight=motion?.weight??Math.min(1,step/.055);
   out[0]=((motion?.from??0)+step*k)*Math.PI*2/cycle+id%11*.51;
@@ -33,6 +34,29 @@ export function withGroundGait(base,kind){
     float bend = .205 * tail * low * sin(instanceColor.x - tail * 3.6);
     transformed.x += bend * instanceColor.y;
     transformed.y += abs(bend) * .17 * instanceColor.y;
+  `:kind==='goliath'?`
+    // Paired armored legs walk; upper weapon pods stay locked to the chassis.
+    float low = 1.0 - smoothstep(.22,.77,position.y);
+    float legs = smoothstep(.12,.29,abs(position.x));
+    float phase = fract(instanceColor.x * .15915494 + (position.x > 0.0 ? .5 : 0.0));
+    float swing = clamp((phase-.46)/.54,0.0,1.0);
+    float foot = phase < .46 ? .2024 - .88 * phase : mix(-.2024,.2024,smoothstep(0.0,1.0,swing));
+    float lift = sin(3.14159265 * swing);
+    float stride = low * legs * instanceColor.y;
+    transformed.z += foot * stride;
+    transformed.y += .134 * lift * lift * stride;
+  `:kind==='zergling'?`
+    float low = 1.0 - smoothstep(.07,.45,position.y);
+    float legs = smoothstep(.19,.45,abs(position.x));
+    float pair = sign(position.x) * sign(position.z);
+    float phase = fract(instanceColor.x * .15915494 + (pair > 0.0 ? .5 : 0.0));
+    float swing = clamp((phase-.45)/.55,0.0,1.0);
+    float foot = phase < .45 ? .162 - .72 * phase : mix(-.162,.162,smoothstep(0.0,1.0,swing));
+    float stride = low * legs * instanceColor.y;
+    transformed.z += foot * stride;
+    transformed.y += .087 * sin(3.14159265 * swing) * stride;
+    float tail = (1.0 - smoothstep(-1.11,-.47,position.z)) * (1.0 - smoothstep(.2,.45,abs(position.x)));
+    transformed.x += .165 * tail * sin(instanceColor.x - 2.3 * tail) * instanceColor.y;
   `:`
     // Diagonal pairs alternate. Keep the hip frame fixed and the core steady.
     float low = 1.0 - smoothstep(.38,1.10,position.y);

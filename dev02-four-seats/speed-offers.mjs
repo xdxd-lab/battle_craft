@@ -1,5 +1,7 @@
 // 2009 Gamez SPEED purchase triggers. Source trigger and generated unit IDs are
 // evidence only: the web roster keeps its existing combat stats.
+import { SHOP_TRIO_STATS } from './new-shop-trio-stats.mjs';
+
 export const SPEED_OFFERS=Object.freeze({
   marine:        Object.freeze({cost:150,count:12,trigger:9,unitId:20}),
   dragoon:       Object.freeze({cost:200,count:12,trigger:31,unitId:78}),
@@ -17,3 +19,7 @@ export const SPEED_OFFERS=Object.freeze({
   ultralisk:  Object.freeze({cost:200,count:12,trigger:29,unitId:48}),
   warbringer:    Object.freeze({cost:300,count:12,trigger:35,unitId:81}),
 });
+
+// Kept separate so legacy consumers that enumerate SPEED_OFFERS retain 15 offers.
+export const SPEED_TRIO_OFFERS=Object.freeze(Object.fromEntries(Object.entries(SHOP_TRIO_STATS).map(
+  ([kind,{cost,count,trigger,unitId}])=>[kind,Object.freeze({cost,count,trigger,unitId})])));

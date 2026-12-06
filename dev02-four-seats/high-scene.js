@@ -116,9 +116,9 @@ async function loadProps() {
   }
 }
 let built = false;
-export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false}={}) {
+export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false,omitAnnex=false}={}) {
   if (on && !built) {
-    built = true; deck(); if(orbit)attachedAnnex(dim,compactAnnex); else depth(); flush(); W.scene.add(group); props.status = 'loading';
+    built = true; deck(); if(orbit){if(!omitAnnex)attachedAnnex(dim,compactAnnex);} else depth(); flush(); W.scene.add(group); props.status = 'loading';
     loadProps().then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;

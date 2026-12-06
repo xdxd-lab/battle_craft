@@ -3,7 +3,8 @@
 
 import { SPEED_COMBAT_STATS, SPEED_COMBAT_STATS_FROM,speedAttackParts,speedArmorParts } from './speed-combat-stats.mjs';
 
-export { SPEED_COMBAT_STATS_FROM };
+import { SHOP_TRIO_VERSION, SHOP_TRIO_KINDS, SHOP_TRIO_STATS } from './new-shop-trio-stats.mjs';
+export { SPEED_COMBAT_STATS_FROM, SHOP_TRIO_VERSION, SHOP_TRIO_KINDS };
 export const EXPANSION_VERSION = 19;
 export const MELEE_TRIO_VERSION = 37;
 export const FRAME_MS = 42;        // 暫定：以 Fastest 的 42 ms／frame 換算 30 Hz，未驗證
@@ -56,10 +57,12 @@ export const KINDS = {
   firebat: {name:'火蝙蝠',source:'Gui Montag (Firebat)',armor:'light',attack:'C',hp:600,shield:0,damage:75,cooldown:22,range:32*1.62/128,air:false,targets:['ground'],projectile:0,bounces:0,cost:150,count:12},
   ultralisk: {name:'雷獸',source:'Torrasque (Ultralisk)',armor:'heavy',attack:'N',hp:1200,shield:0,damage:200,cooldown:15,range:25*1.62/128,air:false,targets:['ground'],projectile:0,bounces:0,cost:200,count:12},
   warbringer: {name:'掠奪者 ★',source:'Warbringer (Reaver)',armor:'heavy',attack:'N',hp:200,shield:400,damage:100,cooldown:60,range:3.24,air:false,targets:['ground'],projectile:.2,bounces:0,cost:30,count:1},
+  ...SHOP_TRIO_STATS,
 };
 // 基礎護甲（BWAPI defaultArmor），只在模擬版本 7 起生效；版本 3–6 不扣護甲以保持重播
 export const PLATE = { marine: 0, dragoon: 1, mutalisk: 0, hydralisk: 0, archon: 0, wraith: 0, battlecruiser: 3, scout: 0, scourge: 0, guardian: 2, valkyrie: 2, warbringer: 3, zealot:0, firebat:0, ultralisk:0 };
-export const KIND_IDS = Object.keys(KINDS);
+// Existing analyses that explicitly enumerate the historic roster keep the 15-kind set.
+export const KIND_IDS = Object.keys(KINDS).filter(kind => !Object.hasOwn(SHOP_TRIO_STATS,kind));
 export const canTarget = (spec, air) => spec.targets.includes(air ? 'air' : 'ground');
 // 依目標所在高度層選武器；沒有 vsAir 的兵種一律用本體數值（版本 3–5 行為不變）
 const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,r])=>{
@@ -69,8 +72,8 @@ const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_ST
   const vsAir=air?Object.freeze({attack:baseline.attack,...baseline.vsAir,...air,damage:speedAttackParts(air).effective}):undefined;
   return [kind,Object.freeze({...baseline,hp,shield,plate,...ground,...(baseline.attack==='B'?{attack:'B'}:{}),damage:speedAttackParts(ground).effective,...(vsAir?{vsAir}:{})})];
 })));
-export const kindFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
-export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? newStats[kind].plate : PLATE[kind];
+export const kindFor = (kind,version=0) => version>=SHOP_TRIO_VERSION&&Object.hasOwn(SHOP_TRIO_STATS,kind) ? SHOP_TRIO_STATS[kind] : version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
+export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? kindFor(kind,version).plate : PLATE[kind];
 const AIR_WEAPON = [{},{}];
 export const weaponOf = (kind, air, version=0) => {
   const spec = kindFor(kind,version);
@@ -82,7 +85,8 @@ export const ROSTER = { 3: ['marine', 'dragoon', 'mutalisk'], 6: ['marine', 'dra
 ROSTER[7] = [...ROSTER[6], 'battlecruiser', 'scout', 'scourge'];
 ROSTER[EXPANSION_VERSION] = [...ROSTER[7], 'guardian', 'valkyrie', 'warbringer'];
 ROSTER[MELEE_TRIO_VERSION] = [...ROSTER[EXPANSION_VERSION], "zealot", "firebat", "ultralisk"];
-export const rosterFor = version => version >= MELEE_TRIO_VERSION ? ROSTER[MELEE_TRIO_VERSION] : version >= EXPANSION_VERSION ? ROSTER[EXPANSION_VERSION] : version >= 7 ? ROSTER[7] : version >= 6 ? ROSTER[6] : ROSTER[3];
+ROSTER[SHOP_TRIO_VERSION] = [...ROSTER[MELEE_TRIO_VERSION], ...SHOP_TRIO_KINDS];
+export const rosterFor = version => version >= SHOP_TRIO_VERSION ? ROSTER[SHOP_TRIO_VERSION] : version >= MELEE_TRIO_VERSION ? ROSTER[MELEE_TRIO_VERSION] : version >= EXPANSION_VERSION ? ROSTER[EXPANSION_VERSION] : version >= 7 ? ROSTER[7] : version >= 6 ? ROSTER[6] : ROSTER[3];
 
 // 一發傷害，依原版引擎順序；內部全用 1/256 定點整數。target 的 hp、sh 是 1/256 的整數倍。
 // 彈跳除數 → 整發下限 0.5 → 盾 ≥ 1 才吸收原始傷害 → 剩餘扣基礎護甲 plate（版本 7 起）→ 乘本體倍率（捨去）→ 完全沒扣到盾時本體下限 0.5

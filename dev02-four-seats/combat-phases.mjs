@@ -9,6 +9,8 @@ const WINDUP = {
   archon: { first: 4, repeat: 4, stationary: false },
 };
 
+const SHOP_TRIO_PROFILE={corsair:{stationary:false},goliath:{stationary:true},zergling:{stationary:true}};
+
 export const shotTarget = p => p.hit?.id ?? (p.tower ? 'tower:' + p.core + (p.towerId===undefined?'':':'+p.towerId) : p.core) ?? null;
 const EXPANSION_WINDUP = {zealot:{first:4,repeat:3,stationary:true},firebat:{first:1,repeat:1,stationary:true},ultralisk:{first:5,repeat:5,stationary:true},guardian:{first:1,repeat:1,stationary:false},valkyrie:{first:1,repeat:1,stationary:false},warbringer:{first:1,repeat:1,stationary:true}};
 const FLYING_WINDUP = { first:1, repeat:1, stationary:false };
@@ -20,7 +22,7 @@ export function attackReady(u, p, frame, hasFrame, version=9, seed=0) {
     return false;
   }
   const sourceWindup=sourceWindupFor(u.kind,version), fromStart=!!sourceWindup;
-  const target = shotTarget(p), profile = WINDUP[u.kind] ?? EXPANSION_WINDUP[u.kind] ?? (version>=10&&(u.kind==='battlecruiser'||u.kind==='wraith'||u.kind==='scout'||u.kind==='mutalisk') ? FLYING_WINDUP : null);
+  const target = shotTarget(p), profile = WINDUP[u.kind] ?? EXPANSION_WINDUP[u.kind] ?? (fromStart?SHOP_TRIO_PROFILE[u.kind]:null) ?? (version>=10&&(u.kind==='battlecruiser'||u.kind==='wraith'||u.kind==='scout'||u.kind==='mutalisk') ? FLYING_WINDUP : null);
   if (u.fight?.target != null && (u.fight.target !== target || (profile?.stationary && u.motion?.speed > .001))) {
     u.fight.target = null;
     if(fromStart)u.fight.lastTarget=null;

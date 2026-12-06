@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as S from './sim.mjs';
-import {KINDS,unitStats,canTarget} from './roster.mjs';
+import {KINDS,KIND_IDS,unitStats,canTarget} from './roster.mjs';
 import {DAT_EXTENTS,weaponBoxPx,weaponGapPx,weaponScaleFor,rangeInPixels,reachPx,scanWeaponTargets} from './combat-reach.mjs';
 import {AIR_SPACING,airDisperse} from './air-spacing.mjs';
 const V=S.ROAD_WEAPON_SCALE_FROM, PX=weaponScaleFor(V);
@@ -58,7 +58,7 @@ console.log(boundary+' live-sim firing boundaries, long-range acquisition and ai
 // An authorized launch must not have its impact measured in the new pixel basis.
 // Use stationary heavy targets to cover the full projectile path at max range.
 let impacts=0;
-for(const kind of Object.keys(KINDS))for(const air of [false,true]){
+for(const kind of KIND_IDS)for(const air of [false,true]){
  if(!canTarget(KINDS[kind],air))continue;
  const s=S.createSim({version:V,bots:[]});
  const [u,t]=fixture(kind,air?'battlecruiser':'dragoon',reachPx(kind,air,V));

@@ -2,7 +2,8 @@
 // damage class, flying height, heading or the enlarged ground movement footprint.
 import { SPEED_WEB_PX } from './ground-occupancy.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
-import { KINDS, canTarget, weaponOf } from './roster.mjs';
+import { SHOP_TRIO_VERSION, SHOP_TRIO_STATS } from './new-shop-trio-stats.mjs';
+import { KINDS, KIND_IDS, canTarget, weaponOf } from './roster.mjs';
 import { SPEED_COMBAT_STATS,SPEED_COMBAT_STATS_FROM,speedRangeParts } from './speed-combat-stats.mjs';
 export const UNIFIED_ATTACK_RANGE_FROM = 17;
 export const DRAGOON_RANGE_TRIAL_FROM = 15;
@@ -29,6 +30,7 @@ export const DAT_EXTENTS = Object.freeze(Object.fromEntries(Object.entries({
   battlecruiser:[37,29,37,29], scout:[18,16,17,15], scourge:[12,12,11,11],
   zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
   guardian:[22,22,21,21], valkyrie:[24,16,24,20], warbringer:[16,16,15,15],
+  ...Object.fromEntries(Object.entries(SHOP_TRIO_STATS).map(([k,v])=>[k,v.extents])),
 }).map(([kind, d]) => [kind, Object.freeze(d)])));
 
 // Map our continuous coordinates onto an integer sprite position, as after a
@@ -59,11 +61,13 @@ export function pointWeaponGapPx(box,x,z,scale=WORLD_PER_PX) {
 export const rangeInPixels = (range,version) => Math.floor(range / weaponScaleFor(version) + 1e-10);
 export const worldGap = (a,b,version) => weaponGapPx(weaponBoxPx(a.kind,a.x,a.z,version), weaponBoxPx(b.kind,b.x,b.z,version))*weaponScaleFor(version);
 
-const mobileThresholds = Object.fromEntries(Object.keys(KINDS).map(kind => [kind,
+const mobileThresholds = Object.fromEntries(KIND_IDS.map(kind => [kind,
   [false,true].map(air => rangeInPixels(effectiveWeaponRange(UNIFIED_ATTACK_RANGE_FROM,kind,air)))]));
 const speedSourceReach=Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_STATS).map(([kind,s])=>
   [kind,[speedRangeParts(s.unitId,false).effectivePx,speedRangeParts(s.unitId,true).effectivePx]])));
-export const reachPx = (kind, air, version=0) => version>=SPEED_COMBAT_STATS_FROM ? speedSourceReach[kind][+air] : version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
+export const reachPx = (kind, air, version=0) =>
+  version>=SHOP_TRIO_VERSION&&Object.hasOwn(SHOP_TRIO_STATS,kind) ? SHOP_TRIO_STATS[kind].weapons[air?"air":"ground"]?.rangePx??0 :
+  version>=SPEED_COMBAT_STATS_FROM ? speedSourceReach[kind][+air] : version>=ROAD_WEAPON_SCALE_FROM ? speedRanges[kind][+air] : mobileThresholds[kind][+air];
 export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=0) {
   const spec=KINDS[u.kind], here=boxes.get(u.id);
   // Hold a reachable wind-up. For a new target choose nearest reachable box

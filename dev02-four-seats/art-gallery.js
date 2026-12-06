@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {SEATS} from '../dev05-layout/layout.mjs';
 import {KINDS} from './roster.mjs';
 import {artModels,baselineArt,commercialGeometry,commercialMaterials} from './commercial-art.js';
+import {TRIO_KINDS} from './v643-unit-art.js';
 import {CLASSIC_SPRITE_BOUNDS,fieldUnitShape} from './field-unit-size.mjs';
 import {refreshedMaterials} from './unit-art-refresh.js';
 const $=s=>document.querySelector(s), stage=$('#tiles'), mode=$('#mode'), quality=$('#quality'), seat=$('#seat'), angle=$('#angle'), scale=$('#scale'), grayscale=$('#gray');
@@ -30,7 +31,7 @@ function baselineMaterials(kind,primary,secondary){
 function cell(kind,polished,framing,id,calibrated=false){
  const q=quality.value;
  const model=(polished?commercialGeometry:baselineArt)(kind,q);
- const mats=(polished?commercialMaterials(kind,id.primary,id.secondary,q):baselineMaterials(kind,id.primary,id.secondary));
+ const mats=(polished||TRIO_KINDS.has(kind)?commercialMaterials(kind,id.primary,id.secondary,q):baselineMaterials(kind,id.primary,id.secondary));
  const mergedBox=new THREE.Box3().makeEmpty();
  for(const [part,g] of Object.entries(model)){
   g.computeBoundingBox();mergedBox.union(g.boundingBox);
@@ -69,15 +70,16 @@ function render(){
   }
   const framing={center:bounds.getCenter(new THREE.Vector3()),size:bounds.getSize(new THREE.Vector3())};
   const selected=SEATS.find(x=>x.id===seat.value);
+  const trio=TRIO_KINDS.has(kind);
   const entries=mode.value==='seats' ? SEATS.map(id=>[true,id,id.name+'・'+id.primaryName]) :
     mode.value==='sizes' ? [[true,selected,'原比例'],[true,selected,'試玩比例',true]] :
-    [[false,selected,'原外型'],[true,selected,'新版']];
+    trio ? [[true,selected,'全新模型']] : [[false,selected,'原外型'],[true,selected,'新版']];
   if(mode.value==='sizes'){
     const note=document.createElement('p');
     note.className='ruler';
     const [x,,z]=fieldUnitShape(kind,true);
-    const east=CLASSIC_SPRITE_BOUNDS[kind][2];
-    note.textContent='經典版朝右 '+east.join(' × ')+' px；外觀 ×'+x.toFixed(2)+(x===z?'':'，前後 ×'+z.toFixed(2));
+    const east=CLASSIC_SPRITE_BOUNDS[kind]?.[2];
+    note.textContent=(east?'經典版朝右 '+east.join(' × ')+' px；':'新加入兵種，外觀係數暫用目測；')+'外觀 ×'+x.toFixed(2)+(x===z?'':'，前後 ×'+z.toFixed(2));
     card.append(note);
   }
   for(const [polished,id,caption,calibrated] of entries){

@@ -6,7 +6,8 @@ import {artShopSlots} from '../dev02-four-seats/art-shop-order.mjs';
 import {registerHooks} from 'node:module';
 const three=new URL('../vendor/three.module.js',import.meta.url).href;
 registerHooks({resolve(specifier,context,next){return next(specifier==='three'?three:specifier,context);}});
-const {commercialGeometry,artModels}=await import('../dev02-four-seats/commercial-art.js');
+const {commercialGeometry,artModels:currentArtModels}=await import('../dev02-four-seats/commercial-art.js');
+const artModels=currentArtModels.filter(k=>padsFor(MELEE_TRIO_VERSION).some(p=>p.kind===k));
 
 const totals={terran:0,protoss:0,zerg:0};
 for(const kind of artModels)totals[shopFaction[kind]]++;

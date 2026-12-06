@@ -23,8 +23,10 @@ const shapeOf = u => groundExtents(u.kind);
 const DRAGOON_LANE_EXTENTS=Object.freeze(shapes.dragoon.map(v=>v * (.89 / (32 * WORLD_PER_PX))));
 const WIDER_DRAGOON_EXTENTS = Object.freeze(DRAGOON_LANE_EXTENTS.map(v=>v*1.2));
 // 320 walkable source pixels map to the Web corridor's 9.5 units.
+import { SHOP_TRIO_STATS } from './new-shop-trio-stats.mjs';
 const meleeShapes = Object.freeze(Object.fromEntries(Object.entries({
   zealot:[11,5,11,13], firebat:[11,13,11,14], ultralisk:[19,16,18,15],
+  goliath:SHOP_TRIO_STATS.goliath.extents, zergling:SHOP_TRIO_STATS.zergling.extents,
 }).map(([kind,box])=>[kind,Object.freeze(box.map(v=>(v+.5)*SPEED_WEB_PX))])));
 const ratioShapes = Object.freeze(Object.fromEntries(Object.entries(shapes).map(([kind,box]) =>
   [kind,Object.freeze(box.map(v=>v * (SPEED_WEB_PX / WORLD_PER_PX)))])));
