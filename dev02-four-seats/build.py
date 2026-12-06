@@ -332,3 +332,9 @@ print(f'{compact_orbital_release} ({compact_orbital_release.stat().st_size:,} by
 # v6-40 adds Scourge-only pursuit; old URLs keep their original simulation.
 scourge_pursuit_release = ROOT / 'battle_craft-v6-40.html'
 scourge_pursuit_release.write_text(compact_orbital_release.read_text().replace('v6-39','v6-40').replace('data-match="58"','data-match="59"'))
+
+
+# v6-41 links only the background and view UI to the camera; simulation remains 59.
+camera_view_release = ROOT / 'battle_craft-v6-41.html'
+camera_view_release.write_text(scourge_pursuit_release.read_text().replace('v6-40','v6-41').replace('data-orbit-backdrop="true"', 'data-orbit-backdrop="true" data-orbit-camera="true"').replace('id="view">隊伍視角', 'id="view" disabled>預備視角'))
+print(f'{camera_view_release} ({camera_view_release.stat().st_size:,} bytes)')

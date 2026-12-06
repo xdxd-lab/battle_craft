@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {ORBITS,chooseOrbit,orbitFit,createOrbitalPlate} from './orbital-background.mjs';
+import {ORBITS,chooseOrbit,orbitFit,orbitTurnMatrix,createOrbitalPlate} from './orbital-background.mjs';
 const rands=[0,.26,.51,.76];
 assert.deepEqual(rands.map(n=>chooseOrbit(null,()=>n)),ORBITS);
 assert.equal(chooseOrbit('earth',()=>0),'volcanic');
@@ -31,3 +31,30 @@ const p=pinned.apply('std'); calls[5].resolve(texture('city',512));await p;
 pinned.match('std');pinned.match('std');
 assert.equal(calls.length,6);assert.equal(pinned.info().id,'city');
 console.log('orbit art: all four choices, fit, nonrepeat, fixed samples, texture lifecycle and async failure passed');
+const close=(a,b)=> assert(Math.abs(a-b)<1e-10,[a,b].join(' ≠ '));
+for(const [w,h] of [[390,844],[844,390],[1200,600],[640,640],[2500,720]]){
+ const [x,y,u,v]=orbitFit(w,h);
+ orbitTurnMatrix(w,h,0).forEach((a,i)=>close(a,[x,0,u,0,y,v,0,0,1][i]));
+ for(let deg=-180;deg<=180;deg++){
+  const [a,b,c,d,e,f]=orbitTurnMatrix(w,h,deg*Math.PI/180);
+  close(Math.hypot(a,d)/w,Math.hypot(b,e)/h);
+  close(a*b+d*e,0);
+  assert(a*e-b*d>0,'positive rotation parity');
+  for(const X of [0,1])for(const Y of [0,1])
+   for(const z of [a*X+b*Y+c,d*X+e*Y+f]) assert(z>=-1e-12&&z<=1+1e-12,'every corner is covered');
+ }
+}
+const spinningScene={}, mats=[];
+const rot=createOrbitalPlate(spinningScene,canvas,{load,followCamera:true,fixed:'nebula'});
+rot.orient(Math.PI/4);
+const loading=rot.apply('std');
+const tex={...texture('std-rotating',512), matrix:{set(...a){mats.push(a)},toArray(){return mats.at(-1)}}};
+calls[6].resolve(tex);await loading;
+assert.equal(tex.matrixAutoUpdate,false);
+assert.deepEqual(mats.at(-1),orbitTurnMatrix(390,844,Math.PI/4));
+rot.orient(-Math.PI/4);
+assert.equal(calls.length,7,'camera movement did not load an asset');
+assert.deepEqual(mats.at(-1),orbitTurnMatrix(390,844,-Math.PI/4));
+canvas.clientWidth=844;canvas.clientHeight=390;rot.fit();
+assert.deepEqual(mats.at(-1),orbitTurnMatrix(844,390,-Math.PI/4));
+console.log('orbit turn: all viewport corners covered, square aspect preserved, no new texture on rotate');
