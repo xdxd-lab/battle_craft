@@ -55,10 +55,34 @@ try{
    assert.deepEqual((await p.eval('__dev02.record().commands')).map(c=>[c.type,c.index]),[['shop',15],['shop',15],['shop',16],['shop',16],['shop',17],['shop',17]]);
    await p.send('Emulation.setTouchEmulationEnabled',{enabled:false});
    await p.eval("document.querySelector('#panel').open=true");
+   const getCruiserDossier=()=>p.eval(`(()=>{
+    const title=document.querySelector('#profile-name'), panel=document.querySelector('#dossier'), text=document.createRange();
+    text.selectNodeContents(title);
+    const rect=title.getBoundingClientRect();
+    return {title:title.textContent, note:panel.querySelector('p').textContent,
+      nav:panel.querySelector('[data-profile="battlecruiser"]').firstChild.textContent,
+      fits:[...text.getClientRects()].every(r=>r.left>=rect.left-1&&r.right<=rect.right+1),
+      rules:document.querySelector('#rules').textContent};
+   })()`);
+   await p.eval(`document.querySelector('[data-profile="battlecruiser"]').click()`);
+   await p.eval('__step(1,34)');
+   for(let i=0;i<3;i++){
+    const cruiser=await getCruiserDossier();
+    assert.equal(cruiser.title,'末日巨獸級戰鬥巡洋艦（Behemoth-class Battlecruiser）');
+    assert(cruiser.note.startsWith('簡稱：末日巨獸戰巡艦。')&&cruiser.note.includes('Hyperion'));
+    assert.equal(cruiser.nav,'末日巨獸戰巡艦');
+    assert(cruiser.fits,'the long title fits within the dossier');
+    assert(cruiser.rules.includes('末日巨獸戰巡艦')&&!cruiser.rules.includes('Behemoth-class'));
+    if(i<2){
+     await p.eval("document.querySelector('#opt-quality').click()");
+     await p.eval('__step(1,34)');
+    }
+   }
    for(const [kind,label] of [['corsair','海盜攻擊機'],['goliath','巨人'],['zergling','異形蟲']]){
     await p.eval(`document.querySelector('[data-profile="${kind}"]').click()`);
     await p.eval('__step(1,34)');
     assert((await p.eval("document.querySelector('#profile-name').textContent")).includes(label),kind);
+    assert(!(await getCruiserDossier()).note.includes('簡稱：末日巨獸戰巡艦'),kind);
    }
    assert.deepEqual(p.errors.filter(e=>!/favicon/i.test(e)),[]);
    if(process.env.BC_QA_SHOT&&w===390){

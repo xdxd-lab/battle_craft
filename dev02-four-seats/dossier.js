@@ -7,7 +7,7 @@ import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
 import { commercialGeometry, commercialMaterials } from './commercial-art.js';
 import { unitModels } from './unit-models.js';
 import { MAT, seatMats } from '../dev05-layout/world.js';
-import { HZ, PADS, RULES } from './sim.mjs';
+import { HZ, PADS, RULES, SHOP_TRIO_VERSION } from './sim.mjs';
 import { SPEED_COMBAT_STATS,SPEED_COMBAT_STATS_FROM,speedRangeParts } from './speed-combat-stats.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { KINDS, kindFor, plateFor, ATTACKS, ARMORS, FRAME_MS, canTarget, weaponOf } from './roster.mjs';
@@ -43,6 +43,9 @@ const rangeText = (kind, air, version) => {
   const from=info?.intrinsicPx?`；基礎 ${info.basePx}＋英雄自帶 ${info.intrinsicPx} px`:info?.researchPx?`；基礎 ${info.basePx}＋科技 ${info.researchPx} px`:'';
   return `${px} px（${(px * weaponScaleFor(version)).toFixed(4)}${from}）`;
 };
+// Keep the compact name and the hero identity on navigation controls.
+const battlecruiserTitle = '末日巨獸級戰鬥巡洋艦（Behemoth-class Battlecruiser）';
+const battlecruiserAlias = '簡稱：末日巨獸戰巡艦。';
 const sourceHeroes={marine:"Jim Raynor (Marine)",dragoon:"Fenix (Dragoon)",mutalisk:"Kukulza (Mutalisk)",hydralisk:"Hunter Killer",archon:"Tassadar/Zeratul (Archon)",wraith:"Tom Kazansky",battlecruiser:"Hyperion",scout:"Artanis",corsair:"Corsair",goliath:"Alan Schezar (Goliath)",zergling:"Devouring One (Zergling)"};
 const sourceDelivery={dragoon:"站定後發射追蹤光球，抵達才扣血。2009 SPEED 的 Fenix 沒有護盾。",archon:"靈能衝擊擴散到地空單位；2009 SPEED 的英雄破壞能以本體耐久承傷。",battlecruiser:"2009 SPEED 的 Hyperion。對地與對空使用不同武器，先飛行再結算。"};
 const unitProfile = (pad,currency,version) => {
@@ -52,6 +55,7 @@ const unitProfile = (pad,currency,version) => {
     ? '發射聖甲蟲追擊地面目標，爆炸後造成傷害。金色細條是彈量，按地圖節拍免費補滿至 10 發，不必等戰鬥結束。'
     : (speed && sourceDelivery[kind]) || baseDescription;
   return {
+    ...(kind==='battlecruiser' && version>=SHOP_TRIO_VERSION ? {title:battlecruiserTitle,alias:battlecruiserAlias} : {}),
     name: pad.label ?? k.name, english: (version>=SPEED_COMBAT_STATS_FROM&&sourceHeroes[kind]) || k.source, role, description, camera, aim, fov,
     stats: [...(pad.shortcut?[['購兵快捷鍵',pad.shortcut]]:[]), ['部署', `${pad.cost} ${currency}／${pad.count} ${['battlecruiser','valkyrie','corsair'].includes(kind) ? '艘' : kind==='goliath' ? '台' : kind==='zergling' ? '隻' : '名'}`], ['耐久', k.hp], ['護盾', k.shield || '無'], ['裝甲', ARMORS[k.armor]], ['攻擊', k.vsAir ? targetStats(kind, air => ATTACKS[weaponOf(kind,air,version).attack].name) : ATTACKS[k.attack].name], ...(speed&&kind==='ultralisk'?[['護甲', `${plateFor(kind,version)}（基礎 0）`]]:[['基礎護甲', plateFor(kind,version)]]), ...dossierTechRows(kind,version), ['單次傷害', kind==='zealot'?k.damage+' × 2，逐擊結算':kind==='firebat'?k.damage+'／段，3 段獨立判定':kind==='valkyrie'?k.damage+'／枚，8 枚／輪':k.vsAir ? `對地 ${k.damage}／對空 ${k.vsAir.damage}${k.vsAir.hits ? `×${k.vsAir.hits}` : ''}` : k.suicide ? `${k.damage}（自爆）` : k.damage], ...(version >= UNIFIED_ATTACK_RANGE_FROM ? [['射程（框邊距）', targetStats(kind, air => rangeText(kind, air, version))]] : []), ['武器冷卻', k.suicide ? '一次性（自爆後陣亡）' : targetStats(kind, air => {
       const frames = weaponOf(kind,air,version).cooldown;
@@ -237,7 +241,10 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const data = profiles[kind];
     if (!data) return;
     visible = kind;
-    name.textContent = `${data.name}（${data.english}）`; role.textContent = data.role; description.textContent = (version>=SPEED_COMBAT_STATS_FROM&&sourceDelivery[kind]) || (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
+    name.textContent = data.title ?? `${data.name}（${data.english}）`;
+    role.textContent = data.role;
+    const detail = (version>=SPEED_COMBAT_STATS_FROM&&sourceDelivery[kind]) || (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
+    description.textContent = (data.alias ?? '') + detail;
     stats.replaceChildren(...data.stats.flatMap(([label, value]) => {
       const term = document.createElement('dt'), detail = document.createElement('dd');
       term.textContent = label; detail.textContent = typeof value==='function' ? value() : value;
