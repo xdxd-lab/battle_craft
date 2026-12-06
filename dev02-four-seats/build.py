@@ -316,3 +316,9 @@ print(f'{focus_audio_release} ({focus_audio_release.stat().st_size:,} bytes)')
 orbital_release = ROOT / 'battle_craft-v6-37.html'
 orbital_release.write_text(focus_audio_release.read_text().replace('v6-36','v6-37').replace('data-match="56"','data-match="56" data-orbit-backdrop="true"'))
 print(f'{orbital_release} ({orbital_release.stat().st_size:,} bytes)')
+
+
+# v6-38 changes only airborne arrival placement; older replays retain their shapes.
+air_arrival_release = ROOT / 'battle_craft-v6-38.html'
+air_arrival_release.write_text(orbital_release.read_text().replace('v6-37','v6-38').replace('data-match="56"','data-match="58"'))
+print(f'{air_arrival_release} ({air_arrival_release.stat().st_size:,} bytes)')

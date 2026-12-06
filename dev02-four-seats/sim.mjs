@@ -6,7 +6,9 @@ import { ARENA, ARENA_V8 } from './arena.mjs';
 import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION } from './combat.mjs';
-import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
+import { reserveAirWave, SPEED_AIR_SPAWN_VERSION } from './air-spawn.mjs';
+export { SPEED_AIR_SPAWN_VERSION };
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
 export { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION };
@@ -213,6 +215,7 @@ GEOMETRY[PIXEL_COHERENCE_VERSION]=GEOMETRY[EXTENDED_SOURCE_ATTACK_VERSION];
 GEOMETRY[SCARAB_ROUTING_VERSION]=GEOMETRY[PIXEL_COHERENCE_VERSION];
 GEOMETRY[SCARAB_PREDICTION_VERSION]=GEOMETRY[SCARAB_ROUTING_VERSION];
 GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION]=GEOMETRY[SCARAB_PREDICTION_VERSION];
+GEOMETRY[SPEED_AIR_SPAWN_VERSION]=GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -388,6 +391,16 @@ function recruit(state, s, p, emit, dim) {
       spots=occupancy.reserveWave(drafts,extra);
     }
     if (!spots) return false;
+  }
+  if (state.version >= SPEED_AIR_SPAWN_VERSION && KINDS[p.kind].air) {
+    const scale=weaponScaleFor(state.version);
+    const [ox,oz]=turn([0,-dim.spawnRadial],index);
+    const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
+    const blockers=state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
+      .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
+    const wave=reserveAirWave({count:p.count,extents:DAT_EXTENTS[p.kind],blockers});
+    if(!wave)return false; // A full-slot purchase waits without spending or partial births.
+    spots=wave.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));
   }
   s.gold -= p.cost; s.spent += p.cost; s.buys++;
   for (let i = 0; i < p.count; i++) {
