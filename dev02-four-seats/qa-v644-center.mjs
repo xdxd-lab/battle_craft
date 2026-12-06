@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {crossJunction} from '../dev05-layout/junction-cross.mjs';
 import {createGroundTerrain, createGroundOccupancy, groundOverlap, movementExtents} from './ground-occupancy.mjs';
-import {createSim, dimFor, RULES, step, SPEED_CENTER_CROSS_VERSION as V} from './sim.mjs';
+import {createSim, dimFor, RULES, step, padsFor, padWorld, SPEED_CENTER_CROSS_VERSION as V} from './sim.mjs';
 import {unitStats} from './roster.mjs';
 
 const dim=dimFor(V), old=dimFor(V-1), h=dim.laneHalf;
@@ -87,4 +87,23 @@ for (const [seat,target,x,z,sign,axis,kind] of [
   }
   assert(u[axis]*sign>=11,`full simulation turns from ${seat} to ${target}`);
 }
-console.log('v6-44 center: 9.5 square, four isolated islands, footprint boundaries, 16 corner exclusions, four-way traffic, 8 solver turns + 4 simulation reroutes, sim61 corner unchanged');
+// Several aligned waves can sidestep briefly into the perpendicular arm.
+// A straight route must not loop on the new concave corner even with no enemy.
+{
+  const s=createSim({version:V,bots:[],seed:421}), seat=s.seats.W;
+  for(const side of Object.values(s.seats)) side.fixedTowers=[];
+  const pad=padsFor(V).findIndex(p=>p.kind==='dragoon');
+  [seat.commander.x,seat.commander.z]=padWorld('W',pad,dim);seat.gold=50000;
+  let sentStop=false, crossed=0;
+  for(let f=0;f<650&&crossed<72;f++){
+    const stop=seat.buys===6&&!sentStop;sentStop||=stop;
+    step(s,stop?[{seat:'W',type:'stop'}]:[]);
+    const before=s.units.length;
+    s.units=s.units.filter(u=>u.x<12);
+    crossed+=before-s.units.length;
+    for(const u of s.units)assert(T.fits(u.kind,u.x,u.z),'straight traffic stayed on deck');
+  }
+  assert.equal(seat.buys,6);
+  assert.equal(crossed,72,'72 same-route Dragoons clear the intersection');
+}
+console.log('v6-44 center: 9.5 square, four isolated islands, footprint boundaries, 16 corner exclusions, four-way traffic, 8 solver turns + 4 simulation reroutes, 72 straight stream, sim61 corner unchanged');

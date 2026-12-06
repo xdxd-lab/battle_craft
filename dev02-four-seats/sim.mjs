@@ -14,7 +14,7 @@ import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-
 export { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION };
 import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
-import { createGroundOccupancy } from './ground-occupancy.mjs';
+import { createGroundOccupancy, movementExtents } from './ground-occupancy.mjs';
 
 import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
@@ -529,6 +529,18 @@ function waypoint(u, dim) { // 已在目標核心的軸線走廊就直行，否�
   const [tx, tz] = L.corePos(u.target, dim), [ox, oz] = L.ccw(L.seatById(u.target).dir);
   const off = u.x * ox + u.z * oz;
   if(dim.speedFixedDefense&&Math.hypot(u.x-tx,u.z-tz)<dim.platformWalkRadius)return [tx + ox * u.lat, tz + oz * u.lat];
+  if (dim.centerCross2026 && !KINDS[u.kind].air && Math.abs(off)<=dim.laneHalf+1.2) {
+    const sh=movementExtents(u.kind,dim);
+    if(sh){
+      const [l,t,r,b]=sh, half=dim.laneHalf;
+      const [lo,hi]=ox<0?[r,l]:ox>0?[l,r]:oz<0?[b,t]:[t,b];
+      // A footprint in the crossing arm cannot turn onto the destination arm
+      // until it fits its width. Aim straight across to its existing lane offset
+      // first; aiming diagonally at the destination can graze a concave corner.
+      if(off-lo < -half+.05 || off+hi > half-.05)
+        return [ox ? tx+ox*u.lat : u.x, oz ? tz+oz*u.lat : u.z];
+    }
+  }
   if (Math.abs(off) > (dim.laneHalf ?? RULES.laneHalf) + .3) return [0, 0];
   return [tx + ox * u.lat, tz + oz * u.lat];
 }
