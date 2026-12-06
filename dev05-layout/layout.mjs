@@ -59,9 +59,13 @@ export const ccw = ([x, z]) => [z || 0, -x || 0];
 // 席位本地座標（以北席建模）轉世界座標的 Y 軸旋轉角
 export const seatYaw = id => seatIndex(id) * Math.PI / 2;
 
+export const coreRadial = (id,dim) => dim.baseArms?.[id].core ?? dim.coreDistance;
+export const spawnRadial = (id,dim) => dim.baseArms?.[id].spawn ?? dim.spawnRadial;
+
 export function corePos(id, dim = DIM) {
   const [x, z] = seatById(id).dir;
-  return [x * dim.coreDistance, z * dim.coreDistance];
+  const r=coreRadial(id,dim);
+  return [x * r, z * r];
 }
 export function shopPos(id, dim = DIM) {
   const d = seatById(id).dir, t = ccw(d);

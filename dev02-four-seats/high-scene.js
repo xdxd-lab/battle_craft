@@ -5,7 +5,7 @@ import { GLTFLoader } from '../vendor/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from './DRACOLoader.local.js';
 import * as L from '../dev05-layout/layout.mjs';
 import * as W from '../dev05-layout/world.js';
-import { ARENA_V8 as D, corePos } from './arena.mjs';
+import { ARENA_V8 as D } from './arena.mjs';
 import PROPS from './prop-data.generated.js';
 import { orbitalAnnex } from './orbital-annex.mjs';
 import { crossJunction } from '../dev05-layout/junction-cross.mjs';
@@ -31,11 +31,11 @@ const M = { frame: std(0x59646d, .85, .38), groove: std(0x161b20, .5, .6), bolt:
 
 function deck(dim, cross) {
   const layout = cross ? dim : D, wide = layout.laneWidth;
-  const z0 = cross ? -((layout.roadDeckDistance ?? layout.coreDistance) - layout.corePlatformRadius + .6)
-    : -(D.coreDistance - D.corePlatformRadius + .6);
   const z1 = -(cross ? cross.half + .18 : D.junctionRadius + .2);
   const edgeEnd = cross ? -cross.shoulderEnd - .1 : z1;
   for (const s of L.SEATS) {
+    const roadEnd=layout.baseArms ? L.coreRadial(s.id,layout) : (cross ? layout.roadDeckDistance ?? layout.coreDistance : D.coreDistance);
+    const z0=-(roadEnd-layout.corePlatformRadius+.6);
     base.makeRotationY(L.seatYaw(s.id));
     for (const q of [-1, 1]) { // 兩側維修槽蓋與線槽，高度低於 0.08，不遮部隊與標線
       for (let z = z0 + 1; z < z1 - (cross ? .88 : .5); z += 2.1) {
@@ -135,7 +135,7 @@ function flush() {
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
 export const props = { status: 'idle', count: 0 };
 // 3D Garden 改造配件：燈具壓暗黃色外框、低亮度；管架壓扁並換成深色金屬。放在購買區與核心平台外側，不上通道。
-async function loadProps() {
+async function loadProps(dim) {
   const draco = new DRACOLoader();
   if (PROPS.decoder) draco.setDecoderPath(PROPS.decoder);
   else draco._loadLibrary = file => Promise.resolve(file.endsWith('.wasm') ? bytes(PROPS.wasm) : atob(PROPS.wrapper));
@@ -152,7 +152,7 @@ async function loadProps() {
     wrap.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); group.add(wrap); props.count++;
   };
   for (const s of L.SEATS) {
-    const [cx, cz] = corePos(s.id), yaw = L.seatYaw(s.id), [dx, dz] = s.dir, [tx, tz] = L.ccw(s.dir);
+    const [cx, cz] = L.corePos(s.id,dim.baseArms?dim:D), yaw = L.seatYaw(s.id), [dx, dz] = s.dir, [tx, tz] = L.ccw(s.dir);
     // 核心外緣兩側各一盞燈；核心背後一組低矮管架
     for (const q of [-1, 1]) place(lamp.scene, cx + dx * 2.6 + tx * q * 5.4, .2, cz + dz * 2.6 + tz * q * 5.4, 1.5, yaw + (q > 0 ? .6 : -.6));
     place(pipes.scene, cx - tx * 4.9 - dx * .6, .2, cz - tz * 4.9 - dz * .6, 2.6, yaw + Math.PI / 2, .55);
@@ -162,7 +162,7 @@ let built = false;
 export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false,omitAnnex=false}={}) {
   if (on && !built) {
     built = true; deck(dim, dim.centerCross2026 ? crossJunction(dim.laneHalf * 2) : null); if(orbit){if(!omitAnnex)attachedAnnex(dim,compactAnnex);} else depth(); flush(); W.scene.add(group); props.status = 'loading';
-    loadProps().then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
+    loadProps(dim).then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;
 }

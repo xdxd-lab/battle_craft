@@ -166,13 +166,13 @@ function buildPylon(b,M,R) {
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
 function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false, orbitBackdrop = false } = {}) {
-  const M = seatMats[s.id], R = D.coreDistance, W = D.laneWidth, J = D.junctionRadius;
+  const M = seatMats[s.id], R = L.coreRadial(s.id,D), W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
   // The 2009-style floor meets the square junction edge-to-edge. Retract
   // outboard rails/lights from the four detached service decks.
   const cross = D.centerCross2026 ? crossJunction(D.laneHalf * 2) : null;
-  const z0 = -((D.roadDeckDistance??R) - D.corePlatformRadius + 1), z1 = -(cross?.half ?? J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
+  const z0 = -((D.baseArms ? R : (D.roadDeckDistance??R)) - D.corePlatformRadius + 1), z1 = -(cross?.half ?? J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
   const edgeEnd = cross ? -cross.shoulderEnd : z1, edgeLen = edgeEnd - z0, edgeMid = (z0 + edgeEnd) / 2;
   b.box(MAT.deck, W, 1.2, len, 0, -.6, zc);
   if (!cross && W > L.DIM.laneWidth) { // 加寬後路面兩角超出八角交會台的斜邊，補到斜邊交點；略低避免重疊面閃爍
@@ -193,11 +193,11 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
     }
   }
   for (let z = z0 + 1.5; z < z1; z += 2.6) b.box(MAT.steel, W, .5, .35, 0, -2.9, z);
-  if(!orbitBackdrop)for (const z of [-14, 2 - D.spawnRadial]) { b.box(MAT.dark, 3.4, 13, 2.2, 0, -8.5, z); b.box(MAT.rust, 5.6, .8, 3, 0, -3.4, z); b.box(MAT.steel, 4.4, .5, 2.9, 0, -8, z); }
+  if(!orbitBackdrop)for (const z of [-14, 2 - L.spawnRadial(s.id,D)]) { b.box(MAT.dark, 3.4, 13, 2.2, 0, -8.5, z); b.box(MAT.rust, 5.6, .8, 3, 0, -3.4, z); b.box(MAT.steel, 4.4, .5, 2.9, 0, -8, z); }
   for (let z = z0 + 2.2; z < z1 - 1; z += 3.2) for (const q of [-1, 1]) b.box(M.trim, 1.5, .03, .3, q * .48, .02, z, q * .72); // 指向中央
   for (const q of [-1, 1]) b.box(M.trim, .16, .03, len - 1, q * (W / 2 - .7), .02, zc);
   // 出兵門
-  const gate = -D.spawnRadial;
+  const gate = -L.spawnRadial(s.id,D);
   for (const q of [-1, 1]) { b.box(MAT.dark, 1.5, 3.6, 1.8, q * (W / 2 + .8), 1.6, gate); b.box(M.paint, 1.62, .9, 1.9, q * (W / 2 + .8), 2.7, gate); }
   b.box(MAT.steel, W + 3, .5, .9, 0, 3.6, gate); b.box(M.glow, W - .6, .16, .16, 0, 3.3, gate + .5);
 

@@ -360,3 +360,7 @@ print(f'{speed_center_release} ({speed_center_release.stat().st_size:,} bytes)')
 local_collision_release = ROOT / 'battle_craft-v6-45.html'
 local_collision_release.write_text(speed_center_release.read_text().replace('v6-44','v6-45').replace('data-match="62"','data-match="63"').replace('中央地形與選敵','地面部隊避讓'))
 print(f'{local_collision_release} ({local_collision_release.stat().st_size:,} bytes)')
+
+# v6-46 candidate: measured 2009 SPEED deployment and tower landmarks.
+base_layout_trial = ROOT / 'battle_craft-v6-46.html'
+base_layout_trial.write_text(local_collision_release.read_text().replace('v6-45','v6-46').replace('data-match="63"','data-match="64"').replace('地面部隊避讓','四席生兵區與塔位校準'))
