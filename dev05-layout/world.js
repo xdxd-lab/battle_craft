@@ -164,7 +164,7 @@ function buildPylon(b,M,R) {
 }
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
-function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false } = {}) {
+function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false, orbitBackdrop = false } = {}) {
   const M = seatMats[s.id], R = D.coreDistance, W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
@@ -184,7 +184,7 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
     }
   }
   for (let z = z0 + 1.5; z < z1; z += 2.6) b.box(MAT.steel, W, .5, .35, 0, -2.9, z);
-  for (const z of [-14, 2 - D.spawnRadial]) { b.box(MAT.dark, 3.4, 13, 2.2, 0, -8.5, z); b.box(MAT.rust, 5.6, .8, 3, 0, -3.4, z); b.box(MAT.steel, 4.4, .5, 2.9, 0, -8, z); }
+  if(!orbitBackdrop)for (const z of [-14, 2 - D.spawnRadial]) { b.box(MAT.dark, 3.4, 13, 2.2, 0, -8.5, z); b.box(MAT.rust, 5.6, .8, 3, 0, -3.4, z); b.box(MAT.steel, 4.4, .5, 2.9, 0, -8, z); }
   for (let z = z0 + 2.2; z < z1 - 1; z += 3.2) for (const q of [-1, 1]) b.box(M.trim, 1.5, .03, .3, q * .48, .02, z, q * .72); // 指向中央
   for (const q of [-1, 1]) b.box(M.trim, .16, .03, len - 1, q * (W / 2 - .7), .02, zc);
   // 出兵門
@@ -194,7 +194,7 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
 
   // 核心：反應爐塔（原創造型）
   const cr = D.corePlatformRadius;
-  b.cyl(MAT.deck, cr, cr + .6, 1.6, 0, -.6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut); b.cyl(MAT.dark, cr - 1, 2.5, 9, 0, -6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut);
+  b.cyl(MAT.deck, cr, cr + .6, 1.6, 0, -.6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut); b.cyl(MAT.dark, cr - 1, orbitBackdrop?cr-2.1:2.5, orbitBackdrop?1.7:9, 0, orbitBackdrop?-2.15:-6, -R, 8, Math.PI / 8,0,0,D.coreOuterCut);
   b.ring(M.glow, cr - .7, .12, 0, .24, -R,48,D.coreOuterCut);
   if(D.coreOuterCut!=null)buildCoreEdgeTrim(b,M,cr,D.coreOuterCut,R);
   if(D.pylonCore){
@@ -235,7 +235,7 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
   // 場外購買區
   const sx = -D.shopTangent, sz = -D.shopRadial, w = D.shopWidth, d = D.shopDepth;
   b.box(MAT.deck, w, 1.1, d, sx, -.45, sz); b.box(MAT.dark, w - 1.5, 2.2, d - 1.5, sx, -2, sz);
-  b.box(MAT.dark, 2.6, 13, 2.6, sx, -9, sz); b.box(MAT.rust, 6, .7, 4, sx, -3.4, sz);
+  if(!orbitBackdrop){b.box(MAT.dark, 2.6, 13, 2.6, sx, -9, sz); b.box(MAT.rust, 6, .7, 4, sx, -3.4, sz);}
   for (const q of [-1, 1]) {
     b.box(M.paint, w + .3, .5, .4, sx, .3, sz + q * d / 2); b.box(M.paint, .4, .5, d + .3, sx + q * w / 2, .3, sz);
     for (let i = -3; i <= 3; i++) b.box(MAT.steel, .12, .9, .12, sx + i * (w - .8) / 6, .9, sz + q * (d / 2 - .1));
@@ -264,19 +264,19 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
     const m = [mx, 0, mz];
     b.pipe(M.paint, .42, [a[0], -.4, a[1]], [m[0], -.4, m[2]]); b.pipe(N.paint, .42, [m[0], -.4, m[2]], [e[0], -.4, e[1]]);
     b.pipe(MAT.steel, .3, [a[0] - .9, -.9, a[1] - .9], [e[0] - .9, -.9, e[1] - .9]);
-    b.cyl(MAT.dark, 1.7, 2.1, 14, mx, -7.3, mz, 8); b.cyl(MAT.deck, 2.3, 2.3, .5, mx, -.1, mz, 8);
+    if(!orbitBackdrop)b.cyl(MAT.dark, 1.7, 2.1, 14, mx, -7.3, mz, 8); b.cyl(MAT.deck, 2.3, 2.3, .5, mx, -.1, mz, 8);
     b.cyl(MAT.steel, .9, 1.2, 1.4, mx, .8, mz, 8);
     b.box(M.glow, .8, .9, .4, mx + .3, 1.9, mz - .3, Math.PI / 4); b.box(N.glow, .8, .9, .4, mx - .3, 1.9, mz + .3, Math.PI / 4);
   } else {
-    b.box(MAT.dark, 1.6, 14, 1.6, mx, -8.2, mz);
+    if(!orbitBackdrop)b.box(MAT.dark, 1.6, 14, 1.6, mx, -8.2, mz);
     b.box(MAT.dark, 6, 2.2, 1, mx, .1, mz, Math.PI / 4); b.box(MAT.hazard, 6.1, .8, 1.1, mx, 1, mz, Math.PI / 4);
   }
   batch.base.identity();
 }
 
-function buildJunction(dim=D) {
+function buildJunction(dim=D, orbitBackdrop=false) {
   const J = dim.junctionRadius, b = batch;
-  b.cyl(MAT.deck, J, J + .4, 1.2, 0, -.6, 0, 8, Math.PI / 8); b.cyl(MAT.dark, J - 1.5, 4, 12, 0, -7, 0, 8, Math.PI / 8);
+  b.cyl(MAT.deck, J, J + .4, 1.2, 0, -.6, 0, 8, Math.PI / 8); b.cyl(MAT.dark, J - 1.5, orbitBackdrop?J-2.4:4, orbitBackdrop?1.55:12, 0, orbitBackdrop?-1.92:-7, 0, 8, Math.PI / 8);
   b.cyl(MAT.dark, 2.6, 2.6, .06, 0, .02, 0, 32);
   if(dim.coreOuterCut!=null){
     const {sectors,fasteners}=junctionTrim();
@@ -390,7 +390,7 @@ export function createWorld(canvas, options) {
   const key = new THREE.DirectionalLight(0xffe2bd, 2.9); key.position.set(-30, 62, 24); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, { left: -56, right: 56, top: 56, bottom: -56, near: 10, far: 150 }); key.shadow.bias = -.0006; key.shadow.normalBias = .04; scene.add(key);
   const rim = new THREE.DirectionalLight(0x86b4e6, .9); rim.position.set(30, 30, -40); scene.add(rim);
-  buildJunction(options?.dim); L.SEATS.forEach(s => buildSeat(s, options)); buildSurroundings(); batch.flush();
+  buildJunction(options?.dim, options?.orbitBackdrop); L.SEATS.forEach(s => buildSeat(s, options)); if(!options?.orbitBackdrop)buildSurroundings(); batch.flush();
   return { renderer, camera };
 }
 

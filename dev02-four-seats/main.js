@@ -8,6 +8,7 @@ import { BUILDING_REPAIR_COST } from './building-repair.mjs';
 import { ARENA_V8 as ARENA, fitArenaCamera, fitNearCamera } from './arena.mjs';
 import { roadRegions, roadRegionAt, focusRoadCamera } from './road-zoom.mjs';
 import * as SF from './surfaces.js';
+import { createOrbitBackdrop } from './orbital-background.js';
 import { commercialGeometry, commercialMaterials } from './commercial-art.js';
 import { advanceGroundGait, groundGaitBuffer, groundGaitPose, groundGaitVisible, usesGroundGait, withGroundGait } from './ground-motion-art.js';
 import { advanceFlightBank, flightBankPose, usesFlightBank } from './flight-bank-art.js';
@@ -40,6 +41,8 @@ import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS
 import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortraitOverview, setPortraitOverviewActionInset, setPortraitOverviewFog, ensureDrawingBuffer, overviewPixelRatio, portraitOverviewScale } from './portrait-overview.js';
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
+const ORBIT_LAB=document.documentElement.dataset.orbitBackdrop==='true';
+const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit')}):null;
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
@@ -349,6 +352,7 @@ function placeMsg(scale = 1) {
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+  orbitBackdrop?.fit();
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) {
     portraitAtlas = syncPortraitOverview(overview,w,h);
     setPortraitOverviewFog(scene.fog,portraitAtlas);
@@ -633,6 +637,7 @@ function write(e) {
 
 // ---------- 對局 ----------
 function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
+  orbitBackdrop?.match(surfaceTier());
   if(COMPACT_SPECIAL||DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.close();
   combatAudio?.clear();
   if(combatAudio)audio.stopEffects();
@@ -879,7 +884,8 @@ let surfaceBusy = false, surfaceCall = 0;
 const surfaceTier = () => display.quality === 'high' ? 'max' : 'std';
 async function applySurface() { // 失敗時回程序材質並提示，不影響對局；連按時只由最後一次收尾
   const my = ++surfaceCall; surfaceBusy = true;
-  try { await SF.setSurface(surfaceTier()); } catch { if (my === surfaceCall) say('地表材質載入失敗，已改用內建材質。', 'warn'); }
+  void orbitBackdrop?.apply(surfaceTier());
+  try { await SF.setSurface(surfaceTier(),{deckOnly:ORBIT_LAB}); } catch { if (my === surfaceCall) say('地表材質載入失敗，已改用內建材質。', 'warn'); }
   if (my === surfaceCall) surfaceBusy = false;
 }
 applyDisplay(false);
@@ -913,7 +919,7 @@ function applyQuality() {
       mesh.material = mesh.instanceColor ? withGroundGait(base,k) : base; }
     for (const [i, part, mat] of [[0, 'hull', ch], [1, 'dark', cd], [2, 'lamp', M.glow]]) { const m = commanders[s.id].children[i]; m.geometry = look.commander[part]; m.userData.clearMaterial = mat; m.material = mat; }
   }
-  HS.setHighScene(high); dossier?.refresh();
+  HS.setHighScene(high,{orbit:ORBIT_LAB,dim:MATCH_DIM}); dossier?.refresh();
   $('opt-quality').textContent = `畫質：${high ? '高' : '標準'}`; $('opt-quality').setAttribute('aria-pressed', high);
 }
 // 高細節在低密度螢幕以 1.5 倍超取樣，上限 2
@@ -1272,7 +1278,7 @@ if (MATCH_VERSION>=S.BUILDING_REPAIR_VERSION) $('rules').insertAdjacentHTML('bef
 if (CLOCK_RECOVERY) $('rules').insertAdjacentHTML('afterbegin',
   '<li>倍速：1× → 2× → 4× → 0.5×。前景畫面卡頓會分幀補跑對局步數；暫停或切到背景時不推進、不發礦。</li>');
 try {
-  ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM, pylonArt: document.documentElement.dataset.pylonArt === "true", pylonFieldProportions:NEW_FIELD }));
+  ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM, pylonArt: document.documentElement.dataset.pylonArt === "true", pylonFieldProportions:NEW_FIELD, orbitBackdrop:ORBIT_LAB }));
   if(NEW_FIELD)shopFog=createShopFog(scene,MATCH_DIM);
   if(CORE_SHIELD)pylonModels=Object.fromEntries(L.SEATS.map(s=>[s.id,W.scene.getObjectByName(`pylon-core-${s.id}`)]));
   if (SCENE_SPECIAL_DECK) scene.add(buildSpecialZones(MATCH_DIM,{powers:specialDeckPowers}));
@@ -1356,7 +1362,14 @@ try {
   const watch = new ResizeObserver(resize); [canvas, $('panel'), $('bar'), ...(FIELD_CONTROLS&&specialPowerUi?.root?[specialPowerUi.root]:[])].forEach(o => watch.observe(o)); $('panel').addEventListener('toggle', resize);
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) window.visualViewport?.addEventListener('resize',resize);
   shopUi(); setView(view, true); resize(); menu(); hud(); requestAnimationFrame(frame);
-} catch (err) { console.error(err); $('card').innerHTML = '<h3>無法啟動 3D</h3><p>此裝置或瀏覽器無法使用 WebGL，這一版沒有 2D 備援。</p>'; }
+} catch (err) {
+  console.error(err);
+  if(orbitBackdrop){
+    canvas.style.background='center / cover no-repeat url("./orbit-art/'+orbitBackdrop.info().wanted+'-'+surfaceTier()+'.webp")';
+    $('cover').style.background='#05080b38';
+    $('card').innerHTML='<h3>此瀏覽器無法啟動 3D</h3><p>仍可預覽這款背景；遊玩需支援 WebGL。</p><a href="https://github.com/xdxd-lab/battle_craft#readme">看四款背景</a>';
+  }else $('card').innerHTML='<h3>無法啟動 3D</h3><p>此裝置或瀏覽器無法使用 WebGL，這一版沒有 2D 備援。</p>';
+}
 // 供自動核對：唯讀快照
-window.__dev02 = { ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
+window.__dev02 = { ...(orbitBackdrop?{orbit:orbitBackdrop.info}:{}), ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
   screen: (x, z, y = .1) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; }, pad: i => S.padWorld(seat, i, MATCH_DIM), padModels: () => padModels.children.map(g => ({ seat: g.userData.seat, pad: g.userData.pad, kind: MATCH_PADS[g.userData.pad].kind, visible: g.visible })), padModel: i => { const m = padModels.children.find(o => o.userData.pad === i && o.userData.seat === seat); return m && [m.position.x, m.position.y + .8, m.position.z]; }, inside: () => { pose(); const b = [1e9, 1e9, -1e9, -1e9]; for (const p of L.framePoints(view, ARENA)) { const [x, y] = window.__dev02.screen(p[0], p[2], p[1]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b[0] >= safe.l - 1 && b[1] >= safe.t - 1 && b[2] <= safe.l + safe.w + 1 && b[3] <= safe.t + safe.h + 1; } };
