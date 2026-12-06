@@ -322,3 +322,8 @@ print(f'{orbital_release} ({orbital_release.stat().st_size:,} bytes)')
 air_arrival_release = ROOT / 'battle_craft-v6-38.html'
 air_arrival_release.write_text(orbital_release.read_text().replace('v6-37','v6-38').replace('data-match="56"','data-match="58"'))
 print(f'{air_arrival_release} ({air_arrival_release.stat().st_size:,} bytes)')
+
+# v6-39 only changes rendering; keep v6-38 simulation and replay format.
+compact_orbital_release = ROOT / 'battle_craft-v6-39.html'
+compact_orbital_release.write_text(air_arrival_release.read_text().replace('v6-38','v6-39').replace('data-shop-static="true"', 'data-orbit-annex="compact"'))
+print(f'{compact_orbital_release} ({compact_orbital_release.stat().st_size:,} bytes)')

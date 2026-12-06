@@ -28,3 +28,11 @@ for(const seat of SEATS){
  }
 }
 console.log(`orbital annex: four connected assemblies, shop separation, total ${parts.length*4*12} decorative triangles`);
+
+const compact=orbitalAnnex(dim,{compact:true});
+const retainedEnd=bound(slabs[1],'x','w')[1];
+assert.deepEqual(compact.filter(p=>p.mat==='deck'),slabs.slice(0,2));
+assert.deepEqual(compact,parts.filter(p=>bound(p,'x','w')[1]<=retainedEnd+1e-9),
+ 'compact preserves every component of the first platform, but none of the outer extension');
+assert(compact.length<parts.length);
+console.log(`compact: ${parts.length} → ${compact.length} parts per seat`);

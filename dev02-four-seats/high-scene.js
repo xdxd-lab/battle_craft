@@ -69,11 +69,11 @@ function depth() {
     for (let k = 0; k < 3; k++) add(new THREE.BoxGeometry(.32, .1, .12), rnd() < .75 ? M.warm : M.cool, x - w / 2 + rnd() * w, -14.55 + h, z + d / 2 - .12);
   }
 }
-function attachedAnnex(dim) {
+function attachedAnnex(dim, compact) {
   const mats={...M,deck:W.MAT.deck,dark:W.MAT.dark};
   for(const seat of L.SEATS){
     base.makeRotationY(L.seatYaw(seat.id));
-    for(const p of orbitalAnnex(dim)){
+    for(const p of orbitalAnnex(dim,{compact})){
       const geo=slab(p.w,p.h,p.d,Math.min(.09,p.w*.2,p.d*.2)), uv=geo.getAttribute('uv');
       const faces=[[p.d,p.h],[p.d,p.h],[p.w,p.d],[p.w,p.d],[p.w,p.h],[p.w,p.h]];
       for(let f=0;f<6;f++) for(let i=0;i<4;i++){
@@ -116,9 +116,9 @@ async function loadProps() {
   }
 }
 let built = false;
-export function setHighScene(on,{orbit=false,dim=D}={}) {
+export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false}={}) {
   if (on && !built) {
-    built = true; deck(); if(orbit)attachedAnnex(dim); else depth(); flush(); W.scene.add(group); props.status = 'loading';
+    built = true; deck(); if(orbit)attachedAnnex(dim,compactAnnex); else depth(); flush(); W.scene.add(group); props.status = 'loading';
     loadProps().then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;
