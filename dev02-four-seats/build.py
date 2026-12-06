@@ -355,3 +355,8 @@ print(f'{expanded_shop_release} ({expanded_shop_release.stat().st_size:,} bytes)
 speed_center_release = ROOT / 'battle_craft-v6-44.html'
 speed_center_release.write_text(expanded_shop_release.read_text().replace('v6-43','v6-44').replace('data-match="61"','data-match="62"').replace('十八兵種','中央地形與選敵'))
 print(f'{speed_center_release} ({speed_center_release.stat().st_size:,} bytes)')
+
+# v6-45 isolates ground movement collision response in simulation 63.
+local_collision_release = ROOT / 'battle_craft-v6-45.html'
+local_collision_release.write_text(speed_center_release.read_text().replace('v6-44','v6-45').replace('data-match="62"','data-match="63"').replace('中央地形與選敵','地面部隊避讓'))
+print(f'{local_collision_release} ({local_collision_release.stat().st_size:,} bytes)')
