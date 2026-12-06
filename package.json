@@ -13,7 +13,8 @@
     "test:browser": "node dev02-four-seats/qa-hud-overlap.mjs && node v5/qa-browser.mjs && node dev02-four-seats/qa-browser.mjs",
     "test:field": "node dev02-four-seats/qa-shop-toggle-v18.mjs && node dev02-four-seats/qa-defense-variants-v18.mjs && node dev02-four-seats/qa-air-reroute-v18.mjs",
     "test:field:browser": "node dev02-four-seats/qa-web-field-v18.mjs && node dev02-four-seats/qa-web-field-controls-v18.mjs",
-    "test:v644": "node dev02-four-seats/qa-v644-center.mjs && node dev02-four-seats/qa-v644-targeting.mjs"
+    "test:v644": "node dev02-four-seats/qa-v644-center.mjs && node dev02-four-seats/qa-v644-targeting.mjs",
+    "test:v645": "node dev02-four-seats/qa-v645-traffic.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0"

@@ -101,6 +101,19 @@ function crosses(m, x, z, dx, dz, other) {
   return Math.max(ex,ez,0) < Math.min(lx,lz,1);
 }
 
+// OpenBW 4b046d5, bwgame.h:10951-10968 / 11741-11878. Use separated
+// DAT box faces, not the two points' centre-to-centre angle. X wins when
+// separated on both axes. North in the web map is decreasing z.
+function obstacleFace(m,b) {
+  const [ml,mt,mr,mb]=toBox(m.shape,m.x,m.z), [bl,bt,br,bb]=toBox(b.shape,b.x,b.z);
+  if(br<=ml+EPS)return 3; if(bl>=mr-EPS)return 1;
+  if(bb<=mt+EPS)return 0; if(bt>=mb-EPS)return 2;
+  return -1; // no new response for already interpenetrating historic fixtures
+}
+const parallelOrAway=(face,d)=>face===0 ? d.dz<=EPS : face===1 ? d.dx>=-EPS :
+  face===2 ? d.dz>=-EPS : face===3 && d.dx<=EPS;
+const SOURCE_RECHECK_COUNT=25;
+
 const STEER = [
   [Math.cos(Math.PI*7/18), Math.sin(Math.PI*7/18)],
   [0, 1],
@@ -112,6 +125,8 @@ const STEER = [
 // resolution they must apply the whole returned batch, not just winners.
 export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
+  const local=!!dim.sourceLocalCollision;
+  let moving=null;
   const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
   const unitMax = dim.speedRoadRatio ? (dim.meleeTrio ? 19.5*SPEED_WEB_PX : MAX_RATIO_EXTENT) : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
   const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
@@ -119,6 +134,7 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
   function put(u) {
     const body = { id:u.id, x:u.x, z:u.z, kind:u.kind, shape:usedShape(u) };
+    if(local && u.team!=null && !u.shape) {body.team=u.team; body.wait=u.motion?.localWait;}
     if (bodies.has(body.id)) throw new RangeError(`Duplicate ground id: ${body.id}`);
     if (!Number.isFinite(body.x) || !Number.isFinite(body.z)) throw new TypeError(`Invalid ground coordinate: ${body.id}`);
     const index = at(body.x,body.z);
@@ -140,14 +156,18 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     if (at(u.x,u.z) !== at(x,z)) { leaveCell(u); insertCell(u,x,z); }
     u.x=x; u.z=z;
   }
-  function blocked(m,x,z,dx,dz,envelope) {
+  function blocked(m,x,z,dx,dz,envelope,identify=false) {
+    let hit=null;
     const [l,t,r,b] = envelope;
     for (let cx=Math.floor((l-maxExtent)/CELL); cx<=Math.floor((r+maxExtent)/CELL); cx++)
       for (let cz=Math.floor((t-maxExtent)/CELL); cz<=Math.floor((b+maxExtent)/CELL); cz++) {
         const cell = cells.get(key(cx,cz));
-        if (cell) for (const u of cell) if (u !== m && crosses(m,x,z,dx,dz,u)) return true;
+        if (cell) for (const u of cell) if (u !== m && crosses(m,x,z,dx,dz,u)) {
+          if(!identify || hit)return true; // ambiguous pile-up: keep established steering
+          hit=u;
+        }
       }
-    return false;
+    return hit;
   }
   function envelope(m,x,z,dx,dz) {
     const [l,t,r,b] = m.shape;
@@ -166,17 +186,40 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     change(u,u.x+dx,u.z+dz);
     return { x:u.x, z:u.z, dx,dz,side, blocked:isBlocked, mode };
   }
-  function resolveOne({id,dx,dz,side=0,allowSidestep=true,lookAhead=.62}) {
+  function resolveOne({id,dx,dz,side=0,allowSidestep=true,lookAhead=.62,goalX,goalZ}) {
     const u = bodies.get(id);
     if (!u) return null; // air/removed unit
     if (!Number.isFinite(dx) || !Number.isFinite(dz)) throw new TypeError(`Invalid ground displacement: ${id}`);
     side = Math.sign(side) || 0;
     if (Math.abs(dx)+Math.abs(dz)<EPS) return result(u,0,0,side,false,'hold');
-    const direct = clear(u,u.x,u.z,dx,dz), length = Math.hypot(dx,dz);
+    const candidate=local && allowSidestep && u.team!=null && Number.isFinite(goalX) && Number.isFinite(goalZ);
+    const stepBox=envelope(u,u.x,u.z,dx,dz);
+    const floor=terrain.contains(...stepBox);
+    const hit=floor && blocked(u,u.x,u.z,dx,dz,stepBox,candidate);
+    const direct=floor && !hit, length=Math.hypot(dx,dz);
     const k = allowSidestep && length >= pxThreshold ? Math.max(1,lookAhead/length) : 1;
     // Stand off far enough to move around the entire body, rather than grazing
     // back into its front edge on each frame. Only bodies, not terrain, use this probe.
     const trafficAhead = k>1 && blocked(u,u.x,u.z,dx*k,dz*k,envelope(u,u.x,u.z,dx*k,dz*k));
+    // Actual swept contact, never a future probe. No shared right of way,
+    // order rewrite or RNG. Leave static, ambiguous and occupied-waypoint
+    // cases to the prior solver unless this mover was already waiting here.
+    if(candidate && hit && hit!==true && hit.team===u.team && !crosses(u,goalX,goalZ,0,0,hit)) {
+      const od=moving.get(hit.id), same=u.wait?.id===hit.id;
+      if(same || (od && od.allowSidestep!==false && Math.abs(od.dx)+Math.abs(od.dz)>EPS &&
+          parallelOrAway(obstacleFace(u,hit),od))) {
+        const count=(u.wait?.count??0)+1;
+        if(count<SOURCE_RECHECK_COUNT) {
+          const p=result(u,0,0,side,true,'wait-free');
+          p.localWait={id:hit.id,count}; return p;
+        }
+        // At the source counter threshold the mover reconsiders the path.
+        // The two source RNG alternatives are NOT ported: try the existing
+        // collision-checked steering below (it may still fail).
+      }
+    }
+    // WaitFree rechecks the ACTUAL step and can resume as soon as it clears.
+    if(candidate && u.wait?.id!=null && direct) return result(u,dx,dz,side,false,'straight');
     if (direct && !trafficAhead) return result(u,dx,dz,side,false,'straight');
     if (allowSidestep) {
       // Choose the mover's local right first in a head-on encounter (not global east/west).
@@ -240,9 +283,16 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
       for (let i=1;i<sorted.length;i++) if (sorted[i].id===sorted[i-1].id) throw new RangeError(`Duplicate mover: ${sorted[i].id}`);
       const positions = new Map();
       if (!sorted.length) return positions;
+      if(local) moving=new Map(sorted.map(d=>[d.id,d]));
       const start = ((Math.trunc(frame)%sorted.length)+sorted.length)%sorted.length;
       for (let i=0;i<sorted.length;i++) {
         const d=sorted[(start+i)%sorted.length], p=resolveOne(d);
+        // OpenBW FollowPath reduces accumulated contact pressure on actual
+        // progress (>2 -> 2, otherwise -1). Do not turn 25 into a timer.
+        if(local && p && !p.localWait && d.allowSidestep!==false && (p.dx || p.dz)) {
+          const old=bodies.get(d.id).wait?.count||0, count=old>2 ? 2 : old-1;
+          if(count>0)p.localWait={id:null,count};
+        }
         if (p) positions.set(d.id,p);
       }
       return positions;

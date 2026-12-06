@@ -588,6 +588,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       if (frames) groundIntents.push({
         id: u.id, dx: x-u.x, dz: z-u.z, side: u.motion?.sidestep ?? 0,
         allowSidestep: n > .03 && !p.hit && !p.core, lookAhead: Math.min(.62,n),
+        ...(dim.sourceLocalCollision ? {goalX:u.x+p.mx,goalZ:u.z+p.mz}:{}),
       });
       return; // an accepted ground centre must not be overwritten by the centre-only clamp
     } else {
@@ -604,7 +605,14 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     const q = ground?.get(u.id);
     if (!q) { [u.x, u.z] = plan[i].to; return; }
     u.x = q.x; u.z = q.z;
-    if (u.motion) { u.motion.sidestep = q.side; if (q.mode === 'blocked') u.motion.speed = 0; }
+    if (u.motion) {
+      u.motion.sidestep=q.side;
+      if (q.mode==='blocked' || q.mode==='wait-free') u.motion.speed=0;
+      if(dim.sourceLocalCollision) {
+        if(q.localWait) u.motion.localWait=q.localWait;
+        else if(u.motion.localWait) delete u.motion.localWait;
+      }
+    }
   });
   state.units = units.filter(u => {
     if (u.hp > 0) return true;

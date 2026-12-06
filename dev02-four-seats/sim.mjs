@@ -250,6 +250,10 @@ export const SPEED_CENTER_CROSS_VERSION=62;
 GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
   ...trioDim, laneWidth:2*trioDim.laneHalf, centerCross2026:true,
 }};
+// v6-45 isolates the source-inspired ground collision response from old replays.
+export const SOURCE_LOCAL_COLLISION_VERSION=63;
+GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION]={...GEOMETRY[SPEED_CENTER_CROSS_VERSION],
+  dim:{...GEOMETRY[SPEED_CENTER_CROSS_VERSION].dim,sourceLocalCollision:true}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
