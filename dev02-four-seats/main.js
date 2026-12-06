@@ -50,7 +50,7 @@ const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSea
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION,S.SOURCE_REGENERATION_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
@@ -156,6 +156,7 @@ let pylonModels, coreStatus, shopFog, squads, commanders, barBack, barFill, shot
 const inst = (geo, mat, n = MAX) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
 let bodyTriangles;
 const looks = {}, wingedKinds = new Set();
+const CLASSIC_GOLIATH=document.documentElement.dataset.goliathArt==='classic';
 const artMaterials=(kind,id,quality='std')=>{
   const {primary,secondary}=L.seatById(id);
   return (ART_PASS && commercialMaterials(kind,primary,secondary,quality)) || (DEFENSE_LAB && refreshedMaterials(kind,primary));
@@ -723,7 +724,8 @@ function tick() {
           puffs.live.push({x:e.x,z:e.z,y,size:LOOK[u.kind].puff[1],life:.15,color:u.kind==='zealot'?'#99f9ff':'#e1c4ae'});
         } else if (u.kind==='goliath' && e.atTarget) {
           const dx=e.x-u.x,dz=e.z-u.z,n=Math.hypot(dx,dz)||1;
-          for(const side of [-.22,.22]) shots.live.push({a:[u.x-dz/n*side,1.42,u.z+dx/n*side],b:[u.x+dx/n*.76-dz/n*side,1.40,u.z+dz/n*.76+dx/n*side],life:.1,color:'#ffc26e'});
+          const sideGap=CLASSIC_GOLIATH ? .460 : .22, muzzle=CLASSIC_GOLIATH ? .92 : 0, level=CLASSIC_GOLIATH ? 1.22 : 1.42;
+          for(const side of [-sideGap,sideGap]) shots.live.push({a:[u.x+dx/n*muzzle-dz/n*side,level,u.z+dz/n*muzzle+dx/n*side],b:[u.x+dx/n*(muzzle+.76)-dz/n*side,level-.02,u.z+dz/n*(muzzle+.76)+dx/n*side],life:.1,color:'#ffc26e'});
           puffs.live.push({x:e.x,z:e.z,y,size:.31,life:.17,color:'#ffc26e'});
         } else if (e.atTarget) {
           // Needle Spines: a brief muzzle visual plus target effect, not a beam spanning the gap.
@@ -1384,6 +1386,7 @@ try {
         if(!NEW_FIELD)return modelFor(kind);
         const base={geometries:looks.high[kind],materials:commercialMaterials(kind,'#2d73cb','#a9ccff','high')};
         // Only the requested high-quality profile loads the denser builder.
+        if(CLASSIC_GOLIATH && kind==='goliath')return stale()?null:base;
         const {ultraDossierModelAsync}=await import('./dossier-model-ultra.js');
         return stale()?null:ultraDossierModelAsync(kind,base,{stale});
       }

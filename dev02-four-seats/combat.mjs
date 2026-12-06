@@ -12,6 +12,7 @@ import { EXPANSION_VERSION, SHOP_TRIO_VERSION, SHOP_TRIO_KINDS, KINDS, CORE, PYL
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
+import { hpRegenPerFrame256 } from './source-regeneration.mjs';
 import { SCARAB_PREDICTION_VERSION, scarabTargetMotion } from './scarab-prediction.mjs';
 import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
@@ -52,8 +53,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   for (const u of units) {
     if(state.version<SPEED_SCARAB_REFILL_FROM && u.kind==='warbringer' && frames)refillScarab(u,frame);
     const body=kindFor(u.kind,state.version), max=body.shield;
-    if(body.regenHpPerFrame256 && u.hp>0 && u.hp<body.hp && frames)
-      u.hp=Math.min(body.hp,u.hp+body.regenHpPerFrame256*frames/256);
+    if(frames && u.hp>0 && u.hp<body.hp){
+      const regen=hpRegenPerFrame256(u.kind,state.version,body.regenHpPerFrame256);
+      if(regen)u.hp=Math.min(body.hp,u.hp+regen*frames/256);
+    }
     if (u.sh < max) u.sh = Math.min(max, u.sh + SHIELD_REGEN * frames / 256);
     u.cd = Math.max(0, u.cd - frames);
   }

@@ -2,6 +2,7 @@
 import { ccw, corePos, seatById } from '../dev05-layout/layout.mjs';
 import { KINDS, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
+import { SOURCE_REGENERATION_VERSION, SOURCE_HP_REGEN_256, SOURCE_TOWER_HP_REGEN_KINDS } from './source-regeneration.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
@@ -155,8 +156,10 @@ export function regenerateTowerShields(state, frames) {
     if(!seat.alive)continue;
     for(const t of seatTowers(seat)){
       if(!t||t.hp<=0)continue;
-      const max=towerSpec(state.version,t.kind).shield;
-      if(t.sh<max)t.sh=Math.min(max,t.sh+SHIELD_REGEN*frames/256);
+      const spec=towerSpec(state.version,t.kind);
+      if(t.sh<spec.shield)t.sh=Math.min(spec.shield,t.sh+SHIELD_REGEN*frames/256);
+      if(state.version>=SOURCE_REGENERATION_VERSION && Object.hasOwn(SOURCE_TOWER_HP_REGEN_KINDS,t.kind) && t.hp<spec.hp)
+        t.hp=Math.min(spec.hp,t.hp+SOURCE_HP_REGEN_256*frames/256);
     }
   }
 }
