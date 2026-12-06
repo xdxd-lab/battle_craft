@@ -1,6 +1,7 @@
 import {clipPlatformGeometry} from './clip-platform.mjs';
 import {platformEdgeTrim} from './core-edge-trim.mjs';
 import {junctionTrim} from './junction-trim.mjs';
+import {crossJunction} from './junction-cross.mjs';
 // 四席戰場的共用場景：DEV05 版面預覽與 DEV02 可玩原型都由此建立。不含介面與規則。
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/utils/BufferGeometryUtils.js';
@@ -168,19 +169,27 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
   const M = seatMats[s.id], R = D.coreDistance, W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
-  // 道路
-  const z0 = -((D.roadDeckDistance??R) - D.corePlatformRadius + 1), z1 = -(J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
+  // The 2009-style floor meets the square junction edge-to-edge. Retract
+  // outboard rails/lights from the four detached service decks.
+  const cross = D.centerCross2026 ? crossJunction(D.laneHalf * 2) : null;
+  const z0 = -((D.roadDeckDistance??R) - D.corePlatformRadius + 1), z1 = -(cross?.half ?? J - 1), len = z1 - z0, zc = (z0 + z1) / 2;
+  const edgeEnd = cross ? -cross.shoulderEnd : z1, edgeLen = edgeEnd - z0, edgeMid = (z0 + edgeEnd) / 2;
   b.box(MAT.deck, W, 1.2, len, 0, -.6, zc);
-  if (W > L.DIM.laneWidth) { // 加寬後路面兩角超出八角交會台的斜邊，補到斜邊交點；略低避免重疊面閃爍
+  if (!cross && W > L.DIM.laneWidth) { // 加寬後路面兩角超出八角交會台的斜邊，補到斜邊交點；略低避免重疊面閃爍
     const fill = -z1 - (J * Math.cos(Math.PI / 8) * Math.SQRT2 - W / 2); if (fill > 0) b.box(MAT.deck, W, 1.19, fill, 0, -.605, z1 + fill / 2);
   }
   for (const q of [-1, 1]) {
-    b.box(MAT.dark, .9, 1.1, len, q * (W / 2 + .45), -.2, zc);
-    for (let z = z0 + 1.2; z < z1 - .4; z += 2.4) b.box(M.paint, 1, .32, 1.5, q * (W / 2 + .45), .42, z);
+    b.box(MAT.dark, .9, 1.1, edgeLen, q * (W / 2 + .45), -.2, edgeMid);
+    for (let z = z0 + 1.2; z < edgeEnd - (cross ? .78 : .4); z += 2.4) b.box(M.paint, 1, .32, 1.5, q * (W / 2 + .45), .42, z);
     b.box(MAT.steel, .5, 1.7, len, q * (W / 2 - .6), -2, zc);
-    for (let z = z0 + 2; z < z1; z += 6) {
+    for (let z = z0 + 2; z < edgeEnd - (cross ? .5 : 0); z += 6) {
       b.box(M.glow, .22, .16, .9, q * (W / 2 + .45), .66, z);
       b.cyl(MAT.dark, .16, .2, 2.2, q * (W / 2 + 1.15), .9, z, 8); b.box(MAT.lamp, .34, .22, .34, q * (W / 2 + 1.15), 2.05, z);
+    }
+    if (cross) {
+      const approachLen = z1 - edgeEnd - .2, approachMid = (edgeEnd + z1) / 2;
+      b.box(MAT.dark, .28, .1, approachLen, q * (W / 2 - .14), -.08, approachMid);
+      b.box(MAT.steel, .08, .022, approachLen, q * (W / 2 - .20), .012, approachMid);
     }
   }
   for (let z = z0 + 1.5; z < z1; z += 2.6) b.box(MAT.steel, W, .5, .35, 0, -2.9, z);
@@ -255,6 +264,8 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
   // 指揮官示意
   if (commander) { b.cyl(M.paint, .42, .62, 1.3, sx + .9, .95, sz, 8); b.cyl(MAT.steel, .34, .34, .5, sx + .9, 1.85, sz, 12); b.box(M.glow, .5, .14, .3, sx + .9, 1.9, sz + .22); b.ring(M.glow, .85, .08, sx + .9, .16, sz, 24); }
 
+  // SPEED inner corners are open space except the four standalone decks.
+  if (cross) { batch.base.identity(); return; }
   // 與逆時鐘鄰席之間的內角：隊友為聯管橋架，敵方為防爆牆
   const next = L.nextCcw(s.id), mate = next.team === s.team;
   const arm = -14.5 + (D.cornerFixtureInset??0);
@@ -274,7 +285,38 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
   batch.base.identity();
 }
 
+function buildCrossJunction(dim) {
+  const {width,half,islands} = crossJunction(dim.laneHalf * 2), b = batch;
+  // Single square hub, coplanar with the arms and with no overlap on the top.
+  b.box(MAT.deck, width, 1.2, width, 0, -.6, 0);
+  b.box(MAT.dark, width - 1.3, .8, width - 1.3, 0, -1.54, 0);
+  b.box(MAT.dark, 2.15, .028, 2.15, 0, .014, 0);
+  b.box(MAT.steel, 1.95, .029, 1.95, 0, .028, 0);
+  for (const q of [-1, 1]) {
+    b.box(MAT.dark, .065, .022, width - .32, q * (half - .34), .008, 0);
+    b.box(MAT.dark, width - .32, .023, .065, 0, .009, q * (half - .34));
+    // Yellow-white corner cues are flush, not obstacles or walkable corner flares.
+    for (const s of [-1, 1]) {
+      b.box(MAT.steel, .54, .016, .065, s * (half - .60), .024, q * (half - .18));
+      b.box(MAT.steel, .065, .016, .54, s * (half - .18), .024, q * (half - .60));
+    }
+  }
+  for (const {x,z,size} of islands) {
+    // Square top plate and inward-tapered underside. No connectors or collision bodies.
+    b.cyl(MAT.dark, size / Math.SQRT2, (size - .48) / Math.SQRT2, .42, x, -.38, z, 4, Math.PI / 4);
+    b.box(MAT.steel, size, .17, size, x, -.085, z);
+    b.box(MAT.deck, size - .24, .025, size - .24, x, .004, z);
+    b.box(MAT.dark, 1.2, .019, 1.2, x, .024, z);
+    b.box(MAT.steel, 1.05, .022, 1.05, x, .041, z);
+    for (const q of [-1, 1]) {
+      b.box(MAT.lamp, .70, .020, .045, x, .021, z + q * (size / 2 - .097));
+      b.box(MAT.lamp, .045, .020, .70, x + q * (size / 2 - .097), .021, z);
+    }
+  }
+}
+
 function buildJunction(dim=D, orbitBackdrop=false) {
+  if (dim.centerCross2026) { buildCrossJunction(dim); return; }
   const J = dim.junctionRadius, b = batch;
   b.cyl(MAT.deck, J, J + .4, 1.2, 0, -.6, 0, 8, Math.PI / 8); b.cyl(MAT.dark, J - 1.5, orbitBackdrop?J-2.4:4, orbitBackdrop?1.55:12, 0, orbitBackdrop?-1.92:-7, 0, 8, Math.PI / 8);
   b.cyl(MAT.dark, 2.6, 2.6, .06, 0, .02, 0, 32);

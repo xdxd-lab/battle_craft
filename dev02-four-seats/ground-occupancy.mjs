@@ -53,9 +53,9 @@ export function groundOverlap(a, b, dim) {
   return ax < br - EPS && az < bb - EPS && bx < ar - EPS && bz < ab - EPS;
 }
 
-// Cross-shaped road + circular hub + four circular core platforms, minus solid cores.
-// Splitting at the road's straight boundaries makes each leftover sub-rectangle
-// either fully inside a circular pad or invalid. The five v8/v9 pads are disjoint.
+// A straight cross and four core platforms, minus solid cores. Historical
+// versions also have a circular hub. Split at the strip boundaries so a
+// footprint straddling strips is accepted only if every part is on the deck.
 export function createGroundTerrain(dim, rules) {
   const C = dim.coreDistance, half = dim.laneHalf ?? rules.laneHalf;
   const platform = dim.platformWalkRadius ?? rules.platform;
@@ -65,7 +65,7 @@ export function createGroundTerrain(dim, rules) {
     (t >= -half - EPS && b <= half + EPS && l >= -C - EPS && r <= C + EPS);
   const insideDisk = (l,t,r,b,x,z,radius) => sq(Math.max(Math.abs(l-x),Math.abs(r-x))) +
     sq(Math.max(Math.abs(t-z),Math.abs(b-z))) <= sq(radius) + EPS;
-  const inDisk = (l,t,r,b) => insideDisk(l,t,r,b,0,0,rules.junction) ||
+  const inDisk = (l,t,r,b) => (!dim.centerCross2026 && insideDisk(l,t,r,b,0,0,rules.junction)) ||
     platforms.some(([x,z,dx,dz]) => {
       const outer=(dx>0?r-x:dx<0?x-l:dz>0?b-z:z-t);
       return (dim.coreOuterCut==null || outer<=dim.coreOuterCut+EPS) && insideDisk(l,t,r,b,x,z,platform);

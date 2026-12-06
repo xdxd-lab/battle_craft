@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {launch} from '../tools/browser.mjs';
 const web=process.env.BC_QA_URL??'http://127.0.0.1:8828';
+const cross=process.argv.includes('--v644'), release=cross?'v6-44':'v6-43', version=cross?62:61;
 const order=['狂戰士','異形蟲','火蝙蝠','雷獸','陸戰隊','刺蛇','重騎兵','破壞能','巨人','掠奪者','飛螳','死靈式戰機','斥候','末日巨獸戰巡艦','女武神飛彈艇','自殺蟲','海盜攻擊機','守護者飛螳'];
 const b=await launch({args:['--no-sandbox','--disable-dev-shm-usage']});
 const prelude=`let fake=1000;Object.defineProperty(performance,'now',{value:()=>fake});const step=__step;window.__step=(n=1,dt=33)=>{for(let i=0;i<n;i++){fake+=dt;step(1,dt)}};`;
@@ -12,12 +13,12 @@ async function touch(p,from,to=from){
 }
 try{
  for(const [w,h,q,id] of [[390,844,'high','W'],[844,390,'std','S'],[1100,640,'high','N'],[320,600,'std','E']]){
-  const p=await b.open(`${web}/dev02-four-seats/battle_craft-v6-43.html#seed=421&orbit=earth&quality=${q}`,{w,h,stepped:true,prelude});
+  const p=await b.open(`${web}/dev02-four-seats/battle_craft-${release}.html#seed=421&orbit=earth&quality=${q}`,{w,h,stepped:true,prelude});
   try{
    await p.until("!!window.__dev02 && !!document.querySelector('#pick')");
    await p.clickOn('#pick [data-seat='+id+']');
    await p.eval('__step(1,34)');
-   assert.equal(await p.eval('__dev02.record().version'),61);
+   assert.equal(await p.eval('__dev02.record().version'),version);
    const config=await p.eval(`(()=>{
     const shop=document.querySelector('#shop'), its=[...shop.querySelectorAll('button')];
     const r=shop.getBoundingClientRect(),getBox=e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]};

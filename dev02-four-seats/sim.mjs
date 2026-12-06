@@ -245,6 +245,11 @@ const trioDim=trioShopDim(GEOMETRY[SPEED_PAIRED_INCOME_VERSION].dim,TRIO_SHOP_PO
 GEOMETRY[SHOP_TRIO_VERSION]={dim:trioDim,shopBounds:[
   .6-trioDim.shopWidth/2,trioDim.shopWidth/2-.6,.6-trioDim.shopDepth/2,trioDim.shopDepth/2-.6,
 ]};
+// v6-44: a square intersection and no corner bulges on the ground.
+export const SPEED_CENTER_CROSS_VERSION=62;
+GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
+  ...trioDim, laneWidth:2*trioDim.laneHalf, centerCross2026:true,
+}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -513,9 +518,10 @@ function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核
     if (d < R.platform && (dim.coreOuterCut==null || s.dir[0]*(x-cx)+s.dir[1]*(z-cz)<=dim.coreOuterCut)) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
   }
   const r = dist(x, z, 0, 0), ax = Math.abs(x), az = Math.abs(z);
-  if (r <= R.junction || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
+  if ((!dim.centerCross2026 && r <= R.junction) || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
   // 出界時取位移最小的合法位置
   const lane = ax < az ? [clamp(x, -half, half), clamp(z, -C, C)] : [clamp(x, -C, C), clamp(z, -half, half)];
+  if (dim.centerCross2026) return lane;
   const hub = [x / r * R.junction, z / r * R.junction];
   return dist(x, z, ...hub) < dist(x, z, ...lane) ? hub : lane;
 }
