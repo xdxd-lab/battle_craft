@@ -41,7 +41,7 @@ function cell(kind,polished,framing,id,calibrated=false){
  const center=framing.center, size=framing.size;
  const shape=angle.value==='overhead'?[.44,1,.48]:angle.value==='front'?[.04,.25,1]:[.69,.62,1];
  const dir=new THREE.Vector3(...shape).normalize();
- if(calibrated)group.scale.fromArray(fieldUnitShape(kind,true));
+ if(calibrated)group.scale.fromArray(fieldUnitShape(kind,true,true));
  const shared=mode.value==='sizes';
  const d=scale.value==='far'?17.5:shared?10.5:Math.max(size.x,size.y,size.z)*2.68;
  const focus=shared?boardCenter:center;
@@ -77,7 +77,7 @@ function render(){
   if(mode.value==='sizes'){
     const note=document.createElement('p');
     note.className='ruler';
-    const [x,,z]=fieldUnitShape(kind,true);
+    const [x,,z]=fieldUnitShape(kind,true,true);
     const east=CLASSIC_SPRITE_BOUNDS[kind]?.[2];
     note.textContent=(east?'經典版朝右 '+east.join(' × ')+' px；':'新加入兵種，外觀係數暫用目測；')+'外觀 ×'+x.toFixed(2)+(x===z?'':'，前後 ×'+z.toFixed(2));
     card.append(note);

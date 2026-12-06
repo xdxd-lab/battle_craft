@@ -1,6 +1,7 @@
 // SPEED trigger contents and the OpenBW purchase-unit IDs, not the stock equivalents.
 // Source distances are source pixels. Native full orders/targeting are not replaced.
 export const SHOP_TRIO_VERSION=61;
+export const SHOP_TRIO_CALIBRATION_VERSION=65; // 64 is reserved by the base-layout pull request.
 export const SHOP_TRIO_KINDS=Object.freeze(['corsair','goliath','zergling']);
 const px=9.5/320,rad=n=>n*Math.PI/128;
 const weapon=(weaponId,attack,damage,cooldown,rangePx,hits=1)=>Object.freeze({

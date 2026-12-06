@@ -8,7 +8,7 @@ import { fixedGroundBuildings,towerPosition } from './defense-tower.mjs';
 import { createGroundTerrain, groundOverlap,SPEED_WEB_PX as px } from './ground-occupancy.mjs';
 import { roadRegions,roadRegionAt } from './road-zoom.mjs';
 
-const V=S.SOURCE_BASE_LAYOUT_VERSION, D=S.dimFor(V), legacy=S.dimFor(63);
+const V=process.argv.includes('--v647') ? S.SHOP_TRIO_CALIBRATION_VERSION : S.SOURCE_BASE_LAYOUT_VERSION, D=S.dimFor(V), legacy=S.dimFor(63);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
 const same=(a,b)=>a.forEach((v,i)=>near(v,b[i]));
 const refs={N:[1120,1024,2176],W:[1136,1040,2224],S:[1152,1056,2176],E:[1184,1088,2224]};

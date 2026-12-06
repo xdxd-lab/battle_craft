@@ -60,20 +60,20 @@ const CSS = `
 }
 /* Keep the 18 controls on one five-column matrix across viewports. The
  last two positions have no DOM control and cannot receive pointer intent. */
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"]) #v18-field-dock > #shop {
+:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"]) #v18-field-dock > #shop {
  grid-template-columns:repeat(5,minmax(0,1fr));
  grid-template-rows:repeat(4,minmax(0,auto));
  gap:calc(4px * var(--field-ui));
 }
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"]) #v18-field-dock > #shop button {
+:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"]) #v18-field-dock > #shop button {
  min-height:calc(42px * var(--field-ui));padding:calc(2px * var(--field-ui)) calc(3px * var(--field-ui));
  display:grid;align-content:center;justify-items:center;gap:0;text-align:center;white-space:normal;
  font-size:calc(11px * var(--field-ui));line-height:1.12;
 }
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"]) #v18-field-dock > #shop small {display:flex;justify-content:center;flex-wrap:wrap;gap:0 .35em;font-size:calc(9px * var(--field-ui));white-space:nowrap;}
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"]) #v18-field-dock > #shop i {display:inline;font-style:normal;}
+:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"]) #v18-field-dock > #shop small {display:flex;justify-content:center;flex-wrap:wrap;gap:0 .35em;font-size:calc(9px * var(--field-ui));white-space:nowrap;}
+:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"]) #v18-field-dock > #shop i {display:inline;font-style:normal;}
 @media (orientation:landscape) and (max-height:470px) {
- :root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"]) #v18-field-dock > #shop button { min-height:30px; }
+ :root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"]) #v18-field-dock > #shop button { min-height:30px; }
 }
 #v18-field-dock > #shop button[aria-pressed=true]{
  color:#fff2c9;background:#354556;border-color:#ffe9a8;

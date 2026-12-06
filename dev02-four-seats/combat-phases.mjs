@@ -1,3 +1,4 @@
+import { SHOP_TRIO_CALIBRATION_VERSION, SHOP_TRIO_KINDS } from './new-shop-trio-stats.mjs';
 import { sourceWindupFor, nextSourceCooldown } from './source-attack-cadence.mjs';
 // Candidate v9. Animation wind-up, flight, and damage are separate clocks.
 // Values are the first lock -> release interval observed in the OpenBW open-field
@@ -33,7 +34,11 @@ export function attackReady(u, p, frame, hasFrame, version=9, seed=0) {
   if(profile.stationary && u.motion?.speed > .001) return false;
   if(version>=10){
     const facing=u.motion?.heading??((u.dx||u.dz)?Math.atan2(u.dz,u.dx):p.attackAngle);
-    if(Math.abs(Math.atan2(Math.sin(p.attackAngle-facing),Math.cos(p.attackAngle-facing)))>(p.attackArc??Math.PI)) return false;
+    const arc=p.attackArc??Math.PI;
+    // Avoid the source 16/256-circle boundary comparing 1 ULP outside
+    // after wrapped atan2. This is only a tolerance, not a wider cone.
+    const epsilon=version>=SHOP_TRIO_CALIBRATION_VERSION&&SHOP_TRIO_KINDS.includes(u.kind)?1e-10:0;
+    if(Math.abs(Math.atan2(Math.sin(p.attackAngle-facing),Math.cos(p.attackAngle-facing)))>arc+epsilon) return false;
   }else if(profile.stationary&&u.motion&&Math.abs(Math.atan2(Math.sin(p.attackAngle-u.motion.heading),Math.cos(p.attackAngle-u.motion.heading)))>Math.PI/4) return false;
   const fight = u.fight ??= {target:null,lastTarget:null,at:-1,due:-1,fired:-1};
   if (fight.target !== target) {

@@ -364,3 +364,8 @@ print(f'{local_collision_release} ({local_collision_release.stat().st_size:,} by
 # v6-46 candidate: measured 2009 SPEED deployment and tower landmarks.
 base_layout_trial = ROOT / 'battle_craft-v6-46.html'
 base_layout_trial.write_text(local_collision_release.read_text().replace('v6-45','v6-46').replace('data-match="63"','data-match="64"').replace('地面部隊避讓','四席生兵區與塔位校準'))
+
+# v6-47 publishes the approved base layout together with trio corrections.
+trio_calibration_release = ROOT / 'battle_craft-v6-47.html'
+trio_calibration_release.write_text(local_collision_release.read_text().replace('v6-45','v6-47').replace('data-match="63"','data-match="65"').replace('地面部隊避讓','三種兵比例校正'))
+print(f'{trio_calibration_release} ({trio_calibration_release.stat().st_size:,} bytes)')

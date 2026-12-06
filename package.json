@@ -15,7 +15,8 @@
     "test:field:browser": "node dev02-four-seats/qa-web-field-v18.mjs && node dev02-four-seats/qa-web-field-controls-v18.mjs",
     "test:v644": "node dev02-four-seats/qa-v644-center.mjs && node dev02-four-seats/qa-v644-targeting.mjs",
     "test:v645": "node dev02-four-seats/qa-v645-traffic.mjs",
-    "test:v646": "node dev02-four-seats/qa-v646-base-layout.mjs"
+    "test:v646": "node dev02-four-seats/qa-v646-base-layout.mjs",
+    "test:v647": "node dev02-four-seats/qa-v647-trio-calibration.mjs && node dev02-four-seats/qa-v646-base-layout.mjs --v647 && node dev02-four-seats/qa-new-shop-trio-combat.mjs --v647"
   },
   "devDependencies": {
     "esbuild": "0.24.0"

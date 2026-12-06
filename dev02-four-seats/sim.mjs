@@ -258,6 +258,9 @@ GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION]={...GEOMETRY[SPEED_CENTER_CROSS_VERSION
 export const SOURCE_BASE_LAYOUT_VERSION=64;
 GEOMETRY[SOURCE_BASE_LAYOUT_VERSION]={...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION],
   dim:{...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION].dim,baseArms:sourceBaseArms}};
+import { SHOP_TRIO_CALIBRATION_VERSION } from './new-shop-trio-stats.mjs';
+export { SHOP_TRIO_CALIBRATION_VERSION };
+GEOMETRY[SHOP_TRIO_CALIBRATION_VERSION]=GEOMETRY[SOURCE_BASE_LAYOUT_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -426,7 +429,7 @@ function recruit(state, s, p, emit, dim) {
     });
     // Do not spend, increment serials or start the cooldown when the whole wave
     // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
-    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim));
+    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
     spots = occupancy.reserveWave(drafts);
     if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
       // Only after normal placement fails: try a short strip toward this

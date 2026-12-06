@@ -7,7 +7,7 @@ import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mj
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
-  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint, sourceAtTargetPoint } from './weapon-delivery.mjs';
+  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint, sourceAtTargetPoint, corsairFlareRoll, corsairFlarePoint } from './weapon-delivery.mjs';
 import { EXPANSION_VERSION, SHOP_TRIO_VERSION, SHOP_TRIO_KINDS, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
@@ -16,6 +16,7 @@ import { SCARAB_PREDICTION_VERSION, scarabTargetMotion } from './scarab-predicti
 import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
+import { SHOP_TRIO_CALIBRATION_VERSION } from './new-shop-trio-stats.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './scourge-pursuit.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
@@ -370,7 +371,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     } else if(delivery?.mode==='corsair-flare'){
       // Neutron Flare appears inside the targeted air unit and deals damage
       // on release, with no travelling projectile or extra impact tick.
-      const [ix,iz]=sourceAtTargetPoint(u,p.hit,state.version);
+      const [ix,iz]=state.version>=SHOP_TRIO_CALIBRATION_VERSION
+        ? corsairFlarePoint(u,p.hit,state.version,state.seed,state.shotSerial+1)
+        : sourceAtTargetPoint(u,p.hit,state.version);
       const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,effect:'corsair-flare',x:ix,z:iz};
       emit('launch',u.seat,{from:u.id,shot:shot.id,kind:u.kind,effect:shot.effect,x:ix,z:iz,target:shot.target},true);
       instant.push(shot);
@@ -493,8 +496,16 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       // 5-px inner ring; other air units only take half/quarter damage.
       // Own seat is excluded, but a different allied seat is not.
       const [inner,mid,outer]=spec.airSplashPx;
-      const eligibility=t=>t.hp>0&&t.seat!==h.seat&&KINDS[t.kind].air;
-      const gap=t=>pointWeaponGapPx(boxes.get(t.id),h.x,h.z,playPx);
+      const calibrated=state.version>=SHOP_TRIO_CALIBRATION_VERSION;
+      const ix=Math.floor(h.x/playPx+1e-10), iz=Math.floor(h.z/playPx+1e-10);
+      const gap=t=>{
+        const ob=boxes.get(t.id);
+        // Source unit-finder prefilters this air blast by the interior unit
+        // rectangle in a half-open search square before the distance check.
+        if(calibrated&&(ob.l>ix+outer||ob.r-1<ix-outer||ob.t>=iz+outer||ob.b-1<iz-outer))return Infinity;
+        return pointWeaponGapPx(ob,h.x,h.z,playPx);
+      };
+      const eligibility=t=>t.hp>0&&t.seat!==h.seat&&KINDS[t.kind].air&&(!calibrated||!t.invincible);
       const hit=(t,div)=>{
         const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
         const d=applyDamage(body,spec.damage,spec.attack,div,plateOf(t));
@@ -503,9 +514,25 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         return d;
       };
       const primary=alive.get(h.target);
+      let fullTarget=null;
       // The visual target point is in this box. Even if an earlier attack
       // killed the primary during this damage batch, the blast still reaches neighbors.
-      if(primary&&eligibility(primary)&&gap(primary)<=inner)dealt=hit(primary,1);
+      // A unit killed earlier in this same impact pass still occupies the
+      // source's finder for the direct-hit choice. Do not redirect full damage
+      // merely because its HP hit zero before this flare was resolved.
+      const holdsInner=primary&&primary.seat!==h.seat&&!primary.invincible&&KINDS[primary.kind].air&&gap(primary)<=inner;
+      if(calibrated ? holdsInner : primary&&eligibility(primary)&&gap(primary)<=inner) {
+        fullTarget=primary;
+      } else if(calibrated) {
+        // Air-splash can pick a new *damage recipient* inside this existing
+        // flare when its primary disappeared. This is not a new attack or
+        // target lock, and the point/radius must not move with the recipient.
+        const fallback=units.filter(t=>eligibility(t)&&gap(t)<=outer).sort((a,b)=>a.id-b.id);
+        if(fallback.length){
+          fullTarget=fallback[corsairFlareRoll(state.seed,h.id,58)%fallback.length];
+        }
+      }
+      if(fullTarget?.hp>0)dealt=hit(fullTarget,1);
       for(const t of units){
         if(t.id===h.target||!eligibility(t))continue;
         const d=gap(t);
