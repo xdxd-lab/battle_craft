@@ -7,6 +7,7 @@ import * as L from '../dev05-layout/layout.mjs';
 import * as W from '../dev05-layout/world.js';
 import { ARENA_V8 as D, corePos } from './arena.mjs';
 import PROPS from './prop-data.generated.js';
+import { orbitalAnnex } from './orbital-annex.mjs';
 
 let seed = 5;
 const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
@@ -68,6 +69,22 @@ function depth() {
     for (let k = 0; k < 3; k++) add(new THREE.BoxGeometry(.32, .1, .12), rnd() < .75 ? M.warm : M.cool, x - w / 2 + rnd() * w, -14.55 + h, z + d / 2 - .12);
   }
 }
+function attachedAnnex(dim) {
+  const mats={...M,deck:W.MAT.deck,dark:W.MAT.dark};
+  for(const seat of L.SEATS){
+    base.makeRotationY(L.seatYaw(seat.id));
+    for(const p of orbitalAnnex(dim)){
+      const geo=slab(p.w,p.h,p.d,Math.min(.09,p.w*.2,p.d*.2)), uv=geo.getAttribute('uv');
+      const faces=[[p.d,p.h],[p.d,p.h],[p.w,p.d],[p.w,p.d],[p.w,p.h],[p.w,p.h]];
+      for(let f=0;f<6;f++) for(let i=0;i<4;i++){
+        const k=f*4+i;
+        uv.setXY(k,uv.getX(k)*faces[f][0]/7,uv.getY(k)*faces[f][1]/7);
+      }
+      add(geo,mats[p.mat],p.x,p.y,p.z);
+    }
+  }
+  base.identity();
+}
 function flush() {
   for (const [mat, list] of buckets) { const m = new THREE.Mesh(mergeGeometries(list), mat); m.receiveShadow = true; m.userData.detail = true; group.add(m); list.forEach(g => g.dispose()); }
   buckets.clear();
@@ -99,9 +116,9 @@ async function loadProps() {
   }
 }
 let built = false;
-export function setHighScene(on) {
+export function setHighScene(on,{orbit=false,dim=D}={}) {
   if (on && !built) {
-    built = true; deck(); depth(); flush(); W.scene.add(group); props.status = 'loading';
+    built = true; deck(); if(orbit)attachedAnnex(dim); else depth(); flush(); W.scene.add(group); props.status = 'loading';
     loadProps().then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;

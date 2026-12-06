@@ -61,24 +61,25 @@ function texture(img, srgb, repeat) {
 function restore() {
   Object.assign(deck, { map: original.deck.map, roughnessMap: original.deck.roughnessMap, normalMap: null }); deck.color.copy(original.deck.color); deck.needsUpdate = true;
   if (dotsPlane) dotsPlane.visible = false;
-  const g = W.GROUND.material; Object.assign(g, original.ground.props); g.color.copy(original.ground.color); g.needsUpdate = true;
+  const g = W.GROUND.material; if(g&&original.ground){Object.assign(g, original.ground.props); g.color.copy(original.ground.color); g.needsUpdate = true;}
   for (const t of made) t.dispose(); made = [];
 }
 // 回傳實際生效的級別；失敗時為 'orig'
-export async function setSurface(tier) {
-  const g = W.GROUND.material; if (!original.ground) original.ground = { props: { map: g.map, emissiveMap: g.emissiveMap, emissiveIntensity: g.emissiveIntensity }, color: g.color.clone(), mean: meanLinear(g.map.image), base: baseMean(g.map.image) };
+export async function setSurface(tier,{deckOnly=false}={}) {
+  const g = W.GROUND.material; if (!deckOnly&&!original.ground) original.ground = { props: { map: g.map, emissiveMap: g.emissiveMap, emissiveIntensity: g.emissiveIntensity }, color: g.color.clone(), mean: meanLinear(g.map.image), base: baseMean(g.map.image) };
   if (!original.deck.mean) original.deck.mean = meanLinear(deck.map.image);
   const want = TIERS[tier] ? tier : 'orig', my = ++token;
   if (want === 'orig') { restore(); return current = 'orig'; }
   const T = TIERS[want];
   try {
-    const [diff, rough, ground, nor] = await Promise.all([DATA[`floor_diff_${T.floor}`], DATA[`floor_rough_${T.floor}`], DATA[`ground_diff_${T.ground}`], ...(T.panel ? [DATA[`floor_nor_${T.floor}`]] : [])].map(image));
+    const [diff, rough, ground, nor] = await Promise.all([DATA[`floor_diff_${T.floor}`], DATA[`floor_rough_${T.floor}`], deckOnly?null:DATA[`ground_diff_${T.ground}`], T.panel?DATA[`floor_nor_${T.floor}`]:null].map(src=>src?image(src):null));
     if (my !== token) throw new Error('已被較新的切換取代');
     restore();
     if (T.panel) {
       const albedo = deckAlbedo(T.panel, diff), r = sheet(T.panel, rough)[0];
       deck.map = texture(albedo, true, 1); deck.roughnessMap = texture(r, false, 1); deck.normalMap = texture(deckNormal(T.panel, nor), false, 1); // 接縫改由合成法線提供（法線貼圖會停用 bumpMap）
       deck.color.copy(original.deck.color).multiplyScalar(original.deck.mean / meanLinear(albedo)); deck.needsUpdate = true;
+      if(deckOnly)return current=want;
       const tex = texture(ground, true, GROUND_SIZE / GROUND_M), k = 1.35 * original.ground.base / meanLinear(ground); // 稍提亮讓裂紋與顆粒讀得出來
       Object.assign(g, { map: tex, emissiveMap: tex }); g.color.copy(original.ground.color).multiplyScalar(Math.min(2.2, k)); g.emissiveIntensity = original.ground.props.emissiveIntensity * Math.min(2.2, k); g.needsUpdate = true;
       stars(original.ground.props.map.repeat);
@@ -87,6 +88,7 @@ export async function setSurface(tier) {
     const k = BOX_UV_M / FLOOR_M; // 道路等方塊 UV 為每 7 m 一輪
     deck.map = texture(diff, true, k); deck.roughnessMap = texture(rough, false, k); // 接縫仍由原 bumpMap 提供
     deck.color.copy(original.deck.color).multiplyScalar(original.deck.mean / meanLinear(diff)); deck.needsUpdate = true;
+    if(deckOnly)return current=want;
     const n = T.canvas, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), step = n / GROUND_TILES;
     for (let i = 0; i < GROUND_TILES; i++) for (let j = 0; j < GROUND_TILES; j++) x.drawImage(ground, i * step, j * step, step, step);
     // 以黑色覆蓋壓暗到原背景的平均亮度（sRGB 乘 1-a，線性約乘其 2.2 次方），材質的光照與自發光參數維持原值
