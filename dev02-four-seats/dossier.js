@@ -241,6 +241,7 @@ export function createDossier(renderer, card, panel, quality = () => 'std', fait
     const data = profiles[kind];
     if (!data) return;
     visible = kind;
+    name.toggleAttribute('data-full-title',!!data.title);
     name.textContent = data.title ?? `${data.name}（${data.english}）`;
     role.textContent = data.role;
     const detail = (version>=SPEED_COMBAT_STATS_FROM&&sourceDelivery[kind]) || (faithfulDelivery && deliveryDescriptions[kind]) || data.description;
