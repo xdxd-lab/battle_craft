@@ -15,7 +15,7 @@ export function loopRange(channels, limit = TRIM_LIMIT, floor = 1e-4) {
   let a = 0, b = n; while (a < Math.min(limit, n) && !loud(a)) a++; while (b > Math.max(n - limit, a + 1) && !loud(b - 1)) b--;
   return [a, b];
 }
-export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {}, grouped = false } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
+export function createAudio(levels, { tracks = [], random = Math.random, onTrack = () => {}, grouped = false, focus = false } = {}) { // levels：{ music, sfx } 0～3，由呼叫端持有與保存
   const Context = window.AudioContext || window.webkitAudioContext;
   const palette=grouped?{...SOUNDS,...GROUPED_SOUNDS}:SOUNDS;
   const played = Object.fromEntries(Object.keys(palette).map(k => [k, 0])), last = {}, live = new Set(); // live：發聲中的戰鬥音效
@@ -85,13 +85,22 @@ export function createAudio(levels, { tracks = [], random = Math.random, onTrack
       sync();
     },
     setPaused(value) { if (value !== paused) { paused = value; sync(); } },
-    play(kind,{priority=0,pan=0}={}) {
+    play(kind,{priority=0,pan=0,gain:posGain=1,inView=false}={}) {
       // suspend() 完成前 state 仍是 running，所以暫停與隱藏要直接判斷
       if (!context || quiet() || context.state !== 'running' || !levels.sfx || !buffers[kind]) return;
       const now = performance.now() / 1000;
       const voices = [...live], mine = voices.filter(v => v.kind === kind).length;
-      if (!priority && (mine >= LIMIT.perKind || (!grouped && now - (last[kind] ?? -9) < LIMIT.gap))) { dropped++; return false; }
-      if(grouped && priority && live.size>=LIMIT.total){
+      const fullKind=mine>=LIMIT.perKind;
+      const ordinaryFull=live.size>=LIMIT.total-1;
+      // A listener-facing cue can displace an offscreen ordinary voice even
+      // across updates. Never evict a priority cue or exceed the existing cap.
+      const visibleReplacement=focus&&!priority&&inView&&(fullKind||ordinaryFull)
+        ? voices.reduce((quietest,v)=>!v.priority&&!v.inView&&(!fullKind||v.kind===kind)&&
+            (!quietest||v.posGain<quietest.posGain)?v:quietest,null) : null;
+      if (!priority && !visibleReplacement && (fullKind || (!grouped && now - (last[kind] ?? -9) < LIMIT.gap))) { dropped++; return false; }
+      if(visibleReplacement){
+        release(visibleReplacement);visibleReplacement.source.stop();stolen++;
+      }else if(grouped && priority && live.size>=LIMIT.total){
         const replace=voices.reduce((best,v)=>(v.priority<priority||(v.priority===priority&&now-v.started>=LIMIT.gap))&&(!best||v.priority<best.priority)?v:best,null);
         if(!replace){dropped++;return false;}
         release(replace);replace.source.stop();stolen++;
@@ -102,9 +111,9 @@ export function createAudio(levels, { tracks = [], random = Math.random, onTrack
         release(crowded); crowded.source.stop(); stolen++;
       }
       const source = context.createBufferSource(), gain = context.createGain();
-      source.buffer = buffers[kind]; source.playbackRate.value = .94 + (played[kind] % 5) * .03; gain.gain.value = palette[kind].gain;
+      source.buffer = buffers[kind]; source.playbackRate.value = .94 + (played[kind] % 5) * .03; gain.gain.value = palette[kind].gain*(focus?Math.max(0,Math.min(1,posGain)):1);
       const panner=grouped&&pan&&context.createStereoPanner?context.createStereoPanner():null;
-      const voice = { kind, source, gain, panner, priority, started:now };
+      const voice = { kind, source, gain, panner, priority, started:now, inView, posGain };
       source.connect(gain);
       if(panner){panner.pan.value=pan;gain.connect(panner).connect(gains.sfx);}
       else gain.connect(gains.sfx);

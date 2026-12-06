@@ -304,3 +304,9 @@ print(f'{scarab_building_release} ({scarab_building_release.stat().st_size:,} by
 combat_audio_release = ROOT / 'battle_craft-v6-35.html'
 combat_audio_release.write_text(scarab_building_release.read_text().replace('v6-34','v6-35').replace('data-match="56"','data-match="56" data-combat-audio="grouped"'))
 print(f'{combat_audio_release} ({combat_audio_release.stat().st_size:,} bytes)')
+
+
+# v6-36 prioritizes the active camera without inspecting HUD layers (sim56).
+focus_audio_release = ROOT / 'battle_craft-v6-36.html'
+focus_audio_release.write_text(combat_audio_release.read_text().replace('v6-35','v6-36').replace('data-combat-audio="grouped"','data-combat-audio="focus"'))
+print(f'{focus_audio_release} ({focus_audio_release.stat().st_size:,} bytes)')

@@ -5,8 +5,14 @@ const cell=(x,z)=>Math.floor(x/area)+':'+Math.floor(z/area);
 const location=e=>Number.isFinite(e.x)&&Number.isFinite(e.z);
 const aliases={guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon',zealot:'dragoon',ultralisk:'scourge'};
 
-export function createCombatAudio(){
-  const pending=new Map(), lastPlayed=new Map(), deaths=new Map();
+export function viewportSound(px,py,pz) {
+  const depth = pz>=-1 && pz<=1;
+  const off = depth ? Math.max(0, Math.abs(px)-1, Math.abs(py)-1) : 4;
+  return {visible:depth&&off===0, pan:Math.max(-1,Math.min(1,px))*.75,
+    gain:Math.max(.25,1/(1+off*1.75))};
+}
+export function createCombatAudio({focus=false}={}){
+  const pending=new Map(), lastPlayed=new Map(), deaths=new Map(), alternatives=new Map();
   let merged=0, stale=0, played=0, important=0, lastUnit=0;
   function offer(group,sound,e,at,priority=0,id=''){
     if(!sound)return;
@@ -14,11 +20,21 @@ export function createCombatAudio(){
     const key=priority>=2?group+':'+id:group+':'+sound+':'+zone;
     const old=pending.get(key);
     if(old) merged++;
-    if(!old||priority>old.priority||(priority===old.priority&&e.tick>=old.tick))pending.set(key,{key,sound,x:e.x,z:e.z,team:e.team,kind:e.kind,tick:e.tick,at,priority});
+    const next={key,sound,x:e.x,z:e.z,team:e.team,kind:e.kind,tick:e.tick,at,priority};
+    if(!old||priority>old.priority||(priority===old.priority&&e.tick>=old.tick)){
+      pending.set(key,next);
+      if(focus&&old&&priority===0){
+        if(!alternatives.has(key))alternatives.set(key,[]);
+        alternatives.get(key).push(old);
+      }
+    }else if(focus&&priority===0&&old.priority===0){
+      if(!alternatives.has(key))alternatives.set(key,[]);
+      alternatives.get(key).push(next);
+    }
   }
   return {
     hasPending:()=>pending.size>0,
-    clear(){pending.clear();deaths.clear();lastPlayed.clear();},
+    clear(){pending.clear();deaths.clear();lastPlayed.clear();alternatives.clear();},
     event(e,before,player,at){
       if(e.type==='fall'){
         offer('fall','coreBreak',e,at,4,e.seat);
@@ -37,8 +53,8 @@ export function createCombatAudio(){
         const u=before.get(e.from);
         if(u)offer('fire',aliases[e.kind]??e.kind,{...e,x:u.x,z:u.z},at);
       }else if(e.type==='shot'){
-        const kind=before.get(e.from)?.kind;
-        if(kind&&kind!=='scourge')offer('fire',aliases[kind]??kind,e,at);
+        const u=before.get(e.from),kind=u?.kind;
+        if(kind&&kind!=='scourge')offer('fire',aliases[kind]??kind,focus?{...e,x:u.x,z:u.z}:e,at);
       }else if(e.type==='impact'||e.type==='tower-impact'){
         if(e.body>0||e.shield>0)offer('hit','hitTick',e.type==='tower-impact'?{...e,x:e.tx,z:e.tz}:e,at);
       }
@@ -59,15 +75,44 @@ export function createCombatAudio(){
       deaths.clear();
       for(const [key,at] of lastPlayed)if(now-at>=gapMs)lastPlayed.delete(key);
       if(!pending.size)return;
-      const ranked=[...pending.values()].sort((a,b)=>b.priority-a.priority);
+      const ranked=[...pending.values()];
       pending.clear();
+      const expired=e=>ended||tick-e.tick>=recentTicks||now-e.at>=maxAgeMs;
+      if(focus){
+        const position=e=>location(e)?project(e.x,e.z,e.kind):null;
+        for(let i=0;i<ranked.length;i++){
+          let e=ranked[i];
+          if(e.priority===0&&(ended||lastPlayed.has(e.key)))continue;
+          e.position=position(e);
+          // Use one camera pose for the flush. If the latest cue is visible
+          // and fresh, it already wins; only project alternatives if needed.
+          if(e.priority!==0||(!expired(e)&&e.position?.visible))continue;
+          const extra=alternatives.get(e.key);
+          if(!extra)continue;
+          for(let j=extra.length-1;j>=0;j--){
+            const c=extra[j];
+            if(expired(c))continue;
+            c.position=position(c);
+            if(expired(e)
+              || (c.position?.visible&&!e.position?.visible)
+              || (!!c.position?.visible===!!e.position?.visible&&c.tick>e.tick))e=c;
+          }
+          ranked[i]=e;
+        }
+        alternatives.clear();
+      }
+      ranked.sort((a,b)=>b.priority-a.priority || (focus
+        ? Number(!!b.position?.visible)-Number(!!a.position?.visible)
+          || (b.position?.gain??1)-(a.position?.gain??1) : 0));
       for(const e of ranked){
         // Critical cues describe the current result. Ordinary events from
         // earlier catch-up ticks or an expired frame are never played later.
-        if(e.priority===0&&(ended||tick-e.tick>=recentTicks||now-e.at>=maxAgeMs)){stale++;continue;}
+        if(e.priority===0&&expired(e)){stale++;continue;}
         if(e.priority===0&&lastPlayed.has(e.key)){merged++;continue;}
-        const pan=location(e)?project(e.x,e.z,e.kind).pan:0;
-        if(!play(e.sound,{priority:e.priority,pan}))continue;
+        const position=e.position??(location(e)?project(e.x,e.z,e.kind):null);
+        const options={priority:e.priority,pan:position?.pan??0};
+        if(focus){options.gain=e.priority?1:position?.gain??1;options.inView=position?.visible??false;}
+        if(!play(e.sound,options))continue;
         if(e.priority<2)lastPlayed.set(e.key,now);
         played++;
         if(e.priority===1)lastUnit++;

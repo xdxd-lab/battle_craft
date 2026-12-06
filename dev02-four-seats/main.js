@@ -21,7 +21,7 @@ import { compactDragoonModels } from './compact-dragoon.js';
 import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
 import { unitModels, FLY_HEIGHT, WING_HINGE, HOVER_HEIGHT } from './unit-models.js';
 import { createAudio, LEVEL_NAMES } from './audio.js';
-import { createCombatAudio } from './combat-audio.mjs';
+import { createCombatAudio, viewportSound } from './combat-audio.mjs';
 import MUSIC_DATA from './music-data.generated.js';
 import { TRACKS, PHASE_NAMES, MUSIC_CREDITS, CREDIT_LINKS, battleDue } from './music-tracks.mjs';
 import { KINDS, kindFor, rosterFor, ATTACKS, CORE, FRAME_MS } from './roster.mjs';
@@ -839,10 +839,13 @@ const soundProjection=new THREE.Vector3();
 function projectCombatSound(x,z,kind){
   const y=KINDS[kind]?.air?FLY_HEIGHT+.4:.65;
   const p=soundProjection.set(x,y,z).project(camera);
+  if(combatAudioFocus)return viewportSound(p.x,p.y,p.z);
   return {visible:p.z>=-1&&p.z<=1&&Math.abs(p.x)<=1&&Math.abs(p.y)<=1,pan:Math.max(-1,Math.min(1,p.x))*.75};
 }
-const combatAudio=document.documentElement.dataset.combatAudio==='grouped'?createCombatAudio():null;
-const audio = createAudio(display, { grouped:!!combatAudio, tracks: TRACKS.map(t => {
+const combatAudioMode=document.documentElement.dataset.combatAudio;
+const combatAudioFocus=combatAudioMode==='focus';
+const combatAudio=combatAudioMode?createCombatAudio({focus:combatAudioFocus}):null;
+const audio = createAudio(display, { grouped:!!combatAudio, focus:combatAudioFocus, tracks: TRACKS.map(t => {
   const asset = MUSIC_DATA[t.id];
   return asset.startsWith('../') ? { ...t, load: async () => {
     const result = await fetch(asset);
