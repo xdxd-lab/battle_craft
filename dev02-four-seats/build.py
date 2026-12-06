@@ -304,3 +304,9 @@ print(f'{scarab_building_release} ({scarab_building_release.stat().st_size:,} by
 combat_audio_release = ROOT / 'battle_craft-v6-35.html'
 combat_audio_release.write_text(scarab_building_release.read_text().replace('v6-34','v6-35').replace('data-match="56"','data-match="56" data-combat-audio="grouped"'))
 print(f'{combat_audio_release} ({combat_audio_release.stat().st_size:,} bytes)')
+
+
+# Local candidate: prioritizes the active camera, without inspecting HUD layers.
+focus_audio_trial = ROOT / 'battle_craft-audio-focus-lab.html'
+focus_audio_trial.write_text(combat_audio_release.read_text().replace('v6-35','音效視角試玩').replace('data-combat-audio="grouped"','data-combat-audio="focus"'))
+print(f'{focus_audio_trial} ({focus_audio_trial.stat().st_size:,} bytes)')
