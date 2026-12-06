@@ -12,7 +12,7 @@ export function viewportSound(px,py,pz) {
     gain:Math.max(.25,1/(1+off*1.75))};
 }
 export function createCombatAudio({focus=false}={}){
-  const pending=new Map(), lastPlayed=new Map(), deaths=new Map();
+  const pending=new Map(), lastPlayed=new Map(), deaths=new Map(), alternatives=new Map();
   let merged=0, stale=0, played=0, important=0, lastUnit=0;
   function offer(group,sound,e,at,priority=0,id=''){
     if(!sound)return;
@@ -20,11 +20,21 @@ export function createCombatAudio({focus=false}={}){
     const key=priority>=2?group+':'+id:group+':'+sound+':'+zone;
     const old=pending.get(key);
     if(old) merged++;
-    if(!old||priority>old.priority||(priority===old.priority&&e.tick>=old.tick))pending.set(key,{key,sound,x:e.x,z:e.z,team:e.team,kind:e.kind,tick:e.tick,at,priority});
+    const next={key,sound,x:e.x,z:e.z,team:e.team,kind:e.kind,tick:e.tick,at,priority};
+    if(!old||priority>old.priority||(priority===old.priority&&e.tick>=old.tick)){
+      pending.set(key,next);
+      if(focus&&old&&priority===0){
+        if(!alternatives.has(key))alternatives.set(key,[]);
+        alternatives.get(key).push(old);
+      }
+    }else if(focus&&priority===0&&old.priority===0){
+      if(!alternatives.has(key))alternatives.set(key,[]);
+      alternatives.get(key).push(next);
+    }
   }
   return {
     hasPending:()=>pending.size>0,
-    clear(){pending.clear();deaths.clear();lastPlayed.clear();},
+    clear(){pending.clear();deaths.clear();lastPlayed.clear();alternatives.clear();},
     event(e,before,player,at){
       if(e.type==='fall'){
         offer('fall','coreBreak',e,at,4,e.seat);
@@ -67,14 +77,37 @@ export function createCombatAudio({focus=false}={}){
       if(!pending.size)return;
       const ranked=[...pending.values()];
       pending.clear();
-      if(focus)for(const e of ranked)if(location(e))e.position=project(e.x,e.z,e.kind);
+      const expired=e=>ended||tick-e.tick>=recentTicks||now-e.at>=maxAgeMs;
+      if(focus){
+        const position=e=>location(e)?project(e.x,e.z,e.kind):null;
+        for(let i=0;i<ranked.length;i++){
+          let e=ranked[i];
+          if(e.priority===0&&(ended||lastPlayed.has(e.key)))continue;
+          e.position=position(e);
+          // Use one camera pose for the flush. If the latest cue is visible
+          // and fresh, it already wins; only project alternatives if needed.
+          if(e.priority!==0||(!expired(e)&&e.position?.visible))continue;
+          const extra=alternatives.get(e.key);
+          if(!extra)continue;
+          for(let j=extra.length-1;j>=0;j--){
+            const c=extra[j];
+            if(expired(c))continue;
+            c.position=position(c);
+            if(expired(e)
+              || (c.position?.visible&&!e.position?.visible)
+              || (!!c.position?.visible===!!e.position?.visible&&c.tick>e.tick))e=c;
+          }
+          ranked[i]=e;
+        }
+        alternatives.clear();
+      }
       ranked.sort((a,b)=>b.priority-a.priority || (focus
         ? Number(!!b.position?.visible)-Number(!!a.position?.visible)
           || (b.position?.gain??1)-(a.position?.gain??1) : 0));
       for(const e of ranked){
         // Critical cues describe the current result. Ordinary events from
         // earlier catch-up ticks or an expired frame are never played later.
-        if(e.priority===0&&(ended||tick-e.tick>=recentTicks||now-e.at>=maxAgeMs)){stale++;continue;}
+        if(e.priority===0&&expired(e)){stale++;continue;}
         if(e.priority===0&&lastPlayed.has(e.key)){merged++;continue;}
         const position=e.position??(location(e)?project(e.x,e.z,e.kind):null);
         const options={priority:e.priority,pan:position?.pan??0};

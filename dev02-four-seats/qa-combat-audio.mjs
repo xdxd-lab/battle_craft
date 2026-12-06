@@ -98,3 +98,25 @@ b.stopEffects();
 for(let i=0;i<3;i++)assert(b.play('marine',{inView:true}));
 assert.equal(b.play('marine',{inView:true}),false,'does not displace another equally local voice');
 console.log('audio-focus: camera plane, HUD independence, muzzle position, near-first admission, across-frame priority and practical voice caps passed');
+
+// Regional deduplication happens before voice admission. A newer cue from
+// the same cell must not erase a fresh in-view cue just across the camera edge.
+function cameraEdge({reverse=false,separate=false,otherCell=false,staleLocal=false,focus=true,rejectFirst=false}={}){
+ const queue=createCombatAudio({focus}), heard=[];
+ const inside=otherCell?8.1:7.8,outside=7.9;
+ const targets=new Map([[1,{kind:'marine',x:inside,z:1}],[2,{kind:'marine',x:outside,z:1}]]);
+ const add=(from,at,tick=20)=>queue.event({type:'shot',from,x:from===1?inside:outside,z:1,tick},targets,'N',at);
+ const mix=(now,allow=true)=>queue.flush({now,tick:20,units:[],project:x=>viewportSound(x===outside?1.05:.95,0,0),
+   play:(s,o)=>{if(!allow)return false;heard.push(o.inView??(o.pan<.75));return true;}});
+ if(separate){add(2,0);mix(1,!rejectFirst);add(1,20);mix(21);}
+ else {add(reverse?2:1,0,staleLocal?18:20);add(reverse?1:2,20);mix(25);}
+ return heard;
+}
+assert.deepEqual(cameraEdge(),[true],'visible event wins regardless of insertion order');
+assert.deepEqual(cameraEdge({reverse:true}),[true]);
+assert.deepEqual(cameraEdge({staleLocal:true}),[false],'an expired event cannot hide a fresh cue');
+assert.deepEqual(cameraEdge({separate:true}),[false],'no extra playback within the existing regional 80 ms gap');
+assert.deepEqual(cameraEdge({separate:true,otherCell:true}),[false,true],'a different region is not muted globally');
+assert.deepEqual(cameraEdge({separate:true,rejectFirst:true}),[true],'a cue that did not play never consumes the gap');
+assert.deepEqual(cameraEdge({focus:false}),[false],'formal entry retains legacy tie-breaking');
+console.log('audio-focus: camera edge representative and independent regional playback passed');
