@@ -9,8 +9,8 @@ import {motionFor} from './motion.mjs';
 import {advanceSeekingShot,deliveryFor,placeSeekingShot} from './weapon-delivery.mjs';
 import {SPEED_TRIO_OFFERS} from './speed-offers.mjs';
 
-const V=S.SHOP_TRIO_VERSION, px=weaponScaleFor(V), Z=-253*px;
-assert.equal(V,61);
+const V=process.argv.includes("--v647")?S.SHOP_TRIO_CALIBRATION_VERSION:S.SHOP_TRIO_VERSION, px=weaponScaleFor(V), Z=-253*px;
+assert(V===61||V===65);
 assert.equal(rosterFor(60).length,15);
 assert.deepEqual(rosterFor(V),[...rosterFor(60),'corsair','goliath','zergling']);
 assert.equal(S.economyFor(V).pairedIncome,S.economyFor(60).pairedIncome);
@@ -22,7 +22,7 @@ for(const [kind,id,trigger,price,count,hp,shield,plate,ground,air,extents] of [
   const unit=kindFor(kind,V);
   assert.deepEqual(SPEED_TRIO_OFFERS[kind],{cost:price,count,trigger,unitId:id});
   assert.deepEqual([unit.hp,unit.shield,unit.plate],[hp,shield,plate]);
-  assert.equal(kindFor(kind,V-1),undefined);
+  assert.equal(kindFor(kind,60),undefined);
   assert.deepEqual([reachPx(kind,false,V),reachPx(kind,true,V)],[ground,air]);
   assert.deepEqual([canTarget(unit,false),canTarget(unit,true)],[!!ground,!!air]);
   assert.deepEqual(DAT_EXTENTS[kind],extents);
@@ -73,7 +73,7 @@ const fixture=(specs)=>{
   // ten pixels west of its anchor. Place air units at exact hitbox-edge gaps.
   const [s,[a,t,half,quarter,outside,ally,own,ground]]=fixture([
     ['corsair','N',-160,0,0],['wraith','S',0,0,9999],
-    ['wraith','S',0,64,9999],['wraith','S',0,-116,9999],['wraith','S',0,116,9999],
+    ['wraith','S',0,64,9999],['wraith','S',0,-115,9999],['wraith','S',0,116,9999],
     ['wraith','W',-48,-36,9999],['wraith','N',-48,36,9999],['marine','S',0,0,9999],
   ]);
   // Keep the adjacent other-seat aircraft friendly for this fixture.

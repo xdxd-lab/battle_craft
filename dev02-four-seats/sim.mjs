@@ -2,6 +2,7 @@
 // 同一組設定與指令在任何地方重跑都得到相同狀態；呈現層只讀不寫。
 import { SPEED_OFFERS, SPEED_TRIO_OFFERS } from './speed-offers.mjs';
 import * as L from '../dev05-layout/layout.mjs';
+import { sourceBaseArms } from './speed-base-layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
 import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION, SHOP_TRIO_VERSION } from './roster.mjs';
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, stepRoster } from './combat.mjs';
@@ -254,6 +255,12 @@ GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
 export const SOURCE_LOCAL_COLLISION_VERSION=63;
 GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION]={...GEOMETRY[SPEED_CENTER_CROSS_VERSION],
   dim:{...GEOMETRY[SPEED_CENTER_CROSS_VERSION].dim,sourceLocalCollision:true}};
+export const SOURCE_BASE_LAYOUT_VERSION=64;
+GEOMETRY[SOURCE_BASE_LAYOUT_VERSION]={...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION],
+  dim:{...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION].dim,baseArms:sourceBaseArms}};
+import { SHOP_TRIO_CALIBRATION_VERSION } from './new-shop-trio-stats.mjs';
+export { SHOP_TRIO_CALIBRATION_VERSION };
+GEOMETRY[SHOP_TRIO_CALIBRATION_VERSION]=GEOMETRY[SOURCE_BASE_LAYOUT_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -347,7 +354,7 @@ function defenseOrder(state, s, b, dim, emit) {
     const threats=state.units.filter(u=>u.hp>0&&u.team!==s.team&&dist(x,z,u.x,u.z)<=radius)
       .map(({id,kind,x,z})=>({id,kind,x,z}));
     const pads=padsFor(state.version).map((p,index)=>{const [x,z]=padWorld(s.id,index,dim);return {...p,index,x,z};});
-    const [ex,ez]=turn([0,-dim.spawnRadial],L.seatIndex(s.id));
+    const [ex,ez]=turn([0,-L.spawnRadial(s.id,dim)],L.seatIndex(s.id));
     const plan=chooseDefense({version:state.version,core:{x,z},commander:s.commander,gold:s.gold,threats,pads,radius,heldPad:b.pad,
       entry:{x:ex,z:ez},coreRadius:RULES.coreRadius,padRadius:padRadiusFor(state.version),commanderSpeed:RULES.commanderSpeed});
     if(plan && (b.defense || now>=(b.defenseRest??0))){
@@ -403,6 +410,7 @@ export function targetOf(state, seat) { // 對側核心；失守後改為另一�
 function recruit(state, s, p, emit, dim) {
   if (s.gold < p.cost) return false;
   const ids = [], target = targetOf(state,s.id), index = L.seatIndex(s.id);
+  const spawn=L.spawnRadial(s.id,dim), core=L.coreRadial(s.id,dim);
   let spots = null;
   if (state.version >= 9 && !KINDS[p.kind].air) {
     const drafts = Array.from({length:p.count}, (_,i) => {
@@ -410,18 +418,18 @@ function recruit(state, s, p, emit, dim) {
       // end of a large batch behind the first rank and against the solid core.
       const rank = Math.floor(i/4), width = Math.min(4,p.count-rank*4);
       const draft = dim.speedRoadRatio
-        ? [(i%4-(width-1)/2)*1.08,-dim.spawnRadial+rank*1.08]
+        ? [(i%4-(width-1)/2)*1.08,-spawn+rank*1.08]
         : dim.dragoonLaneClearance && p.kind==='dragoon' && p.count>1
-        ? [(i%4-(width-1)/2)*.98*(dim.dragoonClearanceScale??1),-dim.spawnRadial+rank*.97*(dim.dragoonClearanceScale??1)]
+        ? [(i%4-(width-1)/2)*.98*(dim.dragoonClearanceScale??1),-spawn+rank*.97*(dim.dragoonClearanceScale??1)]
         : state.version>=SPEED_SHOP_VERSION
-          ? [(i%4-(width-1)/2)*1.1,-dim.spawnRadial+rank*.7]
-          : [((s.deployed+i)%5-2)*1.25,-dim.spawnRadial-i*.4];
+          ? [(i%4-(width-1)/2)*1.1,-spawn+rank*.7]
+          : [((s.deployed+i)%5-2)*1.25,-spawn-i*.4];
       const [x,z] = turn(draft,index);
       return {id:state.serial+i+1,seat:s.id,kind:p.kind,x,z};
     });
     // Do not spend, increment serials or start the cooldown when the whole wave
     // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
-    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim));
+    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
     spots = occupancy.reserveWave(drafts);
     if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
       // Only after normal placement fails: try a short strip toward this
@@ -429,7 +437,9 @@ function recruit(state, s, p, emit, dim) {
       // The same terrain and collision check applies to each fallback centre.
       const extra = [];
       for (let row=0;row<7;row++) {
-        const radial=dim.spawnRadial+3.225+row*.43;
+        // The original anchor is closer to the tower. Translate the existing
+        // overflow strip relative to its Pylon, not past it with the new anchor.
+        const radial=dim.baseArms ? core+(3.225-(dim.coreDistance-dim.spawnRadial))+row*.43 : spawn+3.225+row*.43;
         for (let col=0;col<=14;col++) {
           const side=col===0?0:Math.ceil(col/2)*(col%2?1:-1)*.43;
           const [x,z]=turn([side,-radial],index);
@@ -442,7 +452,7 @@ function recruit(state, s, p, emit, dim) {
   }
   if (state.version >= SPEED_AIR_SPAWN_VERSION && KINDS[p.kind].air) {
     const scale=weaponScaleFor(state.version);
-    const [ox,oz]=turn([0,-dim.spawnRadial],index);
+    const [ox,oz]=turn([0,-spawn],index);
     const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
     const blockers=state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
       .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
@@ -455,7 +465,7 @@ function recruit(state, s, p, emit, dim) {
     const id = ++state.serial, lat = (s.deployed % 5 - 2) * 1.25; s.deployed++;
     // A SPEED air wave deploys in five-wide rows in the same simulation tick.
     const airDraft=state.version>=SPEED_SHOP_VERSION
-      ? [i%5*1.25-2.5,-dim.spawnRadial+Math.floor(i/5)*.4] : [lat,-dim.spawnRadial-i*.4];
+      ? [i%5*1.25-2.5,-spawn+Math.floor(i/5)*.4] : [lat,-spawn-i*.4];
     const [x, z] = spots ? [spots[i].x,spots[i].z] : turn(airDraft, index);
     state.units.push({ id, seat: s.id, team: s.team, x, z, hp: RULES.unitHp, cd: 0, lat, target, foe: 0, dx: 0, dz: 0, ...(p.kind ? unitStats(p.kind,state.version) : {}), ...(p.kind==='warbringer' ? (state.version>=SPEED_SCARAB_REFILL_FROM ? {scarabs:0} : {scarabs:WARBRINGER_CAPACITY,scarabDue:null}) : {}) });
     ids.push(id);
@@ -516,15 +526,16 @@ function moveCommander(s, geometry) {
 
 // ---------- 部隊 ----------
 function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核心本體不可穿越
-  const R = RULES, C = dim.coreDistance, half = dim.laneHalf ?? R.laneHalf;
+  const R = RULES, half = dim.laneHalf ?? R.laneHalf;
   for (const s of L.SEATS) {
-    const cx = s.dir[0] * C, cz = s.dir[1] * C, d = dist(x, z, cx, cz);
+    const [cx,cz]=L.corePos(s.id,dim), d=dist(x,z,cx,cz);
     if (d < R.platform && (dim.coreOuterCut==null || s.dir[0]*(x-cx)+s.dir[1]*(z-cz)<=dim.coreOuterCut)) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
   }
   const r = dist(x, z, 0, 0), ax = Math.abs(x), az = Math.abs(z);
-  if ((!dim.centerCross2026 && r <= R.junction) || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
+  const n=L.coreRadial("N",dim), s=L.coreRadial("S",dim), w=L.coreRadial("W",dim), e=L.coreRadial("E",dim);
+  if ((!dim.centerCross2026 && r <= R.junction) || (ax <= half && z >= -n && z <= s) || (az <= half && x >= -w && x <= e)) return [x, z];
   // 出界時取位移最小的合法位置
-  const lane = ax < az ? [clamp(x, -half, half), clamp(z, -C, C)] : [clamp(x, -C, C), clamp(z, -half, half)];
+  const lane = ax < az ? [clamp(x, -half, half), clamp(z, -n, s)] : [clamp(x, -w, e), clamp(z, -half, half)];
   if (dim.centerCross2026) return lane;
   const hub = [x / r * R.junction, z / r * R.junction];
   return dist(x, z, ...hub) < dist(x, z, ...lane) ? hub : lane;

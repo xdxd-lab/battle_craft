@@ -50,12 +50,13 @@ const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSea
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
 // Retain the old page bindings only; the new court uses buttons / beacons.
 const TRIO_SHOP = MATCH_VERSION >= SHOP_TRIO_VERSION;
+const CALIBRATED_TRIO = MATCH_VERSION >= S.SHOP_TRIO_CALIBRATION_VERSION;
 const USE_MELEE_KEYS = MATCH_VERSION >= S.MELEE_TRIO_VERSION;
 const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
 const ART_PASS = document.documentElement.dataset.art615 === 'true';
@@ -228,6 +229,10 @@ function buildPads() {
     for (const [part, geo] of Object.entries(looks.std[p.kind])) { const m = new THREE.Mesh(geo, (artMaterials(p.kind,id) || { hull: M.paint, dark: W.MAT.black, lamp: M.glow })[part.split(':')[0]]); m.castShadow = !(DEFENSE_LAB&&p.kind==='archon'); m.userData.pad = i; m.userData.clearMaterial = m.material; m.userData.clearShadow = m.castShadow; g.add(m); }
     const [wx, wz] = S.toWorld(id, lx, lz, MATCH_DIM), home = L.seatById(id).dir;
     g.position.set(wx, .42 + (spec.air ? .5 : spec.hover ? .2 : 0), wz); g.scale.setScalar(TRIO_SHOP ? .77 : compactPadLabels ? 1.4 : 1.15); // 橫式矮螢幕再放大，維持可辨
+    if(CALIBRATED_TRIO){
+      const oldScale=fieldUnitShape(p.kind,true), newScale=fieldUnitShape(p.kind,true,true);
+      g.scale.set(g.scale.x*newScale[0]/oldScale[0],g.scale.y*newScale[1]/oldScale[1],g.scale.z*newScale[2]/oldScale[2]);
+    }
     g.userData.facing = Math.atan2(-home[0], -home[1]); g.userData.pad = i; g.userData.seat = id; padModels.add(g);
     if (FIXED_SHOP_MODELS) g.rotation.y = g.userData.facing;
   });
@@ -472,7 +477,7 @@ function unitAt(e) {
       const meshes = squads[id][k];
       for (let i = 0; i < meshes[0].count; i++) {
         meshes[0].getMatrixAt(i, instance);
-        const [sx,sy,sz]=fieldUnitShape(k,FIELD_SIZE_TRIAL);
+        const [sx,sy,sz]=fieldUnitShape(k,FIELD_SIZE_TRIAL,CALIBRATED_TRIO);
         bounds.center.setFromMatrixPosition(instance).y += LOOK[k].pick[0]*sy; bounds.radius = LOOK[k].pick[1]*Math.max(1,sx,sy,sz);
         if (ray.ray.intersectsSphere(bounds)) for (const mesh of meshes) { mesh.getMatrixAt(i, partMatrix); check(mesh, partMatrix, k); }
       }
@@ -1024,7 +1029,7 @@ function draw(dt, k) {
       }
     }
     const spec = kindFor(u.kind,state.version), lift = liftOf(spec, state.tick + k, u.id);
-    const [sx,sy,sz]=fieldUnitShape(u.kind,FIELD_SIZE_TRIAL);
+    const [sx,sy,sz]=fieldUnitShape(u.kind,FIELD_SIZE_TRIAL,CALIBRATED_TRIO);
     const p=prevPos.get(u.id), x=p ? p[0]+(u.x-p[0])*k : u.x, z=p ? p[1]+(u.z-p[1])*k : u.z, i=counts[u.seat][u.kind]++;
     const gait=slots[0].instanceColor;
     if(gait&&!portraitAtlas){

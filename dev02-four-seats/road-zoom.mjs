@@ -1,18 +1,18 @@
 // View-only hit regions. The center is one road-width square; an arm
 // continues from its edge to the near face of the octagonal core platform.
-export function roadRegions({laneWidth, coreDistance, corePlatformRadius}) {
+export function roadRegions({laneWidth, coreDistance, corePlatformRadius,baseArms}) {
   const h = laneWidth / 2;
-  const end = coreDistance - corePlatformRadius * Math.cos(Math.PI / 8);
+  const end = id => (baseArms?.[id].core ?? coreDistance) - corePlatformRadius * Math.cos(Math.PI / 8);
   const arm = (id, left, right, near, far) => ({
     id, left, right, near, far, center: [(left + right) / 2, (near + far) / 2],
   });
   // Center first makes shared edges deterministic.
   return [
     arm('C', -h, h, -h, h),
-    arm('N', -h, h, -end, -h),
-    arm('E', h, end, -h, h),
-    arm('S', -h, h, h, end),
-    arm('W', -end, -h, -h, h),
+    arm('N', -h, h, -end('N'), -h),
+    arm('E', h, end('E'), -h, h),
+    arm('S', -h, h, h, end('S')),
+    arm('W', -end('W'), -h, -h, h),
   ];
 }
 

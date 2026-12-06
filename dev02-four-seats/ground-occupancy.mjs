@@ -1,6 +1,6 @@
 // Candidate v9 ground locomotion. Not a port of Brood War pathfinding; only the
 // ground body dimensions below are from its data. Do not call in older simulations.
-import { SEATS } from '../dev05-layout/layout.mjs';
+import { SEATS, corePos, coreRadial } from '../dev05-layout/layout.mjs';
 import { WORLD_PER_PX, SPEED_ROAD_PX, SPEED_WEB_PX } from './motion.mjs';
 export { SPEED_ROAD_PX, SPEED_WEB_PX };
 
@@ -57,12 +57,13 @@ export function groundOverlap(a, b, dim) {
 // versions also have a circular hub. Split at the strip boundaries so a
 // footprint straddling strips is accepted only if every part is on the deck.
 export function createGroundTerrain(dim, rules) {
-  const C = dim.coreDistance, half = dim.laneHalf ?? rules.laneHalf;
+  const half = dim.laneHalf ?? rules.laneHalf;
   const platform = dim.platformWalkRadius ?? rules.platform;
-  const platforms = SEATS.map(({ dir: [x, z] }) => [x * C, z * C, x, z]);
-  const dims = [-C, -half, half, C];
-  const inRect = (l,t,r,b) => (l >= -half - EPS && r <= half + EPS && t >= -C - EPS && b <= C + EPS) ||
-    (t >= -half - EPS && b <= half + EPS && l >= -C - EPS && r <= C + EPS);
+  const platforms = SEATS.map(({ id, dir }) => [...corePos(id,dim),...dir]);
+  const north=coreRadial('N',dim), south=coreRadial('S',dim), west=coreRadial('W',dim), east=coreRadial('E',dim);
+  const xsCuts = [-west, -half, half, east], zsCuts = [-north, -half, half, south];
+  const inRect = (l,t,r,b) => (l >= -half - EPS && r <= half + EPS && t >= -north - EPS && b <= south + EPS) ||
+    (t >= -half - EPS && b <= half + EPS && l >= -west - EPS && r <= east + EPS);
   const insideDisk = (l,t,r,b,x,z,radius) => sq(Math.max(Math.abs(l-x),Math.abs(r-x))) +
     sq(Math.max(Math.abs(t-z),Math.abs(b-z))) <= sq(radius) + EPS;
   const inDisk = (l,t,r,b) => (!dim.centerCross2026 && insideDisk(l,t,r,b,0,0,rules.junction)) ||
@@ -70,11 +71,11 @@ export function createGroundTerrain(dim, rules) {
       const outer=(dx>0?r-x:dx<0?x-l:dz>0?b-z:z-t);
       return (dim.coreOuterCut==null || outer<=dim.coreOuterCut+EPS) && insideDisk(l,t,r,b,x,z,platform);
     });
-  const cuts = (a,b) => [a,...dims.filter(v => v>a && v<b),b];
+  const cuts = (a,b,dims) => [a,...dims.filter(v => v>a && v<b),b];
   function contains(l,t,r,b) {
     if (!dim.speedFixedDefense && platforms.some(([x,z]) => sq(x-clamp(x,l,r)) + sq(z-clamp(z,t,b)) < sq(rules.coreRadius)-EPS)) return false;
     if (inRect(l,t,r,b) || inDisk(l,t,r,b)) return true;
-    const xs = cuts(l,r), zs = cuts(t,b);
+    const xs = cuts(l,r,xsCuts), zs = cuts(t,b,zsCuts);
     for (let i=0; i<xs.length-1; i++) for (let j=0; j<zs.length-1; j++) {
       if (!inRect(xs[i],zs[j],xs[i+1],zs[j+1]) && !inDisk(xs[i],zs[j],xs[i+1],zs[j+1])) return false;
     }

@@ -90,6 +90,21 @@ export function sourceAtTargetPoint(shooter,target,version){
     }else return [x*scale,z*scale];
   }
 }
+// Independent deterministic rolls for Corsair only. OpenBW draws from a
+// shared RNG; retaining that global sequence is outside the web sim.
+export function corsairFlareRoll(seed,shot,stream) {
+  let n=Math.imul(seed^Math.imul(shot,0x9e3779b9)^stream,0x85ebca6b);
+  n=Math.imul(n^(n>>>13),0xc2b2ae35);
+  return (n^(n>>>16))>>>0;
+}
+export function corsairFlarePoint(shooter,target,version,seed,shot) {
+  const [x,z]=sourceAtTargetPoint(shooter,target,version);
+  // Air dodge chance is zero, but Brood War uses an inclusive byte comparison.
+  if((corsairFlareRoll(seed,shot,1)&255)!==0)return [x,z];
+  const facing=shooter.motion?.heading??((shooter.dx||shooter.dz)?Math.atan2(shooter.dz,shooter.dx):Math.atan2(target.z-shooter.z,target.x-shooter.x));
+  const h=Math.round(facing*128/Math.PI)*Math.PI/128, px=weaponScaleFor(version);
+  return [x-Math.floor(Math.cos(h)*30+1e-8)*px,z-Math.floor(Math.sin(h)*30+1e-8)*px];
+}
 export const SCOURGE_CONTACT = 3*WORLD_PER_PX;
 const ARCHON_RINGS = [3,15,30].map(px=>px*WORLD_PER_PX);
 export function shockwaveRing(u,x,z,version=10) {

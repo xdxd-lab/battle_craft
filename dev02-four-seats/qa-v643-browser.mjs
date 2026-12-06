@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {launch} from '../tools/browser.mjs';
 const web=process.env.BC_QA_URL??'http://127.0.0.1:8828';
-const move=process.argv.includes('--v645'), cross=process.argv.includes('--v644');
-const release=move?'v6-45':cross?'v6-44':'v6-43', version=move?63:cross?62:61;
+const trio=process.argv.includes('--v647'), base=process.argv.includes('--v646'), move=process.argv.includes('--v645'), cross=process.argv.includes('--v644');
+const release=trio?'v6-47':base?'v6-46':move?'v6-45':cross?'v6-44':'v6-43', version=trio?65:base?64:move?63:cross?62:61;
 const order=['狂戰士','異形蟲','火蝙蝠','雷獸','陸戰隊','刺蛇','重騎兵','破壞能','巨人','掠奪者','飛螳','死靈式戰機','斥候','末日巨獸戰巡艦','女武神飛彈艇','自殺蟲','海盜攻擊機','守護者飛螳'];
 const b=await launch({args:['--no-sandbox','--disable-dev-shm-usage']});
 const prelude=`let fake=1000;Object.defineProperty(performance,'now',{value:()=>fake});const step=__step;window.__step=(n=1,dt=33)=>{for(let i=0;i<n;i++){fake+=dt;step(1,dt)}};`;

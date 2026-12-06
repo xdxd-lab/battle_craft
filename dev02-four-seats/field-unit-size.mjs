@@ -16,6 +16,9 @@ export const CLASSIC_SPRITE_BOUNDS = Object.freeze({
   battlecruiser: [[78, 69], [93, 75], [87, 63]], // unit ID 28
   dragoon: [[37, 50], [37, 50], [37, 50]], // unit ID 78
   warbringer: [[42, 60], [59, 51], [79, 38]], // unit ID 81
+  corsair: [[31, 32], [39, 29], [42, 24]], // ID 60
+  goliath: [[40, 41], [43, 45], [38, 49]], // ID 17, hull + turret
+  zergling: [[22, 20], [22, 22], [28, 21]], // ID 54
 });
 const span = dimensions => Math.exp(dimensions.reduce((sum,n)=>sum+Math.log(n),0)/dimensions.length);
 export function silhouetteCalibration(kind,mesh,dragoonMesh) {
@@ -45,8 +48,13 @@ export const CLASSIC_FIELD_SCALE = Object.freeze({
   dragoon: Object.freeze([1, 1, 1]),
   warbringer: Object.freeze([0.8908, 0.8908, 0.9315]),
 });
-// These three use art-direction estimates until corresponding classic
-// opaque sprite bounds can be measured. They do not set gameplay occupancy.
+// Legacy v6-43–45 estimates retained for their versioned display pages.
+export const CALIBRATED_TRIO_SCALE=Object.freeze({
+  corsair:Object.freeze([.695,.695,.695]),
+  goliath:Object.freeze([1.0118,1.0118,1.0118]),
+  zergling:Object.freeze([.7007,.7007,.7007]),
+});
+// Art only; DAT gameplay occupancy is separate.
 const TRIO_DISPLAY_SCALE=Object.freeze({corsair:Object.freeze([.95,.95,.95]),goliath:Object.freeze([.95,.95,.95]),zergling:Object.freeze([.82,.82,.82])});
 const unscaled=Object.freeze([1,1,1]);
-export const fieldUnitShape = (kind,enabled) => enabled ? CLASSIC_FIELD_SCALE[kind] ?? TRIO_DISPLAY_SCALE[kind] ?? unscaled : unscaled;
+export const fieldUnitShape = (kind,enabled,trioCalibrated=false) => enabled ? CLASSIC_FIELD_SCALE[kind] ?? (trioCalibrated ? CALIBRATED_TRIO_SCALE[kind] : TRIO_DISPLAY_SCALE[kind]) ?? unscaled : unscaled;

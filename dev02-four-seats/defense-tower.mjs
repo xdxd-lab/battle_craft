@@ -76,7 +76,7 @@ export function openingTowers(id,dim,version) {
 }
 const moveShape = extents => Object.freeze(extents.map(px=>(px+.5)*SPEED_WEB_PX));
 const coreShape = moveShape(SPEED_PYLON_EXTENTS), cannonShape = moveShape(SPEED_PHOTON_EXTENTS);
-export function fixedGroundBuildings(state,dim) {
+export function fixedGroundBuildings(state,dim,{includePurchased=false}={}) {
   if(state.version<SPEED_FIXED_DEFENSE_FROM)return [];
   const out=[];
   for(const seat of Object.values(state.seats)) {
@@ -84,6 +84,10 @@ export function fixedGroundBuildings(state,dim) {
     const [x,z]=corePos(seat.id,dim);
     out.push({id:'core:'+seat.id,x,z,shape:coreShape});
     for(const t of seat.fixedTowers)if(t.hp>0)out.push({id:seat.id+':'+t.id,x:t.x,z:t.z,shape:cannonShape});
+    if(includePurchased&&seat.tower?.hp>0) {
+      const t=seat.tower, shape=t.kind==='photon'?cannonShape:moveShape(TOWER_VARIANTS[t.kind].extents);
+      out.push({id:seat.id+':'+t.id,x:t.x,z:t.z,shape});
+    }
   }
   return out;
 }
