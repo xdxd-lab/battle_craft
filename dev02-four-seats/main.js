@@ -42,7 +42,10 @@ import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortra
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
 const ORBIT_LAB=document.documentElement.dataset.orbitBackdrop==='true';
-const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit')}):null;
+const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
+const prepView = L.parseView('team:A');
+const prepAzimuth = L.viewAngles(prepView).az;
+const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA}):null;
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
@@ -306,13 +309,16 @@ function setView(v, jump) {
   setRoadFocus(null);
   if (!jump) { from = { ...angles }; anim = 0; } else { anim = 1; from = null; }
   view = v;
+  const preparing = ORBIT_CAMERA && mode === 'menu';
   if (renderer) {
-    W.buildMarkers(markerGroup, seat ? { kind: 'seat', id: seat } : v, seat, MATCH_DIM, {hideAllShopLabels:UNIT_BARS_ONLY});
+    W.buildMarkers(markerGroup, !preparing && seat ? { kind: 'seat', id: seat } : v, preparing ? null : seat, MATCH_DIM, {hideAllShopLabels:UNIT_BARS_ONLY});
     for (const marker of markerGroup.children) marker.userData.anchor = marker.position.clone();
   }
-  $('view').textContent = v.kind === 'seat' ? '隊伍視角' : seat ? '個人視角' : v.id === 'A' ? '乙隊視角' : '甲隊視角';
+  if (ORBIT_CAMERA) $('view').disabled = preparing;
+  $('view').textContent = preparing ? '預備視角' : v.kind === 'seat' ? '隊伍視角' : seat ? '個人視角' : v.id === 'A' ? '乙隊視角' : '甲隊視角';
 }
 function nextView() {
+  if (ORBIT_CAMERA && mode === 'menu') return;
   if (!seat) return setView(L.parseView(view.id === 'A' ? 'team:B' : 'team:A'));
   setView(L.parseView(view.kind === 'seat' ? `team:${L.seatById(seat).team}` : `seat:${seat}`));
 }
@@ -321,6 +327,7 @@ function pose() {
   fittedView = anim === 1 ? view : null; fittedSafe = safe; poseRevision++;
   const to = L.viewAngles(view), k = anim * anim * (3 - 2 * anim);
   if (from && anim < 1) { const turn = Math.atan2(Math.sin(to.az - from.az), Math.cos(to.az - from.az)); angles = { az: from.az + turn * k, el: from.el + (to.el - from.el) * k }; } else angles = to;
+  if (ORBIT_CAMERA) orbitBackdrop?.orient(angles.az - prepAzimuth);
   const base=overview?(a,aspect)=>fitArenaCamera(a,aspect,CAMERA_DIM):(a,aspect)=>fitNearCamera(a,aspect,seat,{includeCore:FIELD_CONTROLS,dim:CAMERA_DIM});
   W.poseCamera(camera,portraitAtlas?overviewAngles(angles):angles,safe,(a,aspect)=>{
     const fit=base(a,aspect);
@@ -759,7 +766,8 @@ function menu() {
   specialPowerUi?.close();
   matchClock?.reset();
   mode = 'menu'; combatAudio?.clear(); audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
-  $('card').innerHTML = `<h3>選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
+  if (ORBIT_CAMERA) { setFraming(false); setView(prepView, true); }
+  $('card').innerHTML = `<h3>${ORBIT_CAMERA?'預備視角｜':''}選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
 }
 function shopButtons() {

@@ -327,3 +327,8 @@ print(f'{air_arrival_release} ({air_arrival_release.stat().st_size:,} bytes)')
 compact_orbital_release = ROOT / 'battle_craft-v6-39.html'
 compact_orbital_release.write_text(air_arrival_release.read_text().replace('v6-38','v6-39').replace('data-shop-static="true"', 'data-orbit-annex="compact"'))
 print(f'{compact_orbital_release} ({compact_orbital_release.stat().st_size:,} bytes)')
+
+# Experimental camera-linked background; the production entry stays v6-39.
+orbit_camera_preview = ROOT / 'battle-craft-orbit-view-preview.html'
+orbit_camera_preview.write_text(compact_orbital_release.read_text().replace('data-orbit-backdrop="true"','data-orbit-backdrop="true" data-orbit-camera="true"').replace('BattleCraft v6-39','BattleCraft 視角試作').replace('id="view">隊伍視角','id="view" disabled>預備視角'))
+print(f'{orbit_camera_preview} ({orbit_camera_preview.stat().st_size:,} bytes)')
