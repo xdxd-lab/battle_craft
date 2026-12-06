@@ -21,6 +21,7 @@ import { compactDragoonModels } from './compact-dragoon.js';
 import { refreshedModels, refreshedMaterials } from './unit-art-refresh.js';
 import { unitModels, FLY_HEIGHT, WING_HINGE, HOVER_HEIGHT } from './unit-models.js';
 import { createAudio, LEVEL_NAMES } from './audio.js';
+import { createCombatAudio } from './combat-audio.mjs';
 import MUSIC_DATA from './music-data.generated.js';
 import { TRACKS, PHASE_NAMES, MUSIC_CREDITS, CREDIT_LINKS, battleDue } from './music-tracks.mjs';
 import { KINDS, kindFor, rosterFor, ATTACKS, CORE, FRAME_MS } from './roster.mjs';
@@ -553,6 +554,7 @@ function stopBackgroundClock() {
 }
 document.addEventListener('visibilitychange', () => {
   audio.sync();
+  if(document.hidden)combatAudio?.clear();
   if (CLOCK_RECOVERY) {
     const now = performance.now();
     if (document.hidden) {
@@ -632,6 +634,8 @@ function write(e) {
 // ---------- 對局 ----------
 function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
   if(COMPACT_SPECIAL||DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.close();
+  combatAudio?.clear();
+  if(combatAudio)audio.stopEffects();
   seat = L.seatById(id) ? id : null;
   record = { version: MATCH_VERSION, seed, bots: S.SEAT_IDS.filter(x => x !== seat), commands: [] };
   state = S.createSim(record); queue = []; keys.clear(); accumulator = 0; mode = 'play'; speed = DEFAULT_SPEED; logRows = [];
@@ -660,7 +664,9 @@ function tick() {
   prevShots = new Map(state.shots.map(s => [s.id, [s.x, s.z]]));
   if(FIELD_CONTROLS)prevTurretShots=new Map((state.towerShots??[]).map(s=>[s.id,[s.x,s.z]]));
   const before = new Map(state.units.map(u => [u.id, u]));
+  const soundFrame=combatAudio&&audio.effectsEnabled()?performance.now():null;
   for (const e of S.step(state, now)) {
+    if(soundFrame!==null)combatAudio.event(e,before,seat,soundFrame);
     if(e.type==='tower-fire'){
       if(!e.delivery){
         shots.live.push({a:[e.x,TOWER_MUZZLE,e.z], b:[e.tx,heightOf(before.get(e.to)),e.tz],life:.18,color:'#aeeaff'});
@@ -675,7 +681,7 @@ function tick() {
       continue;
     }
     if(e.type==='launch'&&!e.secondary){
-      audio.play(({guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon'})[e.kind]??e.kind);
+      if(!combatAudio)audio.play(({guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon'})[e.kind]??e.kind);
       if(DRAGOON_FX && e.kind==='dragoon'){
         const u=before.get(e.from);
         if(u)puffs.live.push({x:u.x+(u.dx||0)*.44,z:u.z+(u.dz||0)*.44,y:1.30,size:.40,life:.18,color:'#beedff'});
@@ -685,7 +691,7 @@ function tick() {
     if (e.type === 'shot') {
       const u = before.get(e.from);
       if (u) {
-        audio.play(({zealot:'dragoon',ultralisk:'scourge'})[u.kind]??u.kind);
+        if(!combatAudio)audio.play(({zealot:'dragoon',ultralisk:'scourge'})[u.kind]??u.kind);
         const y = e.tower ? TOWER_MUZZLE : e.core ? 2.5 : heightOf(before.get(e.to)), ink=L.seatById(e.seat).secondary;
         if (u.kind==='zealot'||u.kind==='ultralisk') {
           puffs.live.push({x:e.x,z:e.z,y,size:LOOK[u.kind].puff[1],life:.15,color:u.kind==='zealot'?'#99f9ff':'#e1c4ae'});
@@ -747,7 +753,7 @@ function menu() {
   setRoadFocus(null);
   specialPowerUi?.close();
   matchClock?.reset();
-  mode = 'menu'; audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
+  mode = 'menu'; combatAudio?.clear(); audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
   $('card').innerHTML = `<h3>選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
 }
@@ -785,6 +791,7 @@ function hud() {
       button.disabled=!own.alive||!!t||own.gold<matchTowerCost||mode!=='play';
     }
   }
+  if(mode==='paused')combatAudio?.clear();
   audio.setPaused(mode === 'paused');
   $('clock').textContent = time(state.tick); $('gold').textContent = seat ? amount(state.seats[seat].gold) : '—';
   if(coreHudOverview) {
@@ -828,7 +835,14 @@ for (const k of ['music', 'sfx']) if (![0, 1, 2, 3].includes(display[k])) displa
 // 聲音：瀏覽器要求互動後才能出聲，第一次點擊或按鍵才建立 AudioContext
 const nowPlaying = t => { const e = $('now-playing'); e.hidden = !t; e.textContent = t ? `♪ ${PHASE_NAMES[t.phase]}｜${t.title} — ${t.author}（${t.license}）` : ''; e.title = t?.credit ?? ''; }; // 顯示目前曲名
 // 發聲模組與素材取得分離：線上只載選中的曲，離線直接解內嵌曲。
-const audio = createAudio(display, { tracks: TRACKS.map(t => {
+const soundProjection=new THREE.Vector3();
+function projectCombatSound(x,z,kind){
+  const y=KINDS[kind]?.air?FLY_HEIGHT+.4:.65;
+  const p=soundProjection.set(x,y,z).project(camera);
+  return {visible:p.z>=-1&&p.z<=1&&Math.abs(p.x)<=1&&Math.abs(p.y)<=1,pan:Math.max(-1,Math.min(1,p.x))*.75};
+}
+const combatAudio=document.documentElement.dataset.combatAudio==='grouped'?createCombatAudio():null;
+const audio = createAudio(display, { grouped:!!combatAudio, tracks: TRACKS.map(t => {
   const asset = MUSIC_DATA[t.id];
   return asset.startsWith('../') ? { ...t, load: async () => {
     const result = await fetch(asset);
@@ -1191,7 +1205,16 @@ function frame(now) {
     }
   } else advance(dt);
   if (anim < 1) anim = Math.min(1, anim + dt / .7);
-  pose(); draw(dt, mode === 'play' ? Math.min(1, CLOCK_RECOVERY ? matchClock.debtTicks : accumulator * S.HZ) : 1);
+  pose();
+  if(combatAudio?.hasPending()&&state){
+    if(!audio.effectsEnabled()||!['play','end'].includes(mode))combatAudio.clear();
+    else {
+      camera.updateMatrixWorld();
+      combatAudio.flush({now:performance.now(),tick:state.tick,units:state.units,ended:mode==='end',play:audio.play,
+        project:projectCombatSound});
+    }
+  }
+  draw(dt, mode === 'play' ? Math.min(1, CLOCK_RECOVERY ? matchClock.debtTicks : accumulator * S.HZ) : 1);
   dossier?.frame?.(now,frameMs);
   if (mouse && state && mode !== 'menu' && !display.engineering && (!NEW_FIELD || $('panel').open) && now >= hoverAt) {
     const moved = hoverAt === 0;
@@ -1332,5 +1355,5 @@ try {
   shopUi(); setView(view, true); resize(); menu(); hud(); requestAnimationFrame(frame);
 } catch (err) { console.error(err); $('card').innerHTML = '<h3>無法啟動 3D</h3><p>此裝置或瀏覽器無法使用 WebGL，這一版沒有 2D 備援。</p>'; }
 // 供自動核對：唯讀快照
-window.__dev02 = { ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => audio.info(), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
+window.__dev02 = { ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
   screen: (x, z, y = .1) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; }, pad: i => S.padWorld(seat, i, MATCH_DIM), padModels: () => padModels.children.map(g => ({ seat: g.userData.seat, pad: g.userData.pad, kind: MATCH_PADS[g.userData.pad].kind, visible: g.visible })), padModel: i => { const m = padModels.children.find(o => o.userData.pad === i && o.userData.seat === seat); return m && [m.position.x, m.position.y + .8, m.position.z]; }, inside: () => { pose(); const b = [1e9, 1e9, -1e9, -1e9]; for (const p of L.framePoints(view, ARENA)) { const [x, y] = window.__dev02.screen(p[0], p[2], p[1]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b[0] >= safe.l - 1 && b[1] >= safe.t - 1 && b[2] <= safe.l + safe.w + 1 && b[3] <= safe.t + safe.h + 1; } };

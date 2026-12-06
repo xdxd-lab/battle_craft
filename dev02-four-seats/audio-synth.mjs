@@ -12,10 +12,21 @@ export const SOUNDS = {
   scout: { name: '斥候：雙發光子短脈衝', seconds: .2, gain: .45 },
   scourge: { name: '自殺蟲：濕性爆裂', seconds: .32, gain: .65 },
 };
+export const GROUPED_SOUNDS = {
+  hitTick: { name: '命中短音', seconds: .08, gain: .21 },
+  unitBurst: { name: '部隊爆炸', seconds: .26, gain: .57 },
+  coreBreak: { name: '建築失守', seconds: .46, gain: .78 },
+  abilityCue: { name: '技能成功', seconds: .34, gain: .60 },
+};
 const TAU = Math.PI * 2;
 const noise = seed => { let v = seed >>> 0 || 1; return () => { v ^= v << 13; v ^= v >>> 17; v ^= v << 5; return (v >>> 0) / 2147483648 - 1; }; };
 const normalize = (data, peak) => { let max = 0; for (const v of data) max = Math.max(max, Math.abs(v)); if (max) for (let i = 0; i < data.length; i++) data[i] *= peak / max; return data; };
 const voices = {
+  hitTick(rnd) { return t => (.8*rnd()+.3*Math.sin(TAU*680*t))*Math.exp(-t*55); },
+  unitBurst(rnd) { let a=0;return t=>{a+=(rnd()-a)*.21;return (a*1.4+Math.sin(TAU*(147*t-120*t*t))*.4)*Math.exp(-t*12);}; },
+  coreBreak(rnd) { let a=0;return t=>{a+=(rnd()-a)*.12;return (a*1.35+Math.sin(TAU*(97*t-55*t*t))*.55)*Math.exp(-t*7);}; },
+  abilityCue() { return t=>(Math.sin(TAU*430*t)*Math.exp(-t*11)+.65*Math.sin(TAU*645*t)*Math.exp(-t*7)); },
+
   marine(rnd) {
     let low = 0;
     return t => { let out = 0; for (const [at, level] of [[0, 1], [.055, .7]]) { const u = t - at; if (u < 0) continue; const n = rnd(); low += (n - low) * .25; out += level * ((n - low) * Math.exp(-u * 85) + .8 * Math.sin(TAU * (170 * u - 700 * u * u)) * Math.exp(-u * 48)); } return out; };
@@ -53,7 +64,7 @@ const voices = {
   },
 };
 export function renderSound(kind) {
-  const { seconds } = SOUNDS[kind], data = new Float32Array(Math.round(seconds * RATE)), voice = voices[kind](noise(kind.length * 7919));
+  const { seconds } = SOUNDS[kind]??GROUPED_SOUNDS[kind], data = new Float32Array(Math.round(seconds * RATE)), voice = voices[kind](noise(kind.length * 7919));
   for (let i = 0; i < data.length; i++) { const t = i / RATE; data[i] = voice(t) * Math.min(1, t / .002, (seconds - t) / .02); }
   return normalize(data, .9);
 }

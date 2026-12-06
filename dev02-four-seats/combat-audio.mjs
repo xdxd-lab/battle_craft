@@ -1,0 +1,79 @@
+// Presentation only. No timers, no deferred sound queue and no simulation writes.
+export const COMBAT_AUDIO = Object.freeze({gapMs:80, maxAgeMs:100, recentTicks:2, area:8, lastRadius:6});
+const {gapMs,maxAgeMs,recentTicks,area,lastRadius}=COMBAT_AUDIO;
+const cell=(x,z)=>Math.floor(x/area)+':'+Math.floor(z/area);
+const location=e=>Number.isFinite(e.x)&&Number.isFinite(e.z);
+const aliases={guardian:'hydralisk',valkyrie:'wraith',warbringer:'archon',firebat:'archon',zealot:'dragoon',ultralisk:'scourge'};
+
+export function createCombatAudio(){
+  const pending=new Map(), lastPlayed=new Map(), deaths=new Map();
+  let merged=0, stale=0, played=0, important=0, lastUnit=0;
+  function offer(group,sound,e,at,priority=0,id=''){
+    if(!sound)return;
+    const zone=location(e)?cell(e.x,e.z):'global';
+    const key=priority>=2?group+':'+id:group+':'+sound+':'+zone;
+    const old=pending.get(key);
+    if(old) merged++;
+    if(!old||priority>old.priority||(priority===old.priority&&e.tick>=old.tick))pending.set(key,{key,sound,x:e.x,z:e.z,team:e.team,kind:e.kind,tick:e.tick,at,priority});
+  }
+  return {
+    hasPending:()=>pending.size>0,
+    clear(){pending.clear();deaths.clear();lastPlayed.clear();},
+    event(e,before,player,at){
+      if(e.type==='fall'){
+        offer('fall','coreBreak',e,at,4,e.seat);
+      }else if(e.type==='tower-fall'){
+        offer('tower','coreBreak',e,at,2,e.seat+':'+(e.towerId??'extra'));
+      }else if((e.type==='special'||e.type==='building-repair')&&e.seat===player&&e.status==='applied'){
+        offer('special','abilityCue',e,at,3,(e.power??e.type)+':'+e.tick);
+      }else if(e.type==='death'&&location(e)){
+        offer('death','unitBurst',e,at);
+        const key=e.team+':'+cell(e.x,e.z);
+        // Keep a representative per team and area. Later deaths in the same area
+        // replace earlier ones, so the last visible explosion wins the sound.
+        if(deaths.has(key))deaths.get(key).push({event:e,at});
+        else deaths.set(key,[{event:e,at}]);
+      }else if(e.type==='launch'&&!e.secondary&&e.kind!=='scourge'){
+        const u=before.get(e.from);
+        if(u)offer('fire',aliases[e.kind]??e.kind,{...e,x:u.x,z:u.z},at);
+      }else if(e.type==='shot'){
+        const kind=before.get(e.from)?.kind;
+        if(kind&&kind!=='scourge')offer('fire',aliases[kind]??kind,e,at);
+      }else if(e.type==='impact'||e.type==='tower-impact'){
+        if(e.body>0||e.shield>0)offer('hit','hitTick',e.type==='tower-impact'?{...e,x:e.tx,z:e.tz}:e,at);
+      }
+    },
+    flush({now,tick,units,project,play,ended=false}){
+      // Find the last visible death in each cluster. A nearby visible ally of
+      // the dying unit, even across a cell edge, means the local group survives.
+      for(const group of deaths.values()){
+        for(let i=group.length-1;i>=0;i--){
+          const {event:e,at}=group[i];
+          if(tick-e.tick>=recentTicks||!project(e.x,e.z,e.kind).visible)continue;
+          const hasSurvivor=units.some(u=>u.hp>0&&u.team===e.team&&
+            (u.x-e.x)**2+(u.z-e.z)**2<=lastRadius**2&&project(u.x,u.z,u.kind).visible);
+          if(!hasSurvivor)offer('death','unitBurst',e,at,1);
+          break;
+        }
+      }
+      deaths.clear();
+      for(const [key,at] of lastPlayed)if(now-at>=gapMs)lastPlayed.delete(key);
+      if(!pending.size)return;
+      const ranked=[...pending.values()].sort((a,b)=>b.priority-a.priority);
+      pending.clear();
+      for(const e of ranked){
+        // Critical cues describe the current result. Ordinary events from
+        // earlier catch-up ticks or an expired frame are never played later.
+        if(e.priority===0&&(ended||tick-e.tick>=recentTicks||now-e.at>=maxAgeMs)){stale++;continue;}
+        if(e.priority===0&&lastPlayed.has(e.key)){merged++;continue;}
+        const pan=location(e)?project(e.x,e.z,e.kind).pan:0;
+        if(!play(e.sound,{priority:e.priority,pan}))continue;
+        if(e.priority<2)lastPlayed.set(e.key,now);
+        played++;
+        if(e.priority===1)lastUnit++;
+        if(e.priority>=2)important++;
+      }
+    },
+    info:()=>({merged,stale,played,important,lastUnit}),
+  };
+}

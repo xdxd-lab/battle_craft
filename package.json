@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "python3 v3/build.py && python3 v4/build.py && python3 v5/build.py && python3 dev05-layout/build.py && python3 dev02-four-seats/build.py",
-    "test": "node v5/qa-exact-functions.cjs && node dev05-layout/qa-layout.mjs && node dev02-four-seats/qa-sim.mjs && node dev02-four-seats/qa-roster.mjs && node dev02-four-seats/qa-motion.mjs && node dev02-four-seats/qa-audio.mjs && node dev02-four-seats/qa-audio-play.mjs",
+    "test": "node v5/qa-exact-functions.cjs && node dev05-layout/qa-layout.mjs && node dev02-four-seats/qa-sim.mjs && node dev02-four-seats/qa-roster.mjs && node dev02-four-seats/qa-motion.mjs && node dev02-four-seats/qa-audio.mjs && node dev02-four-seats/qa-audio-play.mjs && node dev02-four-seats/qa-combat-audio.mjs",
     "test:scarab": "node dev02-four-seats/qa-scarab-routing-v632.mjs && node dev02-four-seats/qa-scarab-prediction-v633.mjs && node dev02-four-seats/qa-scarab-building-splash-v634.mjs",
     "test:clock": "node dev02-four-seats/qa-v624-clock-lab.mjs && node dev02-four-seats/qa-clock-recovery-v625.mjs",
     "test:combat": "node dev02-four-seats/qa-combat-v9.mjs && node dev02-four-seats/qa-ground-occupancy.mjs && node dev02-four-seats/qa-weapon-delivery.mjs",
