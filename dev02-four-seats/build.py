@@ -338,3 +338,9 @@ scourge_pursuit_release.write_text(compact_orbital_release.read_text().replace('
 camera_view_release = ROOT / 'battle_craft-v6-41.html'
 camera_view_release.write_text(scourge_pursuit_release.read_text().replace('v6-40','v6-41').replace('data-orbit-backdrop="true"', 'data-orbit-backdrop="true" data-orbit-camera="true"').replace('id="view">隊伍視角', 'id="view" disabled>預備視角'))
 print(f'{camera_view_release} ({camera_view_release.stat().st_size:,} bytes)')
+
+
+# v6-42 opts into paired +35 payouts. Old games remain on their original sim.
+paired_income_release = ROOT / 'battle_craft-v6-42.html'
+paired_income_release.write_text(camera_view_release.read_text().replace('v6-41','v6-42').replace('data-match="59"','data-match="60"'))
+print(f'{paired_income_release} ({paired_income_release.stat().st_size:,} bytes)')

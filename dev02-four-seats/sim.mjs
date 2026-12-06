@@ -38,6 +38,7 @@ export const LONG_SHOP_VERSION = 20;
 export const SPEED_SHOP_VERSION = 22;
 export const SPEED_INCOME_VERSION = 23;
 export const BONUS_INCOME_VERSION = 25;
+export const SPEED_PAIRED_INCOME_VERSION = 60;
 export const PROBE_INCOME_VERSION = 48; // 47 was used for an unpublished attack candidate.
 export const OCCUPANCY_VERSION = 28; // 26/27 only identify the A/B range-lab experiments
 export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
@@ -99,7 +100,19 @@ const ECONOMY_V25 = {...ECONOMY_V23, bonusIncome:75, bonusFirstMs:1083*42, bonus
 const ECONOMY_V48 = Object.freeze({...ECONOMY_V25, probeIncome:23, probeFirstTick:6*HZ, probeEveryTicks:HZ});
 export { EXPANSION_VERSION };
 const ECONOMY_V51 = Object.freeze({...ECONOMY_V25, probeCurve:true});
-export const economyFor = version => version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+// #59 keeps its two-payout rhythm; 1,508 ms per pair fits the original
+// sampled mean without recreating engine-wide wait-trigger scheduling.
+const SPEED_PAIRED_FIRST_MS = 2 * 42, SPEED_PAIRED_CYCLE_MS = 1508, SPEED_PAIRED_SECOND_MS = 31 * 42;
+const ECONOMY_V60 = Object.freeze({...ECONOMY_V51, incomeFirst: Math.ceil(SPEED_PAIRED_FIRST_MS * HZ / 1000),
+  incomeEvery: SPEED_PAIRED_CYCLE_MS * HZ / 2000, pairedIncome:true});
+function pairedIncomeDue(tick) {
+  const age = tick * 1000 - SPEED_PAIRED_FIRST_MS * HZ;
+  if (age < 0) return false;
+  const phase = age % (SPEED_PAIRED_CYCLE_MS * HZ);
+  const second = SPEED_PAIRED_SECOND_MS * HZ;
+  return phase < 1000 || (phase >= second && phase < second + 1000);
+}
+export const economyFor = version => version >= SPEED_PAIRED_INCOME_VERSION ? ECONOMY_V60 : version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
 export const padRadiusFor = version => version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
 const LEGACY_WRAITH = '死靈戰機'; // 保留 v1–9 歷史重播的事件字串
 const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? SPEED_OFFERS[kind].count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
@@ -219,6 +232,7 @@ GEOMETRY[SCARAB_PREDICTION_VERSION]=GEOMETRY[SCARAB_ROUTING_VERSION];
 GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION]=GEOMETRY[SCARAB_PREDICTION_VERSION];
 GEOMETRY[SPEED_AIR_SPAWN_VERSION]=GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION];
 GEOMETRY[SCOURGE_PURSUIT_VERSION]=GEOMETRY[SPEED_AIR_SPAWN_VERSION];
+GEOMETRY[SPEED_PAIRED_INCOME_VERSION]=GEOMETRY[SCOURGE_PURSUIT_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -577,7 +591,7 @@ export function step(state, commands = []) {
   const econ = economyFor(state.version);
   // 累計期數每跨一個整數就發放，步號 19／38／57／75 循環，平均精確為 18.75 步。
   const incomeAge = state.tick - (econ.incomeFirst ?? 0);
-  const pays = state.version >= SPEED_INCOME_VERSION
+  const pays = econ.pairedIncome ? pairedIncomeDue(state.tick) : state.version >= SPEED_INCOME_VERSION
     ? incomeAge >= 0 && Math.floor(incomeAge * 1000 / (SPEED_INCOME_PERIOD_MS * HZ)) >
       Math.floor((incomeAge - 1) * 1000 / (SPEED_INCOME_PERIOD_MS * HZ))
     : state.version >= 8
