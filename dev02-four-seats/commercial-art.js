@@ -7,6 +7,7 @@ import { terranPolish } from './terran-polish.js';
 import { protossPolish } from './protoss-polish.js';
 import { zergPolish } from './zerg-polish.js';
 import { TRIO_KINDS,trioGeometry } from './v643-unit-art.js';
+import { classicGoliathGeometry } from './goliath-classic-art.js';
 
 export const artModels = ['marine','dragoon','mutalisk','hydralisk','archon','wraith','battlecruiser','scout','scourge','guardian','valkyrie','warbringer','zealot','firebat','ultralisk',...TRIO_KINDS];
 const terran = new Set(['marine','firebat','wraith','battlecruiser','valkyrie','goliath']);
@@ -17,6 +18,7 @@ export function baselineArt(kind, quality) {
 }
 export function commercialGeometry(kind,quality) {
   if(!artModels.includes(kind))return null;
+  if(kind==='goliath' && globalThis.document?.documentElement.dataset.goliathArt==='classic')return classicGoliathGeometry(quality);
   if(TRIO_KINDS.has(kind))return trioGeometry(kind,quality);
   const base = baselineArt(kind,quality);
   const result=(terran.has(kind) ? terranPolish : protoss.has(kind) ? protossPolish : zergPolish)(kind,quality,base);

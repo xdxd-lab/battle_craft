@@ -369,3 +369,8 @@ base_layout_trial.write_text(local_collision_release.read_text().replace('v6-45'
 trio_calibration_release = ROOT / 'battle_craft-v6-47.html'
 trio_calibration_release.write_text(local_collision_release.read_text().replace('v6-45','v6-47').replace('data-match="63"','data-match="65"').replace('地面部隊避讓','三種兵比例校正'))
 print(f'{trio_calibration_release} ({trio_calibration_release.stat().st_size:,} bytes)')
+
+# v6-48 promotes both validated trials, pinning older pages to their own rules and art.
+regeneration_release = ROOT / 'battle_craft-v6-48.html'
+regeneration_release.write_text(trio_calibration_release.read_text().replace('v6-47','v6-48').replace('data-match="65"','data-match="66" data-goliath-art="classic"').replace('三種兵比例校正','巨人外觀與自然回血'))
+print(f'{regeneration_release} ({regeneration_release.stat().st_size:,} bytes)')
