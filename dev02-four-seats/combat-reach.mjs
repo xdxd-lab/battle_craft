@@ -88,3 +88,57 @@ export function scanWeaponTargets(u, units, boxes, aggroPx, locked, version=0) {
   }
   return {foe:active??nearest, inReach:active!==null};
 }
+
+// Measured with OpenBW 4b046d5, Blizzard's DAT and the SPEED roster IDs.
+// This is the shared mobile acquisition envelope, not the range of either gun.
+// OpenBW first uses max(DAT, floor(base ground/air weapon range / 32)), then
+// applies intrinsic hero increases: Fenix +2 tiles; Alan Schezar +3 tiles.
+export const SOURCE_TARGET_PRIORITY_VERSION = 62;
+export const SOURCE_ACQUIRE_TILES = Object.freeze({
+  marine:5, dragoon:6, mutalisk:3, hydralisk:5, archon:3, wraith:5,
+  battlecruiser:6, scout:4, scourge:3, guardian:8, valkyrie:6, warbringer:8,
+  zealot:3, firebat:3, ultralisk:3, corsair:9, goliath:8, zergling:3,
+});
+const threatTiers = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind,spec])=>
+  [kind,[canTarget(spec,false)?0:spec.targets.length?2:3,canTarget(spec,true)?0:spec.targets.length?2:3]])));
+const acquirePx = Object.freeze(Object.fromEntries(Object.entries(SOURCE_ACQUIRE_TILES).map(([kind,t])=>[kind,32*t])));
+const sourceMobileReach = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind])=>
+  [kind,[reachPx(kind,false,SOURCE_TARGET_PRIORITY_VERSION),reachPx(kind,true,SOURCE_TARGET_PRIORITY_VERSION)]])));
+
+// Mobile AttackMove approximation. OpenBW filters essentially the same aimable
+// targets (with additional fog, invisibility, disabled-unit and worker rules
+// not represented by the web roster). Its equal-tier score is integer sprite
+// center distance, not box gap. Web resolves exact ties by replay-stable ID.
+// No targeting change here for autonomous towers, the scripted structure
+// fallback, Scourge's own state machine or a Scarab after launch.
+const sourceEligible=(spec,team,t)=>!!t&&t.hp>0&&t.team!==team&&canTarget(spec,KINDS[t.kind].air);
+export function scanSourceTargets(u, units, boxes, locked, previous) {
+  const spec=KINDS[u.kind], team=u.team, here=boxes.get(u.id), max=acquirePx[u.kind], reach=sourceMobileReach[u.kind];
+  const domain=+spec.air;
+  if (sourceEligible(spec,team,locked)&&weaponGapPx(here,boxes.get(locked.id))<=reach[+KINDS[locked.kind].air])
+    return {foe:locked,inReach:true};
+  const prevGap=sourceEligible(spec,team,previous)?weaponGapPx(here,boxes.get(previous.id)):Infinity;
+  const keep=prevGap<=max;
+  const prevInRange=keep&&prevGap<=reach[+KINDS[previous.kind].air];
+  const prevRank=keep?threatTiers[previous.kind][domain]:Infinity;
+  // Do not exchange an existing valid top threat for a closer one simply
+  // because it stepped nearer. Release/wind-up still use actual weapon range.
+  if(prevInRange&&prevRank===0)return {foe:previous,inReach:true};
+  let best=null, bestRank=Math.max(prevRank,prevInRange?0:1);
+  let bestDist=Infinity, bestGap=Infinity;
+  const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
+  for(const o of units){
+    if(!sourceEligible(spec,team,o))continue;
+    const tier=threatTiers[o.kind][domain];
+    // Retain a still-acquired non-top target unless a better threat appears.
+    if(tier>bestRank || (keep&&!best&&tier===bestRank))continue;
+    const ob=boxes.get(o.id), d=weaponGapPx(here,ob);
+    if(d>max)continue;
+    const [l,t]=DAT_EXTENTS[o.kind];
+    const center=bwLengthPx(Math.abs(ob.l+l-cx),Math.abs(ob.t+t-cz));
+    if(tier<bestRank || center<bestDist || (center===bestDist&&o.id<best.id)){
+      best=o;bestRank=tier;bestDist=center;bestGap=d;
+    }
+  }
+  return best ? {foe:best,inReach:bestGap<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
+}

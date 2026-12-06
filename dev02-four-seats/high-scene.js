@@ -8,6 +8,7 @@ import * as W from '../dev05-layout/world.js';
 import { ARENA_V8 as D, corePos } from './arena.mjs';
 import PROPS from './prop-data.generated.js';
 import { orbitalAnnex } from './orbital-annex.mjs';
+import { crossJunction } from '../dev05-layout/junction-cross.mjs';
 
 let seed = 5;
 const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
@@ -28,23 +29,65 @@ const std = (color, metalness, roughness) => new THREE.MeshStandardMaterial({ co
 const M = { frame: std(0x59646d, .85, .38), groove: std(0x161b20, .5, .6), bolt: std(0xaab3ba, .9, .3), girder: std(0x3a4a57, .7, .5), far: std(0x222e39, .45, .72),
   warm: new THREE.MeshBasicMaterial({ color: 0xb98a55 }), cool: new THREE.MeshBasicMaterial({ color: 0x4f7690 }) };
 
-function deck() {
-  const wide = D.laneWidth, z0 = -(D.coreDistance - D.corePlatformRadius + .6), z1 = -(D.junctionRadius + .2);
+function deck(dim, cross) {
+  const layout = cross ? dim : D, wide = layout.laneWidth;
+  const z0 = cross ? -((layout.roadDeckDistance ?? layout.coreDistance) - layout.corePlatformRadius + .6)
+    : -(D.coreDistance - D.corePlatformRadius + .6);
+  const z1 = -(cross ? cross.half + .18 : D.junctionRadius + .2);
+  const edgeEnd = cross ? -cross.shoulderEnd - .1 : z1;
   for (const s of L.SEATS) {
     base.makeRotationY(L.seatYaw(s.id));
-    for (const q of [-1, 1]) { // 兩側維修槽蓋與線槽，高度低於 0.06，不遮部隊與標線
-      for (let z = z0 + 1; z < z1 - .5; z += 2.1) {
+    for (const q of [-1, 1]) { // 兩側維修槽蓋與線槽，高度低於 0.08，不遮部隊與標線
+      for (let z = z0 + 1; z < z1 - (cross ? .88 : .5); z += 2.1) {
         add(slab(.62, .05, 1.7), M.frame, q * (wide / 2 - 1.25), .025, z);
         for (let k = -2; k <= 2; k++) add(new THREE.BoxGeometry(.4, .012, .07), M.groove, q * (wide / 2 - 1.25), .056, z + k * .27);
         for (const dz of [-.74, .74]) for (const dx of [-.22, .22]) add(new THREE.CylinderGeometry(.045, .055, .03, 8), M.bolt, q * (wide / 2 - 1.25) + dx, .062, z + dz);
       }
-      for (const off of [.98, 1.18]) add(new THREE.CylinderGeometry(.07, .07, z1 - z0, 8).rotateX(Math.PI / 2), M.girder, q * (wide / 2 + off), -.55, (z0 + z1) / 2);
-      for (let z = z0 + .5; z < z1; z += 1.6) add(slab(.5, .22, .3, .06), M.frame, q * (wide / 2 + 1.08), -.55, z);
+      for (const off of [.98, 1.18]) add(new THREE.CylinderGeometry(.07, .07, edgeEnd - z0, 8).rotateX(Math.PI / 2), M.girder, q * (wide / 2 + off), -.55, (z0 + edgeEnd) / 2);
+      for (let z = z0 + .5; z < edgeEnd - (cross ? .18 : 0); z += 1.6) add(slab(.5, .22, .3, .06), M.frame, q * (wide / 2 + 1.08), -.55, z);
     }
     for (let z = z0 + 3; z < z1; z += 5.5) add(slab(wide - 3.4, .025, .16, .01), M.groove, 0, .014, z); // 伸縮縫
   }
   base.identity();
-  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; add(slab(1.15, .045, .34), M.frame, Math.cos(a) * 6.55, .025, Math.sin(a) * 6.55, -a + Math.PI / 2); }
+  if (cross) crossDetail(cross);
+  else for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; add(slab(1.15, .045, .34), M.frame, Math.cos(a) * 6.55, .025, Math.sin(a) * 6.55, -a + Math.PI / 2); }
+}
+
+function crossDetail({ half, islands }) {
+  // Flush vector-like markers in the outer quarter of each approach. No
+  // glowing ring, raised bollards, texture download or additional light pass.
+  for (const s of L.SEATS) {
+    base.makeRotationY(L.seatYaw(s.id));
+    for (const x of [-3.16, 3.16]) {
+      add(slab(.91,.030,.61,.058), M.groove, x,.019,-half+.88);
+      add(slab(.78,.034,.50,.06), M.frame, x,.040,-half+.88);
+      add(new THREE.BoxGeometry(.28,.014,.050), M.cool, x,.066,-half+.95);
+      for (const edge of [-.23,.23]) add(new THREE.BoxGeometry(.056,.015,.065), M.bolt, x+edge,.064,-half+.82);
+    }
+    const joint = half - .49, m = W.seatMats[s.id];
+    for (const x of [-2.20,2.20]) {
+      add(new THREE.BoxGeometry(.88,.016,.06), M.bolt, x,.030,-joint);
+      add(new THREE.BoxGeometry(.50,.018,.033), m.trim, x,.043,-joint);
+    }
+  }
+  base.identity();
+  // Fasteners, recessed cooling slots, and short fittings slung under the
+  // base. Preserve an uninterrupted void from the road edge to each island.
+  for (const {x,z,size} of islands) {
+    for (const q of [-1,1]) {
+      add(slab(.45,.027,1.42,.02), M.frame, x+q*.91,.030,z);
+      for (let t=-2;t<=2;t++) add(new THREE.BoxGeometry(.29,.011,.07), M.groove, x+q*.91,.051,z+t*.22);
+      for (const side of [-1,1]) {
+        add(new THREE.BoxGeometry(.085,.025,.085), M.bolt, x+side*(size/2-.30), .031, z+q*(size/2-.30));
+        add(slab(.46,.31,.21,.044), M.girder, x+side*.78,-.38,z+q*(size/2-.14));
+      }
+      add(new THREE.BoxGeometry(.36,.052,.08), M.warm, x,-.21,z+q*(size/2-.14));
+    }
+    add(slab(1.52,.27,1.52,.12), M.girder, x,-.70,z);
+    add(slab(1.08,.23,1.08,.075), M.frame, x,-.92,z);
+    add(new THREE.BoxGeometry(.81,.06,.105), M.cool, x,-1.055,z);
+    add(new THREE.BoxGeometry(.105,.06,.81), M.cool, x,-1.060,z);
+  }
 }
 // 前景：戰場下方的桁架與管線（y -5～-10）；遠景：更深的平台群與燈點（y -13）
 function depth() {
@@ -118,7 +161,7 @@ async function loadProps() {
 let built = false;
 export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false,omitAnnex=false}={}) {
   if (on && !built) {
-    built = true; deck(); if(orbit){if(!omitAnnex)attachedAnnex(dim,compactAnnex);} else depth(); flush(); W.scene.add(group); props.status = 'loading';
+    built = true; deck(dim, dim.centerCross2026 ? crossJunction(dim.laneHalf * 2) : null); if(orbit){if(!omitAnnex)attachedAnnex(dim,compactAnnex);} else depth(); flush(); W.scene.add(group); props.status = 'loading';
     loadProps().then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;

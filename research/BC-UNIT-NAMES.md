@@ -64,3 +64,7 @@
 | Probe（原圖採礦） | 探測器（另見探測機） | 探測器 | **舊社群吻合**；松崗原頁未核定 |
 
 查證連結：[松崗封面](https://i.imgur.com/sBL8MPp.jpg) · [松崗封底與出版者](https://i.imgur.com/XTgTji4.jpg) · [原版人類建築頁](https://i.imgur.com/aZgATmt.jpg) · [原版英雄頁](https://i.imgur.com/2xOz18I.jpg) · [1998 松崗訪談報導](https://www.ithome.com.tw/news/6371) · [2009 台灣一代用語](https://www.ptt.cc/bbs/StarCraft/M.1234028114.A.2D5.html) · [2010 台灣一代用語](https://www.ptt.cc/bbs/StarCraft/M.1263384940.A.7AC.html) · [早期巴哈神民資料](https://forum.gamer.com.tw/G2.php?bsn=3037&sn=28) · [2009 巴哈 Pylon 用例](https://forum.gamer.com.tw/G2.php?bsn=3037&sn=407) · [暴雪對前作「神民」的說明](https://news.blizzard.com/zh-tw/article/9882526/)。原書照片只連結，不重印或重新散布。
+
+## 2026-12-07 台灣時間｜v6-43 戰巡顯示名
+
+單位介紹標題用「末日巨獸級戰鬥巡洋艦（Behemoth-class Battlecruiser）」，簡稱為「末日巨獸戰巡艦」。購兵、選單及其他遊戲介面只用簡稱。介紹內保留 2009 SPEED 實際生成的英雄艦名 Hyperion 作數值來源，不當成艦級名稱。這是玩家確認的顯示用語；不更動模擬／重播格式 61、兵種 ID、戰鬥判定或歷史版。基準：`e5f06547d1b399200b16ca1d46c430cb0af42aa5`。

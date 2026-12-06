@@ -350,3 +350,8 @@ print(f'{paired_income_release} ({paired_income_release.stat().st_size:,} bytes)
 expanded_shop_release = ROOT / 'battle_craft-v6-43.html'
 expanded_shop_release.write_text(paired_income_release.read_text().replace('v6-42','v6-43').replace('data-match="60"','data-match="61"').replace(' data-orbit-annex="compact"','').replace('十五兵種','十八兵種').replace('</nav>','<button data-profile="corsair">海盜攻擊機</button><button data-profile="goliath">巨人</button><button data-profile="zergling">異形蟲</button></nav>',1))
 print(f'{expanded_shop_release} ({expanded_shop_release.stat().st_size:,} bytes)')
+
+# v6-44 opts into the measured SPEED center and target priorities.
+speed_center_release = ROOT / 'battle_craft-v6-44.html'
+speed_center_release.write_text(expanded_shop_release.read_text().replace('v6-43','v6-44').replace('data-match="61"','data-match="62"').replace('十八兵種','中央地形與選敵'))
+print(f'{speed_center_release} ({speed_center_release.stat().st_size:,} bytes)')

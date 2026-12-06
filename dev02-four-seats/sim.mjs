@@ -14,7 +14,7 @@ import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-
 export { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION };
 import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
-import { createGroundOccupancy } from './ground-occupancy.mjs';
+import { createGroundOccupancy, movementExtents } from './ground-occupancy.mjs';
 
 import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
@@ -245,6 +245,11 @@ const trioDim=trioShopDim(GEOMETRY[SPEED_PAIRED_INCOME_VERSION].dim,TRIO_SHOP_PO
 GEOMETRY[SHOP_TRIO_VERSION]={dim:trioDim,shopBounds:[
   .6-trioDim.shopWidth/2,trioDim.shopWidth/2-.6,.6-trioDim.shopDepth/2,trioDim.shopDepth/2-.6,
 ]};
+// v6-44: a square intersection and no corner bulges on the ground.
+export const SPEED_CENTER_CROSS_VERSION=62;
+GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
+  ...trioDim, laneWidth:2*trioDim.laneHalf, centerCross2026:true,
+}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -513,9 +518,10 @@ function clampWalk(x, z, dim) { // 道路、交會區、核心平台之內；核
     if (d < R.platform && (dim.coreOuterCut==null || s.dir[0]*(x-cx)+s.dir[1]*(z-cz)<=dim.coreOuterCut)) { if (dim.speedFixedDefense || d >= R.coreRadius || !d) return [x, z]; return [cx + (x - cx) / d * R.coreRadius, cz + (z - cz) / d * R.coreRadius]; }
   }
   const r = dist(x, z, 0, 0), ax = Math.abs(x), az = Math.abs(z);
-  if (r <= R.junction || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
+  if ((!dim.centerCross2026 && r <= R.junction) || (ax <= half && az <= C) || (az <= half && ax <= C)) return [x, z];
   // 出界時取位移最小的合法位置
   const lane = ax < az ? [clamp(x, -half, half), clamp(z, -C, C)] : [clamp(x, -C, C), clamp(z, -half, half)];
+  if (dim.centerCross2026) return lane;
   const hub = [x / r * R.junction, z / r * R.junction];
   return dist(x, z, ...hub) < dist(x, z, ...lane) ? hub : lane;
 }
@@ -523,6 +529,18 @@ function waypoint(u, dim) { // 已在目標核心的軸線走廊就直行，否�
   const [tx, tz] = L.corePos(u.target, dim), [ox, oz] = L.ccw(L.seatById(u.target).dir);
   const off = u.x * ox + u.z * oz;
   if(dim.speedFixedDefense&&Math.hypot(u.x-tx,u.z-tz)<dim.platformWalkRadius)return [tx + ox * u.lat, tz + oz * u.lat];
+  if (dim.centerCross2026 && !KINDS[u.kind].air && Math.abs(off)<=dim.laneHalf+1.2) {
+    const sh=movementExtents(u.kind,dim);
+    if(sh){
+      const [l,t,r,b]=sh, half=dim.laneHalf;
+      const [lo,hi]=ox<0?[r,l]:ox>0?[l,r]:oz<0?[b,t]:[t,b];
+      // A footprint in the crossing arm cannot turn onto the destination arm
+      // until it fits its width. Aim straight across to its existing lane offset
+      // first; aiming diagonally at the destination can graze a concave corner.
+      if(off-lo < -half+.05 || off+hi > half-.05)
+        return [ox ? tx+ox*u.lat : u.x, oz ? tz+oz*u.lat : u.z];
+    }
+  }
   if (Math.abs(off) > (dim.laneHalf ?? RULES.laneHalf) + .3) return [0, 0];
   return [tx + ox * u.lat, tz + oz * u.lat];
 }

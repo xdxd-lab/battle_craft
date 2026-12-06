@@ -21,7 +21,7 @@ import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './s
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
-import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
@@ -92,7 +92,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     if (unified) {
       ({foe, inReach:inReachByBox} = state.version>=SCOURGE_PURSUIT_VERSION && u.kind==='scourge'
         ? scourgeTarget(u,units,alive,boxes,frame,frames,playPx,state.version)
-        : scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
+        : state.version>=SOURCE_TARGET_PRIORITY_VERSION
+          ? scanSourceTargets(u,units,boxes,locked,alive.get(u.foe))
+          : scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
     } else { // Exact pre-v17 lock and selection rules for historical replays.
       for (const o of units) {
         if (o.team === u.team || !canTarget(spec,KINDS[o.kind].air)) continue;
