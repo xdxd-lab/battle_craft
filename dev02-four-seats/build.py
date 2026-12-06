@@ -327,3 +327,8 @@ print(f'{air_arrival_release} ({air_arrival_release.stat().st_size:,} bytes)')
 compact_orbital_release = ROOT / 'battle_craft-v6-39.html'
 compact_orbital_release.write_text(air_arrival_release.read_text().replace('v6-38','v6-39').replace('data-shop-static="true"', 'data-orbit-annex="compact"'))
 print(f'{compact_orbital_release} ({compact_orbital_release.stat().st_size:,} bytes)')
+
+
+# v6-40 adds Scourge-only pursuit; old URLs keep their original simulation.
+scourge_pursuit_release = ROOT / 'battle_craft-v6-40.html'
+scourge_pursuit_release.write_text(compact_orbital_release.read_text().replace('v6-39','v6-40').replace('data-match="58"','data-match="59"'))
