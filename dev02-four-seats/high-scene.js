@@ -135,16 +135,16 @@ function flush() {
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
 export const props = { status: 'idle', count: 0 };
 // 3D Garden 改造配件：燈具壓暗黃色外框、低亮度；管架壓扁並換成深色金屬。放在購買區與核心平台外側，不上通道。
-async function loadProps(dim) {
+async function loadProps(dim, { hideCorePipes = false } = {}) {
   const draco = new DRACOLoader();
   if (PROPS.decoder) draco.setDecoderPath(PROPS.decoder);
   else draco._loadLibrary = file => Promise.resolve(file.endsWith('.wasm') ? bytes(PROPS.wasm) : atob(PROPS.wrapper));
   draco.setWorkerLimit(1);
   const loader = new GLTFLoader().setDRACOLoader(draco);
   const parse = k => PROPS.decoder ? loader.loadAsync(PROPS[k]) : new Promise((ok, no) => loader.parse(bytes(PROPS[k]), '', ok, no));
-  const [lamp, pipes] = await Promise.all([parse('lamp'), parse('pipes')]);
+  const [lamp, pipes] = await Promise.all([parse('lamp'), hideCorePipes ? null : parse('pipes')]);
   lamp.scene.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.setRGB(.5, .56, .62); o.material.metalness = Math.max(o.material.metalness, .35); } });
-  pipes.scene.traverse(o => { if (o.isMesh) o.material = M.frame; });
+  pipes?.scene.traverse(o => { if (o.isMesh) o.material = M.frame; });
   const place = (src, x, y, z, size, ry, squash = 1) => {
     const model = src.clone(true), box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
     model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
@@ -155,14 +155,14 @@ async function loadProps(dim) {
     const [cx, cz] = L.corePos(s.id,dim.baseArms?dim:D), yaw = L.seatYaw(s.id), [dx, dz] = s.dir, [tx, tz] = L.ccw(s.dir);
     // 核心外緣兩側各一盞燈；核心背後一組低矮管架
     for (const q of [-1, 1]) place(lamp.scene, cx + dx * 2.6 + tx * q * 5.4, .2, cz + dz * 2.6 + tz * q * 5.4, 1.5, yaw + (q > 0 ? .6 : -.6));
-    place(pipes.scene, cx - tx * 4.9 - dx * .6, .2, cz - tz * 4.9 - dz * .6, 2.6, yaw + Math.PI / 2, .55);
+    if (pipes) place(pipes.scene, cx - tx * 4.9 - dx * .6, .2, cz - tz * 4.9 - dz * .6, 2.6, yaw + Math.PI / 2, .55);
   }
 }
 let built = false;
-export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false,omitAnnex=false}={}) {
+export function setHighScene(on,{orbit=false,dim=D,compactAnnex=false,omitAnnex=false,hideCorePipes=false}={}) {
   if (on && !built) {
     built = true; deck(dim, dim.centerCross2026 ? crossJunction(dim.laneHalf * 2) : null); if(orbit){if(!omitAnnex)attachedAnnex(dim,compactAnnex);} else depth(); flush(); W.scene.add(group); props.status = 'loading';
-    loadProps(dim).then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
+    loadProps(dim,{hideCorePipes}).then(() => { props.status = 'ready'; }).catch(err => { console.warn(err); props.status = 'failed'; });
   }
   group.visible = on;
 }

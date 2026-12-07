@@ -165,7 +165,7 @@ function buildPylon(b,M,R) {
 }
 
 // ---------- 一席（以北席本地座標建模：核心在 -z，逆時鐘側為 -x） ----------
-function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false, orbitBackdrop = false } = {}) {
+function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylonFieldProportions = false, orbitBackdrop = false, hideSpawnGate = false } = {}) {
   const M = seatMats[s.id], R = L.coreRadial(s.id,D), W = D.laneWidth, J = D.junctionRadius;
   batch.base.makeRotationY(L.seatYaw(s.id));
   const b = batch;
@@ -196,10 +196,12 @@ function buildSeat(s, { commander = true, dim: D = L.DIM, pylonArt = false, pylo
   if(!orbitBackdrop)for (const z of [-14, 2 - L.spawnRadial(s.id,D)]) { b.box(MAT.dark, 3.4, 13, 2.2, 0, -8.5, z); b.box(MAT.rust, 5.6, .8, 3, 0, -3.4, z); b.box(MAT.steel, 4.4, .5, 2.9, 0, -8, z); }
   for (let z = z0 + 2.2; z < z1 - 1; z += 3.2) for (const q of [-1, 1]) b.box(M.trim, 1.5, .03, .3, q * .48, .02, z, q * .72); // 指向中央
   for (const q of [-1, 1]) b.box(M.trim, .16, .03, len - 1, q * (W / 2 - .7), .02, zc);
-  // 出兵門
-  const gate = -L.spawnRadial(s.id,D);
-  for (const q of [-1, 1]) { b.box(MAT.dark, 1.5, 3.6, 1.8, q * (W / 2 + .8), 1.6, gate); b.box(M.paint, 1.62, .9, 1.9, q * (W / 2 + .8), 2.7, gate); }
-  b.box(MAT.steel, W + 3, .5, .9, 0, 3.6, gate); b.box(M.glow, W - .6, .16, .16, 0, 3.3, gate + .5);
+  // Legacy entrance decoration only; it is never part of walkability.
+  if (!hideSpawnGate) {
+    const gate = -L.spawnRadial(s.id,D);
+    for (const q of [-1, 1]) { b.box(MAT.dark, 1.5, 3.6, 1.8, q * (W / 2 + .8), 1.6, gate); b.box(M.paint, 1.62, .9, 1.9, q * (W / 2 + .8), 2.7, gate); }
+    b.box(MAT.steel, W + 3, .5, .9, 0, 3.6, gate); b.box(M.glow, W - .6, .16, .16, 0, 3.3, gate + .5);
+  }
 
   // 核心：反應爐塔（原創造型）
   const cr = D.corePlatformRadius;
