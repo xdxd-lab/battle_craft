@@ -111,6 +111,7 @@ const matchClock = CLOCK_RECOVERY ? createMatchClock({hz:S.HZ}) : null;
 const creditClock = (now = performance.now()) => {
   if (mode === 'play' && !document.hidden) matchClock?.sample(now, SPEEDS[speed]);
 };
+const CLEAR_SPAWN_SIGHTLINES = document.documentElement.dataset.clearSpawnSightlines === 'true';
 let inBattle = false, state = null, record = null, seat = null, queue = [], mode = 'menu', speed = DEFAULT_SPEED, accumulator = 0, previous = 0, logRows = [];
 let renderer, camera, dossier, towers, specialPowerUi, view = L.parseView('team:A'), angles = L.viewAngles(view), from = null, anim = 1, safe = { l: 0, t: 0, w: 16, h: 9 };
 
@@ -897,6 +898,7 @@ function applyDisplay(save) {
   const inactive = $(display.engineering ? 'dossier' : 'engineering-panel');
   if (inactive.contains(document.activeElement)) $('panel-title').focus();
   $('engineering-panel').hidden = !display.engineering;
+  if ($('save').hasAttribute('data-record-export')) $('save').hidden = !display.engineering;
   $('dossier').hidden = display.engineering;
   dossier?.hover(null);
   if (barBack) barBack.visible = barFill.visible = UNIT_BARS_ONLY || display.bars;
@@ -948,7 +950,7 @@ function applyQuality() {
       mesh.material = mesh.instanceColor ? withGroundGait(base,k) : base; }
     for (const [i, part, mat] of [[0, 'hull', ch], [1, 'dark', cd], [2, 'lamp', M.glow]]) { const m = commanders[s.id].children[i]; m.geometry = look.commander[part]; m.userData.clearMaterial = mat; m.material = mat; }
   }
-  HS.setHighScene(high,{orbit:ORBIT_LAB,dim:MATCH_DIM,omitAnnex:TRIO_SHOP,compactAnnex:document.documentElement.dataset.orbitAnnex === 'compact'}); dossier?.refresh();
+  HS.setHighScene(high,{orbit:ORBIT_LAB,dim:MATCH_DIM,omitAnnex:TRIO_SHOP,compactAnnex:document.documentElement.dataset.orbitAnnex === 'compact', hideCorePipes:CLEAR_SPAWN_SIGHTLINES}); dossier?.refresh();
   $('opt-quality').textContent = `畫質：${high ? '高' : '標準'}`; $('opt-quality').setAttribute('aria-pressed', high);
 }
 // 高細節在低密度螢幕以 1.5 倍超取樣，上限 2
@@ -1312,7 +1314,7 @@ if (MATCH_VERSION>=S.BUILDING_REPAIR_VERSION) $('rules').insertAdjacentHTML('bef
 if (CLOCK_RECOVERY) $('rules').insertAdjacentHTML('afterbegin',
   '<li>倍速：1× → 2× → 4× → 0.5×。前景畫面卡頓會分幀補跑對局步數；暫停或切到背景時不推進、不發礦。</li>');
 try {
-  ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM, pylonArt: document.documentElement.dataset.pylonArt === "true", pylonFieldProportions:NEW_FIELD, orbitBackdrop:ORBIT_LAB }));
+  ({ renderer, camera } = W.createWorld(canvas, { commander: false, dim: MATCH_DIM, pylonArt: document.documentElement.dataset.pylonArt === "true", pylonFieldProportions:NEW_FIELD, orbitBackdrop:ORBIT_LAB, hideSpawnGate:CLEAR_SPAWN_SIGHTLINES }));
   if(NEW_FIELD)shopFog=createShopFog(scene,MATCH_DIM);
   if(CORE_SHIELD)pylonModels=Object.fromEntries(L.SEATS.map(s=>[s.id,W.scene.getObjectByName(`pylon-core-${s.id}`)]));
   if (SCENE_SPECIAL_DECK) scene.add(buildSpecialZones(MATCH_DIM,{powers:specialDeckPowers}));
