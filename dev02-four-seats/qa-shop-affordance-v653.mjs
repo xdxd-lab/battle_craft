@@ -74,3 +74,7 @@ assert.equal(h(54),h(53).replaceAll('v6-53','v6-54')
  .replace('data-shop-affordance="true"','data-shop-affordance="true" data-compact-spending="true"')
  .replace('透明購兵介面','精簡消費按鈕'));
 console.log('v6-54: six momentary controls, threshold colors, command dispatch and unchanged previous HTML passed');
+
+assert.equal(h(55),h(54).replaceAll('v6-54','v6-55').replace('src="./main.js"','src="./main.js?v=655"'));
+assert.match(readFileSync(new URL('main.js',import.meta.url),'utf8'), /from '\.\/responsive-field-ui\.js\?v=655'/);
+console.log('v6-55: both the entry and its field UI module use fresh URLs');
