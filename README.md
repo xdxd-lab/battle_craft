@@ -1,4 +1,4 @@
-**[立即遊玩｜最新正式版 v6-52](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-52.html)**
+**[立即遊玩｜最新正式版 v6-53](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-53.html)**
 
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
@@ -11,7 +11,7 @@
 
 橫幅是原創場景概念圖，供儲存庫展示及後續美術方向討論；遊戲內畫面以各版試作為準。
 
-[v6-52 改版紀錄](research/BC-V6-52-SLOW-GROUND-ORBIT.md) · [v6-51 改版紀錄](research/BC-V6-51-ORBIT-DRIFT.md) · [v6-50 改版紀錄](research/BC-V6-50-NO-LOCAL-WAIT.md) · [v6-49 改版紀錄](research/BC-V6-49-SPAWN-AND-RECORD.md) · [v6-48 改版紀錄](research/BC-V6-48-REGEN-AND-GOLIATH.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
+[v6-53 改版紀錄](research/BC-V6-53-SHOP-AFFORDANCE.md) · [v6-52 改版紀錄](research/BC-V6-52-SLOW-GROUND-ORBIT.md) · [v6-51 改版紀錄](research/BC-V6-51-ORBIT-DRIFT.md) · [v6-50 改版紀錄](research/BC-V6-50-NO-LOCAL-WAIT.md) · [v6-49 改版紀錄](research/BC-V6-49-SPAWN-AND-RECORD.md) · [v6-48 改版紀錄](research/BC-V6-48-REGEN-AND-GOLIATH.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
 
 ## 太空站之下｜軌道背景
 

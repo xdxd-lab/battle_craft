@@ -395,3 +395,10 @@ slow_orbit_release.write_text(orbital_drift_release.read_text().replace('v6-51',
     .replace('data-orbit-drift="true"', 'data-orbit-drift="true" data-orbit-pace="slow-ground"')
     .replace('軌道環景與慢速循環','地表環景八分鐘一圈'))
 print(f'{slow_orbit_release} ({slow_orbit_release.stat().st_size:,} bytes)')
+
+# v6-53: HUD-only shop affordability, leaving older pages and sim 67 unchanged.
+shop_affordance_release = ROOT / 'battle_craft-v6-53.html'
+shop_affordance_release.write_text(slow_orbit_release.read_text().replace('v6-52','v6-53')
+    .replace('data-orbit-pace="slow-ground"', 'data-orbit-pace="slow-ground" data-shop-affordance="true"')
+    .replace('地表環景八分鐘一圈','透明購兵介面'))
+print(f'{shop_affordance_release} ({shop_affordance_release.stat().st_size:,} bytes)')

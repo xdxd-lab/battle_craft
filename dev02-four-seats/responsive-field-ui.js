@@ -86,6 +86,41 @@ const CSS = `
  }
  #v18-field-dock > #shop button[aria-pressed=true] small{color:HighlightText}
 }
+/* v6-53: affordability is fill; selection is one separate outline. */
+#v18-field-dock[data-shop-affordance] > #shop button {
+ background:rgba(16,22,27,.23);border:1px solid #647889;color:#f3f6f8;box-shadow:none;
+}
+#v18-field-dock[data-shop-affordance] > #shop button[data-affordable=true] {
+ background:#553f46;border-color:#9d7b81;
+}
+#v18-field-dock[data-shop-affordance] > #shop button[aria-pressed=true] {
+ border-color:#91e8f9;box-shadow:inset 0 0 0 1px #91e8f9, 0 0 0 1px #0b1820;
+}
+#v18-field-dock[data-shop-affordance] > #shop button > b,
+#v18-field-dock[data-shop-affordance] > #shop button > small,
+#v18-field-dock[data-shop-affordance] > #shop button > small i {color:#f3f6f8}
+#v18-field-dock[data-shop-affordance] > #shop button[data-affordable=false] > :is(b,small) {
+ background:rgba(16,22,27,.60);border-radius:2px;box-shadow:0 0 2px rgba(16,22,27,.60);
+}
+#v18-field-shop-meta{position:relative;display:flex;align-items:center;justify-content:center}
+#v18-field-shop-status{
+ display:flex;gap:.25em;align-items:center;position:absolute;right:0;max-width:calc(50% - 46px * var(--field-ui));overflow:hidden;text-overflow:ellipsis;
+ padding:0 calc(5px * var(--field-ui));border:1px solid #91e8f9;border-radius:4px;
+ color:#dffbff;background:#102630;font:650 calc(11px * var(--field-ui))/1.7 system-ui;white-space:nowrap;
+ pointer-events:none;
+}
+#v18-field-shop-status .shop-status-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#v18-field-shop-status .shop-status-state{flex:none}
+@media(forced-colors:active){
+ #v18-field-dock[data-shop-affordance] > #shop button,
+ #v18-field-dock[data-shop-affordance] > #shop button[data-affordable=true] {
+  forced-color-adjust:auto;background:ButtonFace;color:ButtonText;border-color:ButtonText;box-shadow:none;
+ }
+ #v18-field-dock[data-shop-affordance] > #shop button[data-affordable=true]{border-style:solid}
+ #v18-field-dock[data-shop-affordance] > #shop button[data-affordable=false]{border-style:dashed}
+ #v18-field-dock[data-shop-affordance] > #shop button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ #v18-field-dock[data-shop-affordance] > #shop button:focus-visible{outline:2px solid Highlight;outline-offset:1px}
+}
 #v18-field-actions button small{flex:none;white-space:nowrap;color:#d6dfe5;font-size:.87em;font-variant-numeric:tabular-nums}
 #v18-field-dock[data-dock-minerals] > #shop button{touch-action:manipulation}
 #v18-field-dock #v18-core-minerals{
@@ -124,12 +159,19 @@ const CSS = `
 }
 `;
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,trioShop=false,onPointerAction,scale=()=>1}) {
+// Keep -1 as cancellation; falling back to the old occupied pad would re-light it.
+export function describeShopChoice(pads, gold, choice, occupied) {
+  const index=choice??occupied, p=pads[index];
+  return p?.kind&&!p.locked ? `${p.label}｜${occupied!==index?'前往':gold<p.cost?'等礦':'選購中'}` : '';
+}
+
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,trioShop=false,shopPads=null,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
   if(globalPowers)dock.dataset.momentary='';
   if(trioShop)dock.dataset.trioShop='';
+  if(shopPads)dock.dataset.shopAffordance='';
   const actions=document.createElement('div');actions.id='v18-field-actions';
   const makeRow=(name,key)=>{
     const row=document.createElement('div');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.dataset[key]='';actions.append(row);return row;
@@ -137,7 +179,19 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
   const powerRow=makeRow('特殊能力','powerRow'),towerRow=makeRow('購買砲塔','towerRow');
   shop.before(dock);dock.append(actions,shop);
   const amount=document.createElement('span');amount.id='v18-core-minerals';amount.hidden=true;amount.dataset.coreMinerals='';
-  if(onShop){dock.dataset.dockMinerals='';dock.insertBefore(amount,shop);}
+  let shopStatus=null, statusName=null, statusState=null;
+  if(onShop){
+    dock.dataset.dockMinerals='';
+    if(shopPads){
+      const meta=document.createElement('div');meta.id='v18-field-shop-meta';
+      shopStatus=document.createElement('span');shopStatus.id='v18-field-shop-status';
+      shopStatus.hidden=true;shopStatus.setAttribute('role','status');
+      statusName=document.createElement('span');statusName.className='shop-status-name';
+      statusState=document.createElement('span');statusState.className='shop-status-state';
+      shopStatus.append(statusName,statusState);
+      meta.append(amount,shopStatus);dock.insertBefore(meta,shop);
+    }else dock.insertBefore(amount,shop);
+  }
   else document.body.append(amount);
   const optionOf=button=>button&&onShop&&shop.contains(button)&&button.dataset.pad!==undefined?Number(button.dataset.pad):null;
   function shopClick(e){
@@ -238,6 +292,19 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     dock.hidden=!show;
     if(onShop)amount.hidden=!show||!c.alive||c.mode==='end';
     else if(!show||!c.alive||c.mode==='end')amount.hidden=true;
+    if(shopStatus) {
+      const summary=show&&c.alive&&c.mode!=='end'?describeShopChoice(shopPads,c.gold,c.shopChoice,c.pad):'';
+      if(shopStatus.dataset.summary!==summary){
+        shopStatus.dataset.summary=summary;
+        const [name='',phase='']=summary.split('｜');
+        statusName.textContent=name;statusState.textContent=phase?`｜${phase}`:'';
+      }
+      shopStatus.hidden=!summary;
+      if(show)for(const button of shop.querySelectorAll('button[data-pad]')){
+        const can=String(c.gold>=shopPads[button.dataset.pad].cost);
+        if(button.dataset.affordable!==can)button.dataset.affordable=can;
+      }
+    }
     if(!show){lastPose=-1;return;}
     for(const {button,key,get,tower} of buttons){
       const {enabled,affordable}=get();
