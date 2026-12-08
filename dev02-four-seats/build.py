@@ -374,3 +374,10 @@ print(f'{trio_calibration_release} ({trio_calibration_release.stat().st_size:,} 
 regeneration_release = ROOT / 'battle_craft-v6-48.html'
 regeneration_release.write_text(trio_calibration_release.read_text().replace('v6-47','v6-48').replace('data-match="65"','data-match="66" data-goliath-art="classic"').replace('三種兵比例校正','巨人外觀與自然回血'))
 print(f'{regeneration_release} ({regeneration_release.stat().st_size:,} bytes)')
+
+# v6-50 keeps the v6-49 UI, scene and assets; only new matches use sim 67.
+no_local_wait_release = ROOT / 'battle_craft-v6-50.html'
+no_local_wait_release.write_text((ROOT / 'battle_craft-v6-49.html').read_text()
+    .replace('v6-49','v6-50').replace('data-match="66"','data-match="67"')
+    .replace('出兵區視線與紀錄下載','取消單兵等待'))
+print(f'{no_local_wait_release} ({no_local_wait_release.stat().st_size:,} bytes)')
