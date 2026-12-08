@@ -60,20 +60,20 @@ const CSS = `
 }
 /* Keep the 18 controls on one five-column matrix across viewports. The
  last two positions have no DOM control and cannot receive pointer intent. */
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"],[data-match="66"]) #v18-field-dock > #shop {
+#v18-field-dock[data-trio-shop] > #shop {
  grid-template-columns:repeat(5,minmax(0,1fr));
  grid-template-rows:repeat(4,minmax(0,auto));
  gap:calc(4px * var(--field-ui));
 }
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"],[data-match="66"]) #v18-field-dock > #shop button {
+#v18-field-dock[data-trio-shop] > #shop button {
  min-height:calc(42px * var(--field-ui));padding:calc(2px * var(--field-ui)) calc(3px * var(--field-ui));
  display:grid;align-content:center;justify-items:center;gap:0;text-align:center;white-space:normal;
  font-size:calc(11px * var(--field-ui));line-height:1.12;
 }
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"],[data-match="66"]) #v18-field-dock > #shop small {display:flex;justify-content:center;flex-wrap:wrap;gap:0 .35em;font-size:calc(9px * var(--field-ui));white-space:nowrap;}
-:root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"],[data-match="66"]) #v18-field-dock > #shop i {display:inline;font-style:normal;}
+#v18-field-dock[data-trio-shop] > #shop small {display:flex;justify-content:center;flex-wrap:wrap;gap:0 .35em;font-size:calc(9px * var(--field-ui));white-space:nowrap;}
+#v18-field-dock[data-trio-shop] > #shop i {display:inline;font-style:normal;}
 @media (orientation:landscape) and (max-height:470px) {
- :root:is([data-match="61"],[data-match="62"],[data-match="63"],[data-match="64"],[data-match="65"],[data-match="66"]) #v18-field-dock > #shop button { min-height:30px; }
+ #v18-field-dock[data-trio-shop] > #shop button { min-height:30px; }
 }
 #v18-field-dock > #shop button[aria-pressed=true]{
  color:#fff2c9;background:#354556;border-color:#ffe9a8;
@@ -124,11 +124,12 @@ const CSS = `
 }
 `;
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,onPointerAction,scale=()=>1}) {
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,trioShop=false,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
   if(globalPowers)dock.dataset.momentary='';
+  if(trioShop)dock.dataset.trioShop='';
   const actions=document.createElement('div');actions.id='v18-field-actions';
   const makeRow=(name,key)=>{
     const row=document.createElement('div');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.dataset[key]='';actions.append(row);return row;

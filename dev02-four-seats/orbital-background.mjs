@@ -23,13 +23,33 @@ export function orbitTurnMatrix(w,h,az){
   return [ax,bx,cx-(ax+bx)/2,ay,by,cy-(ay+by)/2,0,0,1];
 }
 
-// The renderer and texture loader are injected, so the async selection can be tested.
-export function createOrbitalPlate(scene,canvas,{fixed,load,random=Math.random,colorSpace,followCamera=false}){
+// Each period is foreground, unpaused presentation time, not the match clock.
+export const ORBIT_PERIOD_SECONDS = Object.freeze({earth:240, volcanic:240, city:240, nebula:720});
+
+export function orbitBeltMatrix(w,h,az,span,phase){
+  const uv=orbitTurnMatrix(w,h,az);
+  // Apply screen/camera rotation in the original square view first. Then place
+  // that square at a longitude on the belt. V stays clamped; only U repeats.
+  uv[0]*=span;uv[1]*=span;
+  uv[2]=uv[2]*span+(1-span)*.5+phase;
+  return uv;
+}
+
+// The renderer and texture loaders are injected, so selection and wrap can be tested.
+export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,random=Math.random,colorSpace,followCamera=false}){
   const lock=ORBITS.includes(fixed)?fixed:null;
   let wanted=lock??chooseOrbit(null,random), active=null, quality=null, map=null, serial=0, started=false, pending=null;
-  let busy=false, failed=false, angle=0;
+  let busy=false, failed=false, angle=0, phase=0, panoramic=false, anchor=0;
   const fit=()=>{
     if(!map||!canvas.clientWidth||!canvas.clientHeight)return;
+    if(panoramic){
+      map.matrixAutoUpdate=false;
+      const span=map.image.height/map.image.width;
+      const uv=orbitBeltMatrix(canvas.clientWidth,canvas.clientHeight,followCamera?angle:0,span,0);
+      anchor=uv[2];uv[2]+=phase;
+      map.matrix.set(...uv);
+      return;
+    }
     if(followCamera){
       map.matrixAutoUpdate=false;
       map.matrix.set(...orbitTurnMatrix(canvas.clientWidth,canvas.clientHeight,angle));
@@ -49,10 +69,21 @@ export function createOrbitalPlate(scene,canvas,{fixed,load,random=Math.random,c
     const rev=++serial;
     busy=true;failed=false;
     // Keep the current plate while the next one loads. Standard never requests a high file.
-    const promise=load(target,tier).then(next=>{
+    const still=()=>load(target,tier).then(next=>({next,panorama:false}));
+    const loadTarget=loadLoop
+      ? loadLoop(target,tier).then(next=>({next,panorama:true})).catch(error=>{
+        if(rev!==serial)throw error;
+        return still();
+      })
+      : still();
+    const promise=loadTarget.then(({next,panorama})=>{
       if(rev!==serial){next.dispose();return;}
       next.colorSpace=colorSpace;
-      // Already graded for the background; no lighting, texture tiling, shadows or animation.
+      // Reuse the existing background draw and sampler. Changing longitude
+      // only updates the matrix; no per-frame upload, allocation or mesh.
+      if(panorama) next.wrapS=repeatWrap;
+      if(active!==target) phase=0;
+      panoramic=panorama;
       const old=map;
       map=next;active=target;quality=tier;
       scene.background=next;scene.backgroundIntensity=1;
@@ -64,11 +95,16 @@ export function createOrbitalPlate(scene,canvas,{fixed,load,random=Math.random,c
   }
   return {
     apply, fit,
+    advance(seconds){
+      if(!panoramic||!Number.isFinite(seconds)||seconds<=0)return;
+      phase=(phase+seconds/ORBIT_PERIOD_SECONDS[active])%1;
+      map.matrix.elements[6]=anchor+phase;
+    },
     orient(az){
       if(!followCamera||angle===az)return;
       angle=az;fit();
     },
     match(tier){ if(started&&!lock){wanted=chooseOrbit(wanted,random);return apply(tier);} started=true; },
-    info:()=>({name:ORBIT_NAMES[active]??null,id:active,wanted,tier:quality,width:map?.image.width??0,busy,failed,...(followCamera?{angle,uv:map?.matrix.toArray()??null}:{})}),
+    info:()=>({name:ORBIT_NAMES[active]??null,id:active,wanted,tier:quality,width:map?.image.width??0,busy,failed,...(loadLoop?{panoramic,phase,period:ORBIT_PERIOD_SECONDS[active]??null}:{}),...(followCamera?{angle,uv:map?.matrix.toArray()??null}:{})}),
   };
 }

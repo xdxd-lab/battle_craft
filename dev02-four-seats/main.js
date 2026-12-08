@@ -43,10 +43,12 @@ import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortra
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
 const ORBIT_LAB=document.documentElement.dataset.orbitBackdrop==='true';
+const ORBIT_DRIFT=ORBIT_LAB&&document.documentElement.dataset.orbitDrift==='true';
+const reducedOrbitMotion=ORBIT_DRIFT?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
 const prepView = L.parseView('team:A');
 const prepAzimuth = L.viewAngles(prepView).az;
-const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA}):null;
+const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA,drift:ORBIT_DRIFT}):null;
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
@@ -1247,6 +1249,8 @@ function frame(now) {
     }
   } else advance(dt);
   if (anim < 1) anim = Math.min(1, anim + dt / .7);
+  if(ORBIT_DRIFT && mode!=='paused' && !reducedOrbitMotion.matches)
+    orbitBackdrop.advance(Math.min(.25,Math.max(0,frameMs/1000)));
   pose();
   if(combatAudio?.hasPending()&&state){
     if(!audio.effectsEnabled()||!['play','end'].includes(mode))combatAudio.clear();
@@ -1332,7 +1336,7 @@ try {
         shop:$('shop'),costs:SPECIAL_POWER_COSTS,
         towerLabels:towerNames,
         towerCosts:Object.fromEntries(Object.keys(towerNames).map(kind=>[kind,towerCost(MATCH_VERSION,kind)])),
-        projection:coreBalanceProjection,globalPowers:GLOBAL_POWERS,
+        projection:coreBalanceProjection,globalPowers:GLOBAL_POWERS,trioShop:TRIO_SHOP,
         onPointerAction:GLOBAL_POWERS?()=>canvas.focus({preventScroll:true}):undefined,
         context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,
           alive:!!own?.alive,gold:own?.gold??0,tower:own?.tower?.hp>0?own.tower.kind:null};},
