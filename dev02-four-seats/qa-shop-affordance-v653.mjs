@@ -76,7 +76,9 @@ assert.equal(h(54),h(53).replaceAll('v6-53','v6-54')
 console.log('v6-54: six momentary controls, threshold colors, command dispatch and unchanged previous HTML passed');
 
 assert.equal(h(55),h(54).replaceAll('v6-54','v6-55').replace('src="./main.js"','src="./main.js?v=655"'));
-assert.match(readFileSync(new URL('main.js',import.meta.url),'utf8'), /from '\.\/responsive-field-ui\.js\?v=656'/);
+const fieldStamp=readFileSync(new URL('main.js',import.meta.url),'utf8')
+  .match(/from '\.\/responsive-field-ui\.js\?v=(\d+)'/)?.[1];
+assert(Number(fieldStamp)>=656, 'shared field UI must retain a fresh module URL');
 console.log('v6-55: both the entry and its field UI module use fresh URLs');
 
 assert.equal(h(56),h(55).replaceAll('v6-55','v6-56')
@@ -88,3 +90,7 @@ assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 assert.match(css,/grid-column:2 \/ 5/);
 assert.match(css,/height:32px;min-height:32px;max-height:32px/);
 console.log('v6-56: 32 CSS px rules, centered columns, fresh assets and old HTML isolation passed');
+
+assert.match(h(57), /data-tight-spending="true" data-prep-cleanup="true" data-reinforcement-fx="true"/);
+assert.match(h(57), /src="\.\/main\.js\?v=657"/);
+assert.match(css.split('/* v6-57:')[1], /height:36px;min-height:36px;max-height:36px/);
