@@ -245,7 +245,7 @@ pause_lab = ROOT / 'battle_craft-v6-26-pause-lab.html'
 pause_lab.write_text(clock_release.read_text()
                      .replace('v6-25', 'v6-26 暫停試玩')
                      .replace('data-clock-recovery="true"', 'data-clock-recovery="true" data-stable-pause="true"')
-                     .replace('<button id="pause">', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
+                     .replace('<button id="pause" ', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
 print(f'{pause_lab} ({pause_lab.stat().st_size:,} bytes)')
 
 
@@ -423,3 +423,15 @@ centered_spending_release.write_text(fresh_spending_release.read_text().replace(
     .replace('src="./main.js?v=655"', 'src="./main.js?v=656"')
     .replace('精簡消費按鈕','32 像素消費按鈕'))
 print(f'{centered_spending_release} ({centered_spending_release.stat().st_size:,} bytes)')
+
+# v6-57: preparation screen and actual deployment feedback; sim 67 unchanged.
+reinforcement_release = ROOT / 'battle_craft-v6-57.html'
+reinforcement_release.write_text(centered_spending_release.read_text().replace('v6-56','v6-57')
+    .replace('data-centered-spending="true"', 'data-centered-spending="true" data-tight-spending="true" data-prep-cleanup="true" data-reinforcement-fx="true"')
+    .replace('src="./main.js?v=656"', 'src="./main.js?v=657"')
+    .replace('32 像素消費按鈕','預備畫面與援軍提示')
+    .replace('<div class="box"><div class="row"><div><small>時間', '<div class="box" id="match-readout" hidden><div class="row"><div><small>時間')
+    .replace('<span id="gold">48</span>', '<span id="gold">—</span>')
+    .replace('<button id="pause" ', '<button id="pause" disabled ')
+    .replace('<button id="speed" ', '<button id="speed" disabled '))
+print(f'{reinforcement_release} ({reinforcement_release.stat().st_size:,} bytes)')

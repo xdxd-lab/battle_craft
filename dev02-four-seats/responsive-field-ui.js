@@ -229,6 +229,24 @@ const CSS = `
  :root[data-centered-spending=true] #v18-field-dock > #shop small {font-size:8px;gap:0 1px;}
 }
 
+/* v6-57: adjacent button boxes, each with its own border and hit target. */
+:root[data-tight-spending=true] #v18-field-dock {
+ column-gap:0;
+}
+:root[data-tight-spending=true] #v18-field-dock > #shop,
+:root[data-tight-spending=true] #v18-field-dock > #v18-field-actions,
+:root[data-tight-spending=true] #v18-field-dock #v18-field-actions [role=group] {
+ gap:0;
+}
+:root[data-tight-spending=true] #v18-field-dock > #shop button,
+:root[data-tight-spending=true] #v18-field-dock #v18-field-actions button {
+ height:36px;min-height:36px;max-height:36px;
+}
+:root[data-tight-spending=true] #v18-field-dock > #shop button:focus-visible,
+:root[data-tight-spending=true] #v18-field-dock #v18-field-actions button:focus-visible {
+ outline-offset:-3px;
+}
+
 `;
 
 // Keep -1 as cancellation; falling back to the old occupied pad would re-light it.

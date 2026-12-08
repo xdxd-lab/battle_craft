@@ -4,6 +4,7 @@ import * as L from '../dev05-layout/layout.mjs';
 import * as W from '../dev05-layout/world.js';
 import * as S from './sim.mjs';
 import { createMatchClock } from './match-clock.mjs';
+import { createReinforcementUi } from './reinforcement-ui.mjs?v=657';
 import { BUILDING_REPAIR_COST } from './building-repair.mjs';
 import { ARENA_V8 as ARENA, fitArenaCamera, fitNearCamera } from './arena.mjs';
 import { roadRegions, roadRegionAt, focusRoadCamera } from './road-zoom.mjs';
@@ -38,7 +39,7 @@ import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, SPECIAL_POWER_COSTS, 
 import { createSpecialPowerUi, formatMinerals, powerResult, SPECIAL_POWER_LABELS } from './special-power-ui.js';
 import { COMPACT_SPECIAL_UI_FROM, createCompactSpecialPowerUi, installCompactSpecialHud } from './compact-special-power-ui.js';
 import { createDirectSpecialBeacons } from './direct-special-beacons.js';
-import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS } from './responsive-field-ui.js?v=656';
+import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS } from './responsive-field-ui.js?v=657';
 import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortraitOverview, setPortraitOverviewActionInset, setPortraitOverviewFog, ensureDrawingBuffer, overviewPixelRatio, portraitOverviewScale } from './portrait-overview.js';
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
@@ -46,6 +47,7 @@ const ORBIT_LAB=document.documentElement.dataset.orbitBackdrop==='true';
 const ORBIT_DRIFT=ORBIT_LAB&&document.documentElement.dataset.orbitDrift==='true';
 const reducedOrbitMotion=ORBIT_DRIFT?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
+const PREP_CLEANUP = document.documentElement.dataset.prepCleanup === 'true';
 const prepView = L.parseView('team:A');
 const prepAzimuth = L.viewAngles(prepView).az;
 const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA,drift:ORBIT_DRIFT,slowGround:document.documentElement.dataset.orbitPace==='slow-ground'}):null;
@@ -115,6 +117,7 @@ const creditClock = (now = performance.now()) => {
 };
 const CLEAR_SPAWN_SIGHTLINES = document.documentElement.dataset.clearSpawnSightlines === 'true';
 let inBattle = false, state = null, record = null, seat = null, queue = [], mode = 'menu', speed = DEFAULT_SPEED, accumulator = 0, previous = 0, logRows = [];
+let reinforcementFx;
 let renderer, camera, dossier, towers, specialPowerUi, view = L.parseView('team:A'), angles = L.viewAngles(view), from = null, anim = 1, safe = { l: 0, t: 0, w: 16, h: 9 };
 
 // ---------- 場景物件 ----------
@@ -328,7 +331,9 @@ function setView(v, jump) {
   view = v;
   const preparing = ORBIT_CAMERA && mode === 'menu';
   if (renderer) {
-    W.buildMarkers(markerGroup, !preparing && seat ? { kind: 'seat', id: seat } : v, preparing ? null : seat, MATCH_DIM, {hideAllShopLabels:UNIT_BARS_ONLY});
+    // The preparation camera still uses Team A's orientation, not its allegiance.
+    const markerView = preparing && PREP_CLEANUP ? {kind:'plan'} : !preparing && seat ? {kind:'seat',id:seat} : v;
+    W.buildMarkers(markerGroup, markerView, preparing ? null : seat, MATCH_DIM, {hideAllShopLabels:UNIT_BARS_ONLY});
     for (const marker of markerGroup.children) marker.userData.anchor = marker.position.clone();
   }
   if (ORBIT_CAMERA) $('view').disabled = preparing;
@@ -582,7 +587,7 @@ function stopBackgroundClock() {
 }
 document.addEventListener('visibilitychange', () => {
   audio.sync();
-  if(document.hidden)combatAudio?.clear();
+  if(document.hidden){combatAudio?.clear(); reinforcementFx?.reset();}
   if (CLOCK_RECOVERY) {
     const now = performance.now();
     if (document.hidden) {
@@ -629,6 +634,7 @@ function write(e) {
   // A compatibility replay retains its old event label; render with the current name.
   if (renamedEventLabels.has(e.label)) e = {...e,label:renamedEventLabels.get(e.label)};
   const mine = e.seat && e.seat === seat, who = e.seat && seatName(e.seat);
+  if (e.type === 'buy' && mine) reinforcementFx?.event(e,{seat,mode,hidden:document.hidden});
   const text = {
     start: () => ['info', seat ? `對局開始，你是${seatName(seat)}。走到購買區的信標上會自動購兵。` : '觀戰開始，四席皆由電腦控制。'],
     enter: () => mine && ['info', `進入${e.label}信標，停留期間持續自動購兵。`],
@@ -661,6 +667,7 @@ function write(e) {
 
 // ---------- 對局 ----------
 function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
+  reinforcementFx?.reset();
   orbitBackdrop?.match(surfaceTier());
   if(COMPACT_SPECIAL||DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.close();
   combatAudio?.clear();
@@ -777,20 +784,32 @@ function tick() {
   if (state.mode === 'end') finish();
 }
 function finish() {
+  reinforcementFx?.reset();
   if(COMPACT_SPECIAL||DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.close();
   mode = 'end'; keys.clear(); audio.stopEffects(); record.ticks = state.tick; record.digest = S.digest(state); // 終局立即停掉殘留戰鬥音效；模擬已停，不再觸發新音效，音樂照設定續播
   const won = state.winner === 'draw' ? '平手' : !seat ? `${L.TEAMS[state.winner].name}獲勝` : L.seatById(seat).team === state.winner ? '勝利' : '敗北';
   $('card').innerHTML = `<h3 id="result">${won}</h3><p>${time(state.tick)}　種子 ${state.seed}</p><table><tr><th>席位</th><th>核心</th><th>購買</th><th>花費</th><th>部署</th><th>損失</th><th>擊破</th></tr>${L.SEATS.map(s => { const v = state.seats[s.id]; return `<tr><td>${s.name}席（${relName(s.id)}）</td><td>${v.alive ? Math.ceil(v.hp) : '失守'}</td><td>${v.buys}</td><td>${v.spent}</td><td>${v.deployed}</td><td>${v.lost}</td><td>${v.kills}</td></tr>`; }).join('')}</table><div class="row"><button class="go" id="restart">再來一局</button><button id="look">查看戰場</button></div>`;
   $('restart').onclick = menu; $('look').onclick = () => { $('cover').hidden = true; }; $('cover').hidden = false;
 }
+function syncMatchReadout() {
+  if (!PREP_CLEANUP) return;
+  const preparing = mode === 'menu' || !state;
+  const readout = $('match-readout');
+  if (readout && readout.hidden !== preparing) readout.hidden = preparing;
+  // A seat is not selected yet. Keep the preceding sim and record intact for export.
+  if (preparing && !$('pause').disabled) $('pause').disabled = true;
+  if ($('speed').disabled !== preparing) $('speed').disabled = preparing;
+}
 function menu() {
+  reinforcementFx?.reset();
   roadPress = null;
   setRoadFocus(null);
   specialPowerUi?.close();
   matchClock?.reset();
   mode = 'menu'; combatAudio?.clear(); audio.stopEffects(); audio.setPaused(false); $('cover').hidden = false;
+  syncMatchReadout();
   if (ORBIT_CAMERA) { setFraming(false); setView(prepView, true); }
-  $('card').innerHTML = `<h3>${ORBIT_CAMERA?'預備視角｜':''}選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${TRIO_SHOP?'十八個購兵信標，新增海盜攻擊機、巨人與異形蟲。':USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>${TRIO_SHOP?'點下方的兵種按鈕或場上的信標選兵，也可用 WASD／方向鍵移動指揮官':`點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官`}；V 切換視角，空白鍵暫停。${FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
+  $('card').innerHTML = `<h3>${ORBIT_CAMERA?'預備視角｜':''}選一席開始</h3><p>甲隊（北＋西）對乙隊（南＋東），其餘席位由電腦控制。走到自己購買區的信標上會自動購兵，${MINERALS?'礦不夠':'錢不夠'}就站著等，存夠自動買，繼續站著會再買。攻下對方兩座核心即獲勝。${PREP_CLEANUP?`共有 ${MATCH_PADS.filter(p=>!p.locked).length} 種可購部隊。`:TRIO_SHOP?'十八個購兵信標，新增海盜攻擊機、巨人與異形蟲。':USE_MELEE_KEYS?'十五座信標包含本版新增的狂戰士、火蝙蝠與雷獸。':EXPANSION?`十二座信標沿用九種兵，再加入${unitName('guardian')}、${unitName('valkyrie')}和英雄掠奪者。`:'九座信標分別購買陸戰隊、重騎兵、飛螳、刺蛇、破壞能、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲。'}</p><div id="pick">${L.SEATS.map(s => `<button data-seat="${s.id}"><i style="background:${s.primary};border-color:${s.secondary}"></i><b>${s.name}席</b><small>${L.TEAMS[s.team].name}</small></button>`).join('')}</div><button data-seat="none">觀戰（四席皆電腦）</button><p>${PREP_CLEANUP?'選席後，可點下方的兵種按鈕或場上的信標選兵，也可用 WASD／方向鍵移動指揮官':TRIO_SHOP?'點下方的兵種按鈕或場上的信標選兵，也可用 WASD／方向鍵移動指揮官':`點購買區地面、按數字鍵 1–9${EXPANSION?'、0、-、=':''}${ART_SHOP?' 或 J、K、L（以出兵格上的代號為準）':USE_MELEE_KEYS?' 或 J（狂戰士）、K（火蝙蝠）、L（雷獸）':''}或用 WASD／方向鍵移動指揮官`}；V 切換視角，空白鍵暫停。${PREP_CLEANUP?'購兵區上方兩列是特殊能力與砲塔，下方是兵種，礦量在兩組按鈕之間。再按一次已選的兵種即可停止買兵。':FIELD_CONTROLS?(MATCH_VERSION>=S.LONG_SHOP_VERSION?'特殊能力與砲塔在下方，礦量在砲塔按鈕下側。再按一次已選的兵種即可停止買兵。':'特殊能力與砲塔都使用畫面下方的按鈕，礦量顯示在自己主城旁。再按一次已選的兵種，指揮官會退到信標之間，停止買兵。'):DIRECT_SPECIAL?'本席礦量在主城旁。點自己的清除／控制信標，礦量足夠就直接發動。':COMPACT_SPECIAL?'礦夠才能啟用特殊信標；可按確認、再按同一招，或等 3 秒。':ACTIVE_SPECIAL?'特殊信標需手動選擇，再確認使用。':''}</p><p><small>場景配件含 3D Garden 模型改造，適用 <a href="https://www.3dgarden.app/licence" target="_blank" rel="noopener" style="color:#99d9f4">3D Garden 授權</a>；地表貼圖來自 Poly Haven（CC0）。</small></p><p id="music-credits"><small>背景音樂：${MUSIC_CREDITS.join('；')}。</small></p>${ART_PASS?'<p><a href="./unit-art-gallery.html" style="color:#99d9f4">美術對照：新舊模型與四席配色</a></p>':''}<p class="credit-links">${CREDIT_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</p>`;
   for (const b of $('card').querySelectorAll('[data-seat]')) b.onclick = () => start(b.dataset.seat, hash.has('seed') ? +hash.get('seed') >>> 0 : undefined);
 }
 function shopButtons() {
@@ -830,7 +849,10 @@ function hud() {
   }
   if(mode==='paused')combatAudio?.clear();
   audio.setPaused(mode === 'paused');
-  $('clock').textContent = time(state.tick); $('gold').textContent = seat ? amount(state.seats[seat].gold) : '—';
+  if (!PREP_CLEANUP || mode !== 'menu') {
+    $('clock').textContent = time(state.tick); $('gold').textContent = seat ? amount(state.seats[seat].gold) : '—';
+  }
+  syncMatchReadout();
   if(coreHudOverview) {
   for (const s of L.SEATS) { const v = state.seats[s.id], e = $('core-' + s.id); e.classList.toggle('down', !v.alive); e.querySelector('i').style.width = `${v.hp / CORE_MAX * 100}%`; const hull = `${relName(s.id)} ${Math.ceil(v.hp)}`; if(CORE_SHIELD){
       e.classList.add('pylon-hud');e.querySelector('.shield').style.width=`${v.sh/CORE_SHIELD*100}%`;
@@ -1348,6 +1370,9 @@ try {
         onShop:MATCH_VERSION>=S.LONG_SHOP_VERSION?(index,pointer)=>{toggleShopPad(index);if(pointer)canvas.focus({preventScroll:true});}:undefined,
         notice:text=>say(text,'warn'),scale:()=>portraitOverviewScale(canvas.clientWidth,canvas.clientHeight),
       });
+      if(document.documentElement.dataset.reinforcementFx==='true'){
+        reinforcementFx=createReinforcementUi({dock:specialPowerUi.root,shop:$('shop'),pads:MATCH_PADS,unitName,deploymentUnit});
+      }
     }else if(DIRECT_SPECIAL){
       installCompactSpecialHud($('bar'));
       specialPowerUi=createDirectSpecialBeacons({
