@@ -12,15 +12,18 @@ class El {
   addEventListener(){}
   querySelectorAll(){return this.children.filter(e=>e.dataset.pad!==undefined)}
 }
-function setup(opt){
+function setup(opt,compactSpending=false){
   globalThis.document={createElement:()=>new El(),head:new El(),body:new El(),documentElement:new El(),addEventListener(){}};
   globalThis.window=new El();
   const shop=new El();document.body.append(shop);
   for(const i of pads.keys()){const b=new El();b.dataset.pad=String(i);shop.append(b)}
   const context={seat:'N',mode:'play',alive:true,gold:175,pad:-1,shopChoice:null};
+  const events=[];
   const ui=createResponsiveFieldUi({shop,context:()=>context,trioShop:true,shopPads:opt,
-    costs:{clear:4500,control:6000},towerCosts:{photon:500,spore:500,sunken:500},onShop(){}});
-  return {ui,context,shop,container:shop.parent.children.find(e=>e.id==='v18-field-shop-meta')};
+    costs:{clear:4500,control:6000},towerCosts:{photon:500,spore:500,sunken:500},onShop(){},
+    compactSpending,repairCost:5000,repair:()=>events.push("repair"),notice:()=>events.push("insufficient"),
+    purchaseTower:k=>events.push(k),cast:k=>events.push(k)});
+  return {ui,context,shop,events,container:shop.parent.children.find(e=>e.id==='v18-field-shop-meta')};
 }
 const {ui,context,shop,container}=setup(pads);
 const tag=container.children[1];
@@ -53,3 +56,21 @@ const lum=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
 const bg=[16,22,27].map(v=>v*(1-.77*.4)+255*.77*.4);
 assert((lum([243,246,248])+.05)/(lum(bg)+.05)>=4.5);
 console.log('v6-53: affordability, selection lifecycle, unchanged old entry, and bright-background text contrast passed');
+
+const compact=setup(pads,true);
+assert.equal(compact.ui.root.dataset.compactSpending,'');
+assert(!('compactSpending' in ui.root.dataset));
+const actions=compact.ui.root.children.find(e=>e.id==='v18-field-actions').children.flatMap(row=>row.children);
+assert.equal(actions.length,6);
+for(const [balance,expected] of [[499,'ffffff'],[500,'fffttt'],[4500,'tffttt'],[5000,'tftttt'],[6000,'tttttt']]){
+  compact.context.gold=balance;compact.ui.update();
+  assert.equal(actions.map(b=>b.dataset.affordable[0]).join(''),expected);
+  assert(actions.every(b=>!('aria-pressed' in b.attrs)));
+}
+compact.context.gold=499;actions[3].onclick({detail:0});
+compact.context.gold=500;actions[3].onclick({detail:0});
+assert.deepEqual(compact.events,['insufficient','photon']);
+assert.equal(h(54),h(53).replaceAll('v6-53','v6-54')
+ .replace('data-shop-affordance="true"','data-shop-affordance="true" data-compact-spending="true"')
+ .replace('透明購兵介面','精簡消費按鈕'));
+console.log('v6-54: six momentary controls, threshold colors, command dispatch and unchanged previous HTML passed');
