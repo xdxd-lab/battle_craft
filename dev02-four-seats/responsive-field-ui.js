@@ -197,6 +197,38 @@ const CSS = `
  #v18-field-dock[data-compact-spending] #v18-field-actions button:focus-visible{outline-color:Highlight}
 }
 
+
+/* v6-56: the upper rows occupy columns 2–4 of the same five-column lattice. */
+:root[data-centered-spending=true] #v18-field-dock {
+ grid-template-columns:repeat(5,minmax(0,1fr));
+}
+:root[data-centered-spending=true] #v18-field-dock > :is(#shop,#v18-field-shop-meta) {
+ grid-column:1 / -1;
+}
+:root[data-centered-spending=true] #v18-field-dock > #v18-field-actions {
+ grid-column:2 / 5;padding:0;border:0;
+}
+:root[data-centered-spending=true] #v18-field-dock #v18-field-actions [role=group] {
+ column-gap:calc(4px * var(--field-ui));
+}
+:root[data-centered-spending=true] #v18-field-dock > #shop button,
+:root[data-centered-spending=true] #v18-field-dock #v18-field-actions button {
+ box-sizing:border-box;width:100%;height:32px;min-height:32px;max-height:32px;
+ padding:0 2px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+ justify-items:center;gap:0;text-align:center;line-height:10px;font-size:11px;
+}
+:root[data-centered-spending=true] #v18-field-dock > #shop button > b,
+:root[data-centered-spending=true] #v18-field-dock #v18-field-actions button > strong {
+ max-width:100%;overflow-wrap:anywhere;
+}
+:root[data-centered-spending=true] #v18-field-dock > #shop small,
+:root[data-centered-spending=true] #v18-field-dock #v18-field-actions button small {
+ font-size:9px;line-height:10px;white-space:nowrap;flex-wrap:nowrap;gap:0 2px;
+}
+@media(max-width:360px),(orientation:landscape) and (max-width:560px) {
+ :root[data-centered-spending=true] #v18-field-dock > #shop small {font-size:8px;gap:0 1px;}
+}
+
 `;
 
 // Keep -1 as cancellation; falling back to the old occupied pad would re-light it.

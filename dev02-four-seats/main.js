@@ -38,7 +38,7 @@ import { GLOBAL_SPECIAL_POWER_FROM, SPECIAL_POWER_VERSION, SPECIAL_POWER_COSTS, 
 import { createSpecialPowerUi, formatMinerals, powerResult, SPECIAL_POWER_LABELS } from './special-power-ui.js';
 import { COMPACT_SPECIAL_UI_FROM, createCompactSpecialPowerUi, installCompactSpecialHud } from './compact-special-power-ui.js';
 import { createDirectSpecialBeacons } from './direct-special-beacons.js';
-import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS } from './responsive-field-ui.js?v=655';
+import { createResponsiveFieldUi, CURRENT_FIELD_TOWER_LABELS, FIELD_TOWER_LABELS } from './responsive-field-ui.js?v=656';
 import { PORTRAIT_OVERVIEW_VERSION, isNarrowPortrait, overviewAngles, syncPortraitOverview, setPortraitOverviewActionInset, setPortraitOverviewFog, ensureDrawingBuffer, overviewPixelRatio, portraitOverviewScale } from './portrait-overview.js';
 
 const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W, R = S.RULES;
