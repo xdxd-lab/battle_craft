@@ -415,3 +415,11 @@ fresh_spending_release = ROOT / 'battle_craft-v6-55.html'
 fresh_spending_release.write_text(compact_spending_release.read_text().replace('v6-54','v6-55')
     .replace('src="./main.js"', 'src="./main.js?v=655"'))
 print(f'{fresh_spending_release} ({fresh_spending_release.stat().st_size:,} bytes)')
+
+# v6-56: 32 px spending buttons and centered three-column upper rows.
+centered_spending_release = ROOT / 'battle_craft-v6-56.html'
+centered_spending_release.write_text(fresh_spending_release.read_text().replace('v6-55','v6-56')
+    .replace('data-compact-spending="true"', 'data-compact-spending="true" data-centered-spending="true"')
+    .replace('src="./main.js?v=655"', 'src="./main.js?v=656"')
+    .replace('精簡消費按鈕','32 像素消費按鈕'))
+print(f'{centered_spending_release} ({centered_spending_release.stat().st_size:,} bytes)')
