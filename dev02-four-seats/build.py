@@ -381,3 +381,10 @@ no_local_wait_release.write_text((ROOT / 'battle_craft-v6-49.html').read_text()
     .replace('v6-49','v6-50').replace('data-match="66"','data-match="67"')
     .replace('出兵區視線與紀錄下載','取消單兵等待'))
 print(f'{no_local_wait_release} ({no_local_wait_release.stat().st_size:,} bytes)')
+
+# v6-51 drifts the panoramic backgrounds, preserving sim 67.
+orbital_drift_release = ROOT / 'battle_craft-v6-51.html'
+orbital_drift_release.write_text(no_local_wait_release.read_text().replace('v6-50','v6-51')
+    .replace('data-orbit-camera="true"', 'data-orbit-camera="true" data-orbit-drift="true"')
+    .replace('取消單兵等待','軌道環景與慢速循環'))
+print(f'{orbital_drift_release} ({orbital_drift_release.stat().st_size:,} bytes)')
