@@ -254,6 +254,10 @@ GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
 export const SOURCE_LOCAL_COLLISION_VERSION=63;
 GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION]={...GEOMETRY[SPEED_CENTER_CROSS_VERSION],
   dim:{...GEOMETRY[SPEED_CENTER_CROSS_VERSION].dim,sourceLocalCollision:true}};
+// v6-45a comparison branch. Keep v6-45's current geometry and all other rules.
+export const NO_LOCAL_WAIT_TRIAL_VERSION=64501;
+GEOMETRY[NO_LOCAL_WAIT_TRIAL_VERSION]={...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION],
+  dim:{...GEOMETRY[SOURCE_LOCAL_COLLISION_VERSION].dim,sourceLocalCollision:false}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
