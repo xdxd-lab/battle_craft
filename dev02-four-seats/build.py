@@ -388,3 +388,10 @@ orbital_drift_release.write_text(no_local_wait_release.read_text().replace('v6-5
     .replace('data-orbit-camera="true"', 'data-orbit-camera="true" data-orbit-drift="true"')
     .replace('取消單兵等待','軌道環景與慢速循環'))
 print(f'{orbital_drift_release} ({orbital_drift_release.stat().st_size:,} bytes)')
+
+# v6-52 slows only the three surface-facing panoramas; v6-51 remains available for comparison.
+slow_orbit_release = ROOT / 'battle_craft-v6-52.html'
+slow_orbit_release.write_text(orbital_drift_release.read_text().replace('v6-51','v6-52')
+    .replace('data-orbit-drift="true"', 'data-orbit-drift="true" data-orbit-pace="slow-ground"')
+    .replace('軌道環景與慢速循環','地表環景八分鐘一圈'))
+print(f'{slow_orbit_release} ({slow_orbit_release.stat().st_size:,} bytes)')

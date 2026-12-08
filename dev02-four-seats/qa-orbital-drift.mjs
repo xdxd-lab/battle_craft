@@ -88,3 +88,24 @@ assert.match(dockCode,/if\(trioShop\)dock\.dataset\.trioShop/);
 assert.match(dockCode,/#v18-field-dock\[data-trio-shop\] > #shop \{\s*grid-template-columns:repeat\(5,minmax\(0,1fr\)\);\s*grid-template-rows:repeat\(4,minmax\(0,auto\)\)/);
 assert.match(mainCode,/trioShop:TRIO_SHOP/);
 console.log('v6-51: aspect, clockwise camera control, U wrap, cycle, quality continuity, fallback and asset budgets passed');
+
+const h52=readFileSync(new URL('battle_craft-v6-52.html',import.meta.url),'utf8');
+assert(!h51.includes('data-orbit-pace'));
+assert.match(h52,/data-orbit-drift="true" data-orbit-pace="slow-ground"/);
+assert.equal(h52,h51.replaceAll('v6-51','v6-52')
+ .replace('data-orbit-drift="true"','data-orbit-drift="true" data-orbit-pace="slow-ground"')
+ .replace('軌道環景與慢速循環','地表環景八分鐘一圈'));
+for(const id of ORBITS)for(const slowGround of [false,true]){
+ const p=createOrbitalPlate({},canvas,{fixed:id,slowGround,followCamera:true,repeatWrap:1000,
+  loadLoop:async(_id,tier)=>tier==='std'?texture('lo'):texture('hi',1024,4096),
+  load:async()=>{throw Error('unexpected fallback');}});
+ const period=id==='nebula'?720:slowGround?480:240;
+ await p.apply('std');
+ assert.equal(p.info().period,period);
+ p.advance(period/2);close(p.info().phase,.5);
+ p.orient(Math.PI/2);
+ await p.apply('max');close(p.info().phase,.5);
+ const off=p.info().uv[6]-.5;
+ p.advance(period/2);close(p.info().phase,0);close(p.info().uv[6],off);
+}
+console.log('v6-52: four live scene configurations, both quality tiers and historical pace passed');
