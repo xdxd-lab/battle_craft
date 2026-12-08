@@ -402,3 +402,10 @@ shop_affordance_release.write_text(slow_orbit_release.read_text().replace('v6-52
     .replace('data-orbit-pace="slow-ground"', 'data-orbit-pace="slow-ground" data-shop-affordance="true"')
     .replace('地表環景八分鐘一圈','透明購兵介面'))
 print(f'{shop_affordance_release} ({shop_affordance_release.stat().st_size:,} bytes)')
+
+# v6-54: compact spending buttons with a shared affordability palette.
+compact_spending_release = ROOT / 'battle_craft-v6-54.html'
+compact_spending_release.write_text(shop_affordance_release.read_text().replace('v6-53','v6-54')
+    .replace('data-shop-affordance="true"', 'data-shop-affordance="true" data-compact-spending="true"')
+    .replace('透明購兵介面','精簡消費按鈕'))
+print(f'{compact_spending_release} ({compact_spending_release.stat().st_size:,} bytes)')

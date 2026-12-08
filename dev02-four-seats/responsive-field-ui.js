@@ -157,6 +157,46 @@ const CSS = `
  #v18-field-actions button{min-height:calc(34px * var(--field-ui))}
  #v18-field-dock > #shop button{min-height:calc(34px * var(--field-ui));padding:2px 3px}
 }
+
+/* v6-54: compact purchase controls, only on the new release. */
+#v18-field-dock[data-compact-spending] > #shop button {
+ min-height:calc(36px * var(--field-ui));padding-block:1px;
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions {
+ padding:calc(2px * var(--field-ui));background:transparent;border-color:transparent;
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions button {
+ min-height:calc(33px * var(--field-ui));padding-block:1px;
+ border:1px solid #647889;color:#f3f6f8;background:rgba(16,22,27,.23);
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions button small{color:inherit}
+#v18-field-dock[data-compact-spending] #v18-field-actions button[data-affordable=false] > :is(strong,small) {
+ background:rgba(16,22,27,.60);border-radius:2px;box-shadow:0 0 2px rgba(16,22,27,.60);
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions button[data-affordable=true] {
+ background:#553f46;border-color:#9d7b81;
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions button[data-pressing]:not(:disabled){
+ border-color:#f3dc9a;box-shadow:inset 0 1px 3px #08121a;
+}
+#v18-field-dock[data-compact-spending] #v18-field-actions button:focus-visible{outline:2px solid #f3dc9a;outline-offset:1px}
+@media (orientation:portrait) and (max-height:680px) {
+ #v18-field-dock[data-compact-spending] > #shop button,
+ #v18-field-dock[data-compact-spending] #v18-field-actions button {min-height:30px;}
+}
+@media (orientation:landscape) and (max-height:470px) {
+ #v18-field-dock[data-compact-spending] > #shop button {min-height:28px;}
+ #v18-field-dock[data-compact-spending] #v18-field-actions button {min-height:29px;}
+}
+@media(forced-colors:active){
+ #v18-field-dock[data-compact-spending] #v18-field-actions button,
+ #v18-field-dock[data-compact-spending] #v18-field-actions button[data-affordable=true]{
+  background:ButtonFace;color:ButtonText;border-color:ButtonText;
+ }
+ #v18-field-dock[data-compact-spending] #v18-field-actions button[data-affordable=false]{border-style:dashed}
+ #v18-field-dock[data-compact-spending] #v18-field-actions button:focus-visible{outline-color:Highlight}
+}
+
 `;
 
 // Keep -1 as cancellation; falling back to the old occupied pad would re-light it.
@@ -165,13 +205,14 @@ export function describeShopChoice(pads, gold, choice, occupied) {
   return p?.kind&&!p.locked ? `${p.label}｜${occupied!==index?'前往':gold<p.cost?'等礦':'選購中'}` : '';
 }
 
-export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,trioShop=false,shopPads=null,onPointerAction,scale=()=>1}) {
+export function createResponsiveFieldUi({shop,costs,towerCosts,context,projection,cast,purchaseTower,repairCost,repair,notice,onShop,towerLabels=FIELD_TOWER_LABELS,globalPowers=false,trioShop=false,shopPads=null,compactSpending=false,onPointerAction,scale=()=>1}) {
   const css=document.createElement('style');css.id='responsive-field-style';css.textContent=CSS;document.head.append(css);
   document.documentElement.classList.add('field-controls-v18');
   const dock=document.createElement('section');dock.id='v18-field-dock';dock.hidden=true;dock.setAttribute('aria-label','本席戰場操作');
   if(globalPowers)dock.dataset.momentary='';
   if(trioShop)dock.dataset.trioShop='';
   if(shopPads)dock.dataset.shopAffordance='';
+  if(compactSpending)dock.dataset.compactSpending='';
   const actions=document.createElement('div');actions.id='v18-field-actions';
   const makeRow=(name,key)=>{
     const row=document.createElement('div');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.dataset[key]='';actions.append(row);return row;

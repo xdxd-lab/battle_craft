@@ -1338,6 +1338,7 @@ try {
         towerCosts:Object.fromEntries(Object.keys(towerNames).map(kind=>[kind,towerCost(MATCH_VERSION,kind)])),
         projection:coreBalanceProjection,globalPowers:GLOBAL_POWERS,trioShop:TRIO_SHOP,
         shopPads:TRIO_SHOP&&document.documentElement.dataset.shopAffordance==='true'?MATCH_PADS:null,
+        compactSpending:document.documentElement.dataset.compactSpending==='true',
         onPointerAction:GLOBAL_POWERS?()=>canvas.focus({preventScroll:true}):undefined,
         context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,
           alive:!!own?.alive,gold:own?.gold??0,shopChoice:own?.shopChoice,pad:own?.pad,tower:own?.tower?.hp>0?own.tower.kind:null};},
