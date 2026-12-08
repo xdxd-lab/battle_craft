@@ -409,3 +409,9 @@ compact_spending_release.write_text(shop_affordance_release.read_text().replace(
     .replace('data-shop-affordance="true"', 'data-shop-affordance="true" data-compact-spending="true"')
     .replace('透明購兵介面','精簡消費按鈕'))
 print(f'{compact_spending_release} ({compact_spending_release.stat().st_size:,} bytes)')
+
+# v6-55: a new module URL so mobile browsers do not keep the v6-53 HUD.
+fresh_spending_release = ROOT / 'battle_craft-v6-55.html'
+fresh_spending_release.write_text(compact_spending_release.read_text().replace('v6-54','v6-55')
+    .replace('src="./main.js"', 'src="./main.js?v=655"'))
+print(f'{fresh_spending_release} ({fresh_spending_release.stat().st_size:,} bytes)')
