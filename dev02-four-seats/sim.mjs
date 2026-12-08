@@ -264,6 +264,10 @@ GEOMETRY[SHOP_TRIO_CALIBRATION_VERSION]=GEOMETRY[SOURCE_BASE_LAYOUT_VERSION];
 import { SOURCE_REGENERATION_VERSION } from './source-regeneration.mjs';
 export { SOURCE_REGENERATION_VERSION };
 GEOMETRY[SOURCE_REGENERATION_VERSION]=GEOMETRY[SHOP_TRIO_CALIBRATION_VERSION];
+// v6-50 starts from sim 66 but skips the local ally-wait path in new games only.
+export const NO_LOCAL_WAIT_VERSION=67;
+GEOMETRY[NO_LOCAL_WAIT_VERSION]={...GEOMETRY[SOURCE_REGENERATION_VERSION],
+  dim:{...GEOMETRY[SOURCE_REGENERATION_VERSION].dim,sourceLocalCollision:false}};
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
