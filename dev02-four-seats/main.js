@@ -48,7 +48,7 @@ const reducedOrbitMotion=ORBIT_DRIFT?matchMedia('(prefers-reduced-motion: reduce
 const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
 const prepView = L.parseView('team:A');
 const prepAzimuth = L.viewAngles(prepView).az;
-const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA,drift:ORBIT_DRIFT}):null;
+const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA,drift:ORBIT_DRIFT,slowGround:document.documentElement.dataset.orbitPace==='slow-ground'}):null;
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);

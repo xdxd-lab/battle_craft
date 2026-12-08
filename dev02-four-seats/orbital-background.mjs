@@ -26,6 +26,8 @@ export function orbitTurnMatrix(w,h,az){
 // Each period is foreground, unpaused presentation time, not the match clock.
 export const ORBIT_PERIOD_SECONDS = Object.freeze({earth:240, volcanic:240, city:240, nebula:720});
 
+const SLOW_GROUND_PERIOD_SECONDS=Object.freeze({...ORBIT_PERIOD_SECONDS,earth:480,volcanic:480,city:480});
+
 export function orbitBeltMatrix(w,h,az,span,phase){
   const uv=orbitTurnMatrix(w,h,az);
   // Apply screen/camera rotation in the original square view first. Then place
@@ -36,7 +38,8 @@ export function orbitBeltMatrix(w,h,az,span,phase){
 }
 
 // The renderer and texture loaders are injected, so selection and wrap can be tested.
-export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,random=Math.random,colorSpace,followCamera=false}){
+export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,random=Math.random,colorSpace,followCamera=false,slowGround=false}){
+  const periods=slowGround?SLOW_GROUND_PERIOD_SECONDS:ORBIT_PERIOD_SECONDS;
   const lock=ORBITS.includes(fixed)?fixed:null;
   let wanted=lock??chooseOrbit(null,random), active=null, quality=null, map=null, serial=0, started=false, pending=null;
   let busy=false, failed=false, angle=0, phase=0, panoramic=false, anchor=0;
@@ -97,7 +100,7 @@ export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,
     apply, fit,
     advance(seconds){
       if(!panoramic||!Number.isFinite(seconds)||seconds<=0)return;
-      phase=(phase+seconds/ORBIT_PERIOD_SECONDS[active])%1;
+      phase=(phase+seconds/periods[active])%1;
       map.matrix.elements[6]=anchor+phase;
     },
     orient(az){
@@ -105,6 +108,6 @@ export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,
       angle=az;fit();
     },
     match(tier){ if(started&&!lock){wanted=chooseOrbit(wanted,random);return apply(tier);} started=true; },
-    info:()=>({name:ORBIT_NAMES[active]??null,id:active,wanted,tier:quality,width:map?.image.width??0,busy,failed,...(loadLoop?{panoramic,phase,period:ORBIT_PERIOD_SECONDS[active]??null}:{}),...(followCamera?{angle,uv:map?.matrix.toArray()??null}:{})}),
+    info:()=>({name:ORBIT_NAMES[active]??null,id:active,wanted,tier:quality,width:map?.image.width??0,busy,failed,...(loadLoop?{panoramic,phase,period:periods[active]??null}:{}),...(followCamera?{angle,uv:map?.matrix.toArray()??null}:{})}),
   };
 }
