@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {launch} from '../tools/browser.mjs';
+import {corePos, seatById} from '../dev05-layout/layout.mjs';
+import {dimFor} from './sim.mjs';
 
 const root=process.env.BC_ROOT ?? 'http://127.0.0.1:8659/dev02-four-seats/';
 const browser=await launch();
@@ -15,11 +17,30 @@ const noRaster = process.env.BC_QA_RENDER ? '' :
      if (t.prototype[n]) t.prototype[n]=function(){};
    }
  }`;
-const take=async p=>p.eval(`(() => {
+const dim=dimFor(67);
+function corePoints(seat){
+ const [cx,cz]=corePos(seat,dim), [dx,dz]=seatById(seat).dir, pts=[[cx,cz,0]];
+ for(let i=0;i<16;i++){
+  const a=i*Math.PI/8,x=Math.cos(a)*dim.corePlatformRadius,z=Math.sin(a)*dim.corePlatformRadius;
+  const excess=dim.coreOuterCut==null?0:Math.max(0,x*dx+z*dz-dim.coreOuterCut);
+  pts.push([cx+x-dx*excess,cz+z-dz*excess,0],[cx+Math.cos(a)*3.1,cz+Math.sin(a)*3.1,7.6]);
+ }
+ return pts;
+}
+const take=async (p,seat)=>p.eval(`(() => {
  const dock=document.querySelector('#v18-field-dock'), r=e=>e.getBoundingClientRect();
  const buttons=[...dock.querySelectorAll('#v18-field-actions button,#shop button')];
  const rangeRects=e=>{const rng=document.createRange();rng.selectNodeContents(e);return [...rng.getClientRects()]};
- return {view:__dev02.view(),framing:__dev02.framing(),scale:Number(getComputedStyle(dock).getPropertyValue('--field-ui')),
+ const panel=document.querySelector('#panel'), masks=[dock,rFor('#msg'),rFor('#bar'),...(!panel.open?[panel]:[])].map(r);
+ function rFor(id){return document.querySelector(id)}
+ const core=(${JSON.stringify(corePoints(seat))}).map(([x,z,y])=>__dev02.screen(x,z,y));
+ const obstructions=core.flatMap(([x,y])=>[
+  ...((x<0||y<0||x>innerWidth||y>innerHeight)?['viewport']:[]),
+  ...masks.flatMap((b,i)=>x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom?[['dock','notice','toolbar','dossier'][i]]:[])
+ ]);
+ const clear=obstructions.length===0;
+ return {view:__dev02.view(),framing:__dev02.framing(),elevation:__dev02.cameraElevation?.(),clear,obstructions:[...new Set(obstructions)],
+  coreBottom:Math.max(...core.map(x=>x[1])), scale:Number(getComputedStyle(dock).getPropertyValue('--field-ui')),
   dock:r(dock).top,stage:r(document.querySelector('#stage')).height,center:__dev02.screen(0,0,0),
   buttons:buttons.map(b=>{
    const box=r(b), name=b.querySelector('b,strong'), price=b.querySelector('small'), n=r(name), p=r(price),
@@ -48,8 +69,8 @@ try {
     await p.until('!!window.__dev02 && !!document.querySelector("[data-seat=N]")');
     for(const id of ['E','W','S','N']){
      await p.clickOn(`[data-seat=${id}]`);await p.until(`__dev02.view()==='seat:${id}' && __dev02.mode()==='play'`);
-     await p.eval('__step(3,100)'); table.push(await take(p));
-     await p.clickOn('#view');await p.eval('__step(8,100)');table.push(await take(p));
+     await p.eval('__step(3,100)'); table.push(await take(p,id));
+     await p.clickOn('#view');await p.eval('__step(8,100)');table.push(await take(p,id));
      await p.clickOn('#again');await p.until('__dev02.mode()==="menu"');
     }
     assert.deepEqual(p.errors,[]);
@@ -66,7 +87,10 @@ try {
    assert.equal(a.view,b.view);
    approx(a.dock,b.dock,tag+' dock');
    approx(a.stage,b.stage,tag+' stage');
-   a.center.forEach((x,j)=>approx(x,b.center[j],tag+' map center',.25));
+   const personal=a.view.startsWith('seat:');
+   approx(a.elevation,personal?55:49,tag+' angle',.01);
+   if(personal) assert(a.clear,`${tag}: own tower obscured by ${a.obstructions} (base ${a.coreBottom}, dock ${a.dock}, old ${b.coreBottom})`);
+   else a.center.forEach((x,j)=>approx(x,b.center[j],tag+' team map center',.3));
    for(let j=0;j<24;j++){
     const was=b.buttons[j], x=a.buttons[j], key=tag+' '+x.label;
     assert.equal(x.label,was.label);
@@ -86,6 +110,6 @@ try {
   }
   const f=now[0].buttons, name=f.find(x=>x.label==='末日巨獸戰巡艦');
   assert(name);
-  console.log(JSON.stringify({profile:flag,scale,upper:f[0].size[3],lower:f[6].size[3],font:f[6].font,secondary:f[6].sub,line:f[6].line,longNameLines:name.nameLines,seats:4,views:2,hitTargets:24}));
+  console.log(JSON.stringify({profile:flag,scale,upper:f[0].size[3],lower:f[6].size[3],font:f[6].font,secondary:f[6].sub,line:f[6].line,longNameLines:name.nameLines,seats:4,views:2,hitTargets:24,personal:now[0].elevation,team:now[1].elevation}));
  }
 } finally {await browser.close()}

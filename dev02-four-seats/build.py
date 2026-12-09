@@ -489,9 +489,20 @@ spending_text_css = '''/* Use the same compressed-portrait scale as the boxes. A
   font-size:calc(8px * var(--field-ui));
  }
 }
+/* Keep a short portrait's top controls from consuming the 55° play area. */
+@media(orientation:portrait) and (max-width:700px) and (max-height:680px) {
+ :root[data-personal-near-active] #bar[data-compact-special] > #match-readout + .box {
+  grid-column:1/-1;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ :root[data-personal-near-active] #bar[data-compact-special] > #match-readout + .box > .row:not([hidden]) {
+  display:contents;
+ }
+}
 '''
 scaled_spending_release.write_text(responsive_spending_release.read_text().replace('v6-58', 'v6-59')
-    .replace('data-spending-height="80"', 'data-spending-height="80" data-spending-text="scaled"', 1)
-    .replace('響應式購兵按鈕', '購兵文字可讀性')
+    .replace('data-spending-height="80"', 'data-spending-height="80" data-spending-text="scaled" data-personal-near-pitch="55"', 1)
+    .replace('src="./main.js?v=657"', 'src="./main.js?v=659"')
+    .replace('響應式購兵按鈕', '個人視角與購兵文字')
     .replace('</style>', spending_text_css + '</style>', 1))
 print(f'{scaled_spending_release} ({scaled_spending_release.stat().st_size:,} bytes)')

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-absolute-speed="true" data-clock-recovery="true" data-stable-pause="true" data-half-speed="true" data-match="67" data-clear-spawn-sightlines="true" data-goliath-art="classic" data-orbit-backdrop="true" data-orbit-camera="true" data-orbit-drift="true" data-orbit-pace="slow-ground" data-shop-affordance="true" data-compact-spending="true" data-centered-spending="true" data-tight-spending="true" data-spending-height="80" data-spending-text="scaled" data-prep-cleanup="true" data-reinforcement-fx="true" data-combat-audio="focus" data-art615="true" data-field-size="true" data-visual-polish="r13" data-pylon-art="true" data-shared-dossier="true" data-special-lab="true" data-special-controls="dock">
+<html lang="zh-Hant" data-absolute-speed="true" data-clock-recovery="true" data-stable-pause="true" data-half-speed="true" data-match="67" data-clear-spawn-sightlines="true" data-goliath-art="classic" data-orbit-backdrop="true" data-orbit-camera="true" data-orbit-drift="true" data-orbit-pace="slow-ground" data-shop-affordance="true" data-compact-spending="true" data-centered-spending="true" data-tight-spending="true" data-spending-height="80" data-spending-text="scaled" data-personal-near-pitch="55" data-prep-cleanup="true" data-reinforcement-fx="true" data-combat-audio="focus" data-art615="true" data-field-size="true" data-visual-polish="r13" data-pylon-art="true" data-shared-dossier="true" data-special-lab="true" data-special-controls="dock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -115,13 +115,23 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
   font-size:calc(8px * var(--field-ui));
  }
 }
+/* Keep a short portrait's top controls from consuming the 55° play area. */
+@media(orientation:portrait) and (max-width:700px) and (max-height:680px) {
+ :root[data-personal-near-active] #bar[data-compact-special] > #match-readout + .box {
+  grid-column:1/-1;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ :root[data-personal-near-active] #bar[data-compact-special] > #match-readout + .box > .row:not([hidden]) {
+  display:contents;
+ }
+}
 </style>
 <link rel="stylesheet" href="./dossier-shared.css">
 </head>
 <body>
 <canvas id="stage" tabindex="0" aria-label="四席十字戰場。點購買區地面或用方向鍵移動指揮官，站上信標自動購兵"></canvas>
 <div id="bar">
-  <h1>BattleCraft v6-59<small>購兵文字可讀性</small></h1>
+  <h1>BattleCraft v6-59<small>個人視角與購兵文字</small></h1>
   <div class="box" id="match-readout" hidden><div class="row"><div><small>時間</small><span id="clock">00:00</span></div><div><small id="gold-label">金幣</small><span id="gold">—</span></div></div></div>
   <div class="box"><div class="row"><button id="pause" disabled type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">暫停</button><button id="speed" disabled aria-label="遊戲速度 1×，切換速度">1×</button></div><div class="row"><button id="framing" title="在近景與四席全景間切換">切全景</button><button id="opt-bars" aria-pressed="true">部隊血條</button></div><div class="row"><button id="view" disabled>預備視角</button><button id="again">重新選席</button></div><div class="row" id="road-zoom-nav" role="group" aria-label="道路近景" hidden><button id="road-zoom-lower" type="button">切到下路</button><button id="road-zoom-reset" type="button">返回原視角</button></div></div>
   <div class="box" role="group" aria-label="顯示與聲音設定"><div class="row"><button id="opt-quality" aria-pressed="true" title="高與標準：模型、地表、遠景、配件、解析度">畫質：高</button><button id="opt-engineering" aria-pressed="false" aria-controls="panel" title="開啟後切換視窗或分頁會暫停">工程模式</button></div><div class="row"><button id="opt-music" aria-pressed="true" title="背景音樂音量：關／小／中／大">音樂：中</button><button id="opt-sfx" aria-pressed="true" title="攻擊音效音量：關／小／中／大">音效：中</button></div><button id="tower-buy" hidden></button><div id="now-playing" role="status" aria-live="polite" hidden></div></div>
@@ -165,6 +175,6 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
     "./DRACOLoader.local.js": "../vendor/addons/loaders/DRACOLoader.js"
   }
 }</script>
-<script type="module" src="./main.js?v=657"></script>
+<script type="module" src="./main.js?v=659"></script>
 </body>
 </html>

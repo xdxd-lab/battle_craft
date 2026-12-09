@@ -48,6 +48,7 @@ const ORBIT_DRIFT=ORBIT_LAB&&document.documentElement.dataset.orbitDrift==='true
 const reducedOrbitMotion=ORBIT_DRIFT?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
 const PREP_CLEANUP = document.documentElement.dataset.prepCleanup === 'true';
+const PERSONAL_NEAR_55 = document.documentElement.dataset.personalNearPitch === '55';
 const prepView = L.parseView('team:A');
 const prepAzimuth = L.viewAngles(prepView).az;
 const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSearchParams(location.hash.slice(1)).get('orbit'),followCamera:ORBIT_CAMERA,drift:ORBIT_DRIFT,slowGround:document.documentElement.dataset.orbitPace==='slow-ground'}):null;
@@ -324,11 +325,14 @@ function keepMarkersReadable() {
     marker.position.copy(markerProjection.unproject(camera));
   }
 }
+const hasPersonalNearPitch = () => PERSONAL_NEAR_55 && view.kind === 'seat' && !overview;
 function setView(v, jump) {
+  const hadPersonalNearPitch = hasPersonalNearPitch();
   roadPress = null;
   setRoadFocus(null);
   if (!jump) { from = { ...angles }; anim = 0; } else { anim = 1; from = null; }
   view = v;
+  if (renderer && hadPersonalNearPitch !== hasPersonalNearPitch()) resize();
   const preparing = ORBIT_CAMERA && mode === 'menu';
   if (renderer) {
     // The preparation camera still uses Team A's orientation, not its allegiance.
@@ -348,6 +352,7 @@ function pose() {
   if (anim === 1 && fittedView === view && fittedSafe === safe) return;
   fittedView = anim === 1 ? view : null; fittedSafe = safe; poseRevision++;
   const to = L.viewAngles(view), k = anim * anim * (3 - 2 * anim);
+  if (hasPersonalNearPitch()) to.el = 55 * Math.PI / 180;
   if (from && anim < 1) { const turn = Math.atan2(Math.sin(to.az - from.az), Math.cos(to.az - from.az)); angles = { az: from.az + turn * k, el: from.el + (to.el - from.el) * k }; } else angles = to;
   if (ORBIT_CAMERA) orbitBackdrop?.orient(angles.az - prepAzimuth);
   const base=overview?(a,aspect)=>fitArenaCamera(a,aspect,CAMERA_DIM):(a,aspect)=>fitNearCamera(a,aspect,seat,{includeCore:FIELD_CONTROLS,dim:CAMERA_DIM});
@@ -366,7 +371,7 @@ function setFraming(full) {
   overview = full;
   fittedView = null;
   $('framing').textContent = full ? '切近景' : '切全景';
-  if (renderer && MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION && isNarrowPortrait(canvas.clientWidth, canvas.clientHeight)) resize();
+  if (renderer && (PERSONAL_NEAR_55 || (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION && isNarrowPortrait(canvas.clientWidth, canvas.clientHeight)))) resize();
 }
 // 訊息列一律貼在購兵列上緣之上（九鈕兩列、三列高度隨畫面變），不壓到按鈕文字
 function placeMsg(scale = 1) {
@@ -381,23 +386,37 @@ function placeMsg(scale = 1) {
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+  if (PERSONAL_NEAR_55) document.documentElement.toggleAttribute('data-personal-near-active',hasPersonalNearPitch());
   orbitBackdrop?.fit();
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) {
     portraitAtlas = syncPortraitOverview(overview,w,h);
     setPortraitOverviewFog(scene.fog,portraitAtlas);
   }
+  // Read the scaled dock from the very first frame of a personal view; draw()
+  // may not have set it yet in a compressed Android desktop-site viewport.
+  if (hasPersonalNearPitch() && specialPowerUi?.root && !specialPowerUi.root.hidden) {
+    specialPowerUi.root.style.setProperty('--field-ui',String(Math.max(1,portraitOverviewScale(w,h))));
+  }
   const shopH = placeMsg(portraitAtlas || 1);
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) setPortraitOverviewActionInset(portraitAtlas,shopH);
   const compact = h <= 560 || portraitAtlas;
   if (compact !== compactPadLabels) { compactPadLabels = compact; buildPads(); }
-  const portrait = h > w, bar = $('bar').getBoundingClientRect(), panel = $('panel').getBoundingClientRect(), open = $('panel').open && w >= 1100 && !compact, bottom = portraitAtlas ? shopH + 42 * portraitAtlas : Math.max(portrait ? 170 : h > 560 ? 116 : 90, shopH + (SCENE_SPECIAL_DECK && portrait ? 72 : 34)); // 保留購兵列與其上方一行訊息，最下列信標不被遮（九鈕：直式三列、橫式兩列）
+  const portrait = h > w, bar = $('bar').getBoundingClientRect(), panel = $('panel').getBoundingClientRect(), open = $('panel').open && w >= 1100 && !compact;
+  let bottom = portraitAtlas ? shopH + 42 * portraitAtlas : Math.max(portrait ? 170 : h > 560 ? 116 : 90, shopH + (SCENE_SPECIAL_DECK && portrait ? 72 : 34)); // 保留購兵列與其上方一行訊息，最下列信標不被遮（九鈕：直式三列、橫式兩列）
+  const drop = portraitAtlas ? 0 : Math.round(h * (compact ? .018 : .026));
+  if (hasPersonalNearPitch() && portrait) {
+    const noticeTop = $('msg').getBoundingClientRect().top;
+    const collapsedDossierTop = !$('panel').open && panel.top > h / 2 ? panel.top : Infinity;
+    // Keep the near-camera fit above actual bottom UI, including a wrapped
+    // announcement. Account for the projection drop applied below as well.
+    bottom = Math.max(bottom, h - Math.min(noticeTop,collapsedDossierTop) + 6 + drop);
+  }
   let l = portraitAtlas ? 7 * portraitAtlas : portrait ? 0 : bar.right + 8, r = portraitAtlas ? 7 * portraitAtlas : portrait || !open ? 0 : w - panel.left + 8; const t = portrait ? bar.bottom + 8 * (portraitAtlas || 1) : 0;
   if (!portrait && w - 2 * Math.max(l, r) > h * 1.25) l = r = Math.max(l, r);
   safe = { l, t, w: Math.max(80, w - l - r), h: Math.max(80, h - t - bottom) };
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) ensureDrawingBuffer(renderer,w,h,overviewPixelRatio(pixelRatio(),portraitAtlas));
   else { renderer.setPixelRatio(pixelRatio()); renderer.setSize(w,h,false); }
   // Shift the whole projection so the floor, markers, and input ray stay aligned.
-  const drop = portraitAtlas ? 0 : Math.round(h * (compact ? .018 : .026));
   camera.aspect = safe.w / safe.h; camera.fov = L.FOV;
   camera.setViewOffset(safe.w, safe.h, -safe.l, -safe.t - drop, w, h);
   safe = { ...safe, t: safe.t + drop };
@@ -1427,7 +1446,7 @@ try {
   shopWide?.addEventListener('change',()=>{shopButtons();buildPads();dossier?.refresh();if(state)hud();resize();});
   applyDisplay(false); applyQuality();
   applySurface();
-  const watch = new ResizeObserver(resize); [canvas, $('panel'), $('bar'), ...(FIELD_CONTROLS&&specialPowerUi?.root?[specialPowerUi.root]:[])].forEach(o => watch.observe(o)); $('panel').addEventListener('toggle', resize);
+  const watch = new ResizeObserver(resize); [canvas, $('panel'), $('bar'), ...(PERSONAL_NEAR_55?[$('msg')]:[]), ...(FIELD_CONTROLS&&specialPowerUi?.root?[specialPowerUi.root]:[])].forEach(o => watch.observe(o)); $('panel').addEventListener('toggle', resize);
   if (MATCH_VERSION >= PORTRAIT_OVERVIEW_VERSION) window.visualViewport?.addEventListener('resize',resize);
   shopUi(); setView(view, true); resize(); menu(); hud(); requestAnimationFrame(frame);
 } catch (err) {
@@ -1441,3 +1460,6 @@ try {
 // 供自動核對：唯讀快照
 window.__dev02 = { ...(orbitBackdrop?{orbit:orbitBackdrop.info}:{}), ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
   screen: (x, z, y = .1) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; }, pad: i => S.padWorld(seat, i, MATCH_DIM), padModels: () => padModels.children.map(g => ({ seat: g.userData.seat, pad: g.userData.pad, kind: MATCH_PADS[g.userData.pad].kind, visible: g.visible, yaw: g.rotation.y })), padModel: i => { const m = padModels.children.find(o => o.userData.pad === i && o.userData.seat === seat); return m && [m.position.x, m.position.y + .8, m.position.z]; }, inside: () => { pose(); const b = [1e9, 1e9, -1e9, -1e9]; for (const p of L.framePoints(view, ARENA)) { const [x, y] = window.__dev02.screen(p[0], p[2], p[1]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b[0] >= safe.l - 1 && b[1] >= safe.t - 1 && b[2] <= safe.l + safe.w + 1 && b[3] <= safe.t + safe.h + 1; } };
+
+if (PERSONAL_NEAR_55) window.__dev02.cameraElevation = () =>
+  THREE.MathUtils.radToDeg(Math.asin(-camera.getWorldDirection(new THREE.Vector3()).y));
