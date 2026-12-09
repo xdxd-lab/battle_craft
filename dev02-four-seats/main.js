@@ -9,7 +9,7 @@ import { BUILDING_REPAIR_COST } from './building-repair.mjs';
 import { ARENA_V8 as ARENA, fitArenaCamera, fitNearCamera } from './arena.mjs';
 import { roadRegions, roadRegionAt, focusRoadCamera } from './road-zoom.mjs';
 import * as SF from './surfaces.js';
-import { createOrbitBackdrop } from './orbital-background.js';
+import { createOrbitBackdrop } from './orbital-background.js?v=660';
 import { commercialGeometry, commercialMaterials } from './commercial-art.js';
 import { advanceGroundGait, groundGaitBuffer, groundGaitPose, groundGaitVisible, usesGroundGait, withGroundGait } from './ground-motion-art.js';
 import { advanceFlightBank, flightBankPose, usesFlightBank } from './flight-bank-art.js';
@@ -48,6 +48,7 @@ const ORBIT_DRIFT=ORBIT_LAB&&document.documentElement.dataset.orbitDrift==='true
 const reducedOrbitMotion=ORBIT_DRIFT?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const ORBIT_CAMERA = document.documentElement.dataset.orbitCamera === 'true';
 const PREP_CLEANUP = document.documentElement.dataset.prepCleanup === 'true';
+const ORBIT_PITCH_FRAMING = document.documentElement.dataset.orbitPitchFraming === 'true';
 const PERSONAL_NEAR_55 = document.documentElement.dataset.personalNearPitch === '55';
 const prepView = L.parseView('team:A');
 const prepAzimuth = L.viewAngles(prepView).az;
@@ -354,7 +355,11 @@ function pose() {
   const to = L.viewAngles(view), k = anim * anim * (3 - 2 * anim);
   if (hasPersonalNearPitch()) to.el = 55 * Math.PI / 180;
   if (from && anim < 1) { const turn = Math.atan2(Math.sin(to.az - from.az), Math.cos(to.az - from.az)); angles = { az: from.az + turn * k, el: from.el + (to.el - from.el) * k }; } else angles = to;
-  if (ORBIT_CAMERA) orbitBackdrop?.orient(angles.az - prepAzimuth);
+  if (ORBIT_CAMERA) {
+    const pitchBlend = ORBIT_PITCH_FRAMING && !overview
+      ? THREE.MathUtils.clamp((angles.el * 180 / Math.PI - 49) / 6, 0, 1) : 0;
+    orbitBackdrop?.orient(angles.az - prepAzimuth, pitchBlend);
+  }
   const base=overview?(a,aspect)=>fitArenaCamera(a,aspect,CAMERA_DIM):(a,aspect)=>fitNearCamera(a,aspect,seat,{includeCore:FIELD_CONTROLS,dim:CAMERA_DIM});
   W.poseCamera(camera,portraitAtlas?overviewAngles(angles):angles,safe,(a,aspect)=>{
     const fit=base(a,aspect);

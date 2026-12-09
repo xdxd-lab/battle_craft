@@ -37,25 +37,38 @@ export function orbitBeltMatrix(w,h,az,span,phase){
   return uv;
 }
 
+// Look slightly farther down at the surface. Trim an equal fraction on
+// both axes for overscan, then pan up in screen coordinates, independent
+// of seat rotation. The whole sample stays inside the previous crop.
+export function fitOrbitalPitch(uv,id,blend){
+  if(id==='nebula'||!Number.isFinite(blend)||blend<=0)return uv;
+  const inset=.025*Math.min(1,blend), scale=1-2*inset;
+  const x=inset, y=inset*.08; // 2.3% screen-height lift at full pitch.
+  const [a,b,c,d,e,f]=uv;
+  uv[0]=a*scale; uv[1]=b*scale; uv[2]=c+a*x+b*y;
+  uv[3]=d*scale; uv[4]=e*scale; uv[5]=f+d*x+e*y;
+  return uv;
+}
+
 // The renderer and texture loaders are injected, so selection and wrap can be tested.
 export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,random=Math.random,colorSpace,followCamera=false,slowGround=false}){
   const periods=slowGround?SLOW_GROUND_PERIOD_SECONDS:ORBIT_PERIOD_SECONDS;
   const lock=ORBITS.includes(fixed)?fixed:null;
   let wanted=lock??chooseOrbit(null,random), active=null, quality=null, map=null, serial=0, started=false, pending=null;
-  let busy=false, failed=false, angle=0, phase=0, panoramic=false, anchor=0;
+  let busy=false, failed=false, angle=0, phase=0, panoramic=false, anchor=0, pitch=0;
   const fit=()=>{
     if(!map||!canvas.clientWidth||!canvas.clientHeight)return;
     if(panoramic){
       map.matrixAutoUpdate=false;
       const span=map.image.height/map.image.width;
-      const uv=orbitBeltMatrix(canvas.clientWidth,canvas.clientHeight,followCamera?angle:0,span,0);
+      const uv=fitOrbitalPitch(orbitBeltMatrix(canvas.clientWidth,canvas.clientHeight,followCamera?angle:0,span,0),active,pitch);
       anchor=uv[2];uv[2]+=phase;
       map.matrix.set(...uv);
       return;
     }
     if(followCamera){
       map.matrixAutoUpdate=false;
-      map.matrix.set(...orbitTurnMatrix(canvas.clientWidth,canvas.clientHeight,angle));
+      map.matrix.set(...fitOrbitalPitch(orbitTurnMatrix(canvas.clientWidth,canvas.clientHeight,angle),active,pitch));
       return;
     }
     const [x,y,u,v]=orbitFit(canvas.clientWidth,canvas.clientHeight);
@@ -103,9 +116,9 @@ export function createOrbitalPlate(scene,canvas,{fixed,load,loadLoop,repeatWrap,
       phase=(phase+seconds/periods[active])%1;
       map.matrix.elements[6]=anchor+phase;
     },
-    orient(az){
-      if(!followCamera||angle===az)return;
-      angle=az;fit();
+    orient(az,tilt=0){
+      if(!followCamera||(angle===az&&pitch===tilt))return;
+      angle=az;pitch=tilt;fit();
     },
     match(tier){ if(started&&!lock){wanted=chooseOrbit(wanted,random);return apply(tier);} started=true; },
     info:()=>({name:ORBIT_NAMES[active]??null,id:active,wanted,tier:quality,width:map?.image.width??0,busy,failed,...(loadLoop?{panoramic,phase,period:periods[active]??null}:{}),...(followCamera?{angle,uv:map?.matrix.toArray()??null}:{})}),
