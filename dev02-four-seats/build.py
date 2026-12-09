@@ -245,7 +245,7 @@ pause_lab = ROOT / 'battle_craft-v6-26-pause-lab.html'
 pause_lab.write_text(clock_release.read_text()
                      .replace('v6-25', 'v6-26 暫停試玩')
                      .replace('data-clock-recovery="true"', 'data-clock-recovery="true" data-stable-pause="true"')
-                     .replace('<button id="pause" ', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
+                     .replace('<button id="pause">', '<button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">'))
 print(f'{pause_lab} ({pause_lab.stat().st_size:,} bytes)')
 
 
@@ -435,3 +435,36 @@ reinforcement_release.write_text(centered_spending_release.read_text().replace('
     .replace('<button id="pause" ', '<button id="pause" disabled ')
     .replace('<button id="speed" ', '<button id="speed" disabled '))
 print(f'{reinforcement_release} ({reinforcement_release.stat().st_size:,} bytes)')
+
+
+# v6-58 carries over only the approved responsive heights, not preview assets or typography.
+responsive_spending_release = ROOT / 'battle_craft-v6-58.html'
+spending_height_css = '''/* v6-53 responsive minimum heights × 0.8; all v6-57 typography remains in place. */
+:root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock > #shop button,
+:root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock #v18-field-actions button {
+ height:auto;max-height:none;
+}
+:root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock > #shop button {
+ min-height:calc(33.6px * var(--field-ui));
+}
+:root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock #v18-field-actions button {
+ min-height:calc(31.2px * var(--field-ui));
+}
+@media (orientation:portrait) and (max-height:680px) {
+ :root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock #v18-field-actions button {min-height:calc(27.2px * var(--field-ui));}
+}
+@media (orientation:landscape) and (max-height:560px) {
+ :root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock #v18-field-actions button {min-height:28px;}
+}
+@media (orientation:landscape) and (max-height:470px) {
+ :root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock > #shop button {min-height:24px;}
+}
+@media (orientation:landscape) and (max-height:350px) {
+ :root[data-spending-height="80"][data-tight-spending=true] #v18-field-dock #v18-field-actions button {min-height:24.8px;}
+}
+'''
+responsive_spending_release.write_text(reinforcement_release.read_text().replace('v6-57', 'v6-58')
+    .replace('data-tight-spending="true"', 'data-tight-spending="true" data-spending-height="80"')
+    .replace('預備畫面與援軍提示', '響應式購兵按鈕')
+    .replace('</style>', spending_height_css + '</style>', 1))
+print(f'{responsive_spending_release} ({responsive_spending_release.stat().st_size:,} bytes)')
