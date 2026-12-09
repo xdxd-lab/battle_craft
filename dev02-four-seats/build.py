@@ -468,3 +468,30 @@ responsive_spending_release.write_text(reinforcement_release.read_text().replace
     .replace('預備畫面與援軍提示', '響應式購兵按鈕')
     .replace('</style>', spending_height_css + '</style>', 1))
 print(f'{responsive_spending_release} ({responsive_spending_release.stat().st_size:,} bytes)')
+
+
+# v6-59: preserve the v6-58 box sizes and scale only the purchase text.
+scaled_spending_release = ROOT / 'battle_craft-v6-59.html'
+spending_text_css = '''/* Use the same compressed-portrait scale as the boxes. At scale 1 these are the v6-58 text metrics. */
+:root[data-spending-text="scaled"][data-centered-spending=true] #v18-field-dock > #shop button,
+:root[data-spending-text="scaled"][data-centered-spending=true] #v18-field-dock #v18-field-actions button {
+ /* Fit the seven-character name without squeezing the price line or growing the box. */
+ font-size:max(11px, min(calc(11px * var(--field-ui)), calc((min(540px * var(--field-ui), 100vw - 20px * var(--field-ui)) / 5 - 10px) / 7)));
+ line-height:calc(17px * var(--field-ui) - 7px);
+}
+:root[data-spending-text="scaled"][data-centered-spending=true] #v18-field-dock > #shop small,
+:root[data-spending-text="scaled"][data-centered-spending=true] #v18-field-dock #v18-field-actions button small {
+ font-size:calc(9px * var(--field-ui));
+ line-height:calc(17px * var(--field-ui) - 7px);
+}
+@media(max-width:360px),(orientation:landscape) and (max-width:560px) {
+ :root[data-spending-text="scaled"][data-centered-spending=true] #v18-field-dock > #shop small {
+  font-size:calc(8px * var(--field-ui));
+ }
+}
+'''
+scaled_spending_release.write_text(responsive_spending_release.read_text().replace('v6-58', 'v6-59')
+    .replace('data-spending-height="80"', 'data-spending-height="80" data-spending-text="scaled"', 1)
+    .replace('響應式購兵按鈕', '購兵文字可讀性')
+    .replace('</style>', spending_text_css + '</style>', 1))
+print(f'{scaled_spending_release} ({scaled_spending_release.stat().st_size:,} bytes)')
