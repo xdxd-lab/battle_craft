@@ -506,3 +506,11 @@ scaled_spending_release.write_text(responsive_spending_release.read_text().repla
     .replace('響應式購兵按鈕', '個人視角與購兵文字')
     .replace('</style>', spending_text_css + '</style>', 1))
 print(f'{scaled_spending_release} ({scaled_spending_release.stat().st_size:,} bytes)')
+
+# v6-60: only the personal near view tracks the suborbital horizon framing.
+orbital_pitch_release = ROOT / 'battle_craft-v6-60.html'
+orbital_pitch_release.write_text(scaled_spending_release.read_text().replace('v6-59', 'v6-60')
+    .replace('data-orbit-pace="slow-ground"', 'data-orbit-pace="slow-ground" data-orbit-pitch-framing="true"', 1)
+    .replace('src="./main.js?v=659"', 'src="./main.js?v=660"')
+    .replace('個人視角與購兵文字', '個人近景背景取景'))
+print(f'{orbital_pitch_release} ({orbital_pitch_release.stat().st_size:,} bytes)')
