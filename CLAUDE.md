@@ -9,6 +9,7 @@
 - 原作 SC1、SC2 重製版與 Web 原型的規則應分別標示來源。[研究報告](research/battle_craft-research.md)保留來源界線。
 - 3D Garden 模型是遊戲素材來源，`3d_garden` 是其他專案和技術試作位置。雲端環境沒有此路徑，請以本儲存庫的 `assets/3dgarden/` 為準。現有模型的來源與條款見 [assets/3dgarden/README.md](assets/3dgarden/README.md)。
 - 開發需要 Node.js、npm 與 Python 3。在根目錄執行 `npm ci` 安裝依賴，再用 `npm run build` 建置 v3、v4、v5、dev05-layout 和 dev02-four-seats。v1、v2、v5-2 是歷史快照，不經建置。請修改來源檔，勿手改 `*.generated.js` 或 `*.bundle.js`。GitHub Pages 使用根目錄的 `index.html`。
-- 執行 `npm test` 跑基礎測試。`npm run test:browser` 需要 Chrome，可用 `CHROME` 指定執行檔。其他 `test:*` 指令見 [package.json](package.json)。
+- 重播與歷史基準測試以 Node.js 20.18.0（見 `.nvmrc`）驗收。Node.js 26、Chrome 等環境的 `Math.sin`、`Math.cos`、`Math.atan2` 末位差異可能導致 `qa-browser.mjs:29` 或 cadence v22 的重播摘要不符。`qa-weapon-boxes-v17.mjs` 的 v9–16 基準在 Node.js 20.18.0 重算吻合，在 Node.js 26.13.1 會從 v9 開始不符，詳見 [Issue #76](https://github.com/xdxd-lab/battle_craft/issues/76)。
+- 執行 `npm test` 跑基礎測試。`npm run test:browser` 需要 Chrome，可用 `CHROME` 指定執行檔。使用 Node.js 20.18.0 時，請在測試指令前加上 `NODE_OPTIONS=--experimental-detect-module`，瀏覽器測試則用 `NODE_OPTIONS="--experimental-detect-module --experimental-websocket"`。其他 `test:*` 指令見 [package.json](package.json)。
 
 本機 `research/local-source/` 已列入 `.gitignore`，保留第三方 SCX、完整 Trigger 匯出與私人對話連結，並未隨公開儲存庫分發。接手者可依研究報告中的鏡像連結、樣本雜湊及 scmJS 指令重建公開來源的分析資料。
