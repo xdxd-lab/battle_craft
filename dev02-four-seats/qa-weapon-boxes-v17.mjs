@@ -69,9 +69,15 @@ assert(weaponGapPx(weaponBoxPx(fly.kind,fly.x+drift[0],fly.z+drift[1]),p.weaponB
 assert.equal(pointWeaponGapPx(weaponBoxPx('marine',0,0),12*PX,0),3);
 assert.equal(shockwaveRing(small,small.x+12*PX,small.z,V),0);
 assert.equal(shockwaveRing(small,small.x+13*PX,small.z,V),1);
-const original=['7c6ef0b5b876fd0b8ef6e41629084600656f7f67e66d027839fdf9b559b8e8df','1c6cf21c5e8b17d50c616f5d0b6fb3b3d596e55e37e4b6e2a0acdac7415ec193','a76422898524409effb44f98d2a3b79a2d3ae42c12fe2f39c7d1d536c836ee11','57eb7bee6aa35066101447eb8f1895734697c85a272b9901db8b668e5aa46e4d','f6e467402936df4f99f65adb2743ce3aa929f35a5c1f0459a71e2703ceed37fc','04eb7ae6c141c3d622ea0d2d0b248e06d9d553d97e11169eb9614b9607d19c69','511e23c06e9d8c002bc3ccc61ac6104b8e3143fb48ce945b97f150889e1139aa','7bc0746bda7309530f7b3999c1e28fac2bab11f6d766dc0afa5667aee115037f','4e22cd61e5e88b3f64ef74a5aee539d0594769887b4d1f1dee6e47f811f46435','12ba294842420b242ed6a21dae5c4bcd9a938306b50f39384edc12511c012800','1f7e9d020dbc1a60e288b544fda1d1e4d0376ea4398f9f1e4707fa878ddaaf18','e11181e8497afb007afaeaa5232c6511517a2fe2ebd2d4637cbcecfb7f7b9db6','ad9c0ad6ab388b4368de8b680a2dd262f444f78fdc71c2ba4e06af023e4668b4','0f59aac7de550957b4359762519799f362f834162969f5d38af64ee98240d2e7','fdf6b7d4d717acd11f674a9522f44bdb35704fa5feb68b92295c7e4bdf38bd5b','c7ce63cee8c0e05d69e6ad500421a8000d2b4cedb302d14df8385dd370b5998c'];
+const original=['7c6ef0b5b876fd0b8ef6e41629084600656f7f67e66d027839fdf9b559b8e8df','1c6cf21c5e8b17d50c616f5d0b6fb3b3d596e55e37e4b6e2a0acdac7415ec193','a76422898524409effb44f98d2a3b79a2d3ae42c12fe2f39c7d1d536c836ee11','57eb7bee6aa35066101447eb8f1895734697c85a272b9901db8b668e5aa46e4d','f6e467402936df4f99f65adb2743ce3aa929f35a5c1f0459a71e2703ceed37fc','04eb7ae6c141c3d622ea0d2d0b248e06d9d553d97e11169eb9614b9607d19c69','511e23c06e9d8c002bc3ccc61ac6104b8e3143fb48ce945b97f150889e1139aa','7bc0746bda7309530f7b3999c1e28fac2bab11f6d766dc0afa5667aee115037f','17fac38bffb2fee09b65ff74fba1c43969308440df0a2944afcf449bded8ba0e','f2a0c89de34ff02cc05336288ac0a737befd22a758739732e7a1080155cc1b1d','504f94ccaa7b972070895e3025704ef761ab3696200c53a79a3ea420e61091ee','42ebf2d6f6bb747b9a713fe23d2722882e4254fbc1b0a996aacf25bead0c6563','e8ac60e3083ce5ea9a3ceffa816cce7fd680db4b34542cbd4e59901d9c086306','67d6ef21a97e42a20935d80c87ebdcd4ff4e473a723441b285bd13abd74156ee','2ef6a34cb27fb83c43049b14b0baf2204e01261cc5d6fc30bfb5cf6f809f3846','004af3f86b53606df8ecfa986a06ff7cc618019492e47805ba2b8901b4da703e'];
 // Fixed hash of the complete event stream including transient fx + final state
-// taken from the sim16 branch before any geometry implementation.
+// originally attributed to the sim16 branch, which is absent from this repository.
+// The old v9 hash (4e22cd61) never matched the checked history. Its replacement
+// has been stable since 8838a7c (see the investigation comment on issue #76).
+// v10-16: SHA-256 over the 700 steps and final state below matches the
+// pre-v17 sources (v10 6c9d8ec, v11 e60a4cc, v12 40b8ea1, v13 5a23ede,
+// v14-15 db13f1c, v16 75139e3) and the simulation at test introduction
+// (2778bc7). The former v10-16 expectations did not match those snapshots.
 for(let v=1;v<=16;v++) {
   const s=S.createSim({version:v,seed:174231});
   const h=createHash('sha256');
