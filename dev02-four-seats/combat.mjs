@@ -602,7 +602,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   // 第六階段：移動一起套用，移除陣亡者
   const groundIntents = [];
   units.forEach((u, i) => {
-    const p = plan[i], spec = KINDS[u.kind];
+    const p = plan[i];
     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
     if (experimental && u.hp <= 0) { p.to = [x,z]; return; }
     if (state.version >= 8) {

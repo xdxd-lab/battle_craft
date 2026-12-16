@@ -5,9 +5,10 @@
 - 遊戲顯示名稱為 **BaattleCraft**，儲存庫與檔名使用 `battle_craft`。研究原作時保留來源名稱 `BattleCraft`。
 - [兵種中文名稱對照](research/BC-UNIT-NAMES.md) 是專案自寫說明與兵種表的用語基準。
 - 種族用語：Protoss 中文統一使用「神民」，英文 Protoss 保留。引用外部原文、Trigger／CHK 字串、第三方授權與歷史快照時照原文保留，不追改。後續三兵種中文名已確認：刺蛇（Hydralisk）、破壞能（Archon）、死靈式戰機（Wraith），尚未實作。
-- 線上正式版依根目錄 README；v5 與 v5-9 是歷史回歸基準，v5-9 使用重播格式 7 並自 v6-0 接續。
+- 現行版號與版本史以根目錄 [README.md](README.md) 為準。
 - 原作 SC1、SC2 重製版與 Web 原型的規則應分別標示來源。[研究報告](research/battle_craft-research.md)保留來源界線。
-- 3D Garden 模型是遊戲素材來源，`3d_garden` 是其他專案和技術試作位置。本專案的工作目錄是此儲存庫。現有模型的來源與條款見 [assets/3dgarden/README.md](assets/3dgarden/README.md)。
-- 在根目錄執行 `npm ci`、`npm run build`、`npm test`。建置產生 v3～v5 的單檔 HTML；請核對來源腳本與輸出。GitHub Pages 使用根目錄的 `index.html`。
+- 3D Garden 模型是遊戲素材來源，`3d_garden` 是其他專案和技術試作位置。雲端環境沒有此路徑，請以本儲存庫的 `assets/3dgarden/` 為準。現有模型的來源與條款見 [assets/3dgarden/README.md](assets/3dgarden/README.md)。
+- 開發需要 Node.js、npm 與 Python 3。在根目錄執行 `npm ci` 安裝依賴，再用 `npm run build` 建置 v3、v4、v5、dev05-layout 和 dev02-four-seats。v1、v2、v5-2 是歷史快照，不經建置。請修改來源檔，勿手改 `*.generated.js` 或 `*.bundle.js`。GitHub Pages 使用根目錄的 `index.html`。
+- 執行 `npm test` 跑基礎測試。`npm run test:browser` 需要 Chrome，可用 `CHROME` 指定執行檔。其他 `test:*` 指令見 [package.json](package.json)。
 
-本機 `research/local-source/` 保留第三方 SCX、完整 Trigger 匯出與私人對話連結，並未隨公開儲存庫分發。接手者可依研究報告中的鏡像連結、樣本雜湊及 scmJS 指令重建公開來源的分析資料。
+本機 `research/local-source/` 已列入 `.gitignore`，保留第三方 SCX、完整 Trigger 匯出與私人對話連結，並未隨公開儲存庫分發。接手者可依研究報告中的鏡像連結、樣本雜湊及 scmJS 指令重建公開來源的分析資料。

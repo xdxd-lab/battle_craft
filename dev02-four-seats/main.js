@@ -881,7 +881,6 @@ function hud() {
   for (const s of L.SEATS) { const v = state.seats[s.id], e = $('core-' + s.id); e.classList.toggle('down', !v.alive); e.querySelector('i').style.width = `${v.hp / CORE_MAX * 100}%`; const hull = `${relName(s.id)} ${Math.ceil(v.hp)}`; if(CORE_SHIELD){
       e.classList.add('pylon-hud');e.querySelector('.shield').style.width=`${v.sh/CORE_SHIELD*100}%`;
       e.querySelector('.hull').textContent=hull;e.querySelector('small').textContent=`盾 ${Math.ceil(v.sh)}`;
-      if(pylonModels?.[s.id])pylonModels[s.id].visible=v.alive;
     }else e.querySelector('span').textContent=hull; }
   }
   // Keep in-world Pylons in sync even without the separate four-seat HUD.

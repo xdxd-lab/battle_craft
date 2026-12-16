@@ -126,22 +126,23 @@ const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[ki
 export const SIX_PAD_POSITIONS = [[2.2, 4.8], [-2.2, 4.8], [2.2, 0], [-2.2, 0], [2.2, -4.8], [-2.2, -4.8]];
 // 版本 7：三欄三列，欄 x＝3／0／−3、列 z＝4.8／0／−4.8（由上而下、由左而右），中心相距 3／4.8（暫定）
 export const NINE_PAD_POSITIONS = [4.8, 0, -4.8].flatMap(z => [3, 0, -3].map(x => [x, z]));
-const rosterPads = version => version >= 7 ? place(rosterFor(version).map(kind => rosterPad(version, kind)), NINE_PAD_POSITIONS)
-  : version >= 6 ? place(rosterFor(version).map(kind => rosterPad(version, kind)), SIX_PAD_POSITIONS)
+const padsAt = (version, positions) => place(rosterFor(version).map(kind => rosterPad(version, kind)), positions);
+const rosterPads = version => version >= 7 ? padsAt(version, NINE_PAD_POSITIONS)
+  : version >= 6 ? padsAt(version, SIX_PAD_POSITIONS)
   : place([...rosterFor(version).map(kind => rosterPad(version, kind)), { locked: true, label: '未開放' }]);
 const PADS_V3 = rosterPads(3), PADS_V5 = rosterPads(5), PADS_V6 = rosterPads(6), PADS_V7 = rosterPads(7), PADS_V8 = rosterPads(8), PADS_V10 = rosterPads(10);
 const PADS_V16 = rosterPads(SPECIAL_POWER_VERSION);
 const TWELVE_PAD_POSITIONS = [5.4, 1.8, -1.8, -5.4].flatMap(z => [3, 0, -3].map(x => [x, z]));
-const PADS_V19 = place(rosterFor(EXPANSION_VERSION).map(kind => rosterPad(EXPANSION_VERSION,kind)),TWELVE_PAD_POSITIONS);
+const PADS_V19 = padsAt(EXPANSION_VERSION, TWELVE_PAD_POSITIONS);
 // Keep v18's nine physical beacons in place. Extend the outer end a single
 // row pitch, parallel to the road, without moving the court away from its lane.
 const SHOP_ROW_PITCH=4.8;
 const LONG_PAD_POSITIONS=[7.2,2.4,-2.4,-7.2].flatMap(z=>[3,0,-3].map(x=>[x,z]));
-const PADS_V20=place(rosterFor(LONG_SHOP_VERSION).map(kind=>rosterPad(LONG_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
-const PADS_V22=place(rosterFor(SPEED_SHOP_VERSION).map(kind=>rosterPad(SPEED_SHOP_VERSION,kind)),LONG_PAD_POSITIONS);
+const PADS_V20=padsAt(LONG_SHOP_VERSION, LONG_PAD_POSITIONS);
+const PADS_V22=padsAt(SPEED_SHOP_VERSION, LONG_PAD_POSITIONS);
 // Centre moves one half pitch out so all existing world beacons stay put.
 const MELEE_PAD_POSITIONS=[...LONG_PAD_POSITIONS.map(([x,z])=>[x,z+2.4]),...[3,0,-3].map(x=>[x,-9.6])];
-const PADS_V37=place(rosterFor(MELEE_TRIO_VERSION).map(kind=>rosterPad(MELEE_TRIO_VERSION,kind)),MELEE_PAD_POSITIONS);
+const PADS_V37=padsAt(MELEE_TRIO_VERSION, MELEE_PAD_POSITIONS);
 const TRIO_SHOP_PADS=rosterFor(SHOP_TRIO_VERSION).map(kind=>rosterPad(SHOP_TRIO_VERSION,kind));
 const TRIO_SHOP_POSITIONS=trioShopPositions(TRIO_SHOP_PADS);
 const PADS_V61=place(TRIO_SHOP_PADS,TRIO_SHOP_POSITIONS);
@@ -152,12 +153,13 @@ export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.sh
 export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
 const homeFor = version => version >= SHOP_TRIO_VERSION ? TRIO_SHOP_HOME : version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
+const boundsOf = dim => [
+  .6 - dim.shopWidth / 2, dim.shopWidth / 2 - .6,
+  .6 - dim.shopDepth / 2, dim.shopDepth / 2 - .6,
+];
 const GEOMETRY = {
   1: { dim: L.DIM, shopBounds: [-4, 5.8, -4.2, 4.2] },
-  2: { dim: ARENA, shopBounds: [
-    .6 - ARENA.shopWidth / 2, ARENA.shopWidth / 2 - .6,
-    .6 - ARENA.shopDepth / 2, ARENA.shopDepth / 2 - .6,
-  ] },
+  2: { dim: ARENA, shopBounds: boundsOf(ARENA) },
 };
 GEOMETRY[3] = GEOMETRY[2];
 GEOMETRY[4] = { ...GEOMETRY[2], dim: { ...ARENA, laneHalf: RULES.laneHalf * 1.1 } };
@@ -180,10 +182,7 @@ const LONG_SHOP_DIM={...GEOMETRY[EXPANSION_VERSION].dim,
   shopDepth:ARENA.shopDepth+SHOP_ROW_PITCH,shopRadial:ARENA.shopRadial+SHOP_ROW_PITCH/2,
   shopPadPositions:LONG_PAD_POSITIONS,padRadius:padRadiusFor(LONG_SHOP_VERSION)};
 GEOMETRY[LONG_SHOP_VERSION]={
-  dim:LONG_SHOP_DIM,shopBounds:[
-    -LONG_SHOP_DIM.shopWidth/2+.6,LONG_SHOP_DIM.shopWidth/2-.6,
-    -LONG_SHOP_DIM.shopDepth/2+.6,LONG_SHOP_DIM.shopDepth/2-.6,
-  ],
+  dim:LONG_SHOP_DIM,shopBounds: boundsOf(LONG_SHOP_DIM),
 };
 GEOMETRY[BONUS_INCOME_VERSION] = GEOMETRY[BOT_TACTICS_VERSION] = GEOMETRY[SPEED_INCOME_VERSION] = GEOMETRY[SPEED_SHOP_VERSION] = GEOMETRY[SHOP_FIX_VERSION] = GEOMETRY[LONG_SHOP_VERSION];
 GEOMETRY[OCCUPANCY_VERSION] = {...GEOMETRY[BONUS_INCOME_VERSION],
@@ -197,7 +196,7 @@ GEOMETRY[SPEED_FIXED_DEFENSE_FROM] = {...GEOMETRY[SPEED_COMBAT_STATS_FROM],
 const meleeDim={...GEOMETRY[SPEED_FIXED_DEFENSE_FROM].dim,meleeTrio:true,shopDepth:LONG_SHOP_DIM.shopDepth+SHOP_ROW_PITCH,
   shopRadial:LONG_SHOP_DIM.shopRadial+SHOP_ROW_PITCH/2,shopPadPositions:MELEE_PAD_POSITIONS};
 GEOMETRY[MELEE_TRIO_VERSION]={dim:meleeDim,
-  shopBounds:[-meleeDim.shopWidth/2+.6,meleeDim.shopWidth/2-.6,-meleeDim.shopDepth/2+.6,meleeDim.shopDepth/2-.6]};
+  shopBounds: boundsOf(meleeDim)};
 GEOMETRY[RESERVE_SPAWN_VERSION]=GEOMETRY[SPEED_FIXED_DEFENSE_FROM];
 GEOMETRY[SPEED_PURCHASED_TOWERS_FROM]={...GEOMETRY[MELEE_TRIO_VERSION],
   dim:{...GEOMETRY[MELEE_TRIO_VERSION].dim,speedPurchasedTowers:true}};
@@ -243,9 +242,7 @@ GEOMETRY[SPEED_AIR_SPAWN_VERSION]=GEOMETRY[SCARAB_BUILDING_SPLASH_VERSION];
 GEOMETRY[SCOURGE_PURSUIT_VERSION]=GEOMETRY[SPEED_AIR_SPAWN_VERSION];
 GEOMETRY[SPEED_PAIRED_INCOME_VERSION]=GEOMETRY[SCOURGE_PURSUIT_VERSION];
 const trioDim=trioShopDim(GEOMETRY[SPEED_PAIRED_INCOME_VERSION].dim,TRIO_SHOP_POSITIONS);
-GEOMETRY[SHOP_TRIO_VERSION]={dim:trioDim,shopBounds:[
-  .6-trioDim.shopWidth/2,trioDim.shopWidth/2-.6,.6-trioDim.shopDepth/2,trioDim.shopDepth/2-.6,
-]};
+GEOMETRY[SHOP_TRIO_VERSION]={dim:trioDim,shopBounds: boundsOf(trioDim)};
 // v6-44: a square intersection and no corner bulges on the ground.
 export const SPEED_CENTER_CROSS_VERSION=62;
 GEOMETRY[SPEED_CENTER_CROSS_VERSION]={...GEOMETRY[SHOP_TRIO_VERSION],dim:{
