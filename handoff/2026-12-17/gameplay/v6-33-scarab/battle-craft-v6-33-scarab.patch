@@ -1,0 +1,472 @@
+diff --git a/dev02-four-seats/battle_craft-v6-33-preview.html b/dev02-four-seats/battle_craft-v6-33-preview.html
+new file mode 100644
+index 0000000..dbaf779
+--- /dev/null
++++ b/dev02-four-seats/battle_craft-v6-33-preview.html
+@@ -0,0 +1,129 @@
++<!doctype html>
++<html lang="zh-Hant" data-absolute-speed="true" data-clock-recovery="true" data-stable-pause="true" data-half-speed="true" data-shop-static="true" data-match="55" data-art615="true" data-field-size="true" data-visual-polish="r13" data-pylon-art="true" data-shared-dossier="true" data-special-lab="true" data-special-controls="dock">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<title>BattleCraft v6-33 試玩｜十字對衝</title>
++<style>
++:root{color-scheme:dark;--ink:#e9edf0;--muted:#9eabb4;--panel:#10161be6;--line:#3a464e;--hot:#ffe9a8}
++[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0f14;color:var(--ink);font:14px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
++#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
++#bar{position:fixed;left:max(12px,env(safe-area-inset-left));top:12px;display:grid;gap:8px;width:190px}
++h1{font-size:16px;margin:0;line-height:1.25}h1 small{display:block;color:var(--hot);font-size:12px;font-weight:500}
++.box{border:1px solid var(--line);background:var(--panel);padding:8px;display:grid;gap:6px}
++.row{display:flex;gap:6px}.row>*{flex:1 1 0}
++button{font:inherit;color:inherit;background:#222c33;border:1px solid #4c5a63;min-height:38px;padding:4px 8px;cursor:pointer;white-space:nowrap}
++button[aria-pressed=true],button.go{background:#e9edf0;color:#0a0f14;font-weight:700}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
++#clock{font:700 26px/1 ui-monospace,Menlo,monospace}#gold{font-weight:800;font-size:26px;line-height:1;color:var(--hot)}.row small{display:block;color:var(--muted);font-size:11px}
++#cores{display:grid;gap:5px}.core{display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center;font-size:12px}.core b{width:24px;height:24px;display:grid;place-items:center;border:2px solid;font-size:13px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
++.core .hp{height:8px;background:#05080b;border:1px solid #44505a}.core .hp i{display:block;height:100%;background:currentColor}.core.down{opacity:.45;text-decoration:line-through}.core span{min-width:66px;text-align:right}
++#shop{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;max-width:calc(100% - 24px)}
++#shop button{min-width:112px;line-height:1.25;background:var(--panel)}#shop button.on{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}#shop small{display:block;color:var(--muted)}#shop i{font-style:normal}
++#msg{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:3px 12px;font-size:13px;text-align:center;max-width:calc(100% - 24px);pointer-events:none}
++#msg[data-level=warn]{border-color:var(--hot)}#msg[data-level=critical]{border-color:#ff6bf0;color:#ffd9fb}
++.compass{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:14px;width:56px;height:56px;border:1px solid var(--line);border-radius:50%;background:var(--panel);display:grid;place-items:center}#needle{width:42px;height:42px}
++#panel{position:fixed;right:max(12px,env(safe-area-inset-right));top:12px;width:280px;max-height:calc(100% - 112px);overflow:auto;background:var(--panel);border:1px solid var(--line)}#panel:not([open]){width:auto}summary{padding:7px 12px;cursor:pointer;font-weight:700}
++#panel>div{padding:0 12px 12px}#log{max-height:min(46vh,420px);overflow:auto;font-size:12px;display:grid;gap:2px}.log{display:grid;grid-template-columns:38px 46px 1fr;gap:5px;border-top:1px solid #2a343b;padding:2px 0}.log time{color:var(--muted)}.log.warn{background:#3a30121f}.log.critical{font-weight:700;background:#4a123f3d}
++body.no-bars .core .hp{visibility:hidden}body.no-log #log{display:none}
++#opt-bars,#opt-log,#opt-engineering,#opt-quality,#opt-music,#opt-sfx{font-size:12px}#now-playing{font-size:11px;line-height:1.3;color:#c3ced6;overflow-wrap:anywhere}@media(max-height:400px){#now-playing{font-size:10px;line-height:1.2}}button[id^=opt-][aria-pressed=false]{color:#d5dde2;background:#161d22;border:1px dashed #8a979f}
++.box .row>button{padding-inline:3px;min-width:0}
++#engineering-panel button{width:100%;margin-top:8px}
++#panel>#dossier{border-top:1px solid var(--line);padding:10px 12px 12px}
++#dossier nav{display:grid;grid-template-columns:1fr 1fr}#dossier nav button{min-height:40px;line-height:1.15;min-width:0;padding-inline:2px}#dossier nav small{display:block;font-size:10px;font-weight:500;opacity:.75}
++#dossier img{display:block;width:100%;height:auto;aspect-ratio:2;margin-top:10px;border:1px solid var(--line);background:#19252e}
++#dossier h2{margin:2px 0 4px;color:var(--ink);font-size:18px;line-height:1.2}
++.profile-role{display:block;margin-top:10px;color:var(--hot);font-size:11px}
++#dossier dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:9px 0 0;padding-top:7px;border-top:1px solid var(--line);font-size:12px}
++#dossier dt{color:var(--muted)}#dossier dd{margin:0;text-align:right}
++@media(max-width:1099px),(max-height:560px){#panel[open]{width:min(222px,46vw)}#dossier img{max-height:100px;object-fit:contain}}
++h2{font-size:12px;color:var(--hot);margin:12px 0 4px}#panel p,#panel li{font-size:12px;color:#c5ced4;margin:3px 0}#panel ul{padding-left:16px;margin:0}
++#cover{position:fixed;inset:0;display:grid;place-items:center;background:#05080bb8;overflow:auto;padding:12px}#cover[hidden]{display:none}.card{background:#10161bf5;border:1px solid var(--line);padding:18px 20px;width:min(560px,100%);display:grid;gap:12px}.card h3{margin:0;font-size:22px}.card p{margin:0;color:#c5ced4;font-size:13px}.credit-links{display:flex;flex-wrap:wrap;gap:8px}.credit-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);color:#99d9f4;font-size:12px;text-decoration:none}
++#pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pick button{display:grid;gap:2px;justify-items:center;padding:8px 4px}#pick i{width:30px;height:30px;border:4px solid}#pick small{color:inherit;opacity:.8;font-size:11px}
++table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px solid #2a343b;padding:3px 6px;text-align:right}td:first-child,th:first-child{text-align:left}
++@media(max-height:560px){#bar{top:6px;gap:4px;width:150px}h1{font-size:13px}h1 small{font-size:10px}.box{padding:5px;gap:4px}button{min-height:30px;font-size:12px;padding:2px 6px}#clock,#gold{font-size:18px}.core{font-size:10px;grid-template-columns:18px 1fr auto;gap:4px}.core b{width:18px;height:18px;font-size:10px}.core span{min-width:52px}#shop button{min-width:96px}#shop{bottom:4px}#msg{bottom:44px;font-size:11px;max-width:46%}.compass{display:none}#panel{top:6px;width:250px;max-height:calc(100% - 60px)}.card{padding:10px 14px;gap:6px}.card h3{font-size:17px}}
++@media(max-height:560px){#shop{gap:4px}#shop button{min-width:92px;padding:2px 5px}#shop small{font-size:10px}}
++@media(max-height:400px){h1 small{display:none}#bar{top:4px;gap:3px}.box{padding:3px 5px;gap:3px}button{min-height:26px;line-height:1.2}#cores{gap:2px}.core b{width:15px;height:15px;border-width:1px}.core{line-height:1.25}}
++@media(orientation:landscape){
++  #shop,#msg{left:auto;right:max(12px,env(safe-area-inset-right));transform:none}
++  #shop{grid-template-columns:repeat(5,minmax(0,1fr))}
++  #msg{max-width:min(360px,46vw)}
++}
++@media(orientation:landscape) and (max-height:560px){
++  #shop{grid-template-columns:repeat(5,auto);gap:3px}#shop button{min-width:0;min-height:30px;padding:1px 6px;display:flex;gap:5px;align-items:baseline;white-space:nowrap}#shop small{display:inline}#shop i{display:none}
++  #panel[open]{width:150px;max-height:calc(100% - 104px)}
++  #panel>#dossier{padding-top:7px}
++  #dossier nav{gap:4px}#dossier nav button{min-height:28px;font-size:11px;line-height:1.1}#dossier nav small{font-size:9px}
++  #dossier img{margin-top:6px}
++  #dossier h2{font-size:13px}
++  .profile-role,#dossier dl{margin-top:5px}
++  #dossier p,#dossier dl{line-height:1.35}
++  .log{grid-template-columns:auto 1fr}.log span{grid-column:1 / -1}
++}
++@media(orientation:landscape) and (max-width:700px) and (max-height:560px){
++  #shop{width:calc(100% - 186px);grid-template-columns:repeat(5,minmax(0,1fr))}
++  #shop button{min-height:38px;display:block;padding:2px;line-height:1.1;font-size:11px;white-space:normal}
++  #shop small{display:block;font-size:9px;white-space:nowrap}
++  #msg{bottom:90px}
++}
++@media(orientation:portrait) and (max-width:700px){#bar{width:calc(100% - 24px)}#cores{grid-template-columns:1fr 1fr}#panel{top:auto;bottom:118px;max-height:40%}.compass{display:none}#pick{grid-template-columns:1fr 1fr}}
++@media(orientation:landscape){#v18-field-dock > #shop{grid-template-columns:repeat(6,minmax(0,1fr))}} #v18-field-dock > #shop button{touch-action:manipulation}.core.pylon-hud .hp{height:13px;display:grid;gap:1px;padding:1px}.core.pylon-hud .hp i{height:4px}.core.pylon-hud .hp .shield{background:#72e9ff}.core.pylon-hud small{display:block;color:#72e9ff;font-size:10px;line-height:1.15}@media(orientation:landscape){:root[data-match="37"] #v18-field-dock > #shop{grid-template-columns:repeat(5,minmax(0,1fr))}}
++#road-zoom-nav button{min-height:38px;touch-action:manipulation}
++/* Faction accents identify the button, never the combat seat; no row/column geometry changes. */
++#shop button[data-faction="terran"]{--faction-edge:#91b8d3}
++#shop button[data-faction="protoss"]{--faction-edge:#e0c088}
++#shop button[data-faction="zerg"]{--faction-edge:#d5a080}
++#shop button[data-faction]{border-inline-start:3px solid var(--faction-edge)}
++#shop button[data-faction] small i{color:#c5d1d7}
++</style>
++<link rel="stylesheet" href="./dossier-shared.css">
++</head>
++<body>
++<canvas id="stage" tabindex="0" aria-label="四席十字戰場。點購買區地面或用方向鍵移動指揮官，站上信標自動購兵"></canvas>
++<div id="bar">
++  <h1>BattleCraft v6-33 試玩<small>十五兵種</small></h1>
++  <div class="box"><div class="row"><div><small>時間</small><span id="clock">00:00</span></div><div><small id="gold-label">金幣</small><span id="gold">48</span></div></div></div>
++  <div class="box"><div class="row"><button id="pause" type="button" aria-keyshortcuts="Escape Space" title="暫停或繼續（Esc；戰場上也可用空白鍵）">暫停</button><button id="speed" aria-label="遊戲速度 1×，切換速度">1×</button></div><div class="row"><button id="framing" title="在近景與四席全景間切換">切全景</button><button id="opt-bars" aria-pressed="true">部隊血條</button></div><div class="row"><button id="view">隊伍視角</button><button id="again">重新選席</button></div><div class="row" id="road-zoom-nav" role="group" aria-label="道路近景" hidden><button id="road-zoom-lower" type="button">切到下路</button><button id="road-zoom-reset" type="button">返回原視角</button></div></div>
++  <div class="box" role="group" aria-label="顯示與聲音設定"><div class="row"><button id="opt-quality" aria-pressed="true" title="高與標準：模型、地表、遠景、配件、解析度">畫質：高</button><button id="opt-engineering" aria-pressed="false" aria-controls="panel" title="開啟後切換視窗或分頁會暫停">工程模式</button></div><div class="row"><button id="opt-music" aria-pressed="true" title="背景音樂音量：關／小／中／大">音樂：中</button><button id="opt-sfx" aria-pressed="true" title="攻擊音效音量：關／小／中／大">音效：中</button></div><button id="tower-buy" hidden></button><div id="now-playing" role="status" aria-live="polite" hidden></div></div>
++</div>
++<details id="panel" open><summary id="panel-title">單位介紹</summary>
++<div id="dossier" aria-labelledby="profile-name">
++  <small class="dossier-dismiss-hint">點戰場上的敵我部隊可切換；再點「單位介紹」可收起</small>
++  <nav class="row" aria-label="選擇介紹單位">
++    <button data-profile="marine" aria-pressed="true">陸戰隊</button>
++    <button data-profile="dragoon" aria-pressed="false">重騎兵</button>
++    <button data-profile="mutalisk" aria-pressed="false">飛螳</button>
++    <button data-profile="hydralisk" aria-pressed="false">刺蛇</button>
++    <button data-profile="archon" aria-pressed="false">破壞能</button>
++    <button data-profile="wraith" aria-pressed="false">死靈戰機</button>
++    <button data-profile="battlecruiser" aria-pressed="false">末日巨獸戰巡艦</button>
++    <button data-profile="scout" aria-pressed="false">斥候</button>
++    <button data-profile="scourge" aria-pressed="false">自殺蟲</button>
++    <button data-profile="commander" aria-pressed="false">指揮官</button>
++  <button data-profile="guardian">守護者飛螳</button><button data-profile="valkyrie">女武神飛彈艇</button><button data-profile="warbringer">掠奪者</button><button data-profile="zealot">狂戰士</button><button data-profile="firebat">火蝙蝠</button><button data-profile="ultralisk">雷獸</button></nav>
++  <img width="480" height="240" alt="">
++  <span class="profile-role"></span>
++  <h2 id="profile-name"></h2>
++  <p></p><dl></dl>
++</div>
++<div id="engineering-panel" hidden>
++  <button id="opt-log" aria-pressed="true" title="顯示詳細事件紀錄">事件紀錄</button>
++  <div id="log" role="log" aria-live="off"></div>
++  <h2>暫定規則</h2><ul id="rules"></ul>
++  <button id="save">下載本局輸入紀錄</button>
++</div></details>
++<div id="msg" role="status"></div>
++<div id="shop" aria-label="走向信標"></div>
++<div class="compass" title="世界北向"><svg id="needle" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0-12 6 10 0 5-6 10z" fill="#e9edf0"/><text y="-13" text-anchor="middle" fill="#ffe9a8" font-size="11" font-weight="700">北</text></svg></div>
++<div id="cover"><div class="card" id="card"></div></div>
++<script type="importmap">{
++  "imports": {
++    "three": "../vendor/three.module.js",
++    "./surface-data.generated.js": "./web-surfaces.mjs",
++    "./music-data.generated.js": "./web-music.mjs",
++    "./prop-data.generated.js": "./web-props.mjs",
++    "./DRACOLoader.local.js": "../vendor/addons/loaders/DRACOLoader.js"
++  }
++}</script>
++<script type="module" src="./main.js"></script>
++</body>
++</html>
+diff --git a/dev02-four-seats/build.py b/dev02-four-seats/build.py
+index fa55f58..2d5441b 100644
+--- a/dev02-four-seats/build.py
++++ b/dev02-four-seats/build.py
+@@ -288,3 +288,8 @@ print(f'{coherent_release} ({coherent_release.stat().st_size:,} bytes)')
+ scarab_release = ROOT / 'battle_craft-v6-32.html'
+ scarab_release.write_text(coherent_release.read_text().replace('v6-31','v6-32').replace('data-match="53"','data-match="54"'))
+ print(f'{scarab_release} ({scarab_release.stat().st_size:,} bytes)')
++
++# Development preview only. The repository entry point still points to v6-32.
++scarab_prediction_preview = ROOT / 'battle_craft-v6-33-preview.html'
++scarab_prediction_preview.write_text(scarab_release.read_text().replace('v6-32','v6-33 試玩').replace('data-match="54"','data-match="55"'))
++print(f'{scarab_prediction_preview} ({scarab_prediction_preview.stat().st_size:,} bytes)')
+diff --git a/dev02-four-seats/combat.mjs b/dev02-four-seats/combat.mjs
+index 57f3ae6..574f300 100644
+--- a/dev02-four-seats/combat.mjs
++++ b/dev02-four-seats/combat.mjs
+@@ -12,6 +12,7 @@ import { EXPANSION_VERSION, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, p
+ 
+ import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
+ import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceScarab, advanceSourceScarab, advanceHalo, haloHits, ringDamageDivisor } from './expansion-weapons.mjs';
++import { SCARAB_PREDICTION_VERSION, scarabTargetMotion } from './scarab-prediction.mjs';
+ import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
+ import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
+ import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
+@@ -209,6 +210,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk })
+   const scarabTerrain=routed&&state.shots.some(s=>s.specialFlight==='scarab')?
+     scarabObstacles(Object.entries(newStructures??{}).flatMap(([id,q])=>q?
+       [{id,box:q.core},...q.towers.map(({t,box})=>({id:id+':'+t.id,box}))]:[]),state.version):null;
++  const predictScarabs=frames && state.version>=SCARAB_PREDICTION_VERSION && scarabTerrain;
++  const pursuitInputs=predictScarabs ? new Map() : null;
++  const unitPlans=predictScarabs ? new Map(units.map((u,i)=>[u.id,plan[i]])) : null;
+   for (const s of state.shots) {
+     if (s.specialFlight==='halo') {
+       if(frames&&frame>=s.releaseFrame&&!s.visible){
+@@ -234,8 +238,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk })
+         ? tower ? towerWeaponBox(tower,coherent?state.version:undefined) : weaponBoxFromExtents(SPEED_PYLON_EXTENTS,s.tx,s.tz,coherent?state.version:undefined)
+         : t&&(coherent?boxes:impactBoxes)?.get(t.id);
+       const clip=(x,z)=>clampWalk(x,z,dim);
++      if(pursuitInputs && !s.core && destination && !pursuitInputs.has(t.id))
++        pursuitInputs.set(t.id,scarabTargetMotion(t,unitPlans.get(t.id),state.version));
+       const end=routed?stepRoutedScarab(s,destination,scarabBox,frame,clip,state.version,scarabTerrain,
+-        s.tower?s.core+':'+s.towerId:s.core)
++        s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target))
+         :coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
+         :advanceScarab(s,destination,scarabBox,frame,clip);
+       if(end==='fly')flying.push(s);
+diff --git a/dev02-four-seats/fixtures/scarab-prediction-openbw.csv b/dev02-four-seats/fixtures/scarab-prediction-openbw.csv
+new file mode 100644
+index 0000000..d2204dc
+--- /dev/null
++++ b/dev02-four-seats/fixtures/scarab-prediction-openbw.csv
+@@ -0,0 +1,50 @@
++# OpenBW SPEED mirror source frames, two steering directions and target removal.
++PRED,16,1423,1228,1640,1220,1780,1220,0,88,1024,4096,2,1659,1233
++PRED,17,1423,1228,1644,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,18,1439,1228,1648,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,19,1455,1228,1652,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,20,1471,1227,1654,1217,1780,1110,0,33,1024,2048,2,1685,1186
++PRED,21,1486,1224,1657,1214,1780,1110,0,33,1024,2048,2,1688,1183
++PRED,22,1502,1222,1660,1211,1780,1110,0,33,1024,2048,2,1688,1183
++PRED,23,1518,1219,1663,1208,1780,1110,0,33,1024,2048,2,1689,1183
++PRED,24,1533,1215,1666,1206,1780,1110,0,33,1024,2048,2,1689,1183
++PRED,25,1549,1212,1666,1206,1780,1340,0,73,1024,2048,2,1693,1212
++PRED,26,1565,1212,1669,1208,1780,1340,0,95,1024,2048,2,1686,1224
++PRED,27,1581,1213,1672,1211,1780,1340,0,96,1024,2048,2,1686,1225
++PRED,28,1597,1215,1675,1214,1780,1340,0,96,1024,2048,2,1689,1228
++PRED,29,1613,1217,1677,1217,1780,1340,0,96,1024,2048,2,1688,1228
++PRED,30,1629,1219,1677,1217,1840,1140,0,56,1024,2048,2,1688,1214
++PRED,31,1645,1218,1680,1214,1840,1140,0,33,1024,2048,2,1685,1208
++PRED,32,1660,1214,1683,1211,1840,1140,0,33,1024,2048,2,1685,1208
++PRED,33,1660,1214,1686,1209,1840,1140,0,33,1024,2048,2,1688,1206
++PRED,34,1660,1214,1689,1206,1840,1140,0,32,1024,2048,2,1694,1200
++PRED,35,1675,1208,1692,1203,1840,1140,0,32,1024,2048,2,1694,1200
++PRED,16,1423,1228,1640,1220,1780,1220,0,88,1024,4096,2,1659,1233
++PRED,17,1423,1228,1644,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,18,1439,1228,1648,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,19,1455,1228,1652,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,20,1471,1227,1654,1222,1780,1330,0,95,1024,2048,2,1685,1252
++PRED,21,1486,1229,1657,1225,1780,1330,0,95,1024,2048,2,1688,1255
++PRED,22,1502,1230,1660,1228,1780,1330,0,95,1024,2048,2,1688,1255
++PRED,23,1518,1232,1663,1231,1780,1330,0,95,1024,2048,2,1689,1255
++PRED,24,1534,1234,1666,1233,1780,1330,0,95,1024,2048,2,1689,1255
++PRED,25,1550,1236,1666,1233,1780,1100,0,55,1024,2048,2,1693,1226
++PRED,26,1566,1235,1669,1231,1780,1100,0,33,1024,2048,2,1686,1214
++PRED,27,1582,1233,1672,1228,1780,1100,0,32,1024,2048,2,1686,1213
++PRED,28,1598,1230,1675,1225,1780,1100,0,32,1024,2048,2,1686,1213
++PRED,29,1613,1227,1677,1222,1780,1100,0,32,1024,2048,2,1688,1210
++PRED,30,1629,1224,1677,1222,1840,1300,0,72,1024,2048,2,1688,1224
++PRED,31,1645,1224,1680,1225,1840,1300,0,95,1024,2048,2,1685,1230
++PRED,32,1661,1226,1683,1228,1840,1300,0,95,1024,2048,2,1685,1230
++PRED,33,1661,1226,1686,1230,1840,1300,0,95,1024,2048,2,1688,1232
++PRED,34,1661,1226,1689,1233,1840,1300,0,96,1024,2048,2,1691,1235
++PRED,35,1676,1230,1692,1236,1840,1300,0,96,1024,2048,2,1694,1238
++PRED,16,1423,1228,1640,1220,1780,1220,0,88,1024,4096,2,1659,1233
++PRED,17,1423,1228,1644,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,18,1439,1228,1648,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,19,1455,1228,1652,1220,1780,1220,0,64,1024,2048,2,1700,1220
++PRED,20,1471,1227,1654,1217,1780,1110,0,33,1024,2048,2,1685,1186
++PRED,21,1486,1224,1657,1214,1780,1110,0,33,1024,2048,2,1688,1183
++PRED,22,1502,1222,1660,1211,1780,1110,0,33,1024,2048,2,1688,1183
++PRED,23,1518,1219,1663,1208,1780,1110,0,33,1024,2048,2,1689,1183
++PRED,24,1533,1215,1666,1206,1780,1110,0,33,1024,2048,2,1689,1183
+diff --git a/dev02-four-seats/main.js b/dev02-four-seats/main.js
+index 85a5687..421b27f 100644
+--- a/dev02-four-seats/main.js
++++ b/dev02-four-seats/main.js
+@@ -42,7 +42,7 @@ const $ = id => document.getElementById(id), canvas = $('stage'), { scene } = W,
+ const hash = new URLSearchParams(location.hash.slice(1));
+ // Select the requested trial while preserving the official and offline entry points.
+ const requestedMatch = Number(document.documentElement.dataset.match);
+-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
++const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+ const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
+ const coreHudOverview=document.getElementById('cores');
+ const roadZoomNav=document.getElementById('road-zoom-nav');
+diff --git a/dev02-four-seats/qa-scarab-prediction-v633.mjs b/dev02-four-seats/qa-scarab-prediction-v633.mjs
+new file mode 100644
+index 0000000..590f56d
+--- /dev/null
++++ b/dev02-four-seats/qa-scarab-prediction-v633.mjs
+@@ -0,0 +1,60 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import * as S from './sim.mjs';
++import { unitStats } from './roster.mjs';
++import { weaponBoxPx, weaponScaleFor } from './combat-reach.mjs';
++import { predictedScarabGoal, sourceScarabIntercept } from './scarab-prediction.mjs';
++import { stepRoutedScarab } from './scarab-routing.mjs';
++
++const v=S.SCARAB_PREDICTION_VERSION, px=weaponScaleFor(v);
++const marine={x:240,z:0,destX:380,destZ:0,dir:64,top:1024,braking:false};
++assert.deepEqual(sourceScarabIntercept([24,0],marine),[292,0]);
++assert.deepEqual(sourceScarabIntercept([24,0],marine,4096),[264,0]);
++assert.deepEqual(sourceScarabIntercept([24,0],{...marine,dir:0}),[240,-52]);
++assert.deepEqual(sourceScarabIntercept([24,0],{...marine,dir:128}),[240,52]);
++assert.deepEqual(sourceScarabIntercept([24,0],{...marine,braking:true}),[380,0]);
++assert.deepEqual(sourceScarabIntercept([24,0],{...marine,destX:240}),[240,0]);
++assert.equal(predictedScarabGoal({x:-60*px,z:0},weaponBoxPx('marine',240*px,0,v),v,marine),null);
++
++const x=240*px, box=weaponBoxPx('marine',x,0,v), shot={x:24*px,z:0,moveFrom:0,expires:90};
++assert.equal(stepRoutedScarab(shot,{x,z:0},box,0,(a,b)=>[a,b],v,[],null,marine),'fly');
++assert.deepEqual(shot.scarabGoal,[292*px,0]);
++const turn={...marine,dir:0};
++stepRoutedScarab(shot,{x,z:0},box,1,(a,b)=>[a,b],v,[],null,turn);
++assert(shot.scarabGoal[1]<0,'original target changed direction');
++const last=shot.scarabGoal;
++stepRoutedScarab(shot,null,null,2,(a,b)=>[a,b],v,[],null);
++assert.equal(shot.scarabGoal,last,'target loss retains prior intended point');
++
++function viaSim(version) {
++  const state=S.createSim({version,bots:[]});
++  for(const seat of Object.values(state.seats))seat.fixedTowers=[];
++  const u={...unitStats('marine',version),id:2,seat:'S',team:state.seats.S.team,
++    x:240*px,z:0,target:'E',cd:9999,dx:1,dz:0,lat:0,
++    motion:{heading:0,direction:0,speed:4,phase:0}};
++  state.units.push(u);
++  state.shots.push({id:1,kind:'warbringer',specialFlight:'scarab',target:2,seat:'N',
++    team:state.seats.N.team,from:1,hop:0,x:24*px,z:0,tx:u.x,tz:u.z,moveFrom:0,expires:90});
++  for(let i=0;i<4;i++){
++    S.step(state);
++    if(state.shots[0]?.scarabGoal) return state.shots[0].scarabGoal.map(n=>Math.round(n/px));
++  }
++  assert.fail('Scarab did not advance through the game simulator');
++}
++assert.deepEqual(viaSim(54),[229,0]);
++assert.deepEqual(viaSim(v),[292,0]);
++
++// Optional CSV: PRED frame,fromX,fromZ,targetX,targetZ,destX,destZ,brake,
++// velocityDir,targetTop,scarabTop,scarabType,OpenBWGoalX,OpenBWGoalZ. Use actual OpenBW branch inputs.
++let compared=0;
++const oracles=process.argv.length>2?process.argv.slice(2):[new URL('./fixtures/scarab-prediction-openbw.csv',import.meta.url)];
++for(const path of oracles) {
++  for(const line of readFileSync(path,'utf8').split('\n').filter(s=>s.startsWith('PRED,'))) {
++    const [frame,sx,sz,x,z,destX,destZ,brake,dir,top,scarabTop,scarabType,gx,gz]=line.slice(5).split(',').map(Number);
++    assert.equal(scarabType,2);
++    assert.deepEqual(sourceScarabIntercept([sx,sz],{x,z,destX,destZ,braking:!!brake,dir,top},scarabTop),[gx,gz],`${path} frame ${frame}`);
++    compared++;
++  }
++}
++assert(compared>0);
++console.log(`Scarab prediction: helper, turn, loss, range gate, sim54/55, ${compared} OpenBW rows`);
+diff --git a/dev02-four-seats/scarab-prediction.mjs b/dev02-four-seats/scarab-prediction.mjs
+new file mode 100644
+index 0000000..6be7b74
+--- /dev/null
++++ b/dev02-four-seats/scarab-prediction.mjs
+@@ -0,0 +1,62 @@
++// Scarab pursuit arithmetic ported from OpenBW 4b046d5's
++// crappy_move_to_target / order_ScarabAttack. No target selection here.
++import { weaponBoxFromExtents, weaponGapPx, weaponScaleFor } from './combat-reach.mjs';
++import { brakingDistance, motionFor } from './motion.mjs';
++
++export const SCARAB_PREDICTION_VERSION = 55;
++
++// Effective top speed in 1/256 source pixels per frame, read from
++// initialized OpenBW units on SPEED (incl. iscript walking averages).
++// Only ground targets can use this predictor.
++const FLINGY = {
++  marine:1024, dragoon:1344, hydralisk:2884, archon:1280,
++  zealot:3072, firebat:1024, ultralisk:1360, warbringer:416,
++};
++const EXTENTS = [2,2,2,2];
++const SCARAB_INITIAL_TOP = 4096; // 16 px/frame at initialization
++const SCARAB_WALKING_TOP = 2048; // walking iscript changes the predictor input to 8 px/frame
++const DIRS = Array.from({length:256},(_,i)=>[
++  Math.round(Math.sin(i*Math.PI/128)*256), Math.round(-Math.cos(i*Math.PI/128)*256),
++]);
++const div = (a,b) => Math.floor(a/b);
++const pixel = (x,px) => Math.floor(x/px+1e-10);
++
++export function sourceScarabIntercept(from, target, scarabTop=SCARAB_WALKING_TOP) {
++  if (target.x===target.destX && target.z===target.destZ) return [target.x,target.z];
++  if (target.braking) return [target.destX,target.destZ];
++  const dx=Math.abs(target.x-from[0]), dz=Math.abs(target.z-from[1]);
++  const hi=Math.max(dx,dz), lo=Math.min(dx,dz);
++  const d=div(hi,4)<lo
++    ? hi+div(lo*3,8)+div(lo*3,64)-div(hi,128)+div(lo*3,256)
++    : hi+div(hi,32)+div(lo*3,256);
++  const t=div(d,div(scarabTop*2,256));
++  // Scarab uses movement type 2, so OpenBW takes the target's *top* speed,
++  // not its present walking stride, nor the other movement types' acceleration.
++  const [vx,vz]=DIRS[target.dir&255], n=target.top*t;
++  return [target.x+div(vx*n,65536),target.z+div(vz*n,65536)];
++}
++
++export function scarabTargetMotion(unit, plan, version) {
++  const top=FLINGY[unit.kind], m=unit.motion;
++  if (!top || !m || !(m.speed>0) || !plan) return null;
++  const px=weaponScaleFor(version), profile=motionFor(unit.kind,version);
++  const braking=plan.mx===0 && plan.mz===0;
++  if (braking && profile.stride) return null;
++  // Web analogue for the original 'stopping with inertia' flag. Keep
++  // using our locomotion state, without modifying the target's movement.
++  const halt=braking ? brakingDistance(profile,m.speed)*px : 0;
++  return {
++    x:pixel(unit.x,px), z:pixel(unit.z,px), top, braking,
++    destX:pixel(unit.x+(braking?halt*Math.cos(m.direction):plan.mx),px),
++    destZ:pixel(unit.z+(braking?halt*Math.sin(m.direction):plan.mz),px),
++    dir:Math.round(m.direction*128/Math.PI+64)&255,
++  };
++}
++
++export function predictedScarabGoal(s, box, version, target, frame=0) {
++  if (!target || weaponGapPx(weaponBoxFromExtents(EXTENTS,s.x,s.z,version),box)>256) return null;
++  const px=weaponScaleFor(version);
++  // Release+3 has the walking iscript speed; physical motion still begins at +4.
++  const top=frame<s.moveFrom-1?SCARAB_INITIAL_TOP:SCARAB_WALKING_TOP;
++  return sourceScarabIntercept([pixel(s.x,px),pixel(s.z,px)],target,top).map(n=>n*px);
++}
+diff --git a/dev02-four-seats/scarab-routing.mjs b/dev02-four-seats/scarab-routing.mjs
+index 503eef7..80594f5 100644
+--- a/dev02-four-seats/scarab-routing.mjs
++++ b/dev02-four-seats/scarab-routing.mjs
+@@ -1,5 +1,6 @@
+ // Web ground routing for the SPEED Scarab, not a general unit movement change.
+ // Source: OpenBW order_ScarabAttack; web routing follows walkable terrain and structure boxes.
++import { predictedScarabGoal } from './scarab-prediction.mjs';
+ import { weaponBoxFromExtents, weaponGapPx, weaponScaleFor } from './combat-reach.mjs';
+ 
+ export const SCARAB_ROUTING_VERSION = 54;
+@@ -64,7 +65,7 @@ function route(start,goal,solids,clip,budget){
+     }
+   }
+ }
+-export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targetStructure){
++export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targetStructure,targetMotion=null){
+   if(s.detonate!==undefined)return frame>=s.detonate?'explode':'fly';
+   if(frame>=s.expires)return 'fizzle';
+   const px=weaponScaleFor(version), stride=16*px, pos=[s.x,s.z];
+@@ -72,13 +73,16 @@ export function stepRoutedScarab(s,target,box,frame,clip,version,obstacles,targe
+   if(!s.lost){
+     s.tx=target.x;s.tz=target.z;
+     // The original retains its last movement destination, not a target ID.
+-    s.scarabGoal=scarabGoalByBox(pos,box,px);
++    const intercept=predictedScarabGoal(s,box,version,targetMotion,frame);
++    // Project the intended point onto this web map's existing walkable field.
++    // The impact/contact checks still use the actual target, never its projection.
++    s.scarabGoal=intercept?clip(...intercept):scarabGoalByBox(pos,box,px);
+   }
+   if(!s.scarabGoal)return 'fizzle';
+   if(frame<s.moveFrom)return 'fly';
+   const budget=(s.expires-frame)*stride;
+   const solids=obstacles.filter(r=>distance(pos,[Math.min(r.r,Math.max(r.l,s.x)),Math.min(r.b,Math.max(r.t,s.z))])<=budget);
+-  const clearContact=(p)=>visible(p,s.scarabGoal,solids.filter(r=>r.id!==targetStructure),clip);
++  const clearContact=(p)=>visible(p,targetMotion&&!s.lost?scarabGoalByBox(p,box,px):s.scarabGoal,solids.filter(r=>r.id!==targetStructure),clip);
+   const touching=(p)=>!s.lost&&weaponGapPx(weaponBoxFromExtents(extents,...p,version),box)<=10&&clearContact(p);
+   if(touching(pos)){s.detonate=frame+5;return 'fly';}
+   const goal=s.scarabGoal;
+diff --git a/dev02-four-seats/sim.mjs b/dev02-four-seats/sim.mjs
+index b74d4ec..e7edac0 100644
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -41,6 +41,8 @@ export const OCCUPANCY_VERSION = 28; // 26/27 only identify the A/B range-lab ex
+ export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
+ import { SCARAB_ROUTING_VERSION } from './scarab-routing.mjs';
+ export { SCARAB_ROUTING_VERSION };
++import { SCARAB_PREDICTION_VERSION } from './scarab-prediction.mjs';
++export { SCARAB_PREDICTION_VERSION };
+ import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
+ export { PIXEL_COHERENCE_VERSION };
+ export const VERSION = 10; // 1、2：單一突擊機；3：BC01 三兵種；4：同 3，可通行道路加寬 10%；5：同 4，開場金幣×4、收入×2、陸戰隊售價×1.5；6：同 5，加刺蛇、破壞能、死靈式戰機，每席六座信標；7：同 6，加戰鬥巡洋艦、斥候、自殺蟲，九座信標、每次收入×3、基礎護甲生效；8：戰鬥巡洋艦每次 3 艘、收入 4.5 金／0.625 秒、核心耐久×3；9：佔位、空軍慢慢散開、起手；10：九兵種發射和命中（舊版保留供重播）
+@@ -209,6 +211,7 @@ GEOMETRY[PROBE_CURVE_VERSION]=GEOMETRY[BUILDING_REPAIR_VERSION];
+ GEOMETRY[EXTENDED_SOURCE_ATTACK_VERSION]=GEOMETRY[PROBE_CURVE_VERSION];
+ GEOMETRY[PIXEL_COHERENCE_VERSION]=GEOMETRY[EXTENDED_SOURCE_ATTACK_VERSION];
+ GEOMETRY[SCARAB_ROUTING_VERSION]=GEOMETRY[PIXEL_COHERENCE_VERSION];
++GEOMETRY[SCARAB_PREDICTION_VERSION]=GEOMETRY[SCARAB_ROUTING_VERSION];
+ export const dimFor = version => GEOMETRY[version].dim;
+ export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
+ export const SEAT_IDS = L.SEATS.map(s => s.id);
+diff --git a/package.json b/package.json
+index 568d2be..e273519 100644
+--- a/package.json
++++ b/package.json
+@@ -4,6 +4,7 @@
+   "scripts": {
+     "build": "python3 v3/build.py && python3 v4/build.py && python3 v5/build.py && python3 dev05-layout/build.py && python3 dev02-four-seats/build.py",
+     "test": "node v5/qa-exact-functions.cjs && node dev05-layout/qa-layout.mjs && node dev02-four-seats/qa-sim.mjs && node dev02-four-seats/qa-roster.mjs && node dev02-four-seats/qa-motion.mjs && node dev02-four-seats/qa-audio.mjs && node dev02-four-seats/qa-audio-play.mjs",
++    "test:scarab": "node dev02-four-seats/qa-scarab-routing-v632.mjs && node dev02-four-seats/qa-scarab-prediction-v633.mjs",
+     "test:clock": "node dev02-four-seats/qa-v624-clock-lab.mjs && node dev02-four-seats/qa-clock-recovery-v625.mjs",
+     "test:combat": "node dev02-four-seats/qa-combat-v9.mjs && node dev02-four-seats/qa-ground-occupancy.mjs && node dev02-four-seats/qa-weapon-delivery.mjs",
+     "test:defense": "node dev02-four-seats/qa-bot-defense.mjs && node dev02-four-seats/qa-defense-integration.mjs && node dev02-four-seats/qa-defense-tower.mjs && node dev02-four-seats/qa-unit-art-refresh.mjs && node dev02-four-seats/qa-compact-dragoon.mjs && node dev02-four-seats/qa-defense-visibility.mjs && node dev02-four-seats/qa-dragoon-attack-v13.mjs && node dev02-four-seats/qa-dragoon-tracking-v14.mjs && node dev02-four-seats/qa-dragoon-range-v15.mjs && node dev02-four-seats/qa-special-powers-v16.mjs && node dev02-four-seats/qa-special-power-ui.mjs && node dev02-four-seats/qa-portrait-overview.mjs && node dev02-four-seats/qa-weapon-boxes-v17.mjs",
+diff --git a/research/BC-V6-33-SCARAB-PREDICTION.md b/research/BC-V6-33-SCARAB-PREDICTION.md
+new file mode 100644
+index 0000000..0c8334b
+--- /dev/null
++++ b/research/BC-V6-33-SCARAB-PREDICTION.md
+@@ -0,0 +1,9 @@
++# v6-33 試玩：聖甲蟲的移動目標預判
++
++2026-12-05（台灣時間）。基於正式 v6-32、sim54（主線 b3a216d1381243a603edbfe253b94e7d35fde36b），試作使用 sim55；正式入口不變。
++
++- 依 [OpenBW 的 ScarabAttack 分支](https://github.com/OpenBW/openbw/blob/4b046d5f65302b10cb0a745f0fecd37ec85b20a8/bwgame.h#L7437-L7472)，只對現有鎖定、正在移動且框邊距不超過 256 原圖像素的目標預判。保留同一個目標，不增加「改追鄰兵」。
++- 依 [OpenBW 的追趕算式](https://raw.githubusercontent.com/OpenBW/openbw/4b046d5f65302b10cb0a745f0fecd37ec85b20a8/bwgame.h) 使用整數近似距離、方向表與目標上限速度。聖甲蟲的預判時間以本身速度欄位的兩倍計算；OpenBW 實測欄位出艙早期為 16 px／幀，走路腳本從出艙後第 3 幀改為 8，實際步幅仍為 16。方向表的 256 組定點分量已與 OpenBW 原表比對，沒有用額外追趕係數。
++- 網頁取既有的移動方向、速度、煞停與目的地，並沿用十字道路和塔的通行限制；這不是移植完整的 Brood War 尋路器。只改要走向的位置；接觸仍量實際目標的框，保留引信、濺射、傷害、彈藥、冷卻、經濟與舊版規則。目標消失後沿最後目的地，不另選目標。
++- `npm run test:scarab`。測例包含兩側轉彎、停走、門檻與失去目標，並經 sim54／55 對照。49 筆逐幀攔截點皆與 OpenBW 相同輸入的輸出相同（同系 SPEED 鏡像，控制測例，非暴雪客戶端）。這只驗算式，沒有聲稱兩個引擎逐幀速度、尋路或爆點完全一致。驗證 CSV 只含測值，不含遊戲資料檔或地圖。
++- 舊版回歸：sim7／10／19／29／32／37／44／51／52／53／54 各以相同種子、購兵指令與電腦席跑 1,000 步，逐步事件及最後狀態摘要與 v6-32 原提交一致。

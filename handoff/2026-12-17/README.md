@@ -14,7 +14,7 @@
 ## 本機試玩
 
 - [空軍出生試玩：說明與完整遊戲資料夾](playtests/air-spawn/README.md)。在本機進入 `handoff/2026-12-17/playtests/air-spawn`，執行 `python3 -m http.server 8000 --bind 127.0.0.1`，瀏覽 `http://127.0.0.1:8000/play/`。使用可啟動 WebGL 的瀏覽器。
-- [v6-26 Safari 暫停測試原始碼分支](https://github.com/xdxd-lab/battle_craft/tree/f21807254069a377ce9d4c07e623b4ab73454222)及[正式修正說明](../../research/BC-V6-26-SAFARI-PAUSE.md)。
+- [v6-26 Safari 暫停測試原始碼分支](https://github.com/xdxd-lab/battle_craft/tree/f21807254069a377ce9d4c07e623b4ab73454222)及[正式修正說明](../../research/BC-V6-26-SAFARI-PAUSE.md)。另保留兩份[原始 Safari 試玩 ZIP](playtests/safari/README.md)，每份拆為兩片；合成後會核對原始 SHA-256。
 
 ## 美術與介面參照
 
@@ -25,3 +25,7 @@
 ## 不納入
 
 保留近期效能實驗、包含或混有該類資料的候選與量測附件，不與這份正式版及試玩交接一起公開。不附《怒火燎原》原始遊戲檔或第三方地圖檔；既有素材授權與署名仍以來源檔及專案說明為準。
+
+## 玩法候選
+
+- [v6-33 聖甲蟲預判交接補丁](gameplay/v6-33-scarab/)，只供比對，請勿直接套在 v6-60。
