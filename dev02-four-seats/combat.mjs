@@ -411,6 +411,16 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   });
   // 第四階段：依固定順序結算傷害
   const coreDamage = {}, killer = new Map();
+  // Area hits can kill a different allied seat without awarding a kill.
+  // Direct multi-hit weapons below have their own credit and shield rules.
+  function damageUnit(t, h, spec, divisor) {
+    const body = { hp: t.hp, sh: t.sh, armor: armorOf(t) };
+    const damage = applyDamage(body, spec.damage, spec.attack, divisor, plateOf(t));
+    t.hp = body.hp;
+    t.sh = body.sh;
+    if (t.hp <= 0 && t.team !== h.team) killer.set(t.id, h.seat);
+    return damage;
+  }
   function damageCore(id, spec, divisor) {
     const core=state.seats[id];
     if(!core.alive)return null;
@@ -434,10 +444,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       for(const t of units){
         if(t.hp<=0||t.seat===h.seat||KINDS[t.kind].air)continue;
         const q=divisorFor(boxes.get(t.id));if(!q)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)},d=applyDamage(body,spec.damage,spec.attack,q,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        dealt??=d;
+        const damage = damageUnit(t, h, spec, q);
+        dealt ??= damage;
       }
       for(const [id,structures] of Object.entries(newStructures)){
         if(id===h.seat||!structures)continue;
@@ -464,10 +472,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));
       for(const {unit:t,divisor:q} of targets){
         if(t.hp<=0)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)},d=applyDamage(body,spec.damage,spec.attack,q,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        dealt??=d;
+        const damage = damageUnit(t, h, spec, q);
+        dealt ??= damage;
       }
       if(!air&&state.version>=SCARAB_BUILDING_SPLASH_VERSION){
         // Same launch-owner exclusion as Scarab unit splash. Different-seat
@@ -509,13 +515,6 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         return pointWeaponGapPx(ob,h.x,h.z,playPx);
       };
       const eligibility=t=>t.hp>0&&t.seat!==h.seat&&KINDS[t.kind].air&&(!calibrated||!t.invincible);
-      const hit=(t,div)=>{
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
-        const d=applyDamage(body,spec.damage,spec.attack,div,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        return d;
-      };
       const primary=alive.get(h.target);
       let fullTarget=null;
       // The visual target point is in this box. Even if an earlier attack
@@ -535,12 +534,12 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
           fullTarget=fallback[corsairFlareRoll(state.seed,h.id,58)%fallback.length];
         }
       }
-      if(fullTarget?.hp>0)dealt=hit(fullTarget,1);
+      if(fullTarget?.hp>0)dealt = damageUnit(fullTarget, h, spec, 1);
       for(const t of units){
         if(t.id===h.target||!eligibility(t))continue;
         const d=gap(t);
         if(d>outer)continue;
-        const damage=hit(t,d<=mid?2:4);
+        const damage = damageUnit(t, h, spec, d <= mid ? 2 : 4);
         if(!dealt)dealt=damage;
       }
     } else if(h.effect==='effect'){
@@ -553,9 +552,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if (ownershipChanges && t.team === h.team && t.controlledAt > h.launchTick) continue;
         const ring=shockwaveRing(t,h.x,h.z,state.version);
         if(ring<0)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
-        const d=applyDamage(body,spec.damage,spec.attack,2**ring,plateOf(t));t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
+        const d = damageUnit(t, h, spec, 2 ** ring);
         if(t.id===h.target||dealt===null)dealt=d;
       }
     } else {
