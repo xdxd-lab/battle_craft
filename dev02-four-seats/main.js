@@ -428,6 +428,20 @@ function resize() {
 }
 
 // ---------- 輸入 → 指令（每個模擬步取最後一個） ----------
+function seatContext() {
+  const own = state?.seats[seat];
+  const context = {
+    seat, match: record, mode: document.hidden ? 'background' : mode,
+    alive: !!own?.alive, gold: own?.gold ?? 0,
+  };
+  if (FIELD_CONTROLS) {
+    context.shopChoice = own?.shopChoice;
+    context.pad = own?.pad;
+    context.tower = own?.tower?.hp > 0 ? own.tower.kind : null;
+  }
+  return context;
+}
+
 function command(c) {
   if(mode!=='play' || !seat || !state.seats[seat].alive)return;
   const input={seat,...c};
@@ -1385,8 +1399,7 @@ try {
         shopPads:TRIO_SHOP&&document.documentElement.dataset.shopAffordance==='true'?MATCH_PADS:null,
         compactSpending:document.documentElement.dataset.compactSpending==='true',
         onPointerAction:GLOBAL_POWERS?()=>canvas.focus({preventScroll:true}):undefined,
-        context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,
-          alive:!!own?.alive,gold:own?.gold??0,shopChoice:own?.shopChoice,pad:own?.pad,tower:own?.tower?.hp>0?own.tower.kind:null};},
+        context:seatContext,
         cast:power=>command({type:'special',power}),purchaseTower:kind=>command({type:'tower',kind}),
         repairCost:MATCH_VERSION>=S.BUILDING_REPAIR_VERSION?BUILDING_REPAIR_COST:null,
         repair:()=>command({type:'repair'}),
@@ -1400,14 +1413,14 @@ try {
       installCompactSpecialHud($('bar'));
       specialPowerUi=createDirectSpecialBeacons({
         canvas,costs:SPECIAL_POWER_COSTS,projection:specialProjection,canvasPower:specialAt,
-        context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,alive:!!own?.alive,gold:own?.gold??0};},
+        context:seatContext,
         cast:power=>command({type:'special',power}),notice:text=>say(text,'warn'),
         scale:()=>portraitOverviewScale(canvas.clientWidth,canvas.clientHeight),
       });
     }else if(COMPACT_SPECIAL){
       specialPowerUi=createCompactSpecialPowerUi({
         bar:$('bar'),costs:SPECIAL_POWER_COSTS,
-        context:()=>{const own=state?.seats[seat];return {seat,match:record,mode:document.hidden?'background':mode,alive:!!own?.alive,gold:own?.gold??0};},
+        context:seatContext,
         targets:power=>specialPowerTargets(state,seat,power,MATCH_DIM).length,
         cast:power=>command({type:'special',power}),notice:message=>say(message,'info'),
       });
