@@ -165,7 +165,13 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
 <div id="msg" role="status"></div>
 <div id="shop" aria-label="走向信標"></div>
 <div class="compass" title="世界北向"><svg id="needle" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0-12 6 10 0 5-6 10z" fill="#e9edf0"/><text y="-13" text-anchor="middle" fill="#ffe9a8" font-size="11" font-weight="700">北</text></svg></div>
-<div id="cover"><div class="card" id="card"></div></div>
+<div id="cover"><div class="card"><div id="card" style="display:contents"></div>
+<section id="record-panel" aria-label="重播驗證" style="border-top:1px solid var(--line);padding-top:12px">
+  <input id="record-file" type="file" accept=".json,application/json" hidden>
+  <button id="record-import" type="button">匯入紀錄並驗證</button>
+  <small>僅在本機重算，不會上傳或取代對局。</small>
+  <output id="record-result" aria-live="polite" style="display:block;white-space:pre-line;font-size:13px"></output>
+</section></div></div>
 <script type="importmap">{
   "imports": {
     "three": "../vendor/three.module.js",
@@ -176,5 +182,6 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
   }
 }</script>
 <script type="module" src="./main.js?v=660"></script>
+<script type="module" src="./record-ui.mjs"></script>
 </body>
 </html>
