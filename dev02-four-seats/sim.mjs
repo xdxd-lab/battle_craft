@@ -118,7 +118,21 @@ function pairedIncomeDue(tick) {
 const ECONOMY_V61 = Object.freeze({...ECONOMY_V60, costs:Object.freeze({
   ...ECONOMY_V60.costs, ...Object.fromEntries(Object.entries(SPEED_TRIO_OFFERS).map(([kind,p])=>[kind,p.cost])),
 })});
-export const economyFor = version => version >= SHOP_TRIO_VERSION ? ECONOMY_V61 : version >= SPEED_PAIRED_INCOME_VERSION ? ECONOMY_V60 : version >= PROBE_CURVE_VERSION ? ECONOMY_V51 : version >= PROBE_INCOME_VERSION ? ECONOMY_V48 : version >= BONUS_INCOME_VERSION ? ECONOMY_V25 : version >= SPEED_INCOME_VERSION ? ECONOMY_V23 : version >= SPEED_SHOP_VERSION ? ECONOMY_V22 : version >= EXPANSION_VERSION ? ECONOMY_V19 : version >= SPECIAL_POWER_VERSION ? ECONOMY_V16 : version >= 8 ? ECONOMY_V8 : version >= 7 ? ECONOMY_V7 : version >= 5 ? ECONOMY : { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+export const economyFor = version => {
+  if (version >= SHOP_TRIO_VERSION) return ECONOMY_V61;
+  if (version >= SPEED_PAIRED_INCOME_VERSION) return ECONOMY_V60;
+  if (version >= PROBE_CURVE_VERSION) return ECONOMY_V51;
+  if (version >= PROBE_INCOME_VERSION) return ECONOMY_V48;
+  if (version >= BONUS_INCOME_VERSION) return ECONOMY_V25;
+  if (version >= SPEED_INCOME_VERSION) return ECONOMY_V23;
+  if (version >= SPEED_SHOP_VERSION) return ECONOMY_V22;
+  if (version >= EXPANSION_VERSION) return ECONOMY_V19;
+  if (version >= SPECIAL_POWER_VERSION) return ECONOMY_V16;
+  if (version >= 8) return ECONOMY_V8;
+  if (version >= 7) return ECONOMY_V7;
+  if (version >= 5) return ECONOMY;
+  return { startGold: RULES.startGold, incomeEvery: RULES.incomeEvery, costs: {} };
+};
 export const padRadiusFor = version => version >= SHOP_TRIO_VERSION ? TRIO_SHOP_PAD_RADIUS : version >= EXPANSION_VERSION ? 1.2 : version >= 7 ? 1.35 : RULES.padRadius; // 版本 7 三欄放不下 1.6：|x|＋r＜4.5 且欄距 3＞2r
 const LEGACY_WRAITH = '死靈戰機'; // 保留 v1–9 歷史重播的事件字串
 const rosterPad = (version, kind) => ({ kind, cost: economyFor(version).costs[kind] ?? KINDS[kind].cost, count: version >= SPEED_SHOP_VERSION ? (SPEED_OFFERS[kind] ?? SPEED_TRIO_OFFERS[kind]).count : version >= 8 && kind === 'battlecruiser' ? 3 : KINDS[kind].count, label: kind === 'wraith' && version < 10 ? LEGACY_WRAITH : KINDS[kind].name });
@@ -146,13 +160,35 @@ const PADS_V37=padsAt(MELEE_TRIO_VERSION, MELEE_PAD_POSITIONS);
 const TRIO_SHOP_PADS=rosterFor(SHOP_TRIO_VERSION).map(kind=>rosterPad(SHOP_TRIO_VERSION,kind));
 const TRIO_SHOP_POSITIONS=trioShopPositions(TRIO_SHOP_PADS);
 const PADS_V61=place(TRIO_SHOP_PADS,TRIO_SHOP_POSITIONS);
-export const padsFor = version => version >= SHOP_TRIO_VERSION ? PADS_V61 : version >= MELEE_TRIO_VERSION ? PADS_V37 : version >= SPEED_SHOP_VERSION ? PADS_V22 : version >= LONG_SHOP_VERSION ? PADS_V20 : version >= EXPANSION_VERSION ? PADS_V19 : version >= SPECIAL_POWER_VERSION ? PADS_V16 : version >= 10 ? PADS_V10 : version >= 8 ? PADS_V8 : version >= 7 ? PADS_V7 : version >= 6 ? PADS_V6 : version >= 5 ? PADS_V5 : version >= 3 ? PADS_V3 : PADS_V2;
+export const padsFor = version => {
+  if (version >= SHOP_TRIO_VERSION) return PADS_V61;
+  if (version >= MELEE_TRIO_VERSION) return PADS_V37;
+  if (version >= SPEED_SHOP_VERSION) return PADS_V22;
+  if (version >= LONG_SHOP_VERSION) return PADS_V20;
+  if (version >= EXPANSION_VERSION) return PADS_V19;
+  if (version >= SPECIAL_POWER_VERSION) return PADS_V16;
+  if (version >= 10) return PADS_V10;
+  if (version >= 8) return PADS_V8;
+  if (version >= 7) return PADS_V7;
+  if (version >= 6) return PADS_V6;
+  if (version >= 5) return PADS_V5;
+  if (version >= 3) return PADS_V3;
+  return PADS_V2;
+};
 export const PADS = padsFor(VERSION); // 新對局使用
 export { PYLON_CORE_FROM, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION };
 export const coreShieldMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.shield : 0;
 export const coreMax = version => version>=PYLON_CORE_FROM ? PYLON_CORE.hp : version >= 8 ? CORE.hp * 3 : version >= 3 ? CORE.hp : RULES.coreHp;
 const HOME_V2 = { x: .9, z: 0 }, HOME_V6 = { x: 0, z: 0 }, HOME_V7 = { x: 0, z: 2.4 }; // 版本 6 置中，避開中列信標；版本 7 中央是信標，改站上、中兩列之間
-const homeFor = version => version >= SHOP_TRIO_VERSION ? TRIO_SHOP_HOME : version >= MELEE_TRIO_VERSION ? {x:0,z:7.2} : version >= LONG_SHOP_VERSION ? {x:0,z:4.8} : version >= EXPANSION_VERSION ? {x:0,z:0} : version >= 7 ? HOME_V7 : version >= 6 ? HOME_V6 : HOME_V2;
+const homeFor = version => {
+  if (version >= SHOP_TRIO_VERSION) return TRIO_SHOP_HOME;
+  if (version >= MELEE_TRIO_VERSION) return {x:0,z:7.2};
+  if (version >= LONG_SHOP_VERSION) return {x:0,z:4.8};
+  if (version >= EXPANSION_VERSION) return {x:0,z:0};
+  if (version >= 7) return HOME_V7;
+  if (version >= 6) return HOME_V6;
+  return HOME_V2;
+};
 const boundsOf = dim => [
   .6 - dim.shopWidth / 2, dim.shopWidth / 2 - .6,
   .6 - dim.shopDepth / 2, dim.shopDepth / 2 - .6,
@@ -350,6 +386,13 @@ const BOT_V19 = [15,25,34,45,52,60,66,75,84,89,95,100];
 // Version 61 can use every available pad, not only the former 12.
 // Air-only Corsair purchases remain uncommon in untargeted attacks.
 const BOT_V61 = [12,20,27,36,41,47,52,59,66,70,74,78,81,84,87,91,96,100];
+// Before v21 defenders retreated to z=2.4 even when the shop home differed.
+function homeGoal(seat, version, dim) {
+  const homeZ = version >= SHOP_FIX_VERSION ? homeFor(version).z : 2.4;
+  const [x, z] = toWorld(seat, 0, homeZ, dim);
+  return { seat, type: 'goal', x, z };
+}
+
 function defenseOrder(state, s, b, dim, emit) {
   const now=state.tick;
   if(now>=(b.checkDefense??0)){
@@ -369,13 +412,13 @@ function defenseOrder(state, s, b, dim, emit) {
       }
     } else if(b.defense || (!plan && hasDefenseThreat({core:{x,z},threats,radius}))) {
       b.defense=false;b.pad=-1;b.defenseRest=b.until=now+10;
-      const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
+      return homeGoal(s.id, state.version, dim);
     }
   }
   if(!b.defense)return null;
   if(s.buys-b.seen<b.left)return false;
   b.defense=false;b.pad=-1;b.defenseRest=b.until=now+12;b.checkDefense=b.defenseRest;
-  const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
+  return homeGoal(s.id, state.version, dim);
 }
 
 function botCommands(state, dim, emit) {

@@ -50,21 +50,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const ownershipChanges = state.version >= SPECIAL_POWER_VERSION;
   const variantTowers=state.version>=TOWER_VARIANTS_VERSION;
   const plateOf = state.version >= 7 ? u => plateFor(u.kind,state.version) : () => 0; // 基礎護甲自版本 7 起生效
-  for (const u of units) {
-    if(state.version<SPEED_SCARAB_REFILL_FROM && u.kind==='warbringer' && frames)refillScarab(u,frame);
-    const body=kindFor(u.kind,state.version), max=body.shield;
-    if(frames && u.hp>0 && u.hp<body.hp){
-      const regen=hpRegenPerFrame256(u.kind,state.version,body.regenHpPerFrame256);
-      if(regen)u.hp=Math.min(body.hp,u.hp+regen*frames/256);
-    }
-    if (u.sh < max) u.sh = Math.min(max, u.sh + SHIELD_REGEN * frames / 256);
-    u.cd = Math.max(0, u.cd - frames);
-  }
-  if(variantTowers)regenerateTowerShields(state,frames);
-  const pylonCore=state.version>=PYLON_CORE_FROM;
-  if(pylonCore&&frames)for(const core of Object.values(state.seats)){
-    if(core.alive && core.sh<PYLON_CORE.shield)core.sh=Math.min(PYLON_CORE.shield,core.sh+SHIELD_REGEN*frames/256);
-  }
+  const pylonCore = state.version >= PYLON_CORE_FROM;
+  advanceRecovery(state, frame, frames, variantTowers, pylonCore);
   // Unit positions do not move between intent, wind-up and release. Build one
   // box per live entity rather than quantizing / allocating per target pair.
   const unified = state.version >= UNIFIED_ATTACK_RANGE_FROM;
@@ -411,6 +398,16 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   });
   // 第四階段：依固定順序結算傷害
   const coreDamage = {}, killer = new Map();
+  // Area hits can kill a different allied seat without awarding a kill.
+  // Direct multi-hit weapons below have their own credit and shield rules.
+  function damageUnit(t, h, spec, divisor) {
+    const body = { hp: t.hp, sh: t.sh, armor: armorOf(t) };
+    const damage = applyDamage(body, spec.damage, spec.attack, divisor, plateOf(t));
+    t.hp = body.hp;
+    t.sh = body.sh;
+    if (t.hp <= 0 && t.team !== h.team) killer.set(t.id, h.seat);
+    return damage;
+  }
   function damageCore(id, spec, divisor) {
     const core=state.seats[id];
     if(!core.alive)return null;
@@ -434,10 +431,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       for(const t of units){
         if(t.hp<=0||t.seat===h.seat||KINDS[t.kind].air)continue;
         const q=divisorFor(boxes.get(t.id));if(!q)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)},d=applyDamage(body,spec.damage,spec.attack,q,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        dealt??=d;
+        const damage = damageUnit(t, h, spec, q);
+        dealt ??= damage;
       }
       for(const [id,structures] of Object.entries(newStructures)){
         if(id===h.seat||!structures)continue;
@@ -464,10 +459,8 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));
       for(const {unit:t,divisor:q} of targets){
         if(t.hp<=0)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)},d=applyDamage(body,spec.damage,spec.attack,q,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        dealt??=d;
+        const damage = damageUnit(t, h, spec, q);
+        dealt ??= damage;
       }
       if(!air&&state.version>=SCARAB_BUILDING_SPLASH_VERSION){
         // Same launch-owner exclusion as Scarab unit splash. Different-seat
@@ -509,13 +502,6 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         return pointWeaponGapPx(ob,h.x,h.z,playPx);
       };
       const eligibility=t=>t.hp>0&&t.seat!==h.seat&&KINDS[t.kind].air&&(!calibrated||!t.invincible);
-      const hit=(t,div)=>{
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
-        const d=applyDamage(body,spec.damage,spec.attack,div,plateOf(t));
-        t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
-        return d;
-      };
       const primary=alive.get(h.target);
       let fullTarget=null;
       // The visual target point is in this box. Even if an earlier attack
@@ -535,12 +521,12 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
           fullTarget=fallback[corsairFlareRoll(state.seed,h.id,58)%fallback.length];
         }
       }
-      if(fullTarget?.hp>0)dealt=hit(fullTarget,1);
+      if(fullTarget?.hp>0)dealt = damageUnit(fullTarget, h, spec, 1);
       for(const t of units){
         if(t.id===h.target||!eligibility(t))continue;
         const d=gap(t);
         if(d>outer)continue;
-        const damage=hit(t,d<=mid?2:4);
+        const damage = damageUnit(t, h, spec, d <= mid ? 2 : 4);
         if(!dealt)dealt=damage;
       }
     } else if(h.effect==='effect'){
@@ -553,9 +539,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if (ownershipChanges && t.team === h.team && t.controlledAt > h.launchTick) continue;
         const ring=shockwaveRing(t,h.x,h.z,state.version);
         if(ring<0)continue;
-        const body={hp:t.hp,sh:t.sh,armor:armorOf(t)};
-        const d=applyDamage(body,spec.damage,spec.attack,2**ring,plateOf(t));t.hp=body.hp;t.sh=body.sh;
-        if(t.hp<=0&&t.team!==h.team)killer.set(t.id,h.seat);
+        const d = damageUnit(t, h, spec, 2 ** ring);
         if(t.id===h.target||dealt===null)dealt=d;
       }
     } else {
@@ -571,6 +555,34 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     }
     if (h.id) emit(dealt || (routed&&h.specialFlight==='scarab') ? 'impact' : 'fizzle', h.seat, { shot: h.id, kind: h.kind, hop: h.hop, x: h.x, z: h.z, target: h.core || h.target, ...(h.tower?{tower:true}:{}), ...(h.effect==='corsair-flare'?{effect:h.effect}:{}), ...(dealt ?? {}) }, true);
   }
+  // Bounce decisions see all impact damage, but precede tower fire and movement.
+  queueBounces(state, arrived, alive, dim, ownershipChanges, physicalCoreRadius);
+  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes);
+  moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk });
+  removeCasualties(state, killer, emit);
+  return coreDamage;
+}
+
+function advanceRecovery(state, frame, frames, variantTowers, pylonCore) {
+  const units = state.units;
+  for (const u of units) {
+    if(state.version<SPEED_SCARAB_REFILL_FROM && u.kind==='warbringer' && frames)refillScarab(u,frame);
+    const body=kindFor(u.kind,state.version), max=body.shield;
+    if(frames && u.hp>0 && u.hp<body.hp){
+      const regen=hpRegenPerFrame256(u.kind,state.version,body.regenHpPerFrame256);
+      if(regen)u.hp=Math.min(body.hp,u.hp+regen*frames/256);
+    }
+    if (u.sh < max) u.sh = Math.min(max, u.sh + SHIELD_REGEN * frames / 256);
+    u.cd = Math.max(0, u.cd - frames);
+  }
+  if(variantTowers)regenerateTowerShields(state,frames);
+  if(pylonCore&&frames)for(const core of Object.values(state.seats)){
+    if(core.alive && core.sh<PYLON_CORE.shield)core.sh=Math.min(PYLON_CORE.shield,core.sh+SHIELD_REGEN*frames/256);
+  }
+}
+
+function queueBounces(state, arrived, alive, dim, ownershipChanges, physicalCoreRadius) {
+  const units = state.units;
   // 第五階段：彈跳。射手仍存活才續彈；排除本跳與上一跳目標，取最近者，同距取小編號
   for (const s of arrived) {
     const spec = KINDS[s.kind], owner = alive.get(s.from);
@@ -598,8 +610,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     }
     if (next) { const {tower, towerId, ...shot}=s; state.shots.push({ ...shot, ...next, id: s.seekingFlight ? s.id : ++state.shotSerial, hop: s.hop + 1, prev: here }); }
   }
-  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes);
-  // 第六階段：移動一起套用，移除陣亡者
+}
+
+function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk }) {
+  // Keep units in plan order until every destination has been resolved.
+  const units = state.units;
   const groundIntents = [];
   units.forEach((u, i) => {
     const p = plan[i];
@@ -644,11 +659,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       }
     }
   });
-  state.units = units.filter(u => {
+}
+
+function removeCasualties(state, killer, emit) {
+  state.units = state.units.filter(u => {
     if (u.hp > 0) return true;
     const by = killer.get(u.id);
     state.seats[u.seat].lost++; if (by) state.seats[by].kills++;
     emit('death', u.seat, { unit: u.id, kind: u.kind, x: u.x, z: u.z, by: by ? [by] : [], ...(u.boom ? { boom: 1 } : {}) }); return false;
   });
-  return coreDamage;
 }
