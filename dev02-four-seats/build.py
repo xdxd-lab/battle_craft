@@ -509,8 +509,18 @@ print(f'{scaled_spending_release} ({scaled_spending_release.stat().st_size:,} by
 
 # v6-60: only the personal near view tracks the suborbital horizon framing.
 orbital_pitch_release = ROOT / 'battle_craft-v6-60.html'
+# Keep the importer outside #card, which is replaced at menu and match end.
+record_panel = """<div class="card"><div id="card" style="display:contents"></div>
+<section id="record-panel" aria-label="重播驗證" style="border-top:1px solid var(--line);padding-top:12px">
+  <input id="record-file" type="file" accept=".json,application/json" hidden>
+  <button id="record-import" type="button">匯入紀錄並驗證</button>
+  <small>僅在本機重算，不會上傳或取代對局。</small>
+  <output id="record-result" aria-live="polite" style="display:block;white-space:pre-line;font-size:13px"></output>
+</section></div>"""
 orbital_pitch_release.write_text(scaled_spending_release.read_text().replace('v6-59', 'v6-60')
     .replace('data-orbit-pace="slow-ground"', 'data-orbit-pace="slow-ground" data-orbit-pitch-framing="true"', 1)
+    .replace('<div class="card" id="card"></div>', record_panel)
+    .replace('</body>', '<script type="module" src="./record-ui.mjs"></script>\n</body>')
     .replace('src="./main.js?v=659"', 'src="./main.js?v=660"')
     .replace('個人視角與購兵文字', '個人近景背景取景'))
 print(f'{orbital_pitch_release} ({orbital_pitch_release.stat().st_size:,} bytes)')
