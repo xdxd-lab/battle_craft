@@ -1,4 +1,4 @@
-// DEV02：以真實瀏覽器輸入從選席玩到終局，並以 Node 重跑輸入紀錄比對狀態摘要。
+// DEV02：預設跑 UI；--replay 僅重用有跨端檢查點的輸入情境。
 import assert from 'node:assert/strict';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -13,20 +13,42 @@ const E = S.economyFor(8), gold = tick => E.startGold + Math.floor(tick / E.inco
 const here = path.dirname(fileURLToPath(import.meta.url)), SHOTS = process.env.SHOTS;
 const url = pathToFileURL(path.join(here, 'battle_craft-v6-0-offline.html')).href;
 const browser = await launch({ width: 1600, height: 900 }), rows = [];
-const test = async (name, fn) => rows.push({ 案例: name, 摘要: (await fn()) ?? '' });
-async function open(seat, { seed = 7, stepped = true, keep = false, quality = 'std', ...size } = {}) {
-  const page = await browser.open(`${url}#seed=${seed}&quality=${quality}`, { stepped, ...size });
+const crossEngine = process.argv.includes('--replay');
+const checks = [];
+async function replayCase(name, fn) {
+  console.log(name);
+  rows.push({ 案例: name, 摘要: (await fn()) ?? '' });
+}
+const test = crossEngine ? async () => {} : replayCase;
+async function open(seat, { source = url, seed = 7, stepped = true, keep = false, quality = 'std', ...size } = {}) {
+  const page = await browser.open(`${source}#seed=${seed}&quality=${quality}`, { stepped, ...size });
   await page.until(`!!window.__dev02 && !!document.querySelector('[data-seat]')`);
   if (!keep) { await page.eval(`try { localStorage.clear() } catch {}`); await page.reload(); await page.until(`!!window.__dev02 && !!document.querySelector('[data-seat]')`); }
   if (stepped) await page.eval('__step(2)');
   await page.clickOn(`[data-seat="${seat}"]`); assert.equal(await page.eval('__dev02.mode()'), 'play');
-  if (stepped) { await page.eval("document.getElementById('speed').click(); document.getElementById('speed').click(); __step(2)"); }
+  if (stepped && source === url) { await page.eval("document.getElementById('speed').click(); document.getElementById('speed').click(); __step(2)"); }
   page.snap = () => page.eval('__dev02.snapshot()');
   page.clickWorld = async (x, z, n = 1) => { const [a, b] = await page.eval(`__dev02.screen(${x}, ${z})`); await page.click(a, b, n); };
   page.done = async () => { assert.deepEqual(page.errors, []); await page.close(); };
   return page;
 }
-const same = async page => { const rec = await page.eval('__dev02.record()'), r = S.replay({ ...rec, ticks: (await page.snap()).tick }); assert.equal(r.final, await page.eval('__dev02.digest()'), 'Node 重跑與瀏覽器不同'); assert.deepEqual(r.log.length, (await page.eval('__dev02.log().length'))); return rec.commands.length; };
+async function checkpoint(page, version = 8) {
+  if (!crossEngine) return page.eval('__dev02.record().commands.length');
+  // 同一次 CDP 呼叫取得整份樣本，避免即時模式在讀取之間推進。
+  const sample = await page.eval(`({
+    record: __dev02.record(), ticks: __dev02.snapshot().tick,
+    final: __dev02.digest(), events: __dev02.log().length
+  })`);
+  assert.equal(sample.record.version, version);
+  checks.push(sample);
+  return sample.record.commands.length;
+}
+
+try {
+if (crossEngine) {
+  const { currentMatch } = await import('./qa-browser-replay.mjs');
+  await currentMatch(open, checkpoint);
+}
 
 await test('版本 8：購買列、說明與兵種圖鑑顯示新經濟、核心與戰鬥巡洋艦部署數', async () => {
   const page = await open('N');
@@ -38,7 +60,7 @@ await test('版本 8：購買列、說明與兵種圖鑑顯示新經濟、核心
   await page.done();
 });
 
-await test('四席：點信標購兵、HUD 與帳目相符、WASD 依鏡頭方向、數字鍵', async () => {
+await replayCase('四席：點信標購兵、HUD 與帳目相符、WASD 依鏡頭方向、數字鍵', async () => {
   for (const id of S.SEAT_IDS) {
     const page = await open(id); const [x, z] = S.padWorld(id, 0, S.DIM);
     assert.equal(await page.eval('__dev02.view()'), 'seat:' + id);
@@ -52,24 +74,25 @@ await test('四席：點信標購兵、HUD 與帳目相符、WASD 依鏡頭方�
     for (const [k, ax, sign] of [['d', 0, 1], ['a', 0, -1], ['w', 1, -1], ['s', 1, 1]]) { const a = await at(); await page.down(k); await page.eval('__step(8)'); await page.up(k); await page.eval('__step(2)'); const b = await at(), d = [b[0] - a[0], b[1] - a[1]]; assert(d[ax] * sign > 5 && Math.abs(d[1 - ax]) < Math.abs(d[ax]), `${id} ${k} 移動 ${d}`); }
     for (const i of [1, 2]) { await page.down(String(i + 1)); await page.up(String(i + 1)); await page.eval('__step(70)'); assert.equal((await page.snap()).seats[id].pad, i); }
     const n = (await page.eval('__dev02.record().commands.length')); await page.clickWorld(0, 0); await page.eval('__step(3)'); assert.equal(await page.eval('__dev02.record().commands.length'), n, '購買區外不應成為指令');
-    await same(page); if (SHOTS && id === 'S') await page.shot(path.join(SHOTS, 'seatS.png')); await page.done();
+    await checkpoint(page); if (SHOTS && id === 'S') await page.shot(path.join(SHOTS, 'seatS.png')); await page.done();
   }
 });
-await test('從選席玩到終局（單步、真實輸入），重跑摘要一致', async () => {
-  const page = await open('S', { seed: 20261126 }); let k = 0, shot = false;
+await replayCase('從選席玩到終局（單步、真實輸入）', async () => {
+  const page = await open('S', { seed: 20261126 });
+  let k = 0, shot = false;
   while (await page.eval('__dev02.mode()') === 'play') { const key = '1213'[k++ % 4]; await page.down(key); await page.up(key); await page.eval('__step(150)'); if (SHOTS && !shot && k === 10) { shot = true; await page.shot(path.join(SHOTS, 'battle-S.png')); await page.down('v'); await page.up('v'); await page.eval('__step(40)'); await page.shot(path.join(SHOTS, 'battle-team.png')); } assert(k < 400); }
   const s = await page.snap(), text = await page.eval(`document.getElementById('result').textContent`);
-  assert.equal(text, s.winner === 'draw' ? '平手' : s.winner === 'B' ? '勝利' : '敗北'); const n = await same(page); if (SHOTS) await page.shot(path.join(SHOTS, 'end.png'));
+  assert.equal(text, s.winner === 'draw' ? '平手' : s.winner === 'B' ? '勝利' : '敗北'); const n = await checkpoint(page); if (SHOTS) await page.shot(path.join(SHOTS, 'end.png'));
   await page.clickOn('#restart'); await page.clickOn('[data-seat="N"]'); assert.equal(await page.eval("document.getElementById('speed').textContent"), '1×'); await page.eval('__step(20)'); const t = await page.snap(); assert(t.tick > 0 && t.tick < 60 && t.units.length === 0 && t.seats.N.hp === S.coreMax(8)); await page.done();
   return `${text}，${(s.tick / 30).toFixed(0)} 秒、${n} 個指令`;
 });
-await test('暫停、視角、觀戰', async () => {
+await replayCase('暫停、視角、觀戰', async () => {
   const page = await open('E'); await page.eval('__step(60)'); await page.clickOn('#pause'); const a = await page.eval('__dev02.digest()'); await page.eval('__step(90)'); assert.equal(await page.eval('__dev02.digest()'), a);
   await page.clickOn('#pause'); await page.eval('__step(5)'); assert.notEqual(await page.eval('__dev02.digest()'), a);
   await page.clickOn('#view'); assert.equal(await page.eval('__dev02.view()'), 'team:B'); await page.clickOn('#view'); assert.equal(await page.eval('__dev02.view()'), 'seat:E'); await page.done();
-  const w = await open('none', { seed: 3 }); for (let i = 0; i < 300 && await w.eval('__dev02.mode()') === 'play'; i++) await w.eval('__step(300)'); assert.equal(await w.eval('__dev02.mode()'), 'end'); await same(w); await w.done();
+  const w = await open('none', { seed: 3 }); for (let i = 0; i < 300 && await w.eval('__dev02.mode()') === 'play'; i++) await w.eval('__step(300)'); assert.equal(await w.eval('__dev02.mode()'), 'end'); await checkpoint(w); await w.done();
 });
-await test('方向鍵按下後、下一 tick 前暫停，暫停中放開：恢復後不移動、不扣款', async () => {
+await replayCase('方向鍵按下後、下一 tick 前暫停，暫停中放開：恢復後不移動、不扣款', async () => {
   for (const [via, key] of [['button', 'd'], ['space', 'w'], ['blur', 'a']]) for (const id of S.SEAT_IDS) {
     const page = await open(id); await page.eval('__step(10)');
     const before = await page.snap();
@@ -81,14 +104,14 @@ await test('方向鍵按下後、下一 tick 前暫停，暫停中放開：恢�
     assert.equal(await page.eval('__dev02.mode()'), 'play'); await page.eval('__step(240)');
     const after = await page.snap(), a = before.seats[id], b = after.seats[id];
     assert.deepEqual([b.commander.x, b.commander.z, b.spent, b.buys, b.pad], [a.commander.x, a.commander.z, 0, 0, -1], `${via} ${id} 暫停後自行移動或扣款`);
-    assert.equal(b.gold, gold(after.tick)); await same(page);
+    assert.equal(b.gold, gold(after.tick)); await checkpoint(page);
     // 正常行為仍在：恢復後再按方向鍵會移動
     await page.down(key); await page.eval('__step(10)'); await page.up(key); await page.eval('__step(2)'); const c = (await page.snap()).seats[id].commander;
     assert(Math.hypot(c.x - b.commander.x, c.z - b.commander.z) > 1, `${via} ${id} 恢復後按鍵應移動`); await page.done();
   }
   return '按鈕、空白鍵、失焦 × 四席';
 });
-await test('一般模式失焦：丟掉待處理輸入，停止方向移動，保留已生效點擊，維持手動暫停', async () => {
+await replayCase('一般模式失焦：丟掉待處理輸入，停止方向移動，保留已生效點擊，維持手動暫停', async () => {
   const page = await open('N');
   const blur = () => page.eval("dispatchEvent(new Event('blur'))");
   const pos = async () => { const { x, z } = (await page.snap()).seats.N.commander; return [x, z]; };
@@ -124,7 +147,7 @@ await test('一般模式失焦：丟掉待處理輸入，停止方向移動，�
   assert.equal((await page.snap()).tick, paused);
   await page.clickOn('#pause'); await page.down('w'); await page.eval('__step(10)'); await page.up('w'); await page.eval('__step(1)');
   assert.notDeepEqual(await pos(), destination);
-  await same(page); await page.done();
+  await checkpoint(page); await page.done();
   return '合成 blur/focus；真實分頁另驗';
 });
 await test('工程模式獨立保存，切回焦點仍維持暫停', async () => {
@@ -141,7 +164,7 @@ await test('工程模式獨立保存，切回焦點仍維持暫停', async () =>
   assert.equal(await page.eval('__dev02.mode()'), 'paused');
   await page.done();
 });
-await test('顯示設定：血條與事件紀錄獨立切換、重開可見近期事件、跨局與重載保留、保存受限可玩', async () => {
+await replayCase('顯示設定：血條與事件紀錄獨立切換、重開可見近期事件、跨局與重載保留、保存受限可玩', async () => {
   const D = p => p.eval('__dev02.display()'), hpShown = p => p.eval(`getComputedStyle(document.querySelector('.core .hp')).visibility`), nums = p => p.eval(`[...document.querySelectorAll('.core span')].map(e => e.textContent).join('|')`);
   const page = await open('W'); await page.eval('__step(400)');
   let d = await D(page); assert(d.bars && d.log && d.barsDrawn > 4 && !d.logShown && d.logRows > 3);
@@ -155,7 +178,7 @@ await test('顯示設定：血條與事件紀錄獨立切換、重開可見近�
   assert.notEqual(await page.eval(`document.getElementById('msg').textContent`), msg, '即時提示應保留'); assert(await page.eval('__dev02.log().length') > rows);
   await page.clickOn('#opt-engineering'); await page.clickOn('#opt-log'); d = await D(page); assert(d.log && d.logShown && d.logRows > rows, '重開應看到關閉期間的事件');
   const first = await page.eval(`document.querySelector('#log .log time').textContent`), clock = await page.eval(`document.getElementById('clock').textContent`); assert(first <= clock && first >= '00:20', `最近一列 ${first}`);
-  assert.notEqual(await page.eval('__dev02.digest()'), before); await same(page);
+  assert.notEqual(await page.eval('__dev02.digest()'), before); await checkpoint(page);
   await page.clickOn('#opt-log'); await page.clickOn('#again'); await page.clickOn('[data-seat="N"]'); await page.eval('__step(30)'); d = await D(page); assert(d.bars && !d.log, '重開一局應保留');
   await page.reload(); await page.until(`!!window.__dev02`); d = await D(page); assert(d.bars && !d.log, '重載應保留'); assert.equal(await page.eval(`document.getElementById('opt-log').textContent`), '事件紀錄：關');
   await page.done();
@@ -165,7 +188,7 @@ await test('顯示設定：血條與事件紀錄獨立切換、重開可見近�
   assert((await locked.eval('__dev02.snapshot()')).tick >= 300); assert.deepEqual(locked.errors, []); await locked.close();
   return '關閉期間新增事件於重開後可見；localStorage 拋錯仍可玩';
 });
-await test('鍵盤操作設定：Space／Enter 連續切換、Tab 換開關，焦點留在按鈕且不暫停；點戰場後恢復操作', async () => {
+await replayCase('鍵盤操作設定：Space／Enter 連續切換、Tab 換開關，焦點留在按鈕且不暫停；點戰場後恢復操作', async () => {
   const page = await open('N'); await page.eval('__step(30)');
   const key = (key, code, vk, text) => page.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, ...(text ? { text } : {}) }).then(() => page.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk }));
   const space = () => key(' ', 'Space', 32, ' '), enter = () => key('Enter', 'Enter', 13, '\r'), tab = () => key('Tab', 'Tab', 9);
@@ -184,7 +207,7 @@ await test('鍵盤操作設定：Space／Enter 連續切換、Tab 換開關，�
   assert.equal(await page.eval('document.activeElement.id'), 'stage'); await page.down('d'); await page.eval('__step(10)'); await page.up('d'); await page.eval('__step(2)');
   const m = (await page.snap()).seats.N.commander; assert(Math.hypot(m.x - c.x, m.z - c.z) > 1, '點戰場後方向鍵應移動');
   await space(); assert.equal(await page.eval('__dev02.mode()'), 'paused', '戰場有焦點時 Space 仍暫停'); await space(); assert.equal(await page.eval('__dev02.mode()'), 'play');
-  await page.clickOn('#opt-bars'); assert.equal(await page.eval('document.activeElement.id'), 'stage', '滑鼠點擊後焦點回戰場'); await same(page); await page.done();
+  await page.clickOn('#opt-bars'); assert.equal(await page.eval('document.activeElement.id'), 'stage', '滑鼠點擊後焦點回戰場'); await checkpoint(page); await page.done();
 });
 const BAD_IMAGES = `{ const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(HTMLImageElement.prototype, 'src', { set(v) { d.set.call(this, String(v).startsWith('data:image/jpeg') ? 'data:image/jpeg;base64,AAAA' : v); }, get() { return d.get.call(this); } }); }`;
 await test('地表跟隨畫質：僅標準／精緻、無地表按鈕、舊保存值與舊網址參數相容、載入失敗回內建材質', async () => {
@@ -272,7 +295,7 @@ await test('飛螳、死靈式戰機、戰鬥巡洋艦、斥候、自殺蟲飛�
   }
   assert.deepEqual(seen, { dragoon: [.04], mutalisk: [1.74], hydralisk: [.04], wraith: [1.74], archon: [true], battlecruiser: [1.74], scout: [1.74], scourge: [1.74] }); if (SHOTS) await page.shot(path.join(SHOTS, 'air-ground.png')); await page.done(); return JSON.stringify(seen);
 });
-await test('主城：血量數字與損壞階段隨本體血量、血條開關連動、純呈現不改模擬', async () => {
+await replayCase('主城：血量數字與損壞階段隨本體血量、血條開關連動、純呈現不改模擬', async () => {
   const max = S.coreMax(8), want = hp => [.75, .5, .25].filter(a => hp <= max * a).length;
   for (const [w, h, quality] of [[1600, 900, 'high'], [844, 390, 'std']]) {
     const page = await open('none', { seed: 11, w, h, quality }); await page.clickOn('#framing'); const seen = new Set();
@@ -280,7 +303,7 @@ await test('主城：血量數字與損壞階段隨本體血量、血條開關�
       await page.eval('__step(15)'); const [st, ui] = await page.eval('[__dev02.snapshot().seats, __dev02.cores()]');
       for (const id of S.SEAT_IDS) { assert.equal(ui[id].stage, want(st[id].hp), `${id} ${st[id].hp}`); assert.equal(ui[id].layers, ui[id].stage); assert.equal(ui[id].label, st[id].alive ? String(Math.ceil(st[id].hp)) : null); if (!seen.has(ui[id].stage)) { seen.add(ui[id].stage); if (SHOTS) { await page.eval('__step(6)'); await page.shot(path.join(SHOTS, `core-stage${ui[id].stage}-${id}-${w}.png`)); } } }
     }
-    assert.deepEqual([...seen].sort(), [0, 1, 2, 3]); await same(page);
+    assert.deepEqual([...seen].sort(), [0, 1, 2, 3]); await checkpoint(page);
     const reach = await page.eval('__dev02.coreReach()'); assert(reach > 3 && reach <= S.RULES.coreRadius, `地面損壞物件伸到 ${reach}`);
     await page.eval('__step(2)'); if (SHOTS) await page.shot(path.join(SHOTS, `core-end-${w}.png`)); await page.done();
   }
@@ -346,11 +369,11 @@ await test('取景：桌面與橫式手機四席與隊伍視角皆在安全區�
     await page.done();
   }
 });
-await test('即時模式 4 倍速：玩家不動至終局，重跑摘要一致', async () => {
+await replayCase('即時模式 4 倍速：玩家不動至終局', async () => {
   const page = await open('N', { seed: 5, stepped: false }); assert.equal(await page.eval("document.getElementById('speed').textContent"), '1×'); await page.clickOn('#speed'); assert.equal(await page.eval("document.getElementById('speed').textContent"), '2×');
-  await page.until(`__dev02.mode() === 'end'`, 90000); assert.equal(await page.eval(`document.getElementById('result').textContent`), '敗北'); await same(page); const s = await page.snap(); await page.done(); return `${(s.tick / 30).toFixed(0)} 秒`;
+  await page.until(`__dev02.mode() === 'end'`, 90000); assert.equal(await page.eval(`document.getElementById('result').textContent`), '敗北'); await checkpoint(page); const s = await page.snap(); await page.done(); return `${(s.tick / 30).toFixed(0)} 秒`;
 });
-await test('四席各買九兵種；模型、盾條、五種飛行中投射物可見；暫停凍結', async () => {
+await replayCase('四席各買九兵種；模型、盾條、五種飛行中投射物可見；暫停凍結', async () => {
   const page = await open('none', { seed: 11 });
   const seen = { dragoon: false, mutalisk: false, hydralisk: false, wraith: false, scout: false }, bought = new Set(), KIND = Object.keys(S.padsFor(8).reduce((a, p) => ({ ...a, [p.kind]: 1 }), {})); let frozen = false;
   for (let i = 0; i < 4000 && await page.eval('__dev02.mode()') === 'play'; i++) {
@@ -365,7 +388,7 @@ await test('四席各買九兵種；模型、盾條、五種飛行中投射物�
       await page.clickOn('#pause'); await page.eval('__step(20)'); assert.notEqual(await page.eval('JSON.stringify(__dev02.snapshot().shots)'), a);
     }
   }
-  assert(frozen && Object.values(seen).every(Boolean), JSON.stringify(seen)); assert.equal(bought.size, 36, `四席九兵種 ${[...bought]}`); assert.equal(await page.eval('__dev02.mode()'), 'end'); await page.eval('__step(2)'); assert.deepEqual(await page.eval('__dev02.info().projectiles'), { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0 }, '終局不留投射物'); await same(page); await page.done();
+  assert(frozen && Object.values(seen).every(Boolean), JSON.stringify(seen)); assert.equal(bought.size, 36, `四席九兵種 ${[...bought]}`); assert.equal(await page.eval('__dev02.mode()'), 'end'); await page.eval('__step(2)'); assert.deepEqual(await page.eval('__dev02.info().projectiles'), { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0 }, '終局不留投射物'); await checkpoint(page); await page.done();
   // seed 3（版本 7）觀戰終局時仍有飛行中的投射物
   const left = await open('none', { seed: 3 }); for (let i = 0; i < 300 && await left.eval('__dev02.mode()') === 'play'; i++) await left.eval('__step(300)'); await left.eval('__step(2)'); assert((await left.eval('__dev02.snapshot().shots.length')) > 0); assert.deepEqual(await left.eval('__dev02.info().projectiles'), { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0 }); await left.done();
   for (const quality of ['std', 'high']) {
@@ -488,5 +511,12 @@ await test('終局與音樂階段：開場→激戰只切一次並維持到終�
   }
   assert(out.some(r => r.includes('勝利')) && out.some(r => r.includes('敗北')), out.join(' ')); return out.join(' ');
 });
-await sleep(50); await browser.close();
+} finally {
+  await sleep(50);
+  await browser.close();
+}
+if (crossEngine) {
+  const { verifyReplays } = await import('./qa-browser-replay.mjs');
+  verifyReplays(checks);
+}
 console.table(rows); console.log(`DEV02 browser QA: OK (${browser.angle})`);
