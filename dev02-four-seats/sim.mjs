@@ -350,6 +350,13 @@ const BOT_V19 = [15,25,34,45,52,60,66,75,84,89,95,100];
 // Version 61 can use every available pad, not only the former 12.
 // Air-only Corsair purchases remain uncommon in untargeted attacks.
 const BOT_V61 = [12,20,27,36,41,47,52,59,66,70,74,78,81,84,87,91,96,100];
+// Before v21 defenders retreated to z=2.4 even when the shop home differed.
+function homeGoal(seat, version, dim) {
+  const homeZ = version >= SHOP_FIX_VERSION ? homeFor(version).z : 2.4;
+  const [x, z] = toWorld(seat, 0, homeZ, dim);
+  return { seat, type: 'goal', x, z };
+}
+
 function defenseOrder(state, s, b, dim, emit) {
   const now=state.tick;
   if(now>=(b.checkDefense??0)){
@@ -369,13 +376,13 @@ function defenseOrder(state, s, b, dim, emit) {
       }
     } else if(b.defense || (!plan && hasDefenseThreat({core:{x,z},threats,radius}))) {
       b.defense=false;b.pad=-1;b.defenseRest=b.until=now+10;
-      const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
+      return homeGoal(s.id, state.version, dim);
     }
   }
   if(!b.defense)return null;
   if(s.buys-b.seen<b.left)return false;
   b.defense=false;b.pad=-1;b.defenseRest=b.until=now+12;b.checkDefense=b.defenseRest;
-  const [x,z]=toWorld(s.id,0,state.version>=SHOP_FIX_VERSION?homeFor(state.version).z:2.4,dim);return {seat:s.id,type:'goal',x,z};
+  return homeGoal(s.id, state.version, dim);
 }
 
 function botCommands(state, dim, emit) {
