@@ -322,6 +322,26 @@ await test('九信標：點展示模型走向該信標（不開單位介紹）�
     const models = await page.eval('__dev02.padModels()'); assert.equal(models.length, 36, '四席各九座展示模型');
     for (const sid of S.SEAT_IDS) assert.deepEqual(models.filter(m => m.seat === sid).map(m => m.kind), S.PADS.map(p => p.kind), `${sid} 展示模型`);
     for (let i = 0; i < 9; i++) {
+      // __step 只接管動畫幀。等兩輪原生版面通知，再以零時差更新鏡頭，
+      // 避免 HUD 的 ResizeObserver 在取座標與按下之間改變投影。
+      await page.eval(`(async () => {
+        const bar = document.getElementById('bar');
+        for (let round = 0; round < 2; round++) {
+          await new Promise((resolve, reject) => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              clearTimeout(timer);
+              resolve();
+            });
+            const timer = setTimeout(() => {
+              observer.disconnect();
+              reject(new Error('九信標：等待 #bar 版面通知逾時'));
+            }, 2000);
+            observer.observe(bar);
+          });
+        }
+        __step(1, 0);
+      })()`);
       const at = await page.eval(`__dev02.padModel(${i})`); assert(at, `模型 ${i}`);
       const [x, y] = await page.eval(`__dev02.screen(${at[0]}, ${at[2]}, ${at[1]})`);
       assert(await page.eval(`document.elementFromPoint(${x}, ${y})?.id === 'stage'`), `${w}x${h} ${id} 模型 ${i + 1} 被遮`);
