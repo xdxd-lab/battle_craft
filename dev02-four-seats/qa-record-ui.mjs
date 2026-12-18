@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { launch } from '../tools/browser.mjs';
 
-const entry = process.argv[2] ?? 'v6-63';
-assert(['v6-60', 'v6-61', 'v6-62', 'v6-63'].includes(entry), 'expected v6-60 through v6-63');
+const entry = process.argv[2] ?? 'v6-64';
+assert(['v6-60', 'v6-61', 'v6-62', 'v6-63', 'v6-64'].includes(entry), 'expected v6-60 through v6-64');
 
 const server = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1'], {
   cwd: new URL('../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore']

@@ -548,3 +548,11 @@ cell_key_release.write_text(combat_index_release.read_text()
     .replace('戰鬥索引效能', '空間索引效能')
     .replace('src="./main.js?v=662"', 'src="./main.js?v=663"'))
 print(f'{cell_key_release} ({cell_key_release.stat().st_size:,} bytes)')
+
+# v6-64: exact acquisition range early rejection, without changing format 67.
+acquisition_release = ROOT / 'battle_craft-v6-64.html'
+acquisition_release.write_text(cell_key_release.read_text()
+    .replace('v6-63', 'v6-64')
+    .replace('空間索引效能', '索敵距離初篩')
+    .replace('src="./main.js?v=663"', 'src="./main.js?v=664"'))
+print(f'{acquisition_release} ({acquisition_release.stat().st_size:,} bytes)')

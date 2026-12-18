@@ -102,6 +102,14 @@ export const SOURCE_ACQUIRE_TILES = Object.freeze({
 const threatTiers = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind,spec])=>
   [kind,[canTarget(spec,false)?0:spec.targets.length?2:3,canTarget(spec,true)?0:spec.targets.length?2:3]])));
 const acquirePx = Object.freeze(Object.fromEntries(Object.entries(SOURCE_ACQUIRE_TILES).map(([kind,t])=>[kind,32*t])));
+// Only used with integer rectangles from weaponBoxPx/weaponBoxFromExtents.
+function boxInsideAcquire(here,other,max) {
+  const dx=Math.max(0,here.l-other.r,other.l-here.r);
+  if (dx>max) return false;
+  const dz=Math.max(0,here.t-other.b,other.t-here.b);
+  if (dz>max) return false;
+  return !(bwLengthPx(dx,dz)>max);
+}
 const sourceMobileReach = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind])=>
   [kind,[reachPx(kind,false,SOURCE_TARGET_PRIORITY_VERSION),reachPx(kind,true,SOURCE_TARGET_PRIORITY_VERSION)]])));
 
@@ -135,7 +143,7 @@ export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
   // because it stepped nearer. Release/wind-up still use actual weapon range.
   if(prevInRange&&prevRank===0)return {foe:previous,inReach:true};
   let best=null, bestRank=Math.max(prevRank,prevInRange?0:1);
-  let bestDist=Infinity, bestGap=Infinity;
+  let bestDist=Infinity, bestBox=null;
   const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
   const hitsAir=canTarget(spec,true), hitsGround=canTarget(spec,false);
   // Standalone probes may call without a shared per-step provider.
@@ -145,12 +153,11 @@ export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
     const tier=row.tiers[domain];
     // Retain a still-acquired non-top target unless a better threat appears.
     if(tier>bestRank || (keep&&!best&&tier===bestRank))continue;
-    const d=weaponGapPx(here,row.box);
-    if(d>max)continue;
+    if(!boxInsideAcquire(here,row.box,max))continue;
     const center=bwLengthPx(Math.abs(row.cx-cx),Math.abs(row.cz-cz));
     if(tier<bestRank || center<bestDist || (center===bestDist&&o.id<best.id)){
-      best=o;bestRank=tier;bestDist=center;bestGap=d;
+      best=o;bestRank=tier;bestDist=center;bestBox=row.box;
     }
   }
-  return best ? {foe:best,inReach:bestGap<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
+  return best ? {foe:best,inReach:weaponGapPx(here,bestBox)<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
 }

@@ -1,0 +1,68 @@
+--- a/dev02-four-seats/combat-reach.mjs
++++ b/dev02-four-seats/combat-reach.mjs
+@@ -102,6 +102,38 @@
+ const threatTiers = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind,spec])=>
+   [kind,[canTarget(spec,false)?0:spec.targets.length?2:3,canTarget(spec,true)?0:spec.targets.length?2:3]])));
+ const acquirePx = Object.freeze(Object.fromEntries(Object.entries(SOURCE_ACQUIRE_TILES).map(([kind,t])=>[kind,32*t])));
++// Exact boolean lookup for the *acquisition* envelope of integer weapon boxes.
++// At a fixed major gap, bwLengthPx is nondecreasing in the minor gap and
++// never below the major gap. No monotonicity across major gaps is assumed.
++// Distinct acquisition radii share rows; neither target order nor actual
++// firing range is approximated. Rebuild from the canonical formula on load.
++const acquireRowsByKind = (() => {
++  const rows = new Map();
++  return Object.freeze(Object.fromEntries(Object.entries(acquirePx).map(([kind,r])=>{
++    if (!rows.has(r)) {
++      const row = new Int16Array(r+1);
++      for (let major=0;major<=r;major++) {
++        let low=0, high=major;
++        while (low<high) {
++          const mid=Math.ceil((low+high)/2);
++          if (bwLengthPx(major,mid)<=r) low=mid;
++          else high=mid-1;
++        }
++        row[major]=low;
++      }
++      rows.set(r,row);
++    }
++    return [kind,rows.get(r)];
++  })));
++})();
++// Only used with integer rectangles from weaponBoxPx/weaponBoxFromExtents.
++function boxInsideAcquire(here,other,max,row) {
++  const dx=Math.max(0,here.l-other.r,other.l-here.r);
++  if (dx>max) return false;
++  const dz=Math.max(0,here.t-other.b,other.t-here.b);
++  if (dz>max) return false;
++  return dx>=dz ? dz<=row[dx] : dx<=row[dz];
++}
+ const sourceMobileReach = Object.freeze(Object.fromEntries(Object.entries(KINDS).map(([kind])=>
+   [kind,[reachPx(kind,false,SOURCE_TARGET_PRIORITY_VERSION),reachPx(kind,true,SOURCE_TARGET_PRIORITY_VERSION)]])));
+ 
+@@ -125,20 +157,21 @@
+   // because it stepped nearer. Release/wind-up still use actual weapon range.
+   if(prevInRange&&prevRank===0)return {foe:previous,inReach:true};
+   let best=null, bestRank=Math.max(prevRank,prevInRange?0:1);
+-  let bestDist=Infinity, bestGap=Infinity;
++  let bestDist=Infinity, bestBox=null;
++  const acquireRow=acquireRowsByKind[u.kind];
+   const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
+   for(const o of units){
+     if(!sourceEligible(spec,team,o))continue;
+     const tier=threatTiers[o.kind][domain];
+     // Retain a still-acquired non-top target unless a better threat appears.
+     if(tier>bestRank || (keep&&!best&&tier===bestRank))continue;
+-    const ob=boxes.get(o.id), d=weaponGapPx(here,ob);
+-    if(d>max)continue;
++    const ob=boxes.get(o.id);
++    if(!boxInsideAcquire(here,ob,max,acquireRow))continue;
+     const [l,t]=DAT_EXTENTS[o.kind];
+     const center=bwLengthPx(Math.abs(ob.l+l-cx),Math.abs(ob.t+t-cz));
+     if(tier<bestRank || center<bestDist || (center===bestDist&&o.id<best.id)){
+-      best=o;bestRank=tier;bestDist=center;bestGap=d;
++      best=o;bestRank=tier;bestDist=center;bestBox=ob;
+     }
+   }
+-  return best ? {foe:best,inReach:bestGap<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
++  return best ? {foe:best,inReach:weaponGapPx(here,bestBox)<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
+ }
