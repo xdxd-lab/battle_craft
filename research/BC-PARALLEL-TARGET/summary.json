@@ -1,0 +1,1314 @@
+{
+  "64": {
+    "timing": {
+      "fourBotsPeak": {
+        "base": {
+          "rounds": 4,
+          "p50": 2.004,
+          "p95": 2.925,
+          "p50_each": [
+            2.521,
+            1.732,
+            2.276,
+            1.688
+          ],
+          "p95_each": [
+            6.255,
+            2.789,
+            3.061,
+            2.41
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 1.287,
+          "p95": 2.882,
+          "p50_each": [
+            1.709,
+            1.301,
+            1.274,
+            1.243
+          ],
+          "p95_each": [
+            3.558,
+            2.571,
+            3.193,
+            1.884
+          ],
+          "packMsPerDispatch": 0.042,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 0.232,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 1.65,
+          "p95": 3.303,
+          "p50_each": [
+            1.788,
+            1.769,
+            1.532,
+            1.318
+          ],
+          "p95_each": [
+            4.259,
+            5.035,
+            2.347,
+            1.732
+          ],
+          "packMsPerDispatch": 0.049,
+          "barrierMsPerDispatch": 0.513,
+          "workerMaxMsPerDispatch": 0.184,
+          "commitMsPerDispatch": 0.006,
+          "bytesPerDispatch": 105388.7,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 1.497,
+          "p95": 2.61,
+          "p50_each": [
+            2.296,
+            1.41,
+            1.432,
+            1.562
+          ],
+          "p95_each": [
+            4.005,
+            1.846,
+            1.955,
+            3.264
+          ],
+          "packMsPerDispatch": 0.052,
+          "barrierMsPerDispatch": 0.452,
+          "workerMaxMsPerDispatch": 0.14,
+          "commitMsPerDispatch": 0.006,
+          "bytesPerDispatch": 209960.433,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "approach400": {
+        "base": {
+          "rounds": 4,
+          "p50": 7.533,
+          "p95": 10.842,
+          "p50_each": [
+            7.51,
+            7.614,
+            7.556,
+            7.335
+          ],
+          "p95_each": [
+            10.287,
+            11.396,
+            10.069,
+            12.781
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 5.844,
+          "p95": 9.018,
+          "p50_each": [
+            6.139,
+            6.11,
+            5.578,
+            5.523
+          ],
+          "p95_each": [
+            9.331,
+            10.168,
+            8.706,
+            8.147
+          ],
+          "packMsPerDispatch": 0.085,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 1.086,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 5.437,
+          "p95": 7.763,
+          "p50_each": [
+            5.502,
+            5.372,
+            6.291,
+            5.359
+          ],
+          "p95_each": [
+            7.936,
+            7.202,
+            14.897,
+            7.59
+          ],
+          "packMsPerDispatch": 0.099,
+          "barrierMsPerDispatch": 1.031,
+          "workerMaxMsPerDispatch": 0.742,
+          "commitMsPerDispatch": 0.007,
+          "bytesPerDispatch": 205475.5,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 5.275,
+          "p95": 8.316,
+          "p50_each": [
+            5.312,
+            5.247,
+            5.303,
+            5.193
+          ],
+          "p95_each": [
+            7.984,
+            8.326,
+            10.967,
+            8.306
+          ],
+          "packMsPerDispatch": 0.112,
+          "barrierMsPerDispatch": 0.961,
+          "workerMaxMsPerDispatch": 0.527,
+          "commitMsPerDispatch": 0.007,
+          "bytesPerDispatch": 409358.167,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress400": {
+        "base": {
+          "rounds": 4,
+          "p50": 4.706,
+          "p95": 6.94,
+          "p50_each": [
+            4.368,
+            4.64,
+            4.772,
+            4.932
+          ],
+          "p95_each": [
+            6.688,
+            6.301,
+            7.192,
+            8.609
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 3.732,
+          "p95": 5.934,
+          "p50_each": [
+            3.881,
+            3.542,
+            3.818,
+            3.646
+          ],
+          "p95_each": [
+            5.941,
+            5.128,
+            5.928,
+            6.096
+          ],
+          "packMsPerDispatch": 0.082,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 0.608,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 3.549,
+          "p95": 5.7,
+          "p50_each": [
+            3.798,
+            3.563,
+            3.492,
+            3.536
+          ],
+          "p95_each": [
+            5.748,
+            7.491,
+            5.653,
+            4.637
+          ],
+          "packMsPerDispatch": 0.086,
+          "barrierMsPerDispatch": 0.646,
+          "workerMaxMsPerDispatch": 0.395,
+          "commitMsPerDispatch": 0.005,
+          "bytesPerDispatch": 192154.1,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 3.661,
+          "p95": 5.494,
+          "p50_each": [
+            3.784,
+            3.626,
+            3.675,
+            3.647
+          ],
+          "p95_each": [
+            4.955,
+            5.576,
+            5.485,
+            5.503
+          ],
+          "packMsPerDispatch": 0.102,
+          "barrierMsPerDispatch": 0.649,
+          "workerMaxMsPerDispatch": 0.321,
+          "commitMsPerDispatch": 0.006,
+          "bytesPerDispatch": 382818.633,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress600": {
+        "base": {
+          "rounds": 4,
+          "p50": 10.939,
+          "p95": 16.973,
+          "p50_each": [
+            10.711,
+            10.11,
+            11.387,
+            11.166
+          ],
+          "p95_each": [
+            15.036,
+            16.107,
+            18.835,
+            17.839
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 7.914,
+          "p95": 12.059,
+          "p50_each": [
+            7.16,
+            7.766,
+            8.137,
+            8.062
+          ],
+          "p95_each": [
+            8.868,
+            12.271,
+            15.604,
+            11.848
+          ],
+          "packMsPerDispatch": 0.163,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 1.664,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 7.193,
+          "p95": 11.858,
+          "p50_each": [
+            7.068,
+            7.145,
+            7.241,
+            7.762
+          ],
+          "p95_each": [
+            11.613,
+            12.103,
+            10.962,
+            13.918
+          ],
+          "packMsPerDispatch": 0.172,
+          "barrierMsPerDispatch": 1.379,
+          "workerMaxMsPerDispatch": 1.097,
+          "commitMsPerDispatch": 0.007,
+          "bytesPerDispatch": 293995.3,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 6.961,
+          "p95": 10.87,
+          "p50_each": [
+            6.944,
+            6.962,
+            7.165,
+            6.959
+          ],
+          "p95_each": [
+            10.194,
+            12.746,
+            10.168,
+            11.546
+          ],
+          "packMsPerDispatch": 0.192,
+          "barrierMsPerDispatch": 1.184,
+          "workerMaxMsPerDispatch": 0.798,
+          "commitMsPerDispatch": 0.007,
+          "bytesPerDispatch": 585711.567,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress900": {
+        "base": {
+          "rounds": 4,
+          "p50": 20.843,
+          "p95": 30.756,
+          "p50_each": [
+            20.787,
+            20.899,
+            20.628,
+            21.679
+          ],
+          "p95_each": [
+            30.031,
+            31.481,
+            36.9,
+            29.748
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 14.465,
+          "p95": 18.606,
+          "p50_each": [
+            15.352,
+            14.768,
+            14.162,
+            13.914
+          ],
+          "p95_each": [
+            20.412,
+            18.818,
+            17.465,
+            18.394
+          ],
+          "packMsPerDispatch": 0.243,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 4.091,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 12.122,
+          "p95": 18.119,
+          "p50_each": [
+            12.07,
+            12.173,
+            12.696,
+            11.954
+          ],
+          "p95_each": [
+            18.103,
+            18.135,
+            19.766,
+            16.933
+          ],
+          "packMsPerDispatch": 0.258,
+          "barrierMsPerDispatch": 3.136,
+          "workerMaxMsPerDispatch": 2.839,
+          "commitMsPerDispatch": 0.017,
+          "bytesPerDispatch": 447982.6,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 11.389,
+          "p95": 15.796,
+          "p50_each": [
+            11.347,
+            11.432,
+            11.289,
+            11.777
+          ],
+          "p95_each": [
+            16.439,
+            15.766,
+            15.252,
+            15.826
+          ],
+          "packMsPerDispatch": 0.274,
+          "barrierMsPerDispatch": 2.31,
+          "workerMaxMsPerDispatch": 1.948,
+          "commitMsPerDispatch": 0.014,
+          "bytesPerDispatch": 892492.467,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      }
+    },
+    "paced": [
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "base",
+        "i": 0,
+        "heavySteps": 600,
+        "peakDebt": 6.0661644599999285,
+        "recoverS": 0.01608344200000289
+      },
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "packed",
+        "i": 0,
+        "heavySteps": 600,
+        "peakDebt": 3.9933206600000997,
+        "recoverS": 0.00025458700000058343,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 600,
+          "units": 345468,
+          "bytes": 0,
+          "packMs": 95.72512999992614,
+          "barrierMs": 0,
+          "workerMaxMs": 921.9606800000329,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "worker4",
+        "i": 0,
+        "heavySteps": 599,
+        "peakDebt": 19.041846100000107,
+        "recoverS": 7.042700000425839e-05,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 599,
+          "units": 344920,
+          "bytes": 354577760,
+          "packMs": 137.84711900004186,
+          "barrierMs": 1130.531979000065,
+          "workerMaxMs": 686.7900890000747,
+          "commitMs": 7.05724300025031,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "base",
+        "i": 0,
+        "heavySteps": 310,
+        "peakDebt": 289.96687210000005,
+        "recoverS": 0.43332304800000543
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "packed",
+        "i": 0,
+        "heavySteps": 453,
+        "peakDebt": 148.90305619999978,
+        "recoverS": 0.24972620299998383,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 453,
+          "units": 397140,
+          "bytes": 0,
+          "packMs": 124.91199599977699,
+          "barrierMs": 0,
+          "workerMaxMs": 2258.955132000061,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "worker4",
+        "i": 0,
+        "heavySteps": 578,
+        "peakDebt": 22.947394159999114,
+        "recoverS": 0.03273001899998107,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 578,
+          "units": 506303,
+          "bytes": 520479484,
+          "packMs": 165.52934400024242,
+          "barrierMs": 1401.6339139998017,
+          "workerMaxMs": 1151.1918269997404,
+          "commitMs": 8.791031999862753,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "worker4",
+        "i": 1,
+        "heavySteps": 583,
+        "peakDebt": 31.954194900000005,
+        "recoverS": 0.03326296299998788,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 583,
+          "units": 510569,
+          "bytes": 524864932,
+          "packMs": 166.63495500021963,
+          "barrierMs": 1516.0995879995462,
+          "workerMaxMs": 1286.838306000136,
+          "commitMs": 7.853831000160426,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "packed",
+        "i": 1,
+        "heavySteps": 533,
+        "peakDebt": 67.99849415999891,
+        "recoverS": 0.11593480200000172,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 533,
+          "units": 467016,
+          "bytes": 0,
+          "packMs": 125.5757759999251,
+          "barrierMs": 0,
+          "workerMaxMs": 2281.2643579998403,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress900",
+        "k": "base",
+        "i": 1,
+        "heavySteps": 323,
+        "peakDebt": 277.9903860199998,
+        "recoverS": 0.4493995470000094
+      },
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "worker4",
+        "i": 1,
+        "heavySteps": 600,
+        "peakDebt": 7.059789859998851,
+        "recoverS": 0.016396593000013837,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 600,
+          "units": 345468,
+          "bytes": 355141104,
+          "packMs": 144.17404999985592,
+          "barrierMs": 795.072967000131,
+          "workerMaxMs": 568.8545689993189,
+          "commitMs": 7.158728000242263,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "packed",
+        "i": 1,
+        "heavySteps": 600,
+        "peakDebt": 2.9970098199997954,
+        "recoverS": 0.01662259899999441,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 600,
+          "units": 345468,
+          "bytes": 0,
+          "packMs": 109.19900399941253,
+          "barrierMs": 0,
+          "workerMaxMs": 1060.9995509997825,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "64",
+        "scene": "stress600",
+        "k": "base",
+        "i": 1,
+        "heavySteps": 600,
+        "peakDebt": 2.0089532200002607,
+        "recoverS": 0.016424479999987085
+      }
+    ],
+    "parity": {
+      "v": "64",
+      "passed": true,
+      "ticks": 6910,
+      "events": 15770,
+      "transient": 13940,
+      "variants": [
+        "base",
+        "packed",
+        "worker2",
+        "worker4"
+      ],
+      "stats": {
+        "packed": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 0,
+          "packMs": 297.04336099999193,
+          "barrierMs": 0,
+          "workerMaxMs": 1924.9642390000693,
+          "commitMs": 0,
+          "fellBack": 0
+        },
+        "worker2": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 488749524,
+          "packMs": 316.9444450000667,
+          "barrierMs": 3322.9660280000594,
+          "workerMaxMs": 1367.453923000046,
+          "commitMs": 30.540466000241395,
+          "fellBack": 0
+        },
+        "worker4": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 973710292,
+          "packMs": 362.4841039997632,
+          "barrierMs": 3467.8152060002753,
+          "workerMaxMs": 1148.7063479998121,
+          "commitMs": 31.05950800001233,
+          "fellBack": 0
+        }
+      }
+    }
+  },
+  "61": {
+    "timing": {
+      "fourBotsPeak": {
+        "base": {
+          "rounds": 4,
+          "p50": 3.215,
+          "p95": 5.147,
+          "p50_each": [
+            3.973,
+            3.145,
+            3.285,
+            3.113
+          ],
+          "p95_each": [
+            7.536,
+            4.962,
+            5.332,
+            4.783
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 1.745,
+          "p95": 3.301,
+          "p50_each": [
+            2.137,
+            1.731,
+            1.728,
+            1.758
+          ],
+          "p95_each": [
+            3.617,
+            2.985,
+            2.931,
+            4.249
+          ],
+          "packMsPerDispatch": 0.045,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 0.224,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 2.071,
+          "p95": 3.606,
+          "p50_each": [
+            2.4,
+            1.909,
+            1.895,
+            2.232
+          ],
+          "p95_each": [
+            3.896,
+            3.315,
+            2.576,
+            5.59
+          ],
+          "packMsPerDispatch": 0.055,
+          "barrierMsPerDispatch": 0.48,
+          "workerMaxMsPerDispatch": 0.185,
+          "commitMsPerDispatch": 0.005,
+          "bytesPerDispatch": 105388.7,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 1.998,
+          "p95": 4.295,
+          "p50_each": [
+            2.562,
+            1.841,
+            1.944,
+            2.052
+          ],
+          "p95_each": [
+            4.77,
+            3.82,
+            2.826,
+            4.968
+          ],
+          "packMsPerDispatch": 0.06,
+          "barrierMsPerDispatch": 0.646,
+          "workerMaxMsPerDispatch": 0.207,
+          "commitMsPerDispatch": 0.006,
+          "bytesPerDispatch": 209960.433,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "approach400": {
+        "base": {
+          "rounds": 4,
+          "p50": 15.369,
+          "p95": 23.357,
+          "p50_each": [
+            16.306,
+            15.941,
+            14.013,
+            14.797
+          ],
+          "p95_each": [
+            23.299,
+            26.551,
+            20.938,
+            23.415
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 7.64,
+          "p95": 11.752,
+          "p50_each": [
+            8.044,
+            7.707,
+            7.314,
+            7.574
+          ],
+          "p95_each": [
+            13.226,
+            12.412,
+            11.093,
+            9.949
+          ],
+          "packMsPerDispatch": 0.086,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 1.074,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 7.744,
+          "p95": 11.236,
+          "p50_each": [
+            7.788,
+            7.822,
+            7.177,
+            7.699
+          ],
+          "p95_each": [
+            11.284,
+            10.259,
+            11.188,
+            15.068
+          ],
+          "packMsPerDispatch": 0.1,
+          "barrierMsPerDispatch": 1.086,
+          "workerMaxMsPerDispatch": 0.709,
+          "commitMsPerDispatch": 0.009,
+          "bytesPerDispatch": 205475.5,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 7.588,
+          "p95": 12.058,
+          "p50_each": [
+            7.372,
+            8.425,
+            7.805,
+            7.145
+          ],
+          "p95_each": [
+            10.719,
+            16.376,
+            13.397,
+            9.391
+          ],
+          "packMsPerDispatch": 0.116,
+          "barrierMsPerDispatch": 1.047,
+          "workerMaxMsPerDispatch": 0.579,
+          "commitMsPerDispatch": 0.01,
+          "bytesPerDispatch": 409358.167,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress400": {
+        "base": {
+          "rounds": 4,
+          "p50": 8.735,
+          "p95": 12.628,
+          "p50_each": [
+            8.995,
+            9.079,
+            8.475,
+            8.009
+          ],
+          "p95_each": [
+            13.747,
+            13.449,
+            11.808,
+            9.993
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 5.13,
+          "p95": 8.652,
+          "p50_each": [
+            5.105,
+            5.155,
+            5.457,
+            4.737
+          ],
+          "p95_each": [
+            8.866,
+            7.685,
+            9.277,
+            8.438
+          ],
+          "packMsPerDispatch": 0.105,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 0.598,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 4.966,
+          "p95": 8.036,
+          "p50_each": [
+            4.949,
+            5.09,
+            4.687,
+            4.984
+          ],
+          "p95_each": [
+            6.733,
+            9.212,
+            6.859,
+            9.744
+          ],
+          "packMsPerDispatch": 0.103,
+          "barrierMsPerDispatch": 0.779,
+          "workerMaxMsPerDispatch": 0.399,
+          "commitMsPerDispatch": 0.01,
+          "bytesPerDispatch": 192154.1,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 4.887,
+          "p95": 7.132,
+          "p50_each": [
+            4.839,
+            4.935,
+            5.04,
+            4.64
+          ],
+          "p95_each": [
+            6.538,
+            7.247,
+            17.859,
+            7.018
+          ],
+          "packMsPerDispatch": 0.109,
+          "barrierMsPerDispatch": 0.845,
+          "workerMaxMsPerDispatch": 0.335,
+          "commitMsPerDispatch": 0.01,
+          "bytesPerDispatch": 382818.633,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress600": {
+        "base": {
+          "rounds": 4,
+          "p50": 18.337,
+          "p95": 23.43,
+          "p50_each": [
+            20.71,
+            18.67,
+            17.982,
+            18.005
+          ],
+          "p95_each": [
+            29.057,
+            24.82,
+            22.04,
+            22.025
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 9.211,
+          "p95": 13.023,
+          "p50_each": [
+            9.734,
+            9.548,
+            8.874,
+            8.587
+          ],
+          "p95_each": [
+            18.559,
+            14.461,
+            11.585,
+            10.92
+          ],
+          "packMsPerDispatch": 0.139,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 1.538,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 8.733,
+          "p95": 14.232,
+          "p50_each": [
+            9.0,
+            8.967,
+            8.499,
+            8.209
+          ],
+          "p95_each": [
+            13.123,
+            21.019,
+            15.342,
+            11.956
+          ],
+          "packMsPerDispatch": 0.152,
+          "barrierMsPerDispatch": 1.387,
+          "workerMaxMsPerDispatch": 1.05,
+          "commitMsPerDispatch": 0.013,
+          "bytesPerDispatch": 293995.3,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 8.318,
+          "p95": 12.112,
+          "p50_each": [
+            9.253,
+            8.46,
+            8.089,
+            8.175
+          ],
+          "p95_each": [
+            13.079,
+            14.796,
+            11.146,
+            10.815
+          ],
+          "packMsPerDispatch": 0.173,
+          "barrierMsPerDispatch": 1.113,
+          "workerMaxMsPerDispatch": 0.777,
+          "commitMsPerDispatch": 0.01,
+          "bytesPerDispatch": 585711.567,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      },
+      "stress900": {
+        "base": {
+          "rounds": 4,
+          "p50": 44.237,
+          "p95": 58.31,
+          "p50_each": [
+            41.962,
+            47.407,
+            43.866,
+            44.608
+          ],
+          "p95_each": [
+            54.002,
+            62.639,
+            58.9,
+            57.719
+          ]
+        },
+        "packed": {
+          "rounds": 4,
+          "p50": 17.192,
+          "p95": 24.28,
+          "p50_each": [
+            16.266,
+            16.527,
+            17.857,
+            18.424
+          ],
+          "p95_each": [
+            20.569,
+            23.693,
+            24.868,
+            26.853
+          ],
+          "packMsPerDispatch": 0.237,
+          "barrierMsPerDispatch": 0.0,
+          "workerMaxMsPerDispatch": 4.236,
+          "commitMsPerDispatch": 0.0,
+          "bytesPerDispatch": 0.0,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker2": {
+          "rounds": 4,
+          "p50": 16.447,
+          "p95": 22.944,
+          "p50_each": [
+            16.194,
+            15.573,
+            16.701,
+            16.71
+          ],
+          "p95_each": [
+            23.508,
+            19.392,
+            27.848,
+            22.38
+          ],
+          "packMsPerDispatch": 0.24,
+          "barrierMsPerDispatch": 2.956,
+          "workerMaxMsPerDispatch": 2.644,
+          "commitMsPerDispatch": 0.015,
+          "bytesPerDispatch": 447982.6,
+          "dispatches": 480,
+          "fallbacks": 0
+        },
+        "worker4": {
+          "rounds": 4,
+          "p50": 15.13,
+          "p95": 25.169,
+          "p50_each": [
+            16.119,
+            14.782,
+            14.979,
+            15.281
+          ],
+          "p95_each": [
+            24.672,
+            27.499,
+            20.494,
+            25.666
+          ],
+          "packMsPerDispatch": 0.279,
+          "barrierMsPerDispatch": 2.274,
+          "workerMaxMsPerDispatch": 1.91,
+          "commitMsPerDispatch": 0.014,
+          "bytesPerDispatch": 892492.467,
+          "dispatches": 480,
+          "fallbacks": 0
+        }
+      }
+    },
+    "paced": [
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "base",
+        "i": 0,
+        "heavySteps": 333,
+        "peakDebt": 267.9793916800001,
+        "recoverS": 0.43314147399999925
+      },
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "packed",
+        "i": 0,
+        "heavySteps": 600,
+        "peakDebt": 12.002740699999995,
+        "recoverS": 0.016393928999999474,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 600,
+          "units": 345468,
+          "bytes": 0,
+          "packMs": 100.68773099985992,
+          "barrierMs": 0,
+          "workerMaxMs": 898.9923130000316,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "worker4",
+        "i": 0,
+        "heavySteps": 600,
+        "peakDebt": 4.019433559999742,
+        "recoverS": 0.01679361199999363,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 600,
+          "units": 345468,
+          "bytes": 355141104,
+          "packMs": 128.4566960000957,
+          "barrierMs": 842.575980999929,
+          "workerMaxMs": 547.5082820001408,
+          "commitMs": 6.249222000129521,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "worker4",
+        "i": 1,
+        "heavySteps": 599,
+        "peakDebt": 12.012024939999684,
+        "recoverS": 0.0011243479999976103,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 599,
+          "units": 344920,
+          "bytes": 354577760,
+          "packMs": 138.84244999993825,
+          "barrierMs": 1005.1321950000856,
+          "workerMaxMs": 652.7881100002414,
+          "commitMs": 11.195561999775236,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "packed",
+        "i": 1,
+        "heavySteps": 601,
+        "peakDebt": 4.023618500000735,
+        "recoverS": 0.015875103999992035,
+        "stats": {
+          "calls": 1619,
+          "dispatched": 601,
+          "units": 346068,
+          "bytes": 0,
+          "packMs": 102.27012900012778,
+          "barrierMs": 0,
+          "workerMaxMs": 1044.3458289996634,
+          "commitMs": 0,
+          "fellBack": 0
+        }
+      },
+      {
+        "v": "61",
+        "scene": "stress600",
+        "k": "base",
+        "i": 1,
+        "heavySteps": 332,
+        "peakDebt": 269.00913780000076,
+        "recoverS": 0.4333519000000088
+      }
+    ],
+    "parity": {
+      "v": "61",
+      "passed": true,
+      "ticks": 6910,
+      "events": 15770,
+      "transient": 13940,
+      "variants": [
+        "base",
+        "packed",
+        "worker2",
+        "worker4"
+      ],
+      "stats": {
+        "packed": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 0,
+          "packMs": 289.88668499994884,
+          "barrierMs": 0,
+          "workerMaxMs": 1873.4577890000548,
+          "commitMs": 0,
+          "fellBack": 0
+        },
+        "worker2": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 488749524,
+          "packMs": 297.08218699996576,
+          "barrierMs": 3212.839161999536,
+          "workerMaxMs": 1396.1139959997054,
+          "commitMs": 32.38906700068526,
+          "fellBack": 0
+        },
+        "worker4": {
+          "calls": 5590,
+          "dispatched": 5062,
+          "units": 947189,
+          "bytes": 973710292,
+          "packMs": 367.4402499997725,
+          "barrierMs": 3146.1046890004736,
+          "workerMaxMs": 1090.6717719997146,
+          "commitMs": 38.70117499977937,
+          "fellBack": 0
+        }
+      }
+    }
+  }
+}
