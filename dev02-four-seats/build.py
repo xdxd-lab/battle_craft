@@ -540,3 +540,11 @@ combat_index_release.write_text(maintenance_release.read_text()
     .replace('對局紀錄與維護版', '戰鬥索引效能')
     .replace('src="./main.js?v=661"', 'src="./main.js?v=662"'))
 print(f'{combat_index_release} ({combat_index_release.stat().st_size:,} bytes)')
+
+# v6-63: numeric occupancy keys, without changing match format 67.
+cell_key_release = ROOT / 'battle_craft-v6-63.html'
+cell_key_release.write_text(combat_index_release.read_text()
+    .replace('v6-62', 'v6-63')
+    .replace('戰鬥索引效能', '空間索引效能')
+    .replace('src="./main.js?v=662"', 'src="./main.js?v=663"'))
+print(f'{cell_key_release} ({cell_key_release.stat().st_size:,} bytes)')

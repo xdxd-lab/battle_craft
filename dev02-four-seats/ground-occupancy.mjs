@@ -131,7 +131,10 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
   const unitMax = dim.speedRoadRatio ? (dim.meleeTrio ? 19.5*SPEED_WEB_PX : MAX_RATIO_EXTENT) : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
   const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
-  const key = (cx,cz) => `${cx},${cz}`;
+  // Floor is unchanged. Pack the normal 512×512 cell domain bijectively;
+  // the historical string fallback cannot collide with a numeric Map key.
+  const key = (cx,cz) => cx >= -256 && cx < 256 && cz >= -256 && cz < 256
+    ? (cx + 256) * 512 + (cz + 256) : `${cx},${cz}`;
   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
   function put(u) {
     const body = { id:u.id, x:u.x, z:u.z, kind:u.kind, shape:usedShape(u) };
