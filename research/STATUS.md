@@ -106,7 +106,7 @@ Node 晚 417 步（13.9 秒）結束。死亡、購買、存活兵力與經濟�
 | [#4 裝置效能](https://github.com/xdxd-lab/battle_craft/issues/4) | 已有畫質切換與桌面畫面對照。待選定目標裝置與兵量，量測幀時間、繪製呼叫、材質成本、載入時間與可讀性。 |
 | [#5 SPEED 原附件](https://github.com/xdxd-lab/battle_craft/issues/5) | 已取得並解包 [2009 年論壇附件](BC-SPEED-2009-SOURCE-NOTES.md)。[校驗表](battle_craft-scx-checksums.csv)中原附件 SCX 的 SHA-256 與 10 個 SPEED 鏡像均不同。引用時區分原附件與 2tzpVkp9 鏡像，按樣本核對 Trigger 差異。 |
 
-**兵種進度更正**　[開發指南](DEVELOPMENT.md)與 [CLAUDE.md](../CLAUDE.md) 所稱「尚未實作」的刺蛇（Hydralisk）、破壞能（Archon）、死靈式戰機（Wraith）是舊進度。[兵種表](../dev02-four-seats/roster.mjs)自模擬版本 6 起已包含三者，格式 67 仍沿用，接手時不必重複實作。
+[兵種表](../dev02-four-seats/roster.mjs)自模擬版本 6 起已包含刺蛇、破壞能、死靈式戰機，格式 67 沿用，接手時不必重複實作。
 
 **本機研究資料**　`research/local-source/` 未隨儲存庫分發。需要 SCX、CHK 或完整 Trigger 匯出時，依[研究報告](battle_craft-research.md)的公開來源、[樣本雜湊](battle_craft-scx-checksums.csv)與 scmJS 指令重建可公開取得的資料。
 
