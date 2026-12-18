@@ -128,8 +128,8 @@ export function hitTower(state, id, damage, attack, divisor, emit, expectedTower
   return dealt;
 }
 
-export function fireTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes) {
-  if(state.version>=TOWER_VARIANTS_VERSION)return fireVariantTowers(state,units,killer,emit,boxes,frame,frames,scaledBoxes);
+export function fireTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes, byId) {
+  if(state.version>=TOWER_VARIANTS_VERSION)return fireVariantTowers(state,units,killer,emit,boxes,frame,frames,scaledBoxes,byId);
   for (const s of Object.values(state.seats)) {
     const t=s.tower;
     if(!s.alive||!t||t.hp<=0||state.tick<t.next)continue;
@@ -169,9 +169,11 @@ const shotEvent = shot => ({
   targetAir:shot.air, delivery:shot.delivery,
 });
 
-function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes) {
+function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, scaledBoxes, byId) {
   if(!frames)return;
-  const byId=new Map(units.map(u=>[u.id,u]));
+  // The roster has not been replaced since planning. Entries are live unit
+  // references: impacts still check current HP and team, not cached eligibility.
+  byId ??= new Map(units.map(u=>[u.id,u])); // standalone tower callers
   function impact(shot, t) {
     if(!t||t.hp<=0||t.team===state.seats[shot.seat].team){
       emit('tower-fizzle',shot.seat,shotEvent(shot),true);

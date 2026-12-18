@@ -23,7 +23,7 @@ import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './s
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
-import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
+import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, prepareSourceTargetRows, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
@@ -72,6 +72,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const towerBoxes=variantTowers&&!fixed?Object.fromEntries(Object.values(state.seats)
     .filter(s=>s.alive&&s.tower?.hp>0).map(s=>[s.id,towerWeaponBox(s.tower,reachVersion)])):null;
   const airCrowd = dim.speedAirCrowd ? createAirCrowd(units.filter(u=>KINDS[u.kind].air)) : null;
+  // Do not build candidate rows when everyone retains their lock; build once
+  // on the first full modern scan, then discard them before the next step.
+  let sourceRows;
+  const stepRows=()=>sourceRows??=prepareSourceTargetRows(units,boxes);
   const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
@@ -84,7 +88,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       ({foe, inReach:inReachByBox} = state.version>=SCOURGE_PURSUIT_VERSION && u.kind==='scourge'
         ? scourgeTarget(u,units,alive,boxes,frame,frames,playPx,state.version)
         : state.version>=SOURCE_TARGET_PRIORITY_VERSION
-          ? scanSourceTargets(u,units,boxes,locked,alive.get(u.foe))
+          ? scanSourceTargets(u,units,boxes,locked,alive.get(u.foe),stepRows)
           : scanWeaponTargets(u,units,boxes,aggroPx,locked,reachVersion));
     } else { // Exact pre-v17 lock and selection rules for historical replays.
       for (const o of units) {
@@ -557,7 +561,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   }
   // Bounce decisions see all impact damage, but precede tower fire and movement.
   queueBounces(state, arrived, alive, dim, ownershipChanges, physicalCoreRadius);
-  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes);
+  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes,alive);
   moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk });
   removeCasualties(state, killer, emit);
   return coreDamage;

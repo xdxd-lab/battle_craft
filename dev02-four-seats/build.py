@@ -532,3 +532,11 @@ maintenance_release.write_text(orbital_pitch_release.read_text()
     .replace('個人近景背景取景', '對局紀錄與維護版')
     .replace('src="./main.js?v=660"', 'src="./main.js?v=661"'))
 print(f'{maintenance_release} ({maintenance_release.stat().st_size:,} bytes)')
+
+# v6-62: combat indexing optimization, without changing match format 67.
+combat_index_release = ROOT / 'battle_craft-v6-62.html'
+combat_index_release.write_text(maintenance_release.read_text()
+    .replace('v6-61', 'v6-62')
+    .replace('對局紀錄與維護版', '戰鬥索引效能')
+    .replace('src="./main.js?v=661"', 'src="./main.js?v=662"'))
+print(f'{combat_index_release} ({combat_index_release.stat().st_size:,} bytes)')
