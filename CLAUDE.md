@@ -4,7 +4,7 @@
 
 - 遊戲顯示名稱為 **BaattleCraft**，儲存庫與檔名使用 `battle_craft`。研究原作時保留來源名稱 `BattleCraft`。
 - [兵種中文名稱對照](research/BC-UNIT-NAMES.md) 是專案自寫說明與兵種表的用語基準。
-- 種族用語：Protoss 中文統一使用「神民」，英文 Protoss 保留。引用外部原文、Trigger／CHK 字串、第三方授權與歷史快照時照原文保留，不追改。後續三兵種中文名已確認：刺蛇（Hydralisk）、破壞能（Archon）、死靈式戰機（Wraith），尚未實作。
+- 種族用語：Protoss 中文統一使用「神民」，英文 Protoss 保留。引用外部原文、Trigger／CHK 字串、第三方授權與歷史快照時照原文保留，不追改。自模擬版本 6 起，[兵種表](dev02-four-seats/roster.mjs)已包含刺蛇（Hydralisk）、破壞能（Archon）與死靈式戰機（Wraith）。
 - 現行版號與版本史以根目錄 [README.md](README.md) 為準。
 - 原作 SC1、SC2 重製版與 Web 原型的規則應分別標示來源。[研究報告](research/battle_craft-research.md)保留來源界線。
 - 3D Garden 模型是遊戲素材來源，`3d_garden` 是其他專案和技術試作位置。雲端環境沒有此路徑，請以本儲存庫的 `assets/3dgarden/` 為準。現有模型的來源與條款見 [assets/3dgarden/README.md](assets/3dgarden/README.md)。
