@@ -2,7 +2,7 @@
 
 ## Dot 接手摘要（2026-12-18，台北時間）
 
-交接基準為 `main` 的 `5f4af9d`，玩家版 [v6-60](../dev02-four-seats/battle_craft-v6-60.html)，模擬／重播格式 **67**。本頁在文件分支 `dev/t24-research-sync` 的 `5f058ef` 上追加。先核對 [README](../README.md) 和目前提交。T26、T27 各自從 `5f4af9d` 開出，交接時仍待推送，主線尚未包含這兩批功能和測試。
+交接基準為 `main` 的 `59dbd1d`，玩家版 [v6-60](../dev02-four-seats/battle_craft-v6-60.html)，模擬／重播格式 **67**。先核對 [README](../README.md) 和目前提交。重播匯入驗證與模擬簡化均已合併，傳輸層仍暫緩。
 
 ### 主線已有的變更
 
@@ -11,10 +11,14 @@
 | [PR #75](https://github.com/xdxd-lab/battle_craft/pull/75) · `9519983` | 整理建置說明、四席購兵區幾何與 HUD。新增 [visibleShopEvents](../dev02-four-seats/visibility.mjs) 與測試。友方保留進入、離開、等待及購買事件，敵方只見購買結果，不含餘額與花費。 |
 | [PR #77](https://github.com/xdxd-lab/battle_craft/pull/77) · `5148702` → [PR #78](https://github.com/xdxd-lab/battle_craft/pull/78) · `b48b8e4` | #77 曾換成 Node 26 的模擬 9–16 雜湊。#78 確認原值在 Node 20.18.0 吻合，還原原值並加入 [.nvmrc](../.nvmrc)。見 [#76 更正](https://github.com/xdxd-lab/battle_craft/issues/76#issuecomment-7785553154)。 |
 | [PR #79](https://github.com/xdxd-lab/battle_craft/pull/79) · `5f4af9d` | 分開跑瀏覽器 UI 與跨端嚴格比對。後者保留 v6-0（模擬 8）的 25 筆檢查點，另加 v6-60 南席終局。 |
+| [PR #80](https://github.com/xdxd-lab/battle_craft/pull/80) · `7d38cc4` | 補齊研究文件、[原型經驗](PROTOTYPE-LESSONS.md)與本頁交接資訊。 |
+| [PR #81](https://github.com/xdxd-lab/battle_craft/pull/81) · `2d844ba` | 加入 [verifyRecord(json)](../dev02-four-seats/verify-record.mjs) 與[匯入介面](../dev02-four-seats/record-ui.mjs)。驗證在本機執行，沒有傳輸層。 |
+| [PR #82](https://github.com/xdxd-lab/battle_craft/pull/82) · `96412e5` | 簡化範圍傷害、守軍撤退、版本選擇、席位介面與 `stepRoster`。模擬行為與歷史雜湊維持一致。[qa-roster-order](../dev02-four-seats/qa-roster-order.mjs) 鎖定模擬 3、8、17、67 的狀態與事件順序。 |
+| [PR #83](https://github.com/xdxd-lab/battle_craft/pull/83) · `59dbd1d` | 只改[九信標測試](../dev02-four-seats/qa-browser.mjs)。667×375 東席的 HUD ResizeObserver 曾在取座標與點擊之間改變投影。現在先等兩輪版面通知再執行 `__step(1, 0)`，保留真實點擊與原斷言。 |
 
 ### Dot 首跑對照（待驗）
 
-在乾淨副本的儲存庫根目錄選用 **Node.js 20.18.0**。若已載入 nvm，可先執行 `nvm install && nvm use`。每個新 shell 都要確認版本，舊交接中的 Node 24 是當時環境。記錄完整提交、執行環境與各項退出碼。
+在乾淨副本的儲存庫根目錄使用 **Node.js 20.18.0**。已載入 nvm 時可用 `nvm install && nvm use`。每個新 shell 都要重新確認版本與旗標。記錄完整提交、OS、架構、Node、V8、npm、Python、Chrome 版本、繪圖後端和每項退出碼。必要時以 `CHROME` 指定執行檔。沒有 Chrome 時將兩項瀏覽器測試標為未驗。
 
 ```sh
 git rev-parse HEAD
@@ -22,23 +26,57 @@ node -p '[process.version, process.versions.v8, process.platform, process.arch]'
 test "$(node -v)" = v20.18.0 || exit 1
 npm -v
 python3 --version
-export NODE_OPTIONS=--experimental-detect-module
-npm ci
-npm run build
-npm test
-npm run test:defense
-node dev02-four-seats/qa-extended-attack-cadence.mjs --json
-```
-
-本機建置與上述測試通過，包含模擬 1–16 的歷史雜湊和 43 筆舊版重播。若有 Chrome，記下版本，必要時指定 `CHROME`，在同一 shell 分開執行下列兩項。若沒有 Chrome，標明未驗。
-
-```sh
 export NODE_OPTIONS="--experimental-detect-module --experimental-websocket"
-npm run test:browser
-npm run test:browser:replay
 ```
 
-本機 Chrome 159.0.8154.59 的 UI 測試通過。跨端測試退出碼為 **1**，26 行中有 8 筆摘要、6 筆事件數不符。以錯誤訊息的編號（從 1 起算）核對，摘要差異在第 1、6、7、21、23、24、25、26 筆，事件數差異在第 1、6、7、23、24、26 筆。保留整張表逐行對照，別只看錯誤總數。先排除版本、旗標與啟動失敗，再調查新增差異。不要據此更新歷史雜湊或放寬斷言。Dot 尚未在同版環境重跑，本輪亦未驗 Safari、Firefox 或實體手機。
+在同一 shell 逐項執行，執行後立即用 `echo $?` 記下退出碼。若安裝或建置失敗，先排除環境問題。
+
+| 命令 | 預期退出碼 | 核對重點 |
+| --- | ---: | --- |
+| `npm ci` | 0 | 依鎖檔安裝依賴 |
+| `npm run build` | 0 | 重建各版本頁面 |
+| `npm test` | 0 | 含 `qa-verify-record.mjs` 與 `qa-roster-order.mjs` |
+| `npm run test:defense` | 0 | 含模擬 1–16 歷史雜湊 |
+| `node dev02-four-seats/qa-extended-attack-cadence.mjs --json` | 0 | 43 筆歷史重播 |
+| `npm run test:browser` | 0 | 本機 Chrome 159.0.8154.59、Metal 連續三輪通過 |
+| `npm run test:browser:replay` | 1 | #76 已知差異。保留完整輸出，核對下表 |
+
+跨端測試共 26 行。以錯誤訊息的 **1 起算**編號核對，摘要差異在第 1、6、7、21、23、24、25、26 筆，事件數差異在第 1、6、7、23、24、26 筆，共 8 筆摘要與 6 筆事件數不符。表格索引從 0 起算。逐行比對所有欄位，若不同，先確認版本、旗標與 Chrome 啟動情況，再記錄第一處差異。保留嚴格斷言及歷史雜湊。
+
+<details>
+<summary>本機 26 行參照值（#83 驗收，與 #79 一致）</summary>
+
+```text
+│ (index) │ version │ seed     │ ticks │ commands │ Node       │ Chrome     │ NodeEvents │ ChromeEvents │
+│ 0       │ 67      │ 20261126 │ 8133  │ 5        │ '716bfee0' │ 'ac745340' │ 2964       │ 3040         │
+│ 1       │ 8       │ 7        │ 335   │ 12       │ 'e2690e22' │ 'e2690e22' │ 90         │ 90           │
+│ 2       │ 8       │ 7        │ 335   │ 12       │ '0b95e7a7' │ '0b95e7a7' │ 89         │ 89           │
+│ 3       │ 8       │ 7        │ 335   │ 12       │ 'f77b8c1d' │ 'f77b8c1d' │ 93         │ 93           │
+│ 4       │ 8       │ 7        │ 335   │ 12       │ '2c4b369b' │ '2c4b369b' │ 94         │ 94           │
+│ 5       │ 8       │ 20261126 │ 6074  │ 31       │ 'a9b37e96' │ '92c7902c' │ 2229       │ 2226         │
+│ 6       │ 8       │ 3        │ 8446  │ 0        │ 'd1bd0363' │ '3c5aa490' │ 3093       │ 3144         │
+│ 7       │ 8       │ 7        │ 252   │ 0        │ '0af7bc33' │ '0af7bc33' │ 42         │ 42           │
+│ 8       │ 8       │ 7        │ 252   │ 0        │ '604b6574' │ '604b6574' │ 51         │ 51           │
+│ 9       │ 8       │ 7        │ 252   │ 0        │ '40325214' │ '40325214' │ 45         │ 45           │
+│ 10      │ 8       │ 7        │ 252   │ 0        │ '97336918' │ '97336918' │ 52         │ 52           │
+│ 11      │ 8       │ 7        │ 252   │ 0        │ '0af7bc33' │ '0af7bc33' │ 42         │ 42           │
+│ 12      │ 8       │ 7        │ 252   │ 0        │ '604b6574' │ '604b6574' │ 51         │ 51           │
+│ 13      │ 8       │ 7        │ 252   │ 0        │ '40325214' │ '40325214' │ 45         │ 45           │
+│ 14      │ 8       │ 7        │ 252   │ 0        │ '97336918' │ '97336918' │ 52         │ 52           │
+│ 15      │ 8       │ 7        │ 252   │ 0        │ '0af7bc33' │ '0af7bc33' │ 42         │ 42           │
+│ 16      │ 8       │ 7        │ 252   │ 0        │ '604b6574' │ '604b6574' │ 51         │ 51           │
+│ 17      │ 8       │ 7        │ 252   │ 0        │ '40325214' │ '40325214' │ 45         │ 45           │
+│ 18      │ 8       │ 7        │ 252   │ 0        │ '97336918' │ '97336918' │ 52         │ 52           │
+│ 19      │ 8       │ 7        │ 84    │ 5        │ 'ce6dc948' │ 'ce6dc948' │ 12         │ 12           │
+│ 20      │ 8       │ 7        │ 1304  │ 1        │ '6b3b4cc7' │ '6d939650' │ 392        │ 392          │
+│ 21      │ 8       │ 7        │ 78    │ 2        │ 'a2814bde' │ 'a2814bde' │ 7          │ 7            │
+│ 22      │ 8       │ 11       │ 11327 │ 0        │ 'f3dc94bc' │ 'a65409ab' │ 4085       │ 4079         │
+│ 23      │ 8       │ 11       │ 11327 │ 0        │ 'f3dc94bc' │ 'a65409ab' │ 4085       │ 4079         │
+│ 24      │ 8       │ 5        │ 4186  │ 0        │ '49bac09a' │ '46851e6d' │ 1232       │ 1232         │
+│ 25      │ 8       │ 11       │ 11327 │ 0        │ 'f3dc94bc' │ 'a65409ab' │ 4085       │ 4079         │
+```
+
+</details>
 
 ### [Issue #76](https://github.com/xdxd-lab/battle_craft/issues/76) 仍開啟，列為[已知限制](https://github.com/xdxd-lab/battle_craft/issues/76#issuecomment-7811979035)
 
@@ -52,11 +90,9 @@ npm run test:browser:replay
 
 Node 晚 417 步（13.9 秒）結束。死亡、購買、存活兵力與經濟都不同。這一局勝方相同，不能推論其他場次也相同。
 
-### 已在本機驗收，待推送
+### 重播匯入與未驗項目
 
-- **T26** · `dev/t26-verify-record` · `06ab257`。工程模式可下載 JSON，選席或結算畫面可匯入。Worker 在本機呼叫 `verifyRecord(json)` 檢查格式、版本、種子、席位及指令，以 `replay` 重算步數和摘要。可取消，上限 4 MiB、54,000 步。Chrome 匯入上例完整紀錄通過。摘要吻合不證明檔案來源，跨引擎仍受 #76 影響。
-- **T27** · `dev/t27-simplify` · `5c0d5a2`。簡化範圍傷害、守軍撤退、三個版本選擇函式與席位介面資料。先鎖定模擬 3、8、17、67 各 180 步的狀態與事件，再抽出 `stepRoster` 的恢復、彈跳、移動和陣亡結算。59 個版本抽樣、96 組席位欄位與鍵序皆吻合。
-- 兩支各自通過建置、基礎、防守及瀏覽器 UI 測試，跨端 26 行都與 #79 一致。**合併後仍須重驗**，尤其兩支都在 `package.json` 的 `test` 加了案例，整合時要保留 `qa-verify-record.mjs` 和 `qa-roster-order.mjs`。
+工程模式可下載 JSON，選席或結算畫面可匯入。Worker 檢查格式、版本、種子、席位及指令，以 `replay` 重算步數和摘要。可取消，上限 4 MiB、54,000 步。Chrome 已驗證上例完整紀錄可匯入，摘要吻合不能證明檔案來源。另可執行 `node dev02-four-seats/qa-record-ui.mjs` 檢查匯出、匯入與錯誤提示。**未驗**項目包括 OS 原生選檔視窗、實體手機、Safari、Firefox 與 Dot 首跑。
 
 ### [Issue #1–#5](https://github.com/xdxd-lab/battle_craft/issues) 現況
 
@@ -65,19 +101,23 @@ Node 晚 417 步（13.9 秒）結束。死亡、購買、存活兵力與經濟�
 | 議題 | 已有證據與下一步 |
 | --- | --- |
 | [#1 四人 2v2](https://github.com/xdxd-lab/battle_craft/issues/1) | 已有[四席原型](DEV01-DEV02-SLICE.md)、單人加三電腦與完整勝負流程。仍需核對四人配置、合作節奏及真人試玩驗收。 |
-| [#2 一致判定與重播](https://github.com/xdxd-lab/battle_craft/issues/2) | 主線有固定步模擬與匯出，T26 補本機驗證。兩端及四端的同時操作、重送、延遲與重連仍未驗。 |
+| [#2 一致判定與重播](https://github.com/xdxd-lab/battle_craft/issues/2) | 主線已有固定步模擬、匯出、匯入及本機驗證。兩端及四端的同時操作、重送、延遲與重連仍未驗。 |
 | [#3 戰爭迷霧](https://github.com/xdxd-lab/battle_craft/issues/3) | #75 完成購兵事件過濾與測試，尚未接入事件顯示或傳輸。需從兩隊畫面檢查意圖遮蔽、殘留資訊與購買結果。 |
 | [#4 裝置效能](https://github.com/xdxd-lab/battle_craft/issues/4) | 已有畫質切換與桌面畫面對照。待選定目標裝置與兵量，量測幀時間、繪製呼叫、材質成本、載入時間與可讀性。 |
 | [#5 SPEED 原附件](https://github.com/xdxd-lab/battle_craft/issues/5) | 已取得並解包 [2009 年論壇附件](BC-SPEED-2009-SOURCE-NOTES.md)。[校驗表](battle_craft-scx-checksums.csv)中原附件 SCX 的 SHA-256 與 10 個 SPEED 鏡像均不同。引用時區分原附件與 2tzpVkp9 鏡像，按樣本核對 Trigger 差異。 |
 
-**暫緩項目**。傳輸層等到要做真人同房或跨裝置同步時，再決定判定端、訊息可見性與重送策略。T10 的跨引擎數值統一方案也暫緩。若要承諾不同瀏覽器只靠指令精確重播、以跨端摘要裁決或採鎖步聯機，須在推出前重評。若只由固定環境判定、客戶端接收狀態或快照，可先沿用 Node 驗收約定。
+**兵種進度更正**　[開發指南](DEVELOPMENT.md)與 [CLAUDE.md](../CLAUDE.md) 所稱「尚未實作」的刺蛇（Hydralisk）、破壞能（Archon）、死靈式戰機（Wraith）是舊進度。[兵種表](../dev02-four-seats/roster.mjs)自模擬版本 6 起已包含三者，格式 67 仍沿用，接手時不必重複實作。
+
+**本機研究資料**　`research/local-source/` 未隨儲存庫分發。需要 SCX、CHK 或完整 Trigger 匯出時，依[研究報告](battle_craft-research.md)的公開來源、[樣本雜湊](battle_craft-scx-checksums.csv)與 scmJS 指令重建可公開取得的資料。
+
+**暫緩項目**　傳輸層等到要做真人同房或跨裝置同步時，再決定判定端、訊息可見性與重送策略。T10 的跨引擎數值統一方案也暫緩。若要承諾不同瀏覽器只靠指令精確重播、以跨端摘要裁決或採鎖步聯機，須在推出前重評。若只由固定環境判定、客戶端接收狀態或快照，可先沿用 Node 驗收約定。
 
 ## 2026-12-18 交接補註（台北時間）
 
-核對基準為 `5f4af9d`（v6-60，模擬 67）。[2026-11-26 的本機交接紀錄](archive/local-workspace-20261128/research/STATUS.md)補足了下列歷史進度。
+[2026-11-26 的本機交接紀錄](archive/local-workspace-20261128/research/STATUS.md)補足了下列歷史進度。
 
-- **DEV08 顯示設定**。下文「切換待實作」已過時。四席離線版在 `7fa4ebe` 已可分別切換血條和事件紀錄。現行 [main.js](../dev02-four-seats/main.js) 仍有兩個獨立開關，初始值皆為開啟。一般模式右欄顯示單位介紹，查看戰況紀錄需進入工程模式。
-- **DEV05 畫質比較**。早期地表試作（`18b3efd`）在同一桌面鏡頭下，標準與高解析的觀感接近，但兩者都少了場外亮點。後續高細節版（`61d0814`）把星點獨立成層。比較舊截圖時，需分開看貼圖解析度與星點圖層，也要記錄實際畫布尺寸。當時高畫質的 1600×900 CSS 畫面使用 2400×1350 畫布，這次未重測裝置效能。
+- **DEV08 顯示設定**。下文「切換待實作」已過時。四席離線版已可分別切換血條和事件紀錄。現行 [main.js](../dev02-four-seats/main.js) 仍有兩個獨立開關，初始值皆為開啟。一般模式右欄顯示單位介紹，查看戰況紀錄需進入工程模式。
+- **DEV05 畫質比較**。早期地表試作在同一桌面鏡頭下，標準與高解析的觀感接近，但兩者都少了場外亮點。後續高細節版把星點獨立成層。比較舊截圖時，需分開看貼圖解析度與星點圖層，也要記錄實際畫布尺寸。當時高畫質的 1600×900 CSS 畫面使用 2400×1350 畫布，這次未重測裝置效能。
 - **DEV06 原圖對照**。非 SPEED 的 [FastBlack v2.91f 兵種設定與八個購兵例](archive/local-workspace-20261128/research/BATTLECRAFT-FASTBLACK-V291F-ROSTER.md)附有 [UNIx 單位表](archive/local-workspace-20261128/research/battle_craft-fastblack-v2.91f-unit-settings.csv)。228 個單位 ID 中有 84 個由地圖覆寫。`engine_default` 列的空白欄位代表未擷取引擎預設值，不能當成零。
 
 ---
@@ -128,7 +168,7 @@ Node 晚 417 步（13.9 秒）結束。死亡、購買、存活兵力與經濟�
 
 ### 研究證據及本機封存
 
-2026-11-26 的 DEV05 四席版面預覽已在本機 `dev05-layout` 分支交付（`8d95663`）。以 16:9 橫式為主，北／西／南／東的場外購買區各在西北／西南／東南／東北。甲隊使用冷色，乙隊使用暖色，每席各有主輔色及席號。全景可切成固定隊伍基準或自己在下方中央的個人基準。獨立 `npm test` 和三張桌面畫面目視通過；鏡頭實際轉場、手機實機及更完整的效能量測待驗。購買區在隊內的相鄰關係不同，規劃迷霧時要用兩席各自的畫面驗收。
+2026-11-26 的 DEV05 四席版面預覽已交付。以 16:9 橫式為主，北／西／南／東的場外購買區各在西北／西南／東南／東北。甲隊使用冷色，乙隊使用暖色，每席各有主輔色及席號。全景可切成固定隊伍基準或自己在下方中央的個人基準。獨立 `npm test` 和三張桌面畫面目視通過；鏡頭實際轉場、手機實機及更完整的效能量測待驗。購買區在隊內的相鄰關係不同，規劃迷霧時要用兩席各自的畫面驗收。
 
 GitHub 目前保留研究結論、樣本雜湊、購買表、公開來源連結、交接快照和遊戲建置來源。SCX 地圖、CHK 與完整 Trigger 匯出未公開；[研究報告](battle_craft-research.md)說明如何按鏡像、雜湊與工具版本重新取得和分析。原論壇 RAR 尚未取得，鏡像版本與該附件的逐位元組關係未能確認。
 
