@@ -1,5 +1,9 @@
 # BaattleCraft 現況與後續交接
 
+## v6-62 戰鬥索引效能（2026-12-19，台灣時間）
+
+[玩家入口 v6-62](../dev02-four-seats/battle_craft-v6-62.html)減少重複建立單位 ID 索引、重複整理索敵資料。既有選敵、傷害順序、對局時鐘及模擬／重播格式 **67** 不變。比較方法、結果及限制見[效能驗收](BC-V6-62-COMBAT-INDEX.md)。舊入口保留。
+
 ## v6-61 維護版（2026-12-19，台灣時間）
 
 [玩家入口 v6-61](../dev02-four-seats/battle_craft-v6-61.html)為已合併的對局匯入驗證、模擬程式整理與測試修正獨立進版；保留 [v6-60](../dev02-four-seats/battle_craft-v6-60.html) 舊入口，模擬／重播格式仍為 **67**。未改玩法或納入未定案的效能候選；[#76](https://github.com/xdxd-lab/battle_craft/issues/76) 仍為已知限制。首跑結果、補驗與效能對照見[接棒驗收紀錄](BC-DOT-HANDOFF-20261219.md)。

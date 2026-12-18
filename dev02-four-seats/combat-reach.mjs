@@ -111,8 +111,18 @@ const sourceMobileReach = Object.freeze(Object.fromEntries(Object.entries(KINDS)
 // center distance, not box gap. Web resolves exact ties by replay-stable ID.
 // No targeting change here for autonomous towers, the scripted structure
 // fallback, Scourge's own state machine or a Scarab after launch.
+// These records live only during the planning pass. Retain the unit reference:
+// HP and allegiance are eligibility checks, not frozen snapshot fields. Keep
+// roster order; Scourge and legacy acquisition take their original paths.
+export function prepareSourceTargetRows(units, boxes) {
+  return units.map(unit=>{
+    const box=boxes.get(unit.id), extent=DAT_EXTENTS[unit.kind];
+    return {unit, box, cx:box.l+extent[0], cz:box.t+extent[1],
+      air:KINDS[unit.kind].air, tiers:threatTiers[unit.kind]};
+  });
+}
 const sourceEligible=(spec,team,t)=>!!t&&t.hp>0&&t.team!==team&&canTarget(spec,KINDS[t.kind].air);
-export function scanSourceTargets(u, units, boxes, locked, previous) {
+export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
   const spec=KINDS[u.kind], team=u.team, here=boxes.get(u.id), max=acquirePx[u.kind], reach=sourceMobileReach[u.kind];
   const domain=+spec.air;
   if (sourceEligible(spec,team,locked)&&weaponGapPx(here,boxes.get(locked.id))<=reach[+KINDS[locked.kind].air])
@@ -127,15 +137,17 @@ export function scanSourceTargets(u, units, boxes, locked, previous) {
   let best=null, bestRank=Math.max(prevRank,prevInRange?0:1);
   let bestDist=Infinity, bestGap=Infinity;
   const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
-  for(const o of units){
-    if(!sourceEligible(spec,team,o))continue;
-    const tier=threatTiers[o.kind][domain];
+  const hitsAir=canTarget(spec,true), hitsGround=canTarget(spec,false);
+  // Standalone probes may call without a shared per-step provider.
+  for(const row of (stepRows ? stepRows() : prepareSourceTargetRows(units,boxes))){
+    const o=row.unit;
+    if(!(o.hp>0) || o.team===team || !(row.air?hitsAir:hitsGround))continue;
+    const tier=row.tiers[domain];
     // Retain a still-acquired non-top target unless a better threat appears.
     if(tier>bestRank || (keep&&!best&&tier===bestRank))continue;
-    const ob=boxes.get(o.id), d=weaponGapPx(here,ob);
+    const d=weaponGapPx(here,row.box);
     if(d>max)continue;
-    const [l,t]=DAT_EXTENTS[o.kind];
-    const center=bwLengthPx(Math.abs(ob.l+l-cx),Math.abs(ob.t+t-cz));
+    const center=bwLengthPx(Math.abs(row.cx-cx),Math.abs(row.cz-cz));
     if(tier<bestRank || center<bestDist || (center===bestDist&&o.id<best.id)){
       best=o;bestRank=tier;bestDist=center;bestGap=d;
     }

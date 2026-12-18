@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as S from './sim.mjs';
 import { KINDS, unitStats } from './roster.mjs';
 import { DAT_EXTENTS, SOURCE_ACQUIRE_TILES, SOURCE_TARGET_PRIORITY_VERSION as V,
-  reachPx, scanSourceTargets, scanWeaponTargets, weaponBoxPx, weaponGapPx, weaponScaleFor
+  prepareSourceTargetRows, reachPx, scanSourceTargets, scanWeaponTargets, weaponBoxPx, weaponGapPx, weaponScaleFor
 } from './combat-reach.mjs';
 
 const px=weaponScaleFor(V);
@@ -67,6 +67,19 @@ for(const kind of alpha){
   const ground=u(2,'marine',54), air=u(3,'guardian',40);
   assert.equal(scan(airOnly,[ground,air]).foe,air);
   assert.equal(scan(groundOnly,[ground,air]).foe,ground);
+}
+{
+  // Build once: never freeze HP or allegiance, and don't replace the DAT
+  // sprite anchor with the geometric midpoint of an asymmetric rectangle.
+  const self=u(1,'dragoon',-11,-13,'A'), close=u(2,'marine',20), far=u(3,'scout',48);
+  const list=[self,far,close], boxes=new Map(list.map(t=>[t.id,weaponBoxPx(t.kind,t.x,t.z,V)]));
+  const rows=prepareSourceTargetRows(list,boxes);
+  const choose=()=>scanSourceTargets(self,list,boxes,null,null,()=>rows).foe;
+  assert.equal(choose(),close);close.hp=0;assert.equal(choose(),far);
+  close.hp=500;close.team='A';assert.equal(choose(),far);
+  close.team='B';assert.equal(choose(),close);
+  const noScan=()=>{throw Error('wind-up reuse should not request the candidate rows');};
+  assert.equal(scanSourceTargets(self,list,boxes,far,null,noScan).foe,far);
 }
 function live(v,kind,foeKind){
   const s=S.createSim({version:v,bots:[]});
