@@ -524,3 +524,11 @@ orbital_pitch_release.write_text(scaled_spending_release.read_text().replace('v6
     .replace('src="./main.js?v=659"', 'src="./main.js?v=660"')
     .replace('個人視角與購兵文字', '個人近景背景取景'))
 print(f'{orbital_pitch_release} ({orbital_pitch_release.stat().st_size:,} bytes)')
+
+# v6-61: maintenance entry for the existing v67 engine and local record verifier.
+maintenance_release = ROOT / 'battle_craft-v6-61.html'
+maintenance_release.write_text(orbital_pitch_release.read_text()
+    .replace('v6-60', 'v6-61')
+    .replace('個人近景背景取景', '對局紀錄與維護版')
+    .replace('src="./main.js?v=660"', 'src="./main.js?v=661"'))
+print(f'{maintenance_release} ({maintenance_release.stat().st_size:,} bytes)')

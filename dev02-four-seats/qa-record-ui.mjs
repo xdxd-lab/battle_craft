@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { launch } from '../tools/browser.mjs';
 
+const entry = process.argv[2] ?? 'v6-61';
+assert(['v6-60', 'v6-61'].includes(entry), 'expected v6-60 or v6-61');
+
 const server = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1'], {
   cwd: new URL('../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore']
 });
@@ -18,7 +21,7 @@ try {
   });
   browser = await launch();
   for (const [w, h] of [[1440, 900], [844, 390]]) {
-    const page = await browser.open(`http://127.0.0.1:${port}/dev02-four-seats/battle_craft-v6-60.html#seed=20261126`, {
+    const page = await browser.open(`http://127.0.0.1:${port}/dev02-four-seats/battle_craft-${entry}.html#seed=20261126`, {
       w, h, stepped: true, prelude: `
         let clock = 1000;
         performance.now = () => clock;
@@ -28,6 +31,7 @@ try {
     const evaluate = page.eval;
     await page.until('!!window.__dev02 && !!document.querySelector("[data-seat]")', 60000)
       .catch(error => { throw new Error([error.message, ...page.errors].join('\n')); });
+    assert((await evaluate('document.title')).includes(entry));
     await evaluate('advance(2)');
     await page.clickOn('[data-seat="S"]');
     await evaluate('advance(2)');

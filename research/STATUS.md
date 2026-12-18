@@ -1,6 +1,10 @@
 # BaattleCraft 現況與後續交接
 
-## Dot 接手摘要（2026-12-18，台北時間）
+## v6-61 維護版（2026-12-19，台灣時間）
+
+[玩家入口 v6-61](../dev02-four-seats/battle_craft-v6-61.html)為已合併的對局匯入驗證、模擬程式整理與測試修正獨立進版；保留 [v6-60](../dev02-four-seats/battle_craft-v6-60.html) 舊入口，模擬／重播格式仍為 **67**。未改玩法或納入未定案的效能候選；[#76](https://github.com/xdxd-lab/battle_craft/issues/76) 仍為已知限制。首跑結果、補驗與效能對照見[接棒驗收紀錄](BC-DOT-HANDOFF-20261219.md)。
+
+## Dot 接手摘要（2026-12-18，台北時間；歷史基準）
 
 交接基準為 `main` 的 `59dbd1d`，玩家版 [v6-60](../dev02-four-seats/battle_craft-v6-60.html)，模擬／重播格式 **67**。先核對 [README](../README.md) 和目前提交。重播匯入驗證與模擬簡化均已合併，傳輸層仍暫緩。
 
