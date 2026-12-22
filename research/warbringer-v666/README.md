@@ -1,0 +1,8 @@
+# Native OpenBW probes, v6-66
+The source below uses OpenBW commit `4b046d5f65302b10cb0a745f0fecd37ec85b20a8`, the same-family SPEED SCX `732e54aeae8d47257105a4d735f4fb30be4951b362587c42c19e3bf968de324f`, and separately obtained, authorized Brood War data files. No original map or proprietary archives are included. These are controlled comparisons, not Blizzard client captures.
+
+- Compile both C++ files with `g++ -O2 -std=c++17 -I <openbw>`. Run from a directory with legal `patch_rt.mpq`, `BrooDat.mpq` and `StarDat.mpq`.
+- `./train-fighter <SPEED.scx> 81 0` issues two actual Train Fighter commands to a completed hero in the mirror with triggers disabled. Use ID 83 as the ordinary-Reaver control and argument `1` as the allow-table positive control.
+- `BC_OFFSET=20 BC_AMMO=10 ./order-loss <SPEED.scx> <corridor-cases.csv> 1 1 loseTarget none 83` clears the sole enemy at 20 frames after central Reaver fire. Change initial rounds to `1` or `10` and offsets to `1 8 20 40 55`.
+- The unmodified engine has a hero-specific stale outside counter. The corrected control changes only the test engine's ordinary-Reaver type check in fighter-death cleanup (bwgame.h around L16060) to its existing `unit_is_reaver(parent)` helper. The ordinary untouched ID83 is always the independent reference. No such outside-count patch is shipped in the web implementation: the simulation counts actual outbound shots.
+- `muzzle.cpp` initializes a hero or normal Reaver already facing its target. `muzzle.csv` records 12 releases (both IDs, four axes at 30 px, one diagonal and one distant target). They match the source's fixed 25 px offset from the launcher heading. That is release-position evidence only; it does not isolate contact, geometry or damage at point-blank and map edges.

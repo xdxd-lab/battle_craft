@@ -5,8 +5,8 @@ import * as L from '../dev05-layout/layout.mjs';
 import { sourceBaseArms } from './speed-base-layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
 import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION, SHOP_TRIO_VERSION } from './roster.mjs';
-import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, stepRoster } from './combat.mjs';
-export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION } from './combat.mjs';
+import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, stepRoster } from './combat.mjs';
+export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
 import { reserveAirWave, SPEED_AIR_SPAWN_VERSION } from './air-spawn.mjs';
 export { SPEED_AIR_SPAWN_VERSION };
@@ -301,6 +301,7 @@ GEOMETRY[SOURCE_REGENERATION_VERSION]=GEOMETRY[SHOP_TRIO_CALIBRATION_VERSION];
 export const NO_LOCAL_WAIT_VERSION=67;
 GEOMETRY[NO_LOCAL_WAIT_VERSION]={...GEOMETRY[SOURCE_REGENERATION_VERSION],
   dim:{...GEOMETRY[SOURCE_REGENERATION_VERSION].dim,sourceLocalCollision:false}};
+GEOMETRY[WARBRINGER_FIDELITY_VERSION]=GEOMETRY[NO_LOCAL_WAIT_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -454,47 +455,86 @@ export function targetOf(state, seat) { // 對側核心；失守後改為另一�
   if (state.seats[opp].alive) return opp;
   return SEAT_IDS.find(id => state.seats[id].team !== state.seats[seat].team && state.seats[id].alive) ?? null;
 }
+// Reservation is a pure placement query: no debit, IDs, unit creation or movement.
+function reserveGroundRecruit(state,s,p,dim,firstId,blockers) {
+  const index=L.seatIndex(s.id), spawn=L.spawnRadial(s.id,dim), core=L.coreRadial(s.id,dim);
+  const drafts = Array.from({length:p.count}, (_,i) => {
+    // Keep wider Dragoons in ranks toward the road instead of putting the
+    // end of a large batch behind the first rank and against the solid core.
+    const rank = Math.floor(i/4), width = Math.min(4,p.count-rank*4);
+    const draft = dim.speedRoadRatio
+      ? [(i%4-(width-1)/2)*1.08,-spawn+rank*1.08]
+      : dim.dragoonLaneClearance && p.kind==='dragoon' && p.count>1
+      ? [(i%4-(width-1)/2)*.98*(dim.dragoonClearanceScale??1),-spawn+rank*.97*(dim.dragoonClearanceScale??1)]
+      : state.version>=SPEED_SHOP_VERSION
+        ? [(i%4-(width-1)/2)*1.1,-spawn+rank*.7]
+        : [((s.deployed+i)%5-2)*1.25,-spawn-i*.4];
+    const [x,z] = turn(draft,index);
+    return {id:firstId+i,seat:s.id,kind:p.kind,x,z};
+  });
+  // Do not spend, increment serials or start the cooldown when the whole wave
+  // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
+  const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
+  let spots = occupancy.reserveWave(drafts);
+  if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
+    // Only after normal placement fails: try a short strip toward this
+    // seat's Pylon, stopping before the innermost pair of cannon footprints.
+    // The same terrain and collision check applies to each fallback centre.
+    const extra = [];
+    for (let row=0;row<7;row++) {
+      // The original anchor is closer to the tower. Translate the existing
+      // overflow strip relative to its Pylon, not past it with the new anchor.
+      const radial=dim.baseArms ? core+(3.225-(dim.coreDistance-dim.spawnRadial))+row*.43 : spawn+3.225+row*.43;
+      for (let col=0;col<=14;col++) {
+        const side=col===0?0:Math.ceil(col/2)*(col%2?1:-1)*.43;
+        const [x,z]=turn([side,-radial],index);
+        extra.push({x,z});
+      }
+    }
+    spots=occupancy.reserveWave(drafts,extra);
+  }
+  return spots;
+}
+
+// A staged wave occupies no battlefield space. Reserving its provisional footprints
+// only for later Warbringer purchases keeps multiple paid waves from overselling one entrance.
+function recruitmentBlockers(state) {
+  if (!state.scarabStaging?.length) return state.units;
+  return state.units.concat(state.scarabStaging.flatMap(w=>w.units));
+}
+
+function transferPaidWarbringers(state,beforePurchases,dim,emit) {
+  if (!state.scarabStaging?.length) return;
+  const retained=[], blockedSeats=new Set();
+  for (const wave of state.scarabStaging) {
+    const seat=state.seats[wave.seat], units=wave.units;
+    if (!seat.alive) continue; // never redeploy a defeated owner's staging stock
+    if (units[0].id>beforePurchases) { retained.push(wave);continue; } // #35 was later than this same pulse
+    for(const u of units) u.scarabs=WARBRINGER_CAPACITY; // #4 executes in staging, even when transfer is blocked
+    if (blockedSeats.has(wave.seat)) {retained.push(wave);continue;}
+    const spots=reserveGroundRecruit(state,seat,{kind:'warbringer',count:units.length},dim,units[0].id,state.units);
+    if (!spots) {blockedSeats.add(wave.seat);retained.push(wave);continue;}
+    for(let i=0;i<units.length;i++) {
+      const u=units[i];u.x=spots[i].x;u.z=spots[i].z;u.target=targetOf(state,seat.id);
+    }
+    // IDs are assigned at creation (#35). Preserve their ordering relative to
+    // later ordinary purchases; insertion never reorders existing combatants.
+    const at=state.units.findIndex(u=>u.id>units[0].id);
+    if(at<0) state.units.push(...units);
+    else state.units.splice(at,0,...units);
+    seat.deployed+=units.length;
+    emit('deploy',seat.id,{kind:'warbringer',count:units.length,units:units.map(u=>u.id)});
+  }
+  state.scarabStaging=retained;
+}
 function recruit(state, s, p, emit, dim) {
   if (s.gold < p.cost) return false;
   const ids = [], target = targetOf(state,s.id), index = L.seatIndex(s.id);
-  const spawn=L.spawnRadial(s.id,dim), core=L.coreRadial(s.id,dim);
+  const spawn=L.spawnRadial(s.id,dim);
+  const staged=state.version>=WARBRINGER_FIDELITY_VERSION && p.kind==='warbringer';
   let spots = null;
   if (state.version >= 9 && !KINDS[p.kind].air) {
-    const drafts = Array.from({length:p.count}, (_,i) => {
-      // Keep wider Dragoons in ranks toward the road instead of putting the
-      // end of a large batch behind the first rank and against the solid core.
-      const rank = Math.floor(i/4), width = Math.min(4,p.count-rank*4);
-      const draft = dim.speedRoadRatio
-        ? [(i%4-(width-1)/2)*1.08,-spawn+rank*1.08]
-        : dim.dragoonLaneClearance && p.kind==='dragoon' && p.count>1
-        ? [(i%4-(width-1)/2)*.98*(dim.dragoonClearanceScale??1),-spawn+rank*.97*(dim.dragoonClearanceScale??1)]
-        : state.version>=SPEED_SHOP_VERSION
-          ? [(i%4-(width-1)/2)*1.1,-spawn+rank*.7]
-          : [((s.deployed+i)%5-2)*1.25,-spawn-i*.4];
-      const [x,z] = turn(draft,index);
-      return {id:state.serial+i+1,seat:s.id,kind:p.kind,x,z};
-    });
-    // Do not spend, increment serials or start the cooldown when the whole wave
-    // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
-    const occupancy = createGroundOccupancy(state.units,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
-    spots = occupancy.reserveWave(drafts);
-    if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
-      // Only after normal placement fails: try a short strip toward this
-      // seat's Pylon, stopping before the innermost pair of cannon footprints.
-      // The same terrain and collision check applies to each fallback centre.
-      const extra = [];
-      for (let row=0;row<7;row++) {
-        // The original anchor is closer to the tower. Translate the existing
-        // overflow strip relative to its Pylon, not past it with the new anchor.
-        const radial=dim.baseArms ? core+(3.225-(dim.coreDistance-dim.spawnRadial))+row*.43 : spawn+3.225+row*.43;
-        for (let col=0;col<=14;col++) {
-          const side=col===0?0:Math.ceil(col/2)*(col%2?1:-1)*.43;
-          const [x,z]=turn([side,-radial],index);
-          extra.push({x,z});
-        }
-      }
-      spots=occupancy.reserveWave(drafts,extra);
-    }
+    spots=reserveGroundRecruit(state,s,p,dim,state.serial+1,staged ? recruitmentBlockers(state) : state.units);
     if (!spots) return false;
   }
   if (state.version >= SPEED_AIR_SPAWN_VERSION && KINDS[p.kind].air) {
@@ -507,17 +547,20 @@ function recruit(state, s, p, emit, dim) {
     if(!wave)return false; // A full-slot purchase waits without spending or partial births.
     spots=wave.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));
   }
+  const units=staged?[]:state.units;
+  const latBase=s.deployed+(state.scarabStaging?.reduce((n,w)=>n+(w.seat===s.id?w.units.length:0),0)??0);
   s.gold -= p.cost; s.spent += p.cost; s.buys++;
   for (let i = 0; i < p.count; i++) {
-    const id = ++state.serial, lat = (s.deployed % 5 - 2) * 1.25; s.deployed++;
+    const id = ++state.serial, lat = ((latBase+i) % 5 - 2) * 1.25; if(!staged)s.deployed++;
     // A SPEED air wave deploys in five-wide rows in the same simulation tick.
     const airDraft=state.version>=SPEED_SHOP_VERSION
       ? [i%5*1.25-2.5,-spawn+Math.floor(i/5)*.4] : [lat,-spawn-i*.4];
     const [x, z] = spots ? [spots[i].x,spots[i].z] : turn(airDraft, index);
-    state.units.push({ id, seat: s.id, team: s.team, x, z, hp: RULES.unitHp, cd: 0, lat, target, foe: 0, dx: 0, dz: 0, ...(p.kind ? unitStats(p.kind,state.version) : {}), ...(p.kind==='warbringer' ? (state.version>=SPEED_SCARAB_REFILL_FROM ? {scarabs:0} : {scarabs:WARBRINGER_CAPACITY,scarabDue:null}) : {}) });
+    units.push({ id, seat: s.id, team: s.team, x, z, hp: RULES.unitHp, cd: 0, lat, target, foe: 0, dx: 0, dz: 0, ...(p.kind ? unitStats(p.kind,state.version) : {}), ...(p.kind==='warbringer' ? (state.version>=SPEED_SCARAB_REFILL_FROM ? {scarabs:0} : {scarabs:WARBRINGER_CAPACITY,scarabDue:null}) : {}) });
     ids.push(id);
   }
-  emit('buy', s.id, { cost: p.cost, count: p.count, gold: s.gold, label: p.label, units: ids, ...(p.kind ? { kind: p.kind } : {}) });
+  if(staged) (state.scarabStaging??=[]).push({seat:s.id,units});
+  emit('buy', s.id, { cost: p.cost, count: p.count, gold: s.gold, label: p.label, units: ids, ...(staged?{staged:true}:{}), ...(p.kind ? { kind: p.kind } : {}) });
   return true;
 }
 function beaconAt(seat,px,pz,PADS,dim,r) {
@@ -673,6 +716,7 @@ function stepCores(state, coreDamage, emit) {
   if (!fallen.length) return;
   // 同一步失守的核心一起生效，再改派、再判終局
   for (const id of fallen) { const s = state.seats[id]; s.alive = false; s.goal = s.dir = null; s.pad = -1; s.waiting = false; emit('fall', id, { gold: s.gold }); }
+  if (state.scarabStaging?.length) state.scarabStaging=state.scarabStaging.filter(w=>!fallen.includes(w.seat));
   const standing = t => SEAT_IDS.some(id => state.seats[id].team === t && state.seats[id].alive);
   const a = standing('A'), b = standing('B');
   if (!a || !b) { state.mode = 'end'; state.winner = a ? 'A' : b ? 'B' : 'draw'; emit('end', null, { winner: state.winner }); return; }
@@ -742,8 +786,10 @@ export function step(state, commands = []) {
   if (state.version>=SPEED_SCARAB_REFILL_FROM) {
     const frame=framesAt(state.tick);
     // #4 follows combat, but precedes the original purchase trigger #35.
-    if(frame!==framesAt(state.tick-1)&&speedScarabRefillFrame(frame))
+    if(frame!==framesAt(state.tick-1)&&speedScarabRefillFrame(frame)) {
       refillSpeedScarabs(state,beforePurchases,WARBRINGER_CAPACITY);
+      if(state.version>=WARBRINGER_FIDELITY_VERSION) transferPaidWarbringers(state,beforePurchases,dim,emit);
+    }
   }
   return events;
 }

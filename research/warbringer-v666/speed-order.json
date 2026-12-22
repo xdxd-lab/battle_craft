@@ -1,0 +1,99 @@
+{
+  "chk_sha256": "408031f6f2cbe0f384518db71052967ce1f07bca50c9f9b1da1d2b2972351343",
+  "UNIx_sha256": "13ffee7ca8acb606941abb8e56ebc20d26022938ce5282d7056241d6e477b775",
+  "PUNI_sha256": "c839609aaba5c99900d936c24814f0c05cc658b6d1898c613dcf51456ffc59e6",
+  "id85": {
+    "useDefault": 0,
+    "buildTime": 15,
+    "minerals": 0,
+    "gas": 0,
+    "allowedBySeat": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "trigCount": 94,
+  "refill": [
+    {
+      "action": 53,
+      "location": 64,
+      "owner": 13,
+      "value": 10,
+      "unit": 81,
+      "n": 0
+    }
+  ],
+  "purchase": [
+    {
+      "action": 44,
+      "location": 26,
+      "owner": 13,
+      "value": 0,
+      "unit": 81,
+      "n": 12
+    },
+    {
+      "action": 26,
+      "location": 0,
+      "owner": 13,
+      "value": 300,
+      "unit": 0,
+      "n": 9
+    }
+  ],
+  "stage": [
+    2144,
+    2112,
+    3072,
+    3072
+  ],
+  "transfer": [
+    {
+      "num": 18,
+      "owner": 0,
+      "destLoc": 8,
+      "dest": [
+        1344,
+        128,
+        1664,
+        320
+      ]
+    },
+    {
+      "num": 19,
+      "owner": 1,
+      "destLoc": 4,
+      "dest": [
+        320,
+        1056,
+        608,
+        1440
+      ]
+    },
+    {
+      "num": 20,
+      "owner": 2,
+      "destLoc": 2,
+      "dest": [
+        1344,
+        2208,
+        1664,
+        2400
+      ]
+    },
+    {
+      "num": 21,
+      "owner": 3,
+      "destLoc": 6,
+      "dest": [
+        2496,
+        1088,
+        2688,
+        1408
+      ]
+    }
+  ],
+  "otherActiveTransfersFromStage": []
+}
