@@ -28,6 +28,19 @@ export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } f
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
 export const SCARAB_BUILDING_SPLASH_VERSION = 56;
+export const WARBRINGER_FIDELITY_VERSION = 68;
+const SCARAB_ORDER_FRAMES = 60;
+
+// True only if the specific target of the last release was actually lost:
+// a live unit leaving reach is NOT a dead target, and must remain chaseable.
+function lastScarabTargetGone(last,alive,seats) {
+  if (typeof last === 'number') return !(alive.get(last)?.hp > 0);
+  if (typeof last !== 'string') return false;
+  if (!last.startsWith('tower:')) return !seats[last]?.alive;
+  const [,seat,id] = last.split(':');
+  const t = towerForHit(seats[seat],Number(id));
+  return !seats[seat]?.alive || !(t?.hp > 0 && t.id === Number(id));
+}
 const DRAGOON_TRACK_FRAMES = 6, DRAGOON_TRACK_MARGIN = .12; // keep stance, never permission to shoot
 const inDragoonRange = (u, o, range, gap = unitGap(u,o)) => gap <= range + 1e-9;
 export const armorOf = u => u.armor ?? KINDS[u.kind].armor;
@@ -77,6 +90,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   let sourceRows;
   const stepRows=()=>sourceRows??=prepareSourceTargetRows(units,boxes);
   const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
+  // Count actual live projectiles, not OpenBW's known stale hero outside_count.
+  // Most shooters have stock. Only construct the outbound index when a dry
+  // Warbringer has a live launch order that could otherwise end immediately.
+  let scarabsAtStart;
+  const hasOutbound = from => (scarabsAtStart ??= new Set(
+    state.shots.filter(q => q.specialFlight === 'scarab').map(q => q.from)
+  )).has(from);
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
     const spec = kindFor(u.kind,state.version);
@@ -195,6 +215,17 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       else if(airShortcut)approachAirCore(p,u,cx,cz,dim.platformWalkRadius,R.coreRadius,groundRange);
       else if (dist(u.x, u.z, cx, cz) <= R.coreRadius + groundRange) { if (canTarget(spec, false)) p.core = u.target; } // 只打空中者（自殺蟲）到核心旁待命
       else { const [wx, wz] = waypoint(u, dim); p.mx = wx - u.x; p.mz = wz - u.z; }
+    }
+    if (state.version>=WARBRINGER_FIDELITY_VERSION && u.kind==='warbringer' && u.scarabOrderUntil !== undefined) {
+      // A launch starts an order timer, not a blanket movement freeze. The
+      // native empty-inside-and-outside order_done path precedes the timer.
+      if (frame >= u.scarabOrderUntil || (!u.scarabs && !hasOutbound(u.id))) {
+        delete u.scarabOrderUntil;
+      } else if (!foe && !p.core && lastScarabTargetGone(u.fight?.lastTarget,alive,state.seats)) {
+        // No substitute in this controlled case. Don't consume the queued
+        // route merely because the fired-at unit/building disappeared.
+        p.mx=0; p.mz=0;
+      }
     }
     if (state.version>=SCOURGE_PURSUIT_VERSION && u.kind==='scourge') {
       const follow=scourgePursuitPoint(u,foe,frame,frames,playPx,dim.coreDistance+dim.platformWalkRadius,state.version);
@@ -335,6 +366,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       }
       u.haloIndex=(next+HALO_RELEASE_FRAMES.length)%HALO_OFFSETS.length;
     } else if(u.kind==='warbringer'){
+      if(state.version>=WARBRINGER_FIDELITY_VERSION) u.scarabOrderUntil=frame+SCARAB_ORDER_FRAMES;
       if(state.version>=SPEED_SCARAB_REFILL_FROM) u.scarabs--;
       else launchScarab(u,frame);
       const id=++state.shotSerial;

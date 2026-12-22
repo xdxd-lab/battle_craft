@@ -556,3 +556,13 @@ acquisition_release.write_text(cell_key_release.read_text()
     .replace('空間索引效能', '索敵距離初篩')
     .replace('src="./main.js?v=663"', 'src="./main.js?v=664"'))
 print(f'{acquisition_release} ({acquisition_release.stat().st_size:,} bytes)')
+
+# v6-65 is the separate parallel-target lab; v6-66 is the next official game.
+warbringer_release = ROOT / 'battle_craft-v6-66.html'
+warbringer_release.write_text(acquisition_release.read_text()
+    .replace('v6-64', 'v6-66')
+    .replace('索敵距離初篩', '掠奪者聖甲蟲')
+    .replace('data-match="67"', 'data-match="68"', 1)
+    .replace('"./web-props.mjs",','"./web-props.mjs",\n    "./sim.mjs": "./sim.mjs?v=666",\n    "./combat.mjs": "./combat.mjs?v=666",', 1)
+    .replace('src="./main.js?v=664"', 'src="./main.js?v=666"'))
+print(f'{warbringer_release} ({warbringer_release.stat().st_size:,} bytes)')

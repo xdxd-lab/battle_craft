@@ -56,7 +56,7 @@ const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSea
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION,S.SOURCE_REGENERATION_VERSION,S.NO_LOCAL_WAIT_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION,S.SOURCE_REGENERATION_VERSION,S.NO_LOCAL_WAIT_VERSION,S.WARBRINGER_FIDELITY_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
@@ -672,13 +672,15 @@ function write(e) {
   // A compatibility replay retains its old event label; render with the current name.
   if (renamedEventLabels.has(e.label)) e = {...e,label:renamedEventLabels.get(e.label)};
   const mine = e.seat && e.seat === seat, who = e.seat && seatName(e.seat);
-  if (e.type === 'buy' && mine) reinforcementFx?.event(e,{seat,mode,hidden:document.hidden});
+  if (mine && ((e.type === 'buy' && !e.staged) || e.type === 'deploy'))
+    reinforcementFx?.event(e.type === 'deploy' ? {...e,type:'buy'} : e,{seat,mode,hidden:document.hidden});
   const text = {
     start: () => ['info', seat ? `對局開始，你是${seatName(seat)}。走到購買區的信標上會自動購兵。` : '觀戰開始，四席皆由電腦控制。'],
     enter: () => mine && ['info', `進入${e.label}信標，停留期間持續自動購兵。`],
     leave: () => mine && ['info', `離開${e.label}信標，停止購兵。`],
     wait: () => mine && ['warn', `${MINERALS?'礦量':'金幣'}不足（需 ${price(e.cost)}）；保持站立，存夠會自動購買。`],
-    buy: () => ['info', `${who}花 ${price(e.cost)}，部署 ${e.count} ${deploymentUnit(e.kind)}${unitName(e.kind)}。${mine ? `剩 ${price(e.gold)}。` : ''}`],
+    buy: () => ['info', `${who}花 ${price(e.cost)}，${e.staged?'購得':'部署'} ${e.count} ${deploymentUnit(e.kind)}${unitName(e.kind)}。${e.staged&&mine?'等待補彈後進場。':''}${mine ? `剩 ${price(e.gold)}。` : ''}`],
+    deploy: () => mine && ['info', `${e.count} ${deploymentUnit(e.kind)}${unitName(e.kind)}已進場。`],
     'tower-build': () => ['info', `${who}花 ${price(e.cost)}${e.replaced?'替換為':'建成'}${towerNames[e.kind]??'主城砲塔'}。`],
     special: () => {
       const message=powerResult(e,GLOBAL_POWERS);
@@ -1372,6 +1374,7 @@ $('rules').innerHTML = [`${liveEconomy.incomeFirst ? speedIncomeText : `起始 $
 if (TRIO_SHOP) $('rules').insertAdjacentHTML('afterbegin','<li>購兵區和按鈕為 5 欄 4 列，兩格留空。點兵種選兵，再點同一個停止；本版不設選兵快捷鍵。</li>');
 if (MATCH_VERSION>=S.SPEED_AIR_SPAWN_VERSION) $('rules').insertAdjacentHTML('beforeend', '<li>空軍從出兵區中央向外找空位；整批放不下時等待、不扣礦。地面部隊仍沿用原規則。</li>');
 if (MATCH_VERSION>=S.SCOURGE_PURSUIT_VERSION) $('rules').insertAdjacentHTML('beforeend', '<li>自殺蟲追移動目標時會朝前方航點飛；實際靠近才自爆。</li>');
+if (MATCH_VERSION>=S.WARBRINGER_FIDELITY_VERSION) $('rules').insertAdjacentHTML('beforeend', '<li>掠奪者購買後先待命，下個地圖補彈點免費補到 10 發，才會進場。不會自動逐顆製造。發射後若失去最後目標、又無替代目標，有庫存或仍有聖甲蟲在外時，原行軍會等發射後的指令計時結束；內外皆空可提早離開。</li>');
 if (MATCH_VERSION>=S.BUILDING_REPAIR_VERSION) $('rules').insertAdjacentHTML('beforeend',
   `<li>建築修復：${price(BUILDING_REPAIR_COST)}，本席尚存輸送塔、固定光砲及加購砲塔回滿生命與原有護盾。無需修復時不扣礦；不復活，不修盟友，不影響自然回盾。</li>`);
 if (CLOCK_RECOVERY) $('rules').insertAdjacentHTML('afterbegin',

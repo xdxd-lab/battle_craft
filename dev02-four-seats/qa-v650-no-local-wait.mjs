@@ -14,7 +14,7 @@ assert.deepEqual(padsFor(next),padsFor(old));
 assert.deepEqual(rosterFor(next),rosterFor(old));
 const html=v=>readFileSync(new URL('battle_craft-v6-'+v+'.html',import.meta.url),'utf8');
 assert.equal(html(50),html(49).replaceAll('v6-49','v6-50').replace('data-match="66"','data-match="67"').replace('出兵區視線與紀錄下載','取消單兵等待'));
-assert.match(readFileSync(new URL('main.js',import.meta.url),'utf8'), /S\.NO_LOCAL_WAIT_VERSION\]\.includes\(requestedMatch\)/);
+assert.match(readFileSync(new URL('main.js',import.meta.url),'utf8'), /S\.NO_LOCAL_WAIT_VERSION(?:,S\.WARBRINGER_FIDELITY_VERSION)?\]\.includes\(requestedMatch\)/);
 
 const units=[{id:1,x:0,z:0,kind:'dragoon',team:0},{id:2,x:33*px,z:0,kind:'dragoon',team:0}];
 const blocker={id:2,dx:4*px,dz:0,goalX:200*px,goalZ:0};
