@@ -8,8 +8,8 @@ import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFo
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
-import { reserveAirWave, SPEED_AIR_SPAWN_VERSION } from './air-spawn.mjs';
-export { SPEED_AIR_SPAWN_VERSION };
+import { reserveAirWave, SPEED_AIR_SPAWN_VERSION, SPEED_AIR_PLACEMENT_VERSION } from './air-spawn.mjs';
+export { SPEED_AIR_SPAWN_VERSION, SPEED_AIR_PLACEMENT_VERSION };
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
 export { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION };
@@ -305,6 +305,7 @@ GEOMETRY[NO_LOCAL_WAIT_VERSION]={...GEOMETRY[SOURCE_REGENERATION_VERSION],
 GEOMETRY[WARBRINGER_FIDELITY_VERSION]=GEOMETRY[NO_LOCAL_WAIT_VERSION];
 GEOMETRY[SCARAB_EARLY_CONTACT_VERSION]=GEOMETRY[WARBRINGER_FIDELITY_VERSION];
 GEOMETRY[DEFEAT_RESIDUAL_VERSION]=GEOMETRY[SCARAB_EARLY_CONTACT_VERSION];
+GEOMETRY[SPEED_AIR_PLACEMENT_VERSION]=GEOMETRY[DEFEAT_RESIDUAL_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -546,7 +547,7 @@ function recruit(state, s, p, emit, dim) {
     const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
     const blockers=state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
       .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
-    const wave=reserveAirWave({count:p.count,extents:DAT_EXTENTS[p.kind],blockers});
+    const wave=reserveAirWave({count:p.count,extents:DAT_EXTENTS[p.kind],blockers,version:state.version});
     if(!wave)return false; // A full-slot purchase waits without spending or partial births.
     spots=wave.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));
   }

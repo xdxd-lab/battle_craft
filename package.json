@@ -8,7 +8,7 @@
     "test:visibility": "node dev02-four-seats/qa-visibility.mjs",
     "test:scarab": "node dev02-four-seats/qa-scarab-routing-v632.mjs && node dev02-four-seats/qa-scarab-prediction-v633.mjs && node dev02-four-seats/qa-scarab-building-splash-v634.mjs && node dev02-four-seats/qa-warbringer-launch-v666.mjs && node dev02-four-seats/qa-warbringer-staging-v666.mjs && node dev02-four-seats/qa-scarab-contact-v667.mjs",
     "test:v643": "node dev02-four-seats/qa-v643-shop.mjs && node dev02-four-seats/qa-new-shop-trio-combat.mjs && node dev02-four-seats/qa-v643-unit-art.mjs",
-    "test:air-arrival": "node dev02-four-seats/qa-air-arrival-v638.mjs",
+    "test:air-arrival": "node dev02-four-seats/qa-air-arrival-v638.mjs && node dev02-four-seats/qa-air-placement-v670.mjs",
     "test:clock": "node dev02-four-seats/qa-v624-clock-lab.mjs && node dev02-four-seats/qa-clock-recovery-v625.mjs",
     "test:combat": "node dev02-four-seats/qa-combat-v9.mjs && node dev02-four-seats/qa-ground-occupancy.mjs && node dev02-four-seats/qa-spatial-cell-keys.mjs && node dev02-four-seats/qa-weapon-delivery.mjs && node dev02-four-seats/qa-scourge-pursuit-v640.mjs",
     "test:defense": "node dev02-four-seats/qa-bot-defense.mjs && node dev02-four-seats/qa-defense-integration.mjs && node dev02-four-seats/qa-defense-tower.mjs && node dev02-four-seats/qa-unit-art-refresh.mjs && node dev02-four-seats/qa-compact-dragoon.mjs && node dev02-four-seats/qa-defense-visibility.mjs && node dev02-four-seats/qa-dragoon-attack-v13.mjs && node dev02-four-seats/qa-dragoon-tracking-v14.mjs && node dev02-four-seats/qa-dragoon-range-v15.mjs && node dev02-four-seats/qa-special-powers-v16.mjs && node dev02-four-seats/qa-special-power-ui.mjs && node dev02-four-seats/qa-portrait-overview.mjs && node dev02-four-seats/qa-weapon-boxes-v17.mjs",
@@ -22,7 +22,8 @@
     "test:v651": "node dev02-four-seats/qa-orbital-background.mjs && node dev02-four-seats/qa-orbital-drift.mjs",
     "test:v650": "node dev02-four-seats/qa-v650-no-local-wait.mjs",
     "test:v648": "node dev02-four-seats/qa-source-regeneration.mjs",
-    "test:v647": "node dev02-four-seats/qa-v647-trio-calibration.mjs && node dev02-four-seats/qa-v646-base-layout.mjs --v647 && node dev02-four-seats/qa-new-shop-trio-combat.mjs --v647"
+    "test:v647": "node dev02-four-seats/qa-v647-trio-calibration.mjs && node dev02-four-seats/qa-v646-base-layout.mjs --v647 && node dev02-four-seats/qa-new-shop-trio-combat.mjs --v647",
+    "test:v670": "node dev02-four-seats/qa-air-placement-v670.mjs && node dev02-four-seats/qa-hyperion-ata-normal.mjs && node dev02-four-seats/qa-paid-tower-solid-v670.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0"

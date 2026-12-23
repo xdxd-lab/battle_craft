@@ -72,12 +72,21 @@ const newStats = Object.freeze(Object.fromEntries(Object.entries(SPEED_COMBAT_ST
   const vsAir=air?Object.freeze({attack:baseline.attack,...baseline.vsAir,...air,damage:speedAttackParts(air).effective}):undefined;
   return [kind,Object.freeze({...baseline,hp,shield,plate,...ground,...(baseline.attack==='B'?{attack:'B'}:{}),damage:speedAttackParts(ground).effective,...(vsAir?{vsAir}:{})})];
 })));
-export const kindFor = (kind,version=0) => version>=SHOP_TRIO_VERSION&&Object.hasOwn(SHOP_TRIO_STATS,kind) ? SHOP_TRIO_STATS[kind] : version>=SPEED_COMBAT_STATS_FROM ? newStats[kind] : KINDS[kind];
+// Weapon #24 (Hyperion ATA Laser) is normal in weapons.dat. SPEED changes the
+// base/upgrade amounts, not the damage type. Keep the old explosive tag only
+// when reproducing older formats; no change to #23 or other air weapons.
+export const HYPERION_ATA_NORMAL_FROM = 71;
+const speedCruiser = newStats.battlecruiser;
+const legacyCruiser = Object.freeze({...speedCruiser, vsAir:Object.freeze({...speedCruiser.vsAir,attack:'E'})});
+export const kindFor = (kind,version=0) => version>=SHOP_TRIO_VERSION&&Object.hasOwn(SHOP_TRIO_STATS,kind) ? SHOP_TRIO_STATS[kind] :
+  version>=SPEED_COMBAT_STATS_FROM ? (kind==='battlecruiser'&&version<HYPERION_ATA_NORMAL_FROM ? legacyCruiser : newStats[kind]) : KINDS[kind];
 export const plateFor = (kind,version=0) => version>=SPEED_COMBAT_STATS_FROM ? kindFor(kind,version).plate : PLATE[kind];
 const AIR_WEAPON = [{},{}];
+const correctedCruiserAir = Object.freeze({...speedCruiser,...speedCruiser.vsAir});
 export const weaponOf = (kind, air, version=0) => {
   const spec = kindFor(kind,version);
   if (!air || !spec.vsAir) return spec;
+  if (kind==='battlecruiser' && version>=HYPERION_ATA_NORMAL_FROM) return correctedCruiserAir;
   return AIR_WEAPON[+(version>=SPEED_COMBAT_STATS_FROM)][kind] ??= { ...spec, ...spec.vsAir };
 };
 // 各模擬版本開放的兵種（購兵區順序）
