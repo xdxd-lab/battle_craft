@@ -24,7 +24,7 @@ const rows = {
   warbringer:    [81, 1200,0, 0,[ 82, 300,0,null]], // Scarab damage; its own 1-frame weapon is not the launcher's interval.
 };
 export const SPEED_PYLON_EXTENTS = Object.freeze([16,12,16,20]);
-const explosiveWeapons = new Set([17,24,39,67,103,115]);
+const explosiveWeapons = new Set([17,39,67,103,115]);
 const asWeapon = ([weaponId, damage, upgradeDamage, cooldown]) => Object.freeze({
   weaponId, damage, upgradeDamage, attack: weaponId===26 ? "C" : explosiveWeapons.has(weaponId) ? "E" : "N", ...(cooldown!==null?{cooldown}:{}),
 });
