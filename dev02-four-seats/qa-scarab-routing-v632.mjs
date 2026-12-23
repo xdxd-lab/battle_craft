@@ -64,3 +64,8 @@ assert.equal(legacy.hit,18);
 assert(legacy.directWallCross);
 assert.equal(battle('death',53).miss,8);
 console.table(rows);
+// Format 69 only changes live contact before the first movement frame. These
+// long-range routes, lost targets, structural detours and timeouts stay exact.
+for(const name of Object.keys(rows)){
+  assert.deepEqual(battle(name,69),battle(name,68),name+' (formats 68/69)');
+}

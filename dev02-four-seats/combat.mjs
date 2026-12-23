@@ -15,6 +15,7 @@ import { HALO_OFFSETS, HALO_RELEASE_FRAMES, refillScarab, launchScarab, advanceS
 import { hpRegenPerFrame256 } from './source-regeneration.mjs';
 import { SCARAB_PREDICTION_VERSION, scarabTargetMotion } from './scarab-prediction.mjs';
 import { SCARAB_ROUTING_VERSION, scarabObstacles, scarabGoalByBox, stepRoutedScarab } from './scarab-routing.mjs';
+import { SCARAB_EARLY_CONTACT_VERSION, stationaryScarabFuse } from './scarab-contact.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SPEED_SCARAB_REFILL_FROM } from './speed-scarab-refill.mjs';
 import { SHOP_TRIO_CALIBRATION_VERSION } from './new-shop-trio-stats.mjs';
@@ -282,7 +283,14 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target))
         :coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
         :advanceScarab(s,destination,scarabBox,frame,clip);
-      if(end==='fly')flying.push(s);
+      if(end==='fly'){
+        if(s.contactFrom!==undefined && frame<s.moveFrom){
+          const due=stationaryScarabFuse(s,destination,scarabBox,frame,clip,state.version,scarabTerrain,
+            s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target));
+          if(due!==undefined)s.detonate=due;
+        }
+        flying.push(s);
+      }
       else if(end==='explode')arrived.push(s);
       else emit('fizzle',s.seat,{shot:s.id,kind:s.kind,x:s.x,z:s.z,target:s.target},true);
       continue;
@@ -375,7 +383,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const initialBox=routed?(tower?towerWeaponBox(tower,state.version):p.core
         ? weaponBoxFromExtents(SPEED_PYLON_EXTENTS,x,z,state.version):boxes.get(p.hit.id)):null;
       state.shots.push({id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,
-        specialFlight:'scarab',...(routed?{scarabGoal:scarabGoalByBox([sx,sz],initialBox,playPx),scarabHeading:Math.PI/2-p.attackAngle}:{}),expires:frame+90,...(coherent?{moveFrom:frame+4}:{}),x:sx,z:sz,tx:x,tz:z});
+        specialFlight:'scarab',...(routed?{scarabGoal:scarabGoalByBox([sx,sz],initialBox,playPx),scarabHeading:Math.PI/2-p.attackAngle}:{}),expires:frame+90,...(coherent?{moveFrom:frame+4}:{}),...(state.version>=SCARAB_EARLY_CONTACT_VERSION?{contactFrom:frame+2}:{}),x:sx,z:sz,tx:x,tz:z});
       emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
     } else if (delivery?.mode === 'latched') {
       const shot = {id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,prev:null,...(vsAir?{w:1}:{})};

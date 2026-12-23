@@ -566,3 +566,14 @@ warbringer_release.write_text(acquisition_release.read_text()
     .replace('"./web-props.mjs",','"./web-props.mjs",\n    "./sim.mjs": "./sim.mjs?v=666",\n    "./combat.mjs": "./combat.mjs?v=666",', 1)
     .replace('src="./main.js?v=664"', 'src="./main.js?v=666"'))
 print(f'{warbringer_release} ({warbringer_release.stat().st_size:,} bytes)')
+
+# v6-67: new source-frame contact timing; keep the format 68 entry intact.
+contact_release = ROOT / 'battle_craft-v6-67.html'
+contact_release.write_text(warbringer_release.read_text()
+    .replace('v6-66', 'v6-67')
+    .replace('掠奪者聖甲蟲', '聖甲蟲近身接觸')
+    .replace('data-match="68"', 'data-match="69"', 1)
+    .replace('?v=666', '?v=667')
+    .replace('"./combat.mjs": "./combat.mjs?v=667",',
+             '"./combat.mjs": "./combat.mjs?v=667",\n    "./scarab-contact.mjs": "./scarab-contact.mjs?v=667",', 1))
+print(f'{contact_release} ({contact_release.stat().st_size:,} bytes)')

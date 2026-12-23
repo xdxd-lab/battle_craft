@@ -48,7 +48,8 @@ export const SHOP_FIX_VERSION = 21; // Keep v20 replay outcomes unchanged.
 import { SCOURGE_PURSUIT_VERSION } from './scourge-pursuit.mjs';
 export { SCOURGE_PURSUIT_VERSION };
 import { SCARAB_ROUTING_VERSION } from './scarab-routing.mjs';
-export { SCARAB_ROUTING_VERSION };
+import { SCARAB_EARLY_CONTACT_VERSION } from './scarab-contact.mjs';
+export { SCARAB_ROUTING_VERSION, SCARAB_EARLY_CONTACT_VERSION };
 import { SCARAB_PREDICTION_VERSION } from './scarab-prediction.mjs';
 export { SCARAB_PREDICTION_VERSION };
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
@@ -302,6 +303,7 @@ export const NO_LOCAL_WAIT_VERSION=67;
 GEOMETRY[NO_LOCAL_WAIT_VERSION]={...GEOMETRY[SOURCE_REGENERATION_VERSION],
   dim:{...GEOMETRY[SOURCE_REGENERATION_VERSION].dim,sourceLocalCollision:false}};
 GEOMETRY[WARBRINGER_FIDELITY_VERSION]=GEOMETRY[NO_LOCAL_WAIT_VERSION];
+GEOMETRY[SCARAB_EARLY_CONTACT_VERSION]=GEOMETRY[WARBRINGER_FIDELITY_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
