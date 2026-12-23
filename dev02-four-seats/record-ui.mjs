@@ -22,7 +22,7 @@ input.onchange = () => {
   button.textContent = '取消驗證';
   const error = () => finish('無法啟動驗證，請重新載入網頁後再試。', '#ffac99');
   try {
-    const job = new Worker('./verify-record-worker.mjs', { type: 'module' });
+    const job = new Worker(document.documentElement.dataset.recordWorker || './verify-record-worker.mjs', { type: 'module' });
     worker = job;
     job.onerror = () => { if (worker === job) error(); };
     job.onmessage = ({ data }) => {
