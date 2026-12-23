@@ -5,8 +5,8 @@ import * as L from '../dev05-layout/layout.mjs';
 import { sourceBaseArms } from './speed-base-layout.mjs';
 import { ARENA, ARENA_V8 } from './arena.mjs';
 import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFor, EXPANSION_VERSION, SPEED_COMBAT_STATS_FROM, MELEE_TRIO_VERSION, SHOP_TRIO_VERSION } from './roster.mjs';
-import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, stepRoster } from './combat.mjs';
-export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION } from './combat.mjs';
+import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION, stepRoster } from './combat.mjs';
+export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
 import { reserveAirWave, SPEED_AIR_SPAWN_VERSION } from './air-spawn.mjs';
 export { SPEED_AIR_SPAWN_VERSION };
@@ -304,6 +304,7 @@ GEOMETRY[NO_LOCAL_WAIT_VERSION]={...GEOMETRY[SOURCE_REGENERATION_VERSION],
   dim:{...GEOMETRY[SOURCE_REGENERATION_VERSION].dim,sourceLocalCollision:false}};
 GEOMETRY[WARBRINGER_FIDELITY_VERSION]=GEOMETRY[NO_LOCAL_WAIT_VERSION];
 GEOMETRY[SCARAB_EARLY_CONTACT_VERSION]=GEOMETRY[WARBRINGER_FIDELITY_VERSION];
+GEOMETRY[DEFEAT_RESIDUAL_VERSION]=GEOMETRY[SCARAB_EARLY_CONTACT_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -723,6 +724,7 @@ function stepCores(state, coreDamage, emit) {
   const a = standing('A'), b = standing('B');
   if (!a || !b) { state.mode = 'end'; state.winner = a ? 'A' : b ? 'B' : 'draw'; emit('end', null, { winner: state.winner }); return; }
   for (const id of SEAT_IDS) {
+    if(state.version>=DEFEAT_RESIDUAL_VERSION&&!state.seats[id].alive)continue;
     let count = 0; const to = targetOf(state, id);
     for (const u of state.units) if (u.seat === id && fallen.includes(u.target)) { u.target = to; count++; }
     if (count) emit('reroute', id, { to, count });

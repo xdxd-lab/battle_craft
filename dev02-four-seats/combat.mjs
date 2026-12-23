@@ -30,6 +30,23 @@ const DRAGOON_EDGE_RANGE_FROM = 13;
 export const DRAGOON_TRACK_RANGE_FROM = 14;
 export const SCARAB_BUILDING_SPLASH_VERSION = 56;
 export const WARBRINGER_FIDELITY_VERSION = 68;
+export const DEFEAT_RESIDUAL_VERSION = 70;
+const residual = (state,u) => state.version>=DEFEAT_RESIDUAL_VERSION && !state.seats[u.seat].alive;
+
+// The source's neutral units keep the original sprite owner; enemy tests use
+// that owner. Retain the web body's seat, team, HP, ammo and collision box.
+// Ending an order is not the same as deleting an already released projectile.
+function retireDefeatedOrders(u,goal) {
+  u.foe=0;u.target=null;
+  delete u.fight;delete u.dragoonTrack;
+  delete u.scarabOrderUntil;delete u.scourgeWaypoint;delete u.scourgeOrder;
+  if(goal&&dist(u.x,u.z,goal.x,goal.z)>1e-8)u.residualGoal=goal;
+  else delete u.residualGoal;
+  // Neutralization stops strategic orders, not the already accepted movement
+  // endpoint or the normal braking physics of a moving body.
+  if(u.motion){delete u.motion.sidestep;delete u.motion.localWait;}
+  if(u.airDrift)u.airDrift={x:0,z:0};
+}
 const SCARAB_ORDER_FRAMES = 60;
 
 // True only if the specific target of the last release was actually lost:
@@ -100,6 +117,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   )).has(from);
   // 第一階段：全部依同一份位置決定目標與移動
   const plan = units.map(u => {
+    if(residual(state,u)){
+      // Source AttackMove can finish its move_target after neutralization.
+      // This is only the endpoint actually planned on the loss step, never a
+      // new enemy position, waypoint(), or a route to a different opponent.
+      const g=u.residualGoal;
+      return {mx:g?g.x-u.x:0,mz:g?g.z-u.z:0,sx:0,sz:0,hit:null,core:null,residual:true};
+    }
     const spec = kindFor(u.kind,state.version);
     const edgeRange = state.version >= DRAGOON_EDGE_RANGE_FROM && u.kind === 'dragoon';
     const groundRange = edgeRange || scaled ? effectiveWeaponRange(state.version, u.kind) : spec.range;
@@ -323,6 +347,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   const activeScarabs = state.version>=EXPANSION_VERSION ? new Set(flying.filter(q=>q.specialFlight==='scarab').map(q=>q.from)) : null;
   units.forEach((u, i) => {
     const p = plan[i];
+    if(p.residual)return;
     if (!p.hit && !p.core) { if (experimental) attackReady(u,p,frame,frames,usesSourceCadence(u.kind,state.version)?state.version:9,state.seed); return; }
     const vsAir = !p.core && !!kindFor(u.kind,state.version).vsAir && KINDS[p.hit.kind].air, spec = weaponOf(u.kind, vsAir,state.version);
     const tower=p.tower?towerForHit(state.seats[p.core],p.towerId):null;
@@ -602,8 +627,24 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   // Bounce decisions see all impact damage, but precede tower fire and movement.
   queueBounces(state, arrived, alive, dim, ownershipChanges, physicalCoreRadius);
   if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes,alive);
+  // The same-step fall is decided after combat and movement in stepCores.
+  // Capture the actual pre-move endpoint only when there will be a fall: no
+  // new per-unit allocation or state fields on ordinary, all-live steps.
+  let retiring;
+  if(state.version>=DEFEAT_RESIDUAL_VERSION){
+    const falling=Object.keys(coreDamage).filter(id=>state.seats[id].alive&&coreDamage[id]>=state.seats[id].hp);
+    if(falling.length){
+      retiring=new Map();
+      units.forEach((u,i)=>{
+        if(!falling.includes(u.seat))return;
+        const p=plan[i];
+        retiring.set(u.id,p.mx||p.mz?{x:u.x+p.mx,z:u.z+p.mz}:null);
+      });
+    }
+  }
   moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk });
   removeCasualties(state, killer, emit);
+  if(retiring)for(const u of state.units)if(retiring.has(u.id))retireDefeatedOrders(u,retiring.get(u.id));
   return coreDamage;
 }
 
@@ -664,13 +705,20 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
     const p = plan[i];
     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
     if (experimental && u.hp <= 0) { p.to = [x,z]; return; }
+    if(p.residual&&!u.residualGoal&&!(u.motion?.speed>0)){
+      p.to=[x,z];
+      // Keep stationary ground bodies in the same rotation of collision
+      // intents; they remain occupied space for allies and enemies.
+      if(frames&&!KINDS[u.kind].air)groundIntents.push({id:u.id,dx:0,dz:0,allowSidestep:false});
+      return;
+    }
     if (state.version >= 8) {
       const [vx, vz] = motionDisplacement(u,p,frames,state.version);
       x += vx; z += vz;
     } else if (n > 0) { const k = Math.min(R.unitSpeed, n) / n; x += p.mx * k; z += p.mz * k; u.dx = p.mx / n; u.dz = p.mz / n; }
     else if (p.hit) { const d = dist(p.hit.x, p.hit.z, u.x, u.z) || 1; u.dx = (p.hit.x - u.x) / d; u.dz = (p.hit.z - u.z) / d; }
     if (experimental && KINDS[u.kind].air) {
-      const [fx,fz] = airDisperse(u,p,frames,frame,x,z);
+      const [fx,fz] = p.residual?[0,0]:airDisperse(u,p,frames,frame,x,z);
       x += fx; z += fz; p.to = clampAir(x,z,dim);
     } else if (experimental) {
       p.to = [u.x,u.z];
@@ -692,7 +740,8 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
   const ground = groundIntents.length ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim)).resolve(groundIntents,frame) : null;
   units.forEach((u, i) => {
     const q = ground?.get(u.id);
-    if (!q) { [u.x, u.z] = plan[i].to; return; }
+    if (!q) { [u.x, u.z] = plan[i].to; }
+    else {
     u.x = q.x; u.z = q.z;
     if (u.motion) {
       u.motion.sidestep=q.side;
@@ -702,6 +751,9 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
         else if(u.motion.localWait) delete u.motion.localWait;
       }
     }
+    }
+    if(plan[i].residual&&u.residualGoal&&dist(u.x,u.z,u.residualGoal.x,u.residualGoal.z)<=1e-8)
+      delete u.residualGoal;
   });
 }
 

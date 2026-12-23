@@ -1,4 +1,4 @@
-**[立即遊玩｜最新正式版 v6-68](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-68.html)**
+**[立即遊玩｜最新正式版 v6-69](https://xdxd-lab.github.io/battle_craft/dev02-four-seats/battle_craft-v6-69.html)**
 
 ![BaattleCraft 原創科幻十字戰場概念橫幅](assets/branding/baattlecraft-banner.png)
 
@@ -11,7 +11,7 @@
 
 橫幅是原創場景概念圖，供儲存庫展示及後續美術方向討論；遊戲內畫面以各版試作為準。
 
-[v6-68 掠奪者行軍姿態](research/BC-V6-68-WARBRINGER-GAIT.md) · [v6-67 聖甲蟲近身接觸](research/BC-V6-67-SCARAB-CONTACT.md) · [v6-66 掠奪者聖甲蟲校準](research/BC-V6-66-WARBRINGER.md) · [v6-64 索敵距離初篩](research/BC-V6-64-ACQUISITION-SCREEN.md) · [v6-63 空間索引效能](research/BC-V6-63-SPATIAL-KEYS.md) · [v6-62 戰鬥索引效能](research/BC-V6-62-COMBAT-INDEX.md) · [v6-61 維護版與接棒驗收](research/BC-DOT-HANDOFF-20261219.md) · [v6-60 個人近景背景取景](research/BC-V6-60-ORBIT-PITCH.md) · [v6-59 個人視角與購兵文字](research/BC-V6-59-SPENDING-TEXT.md) · [v6-58 改版紀錄](research/BC-V6-58-RESPONSIVE-SPENDING.md) · [v6-57 改版紀錄](research/BC-V6-57-REINFORCEMENTS.md) · [v6-56 改版紀錄](research/BC-V6-56-CENTERED-SPENDING.md) · [v6-55 改版紀錄](research/BC-V6-55-FRESH-SPENDING.md) · [v6-54 改版紀錄](research/BC-V6-54-COMPACT-SPENDING.md) · [v6-53 改版紀錄](research/BC-V6-53-SHOP-AFFORDANCE.md) · [v6-52 改版紀錄](research/BC-V6-52-SLOW-GROUND-ORBIT.md) · [v6-51 改版紀錄](research/BC-V6-51-ORBIT-DRIFT.md) · [v6-50 改版紀錄](research/BC-V6-50-NO-LOCAL-WAIT.md) · [v6-49 改版紀錄](research/BC-V6-49-SPAWN-AND-RECORD.md) · [v6-48 改版紀錄](research/BC-V6-48-REGEN-AND-GOLIATH.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
+[v6-69 失守席殘兵](research/BC-V6-69-DEFEAT-RESIDUAL.md) · [v6-68 掠奪者行軍姿態](research/BC-V6-68-WARBRINGER-GAIT.md) · [v6-67 聖甲蟲近身接觸](research/BC-V6-67-SCARAB-CONTACT.md) · [v6-66 掠奪者聖甲蟲校準](research/BC-V6-66-WARBRINGER.md) · [v6-64 索敵距離初篩](research/BC-V6-64-ACQUISITION-SCREEN.md) · [v6-63 空間索引效能](research/BC-V6-63-SPATIAL-KEYS.md) · [v6-62 戰鬥索引效能](research/BC-V6-62-COMBAT-INDEX.md) · [v6-61 維護版與接棒驗收](research/BC-DOT-HANDOFF-20261219.md) · [v6-60 個人近景背景取景](research/BC-V6-60-ORBIT-PITCH.md) · [v6-59 個人視角與購兵文字](research/BC-V6-59-SPENDING-TEXT.md) · [v6-58 改版紀錄](research/BC-V6-58-RESPONSIVE-SPENDING.md) · [v6-57 改版紀錄](research/BC-V6-57-REINFORCEMENTS.md) · [v6-56 改版紀錄](research/BC-V6-56-CENTERED-SPENDING.md) · [v6-55 改版紀錄](research/BC-V6-55-FRESH-SPENDING.md) · [v6-54 改版紀錄](research/BC-V6-54-COMPACT-SPENDING.md) · [v6-53 改版紀錄](research/BC-V6-53-SHOP-AFFORDANCE.md) · [v6-52 改版紀錄](research/BC-V6-52-SLOW-GROUND-ORBIT.md) · [v6-51 改版紀錄](research/BC-V6-51-ORBIT-DRIFT.md) · [v6-50 改版紀錄](research/BC-V6-50-NO-LOCAL-WAIT.md) · [v6-49 改版紀錄](research/BC-V6-49-SPAWN-AND-RECORD.md) · [v6-48 改版紀錄](research/BC-V6-48-REGEN-AND-GOLIATH.md) · [三筆礦收入](research/BC-INCOME-GUIDE.md) · [舊版遊玩入口](https://xdxd-lab.github.io/battle_craft/#history)
 
 ## 太空站之下｜軌道背景
 
