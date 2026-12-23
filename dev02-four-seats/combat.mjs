@@ -23,6 +23,9 @@ import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './scourge-pursuit.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 
+// v6-70: only current formats add the live paid building to ordinary ground movement.
+// Older replays keep pre-v71 passage; spawn checks already use the same geometry.
+const PAID_TOWER_GROUND_SOLID_FROM = 71;
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, prepareSourceTargetRows, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
@@ -737,7 +740,7 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
     // all web ticks, and the historical <=7 branch does not gain motion state.
     if (frames && u.motion && (Math.abs(p.to[0] - x) > 1e-8 || Math.abs(p.to[1] - z) > 1e-8)) u.motion.speed = 0;
   });
-  const ground = groundIntents.length ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim)).resolve(groundIntents,frame) : null;
+  const ground = groundIntents.length ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM})).resolve(groundIntents,frame) : null;
   units.forEach((u, i) => {
     const q = ground?.get(u.id);
     if (!q) { [u.x, u.z] = plan[i].to; }
