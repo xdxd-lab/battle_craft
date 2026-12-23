@@ -588,3 +588,55 @@ crawler_release.write_text(contact_release.read_text()
     .replace('"./scarab-contact.mjs": "./scarab-contact.mjs?v=667",',
              '"./scarab-contact.mjs": "./scarab-contact.mjs?v=667",\n    "./ground-motion-art.js": "./ground-motion-art.js?v=668",', 1))
 print(f'{crawler_release} ({crawler_release.stat().st_size:,} bytes)')
+
+
+# v6-69: pin every local module URL for this entry; import maps do not affect
+# Workers. Bundle the verification dependency graph into a separately named
+# file so a browser with cached v6-68 modules never mixes rules for format 70.
+# Historical entry HTML and their replay formats stay intact.
+worker_release=ROOT / 'verify-record-v669.worker.mjs'
+subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={worker_release}'],check=True)
+page=crawler_release.read_text().replace('v6-68','v6-69').replace('掠奪者行軍姿態','失守席殘兵')
+page=page.replace('data-match="69"', 'data-match="70" data-record-worker="./verify-record-v669.worker.mjs"',1)
+page=page.replace('src="./main.js?v=668"','src="./main.js?v=669"')
+page=page.replace('src="./record-ui.mjs"','src="./record-ui.mjs?v=669"')
+# Existing import aliases resolve assets / vendor modules. Keep them; version
+# only project-local sources. Discover transitively rather than hard-code a
+# partial list that silently ages as imports change. Query-bearing imports
+# resolve to the same fresh URL as their query-free equivalents.
+import os
+prefix=r'<script type="importmap">\s*(\{.*?\})\s*</script>'
+m=re.search(prefix,page,re.S)
+imports=json.loads(m.group(1))['imports']
+todo=[ROOT/'main.js',ROOT/'record-ui.mjs']
+seen=set()
+def project_key(path):
+    relative=os.path.relpath(path,ROOT).replace(os.sep,'/')
+    return relative if relative.startswith('../') else './'+relative
+while todo:
+    path=todo.pop().resolve()
+    if path in seen:continue
+    seen.add(path)
+    k=project_key(path)
+    if k in web_imports or not path.is_file():continue
+    if path.suffix not in ('.js','.mjs') or not path.is_relative_to(ROOT.parent):continue
+    if path.is_relative_to(VENDOR):continue
+    imports[k]=k+'?v=669'
+    for literal in re.findall(r"""(?:from\s*|import\s*\(?\s*)['"](\.{1,2}/[^'"\s]+)['"]""",path.read_text()):
+        spec=literal.split('?',1)
+        target=(path.parent/spec[0]).resolve()
+        tk=project_key(target)
+        if tk in web_imports:
+            # Also load the web adapter itself with a fresh URL if it is a local module.
+            value=web_imports[tk]
+            if value.startswith('./'):
+                imports[tk]=value+'?v=669';todo.append(ROOT/value)
+            continue
+        if not target.is_file() or target.suffix not in ('.js','.mjs') or target.is_relative_to(VENDOR):continue
+        if len(spec)>1:imports[tk+'?'+spec[1]]=tk+'?v=669'
+        todo.append(target)
+page=page[:m.start(1)]+json.dumps({'imports':imports},indent=2)+page[m.end(1):]
+residual_release=ROOT/'battle_craft-v6-69.html'
+residual_release.write_text(page)
+print(f'{residual_release} ({residual_release.stat().st_size:,} bytes; {len(imports)} import mappings)')
