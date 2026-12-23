@@ -11,6 +11,8 @@ import { roadRegions, roadRegionAt, focusRoadCamera } from './road-zoom.mjs';
 import * as SF from './surfaces.js';
 import { createOrbitBackdrop } from './orbital-background.js?v=660';
 import { commercialGeometry, commercialMaterials } from './commercial-art.js';
+import { createWarbringerArtBudget } from './warbringer-art-budget.mjs';
+import * as groundArt from './ground-motion-art.js';
 import { advanceGroundGait, groundGaitBuffer, groundGaitPose, groundGaitVisible, usesGroundGait, withGroundGait } from './ground-motion-art.js';
 import { advanceFlightBank, flightBankPose, usesFlightBank } from './flight-bank-art.js';
 import { fieldUnitShape } from './field-unit-size.mjs';
@@ -66,6 +68,11 @@ const CALIBRATED_TRIO = MATCH_VERSION >= S.SHOP_TRIO_CALIBRATION_VERSION;
 const USE_MELEE_KEYS = MATCH_VERSION >= S.MELEE_TRIO_VERSION;
 const UNIT_BARS_ONLY = MATCH_VERSION >= S.RESERVE_SPAWN_VERSION;
 const ART_PASS = document.documentElement.dataset.art615 === 'true';
+// An entry-point art flag (not a simulation/replay format).
+const WARBRINGER_GAIT = document.documentElement.dataset.warbringerGait === 'true';
+const warbringerBudget=createWarbringerArtBudget();
+let warbringerCount=0, warbringerStatic=false;
+const hasBattleGait = kind => usesGroundGait(kind) && (kind!=='warbringer' || WARBRINGER_GAIT);
 const VISUAL_POLISH = ART_PASS && document.documentElement.dataset.visualPolish === 'r13';
 const FIELD_SIZE_TRIAL = ART_PASS && document.documentElement.dataset.fieldSize === 'true';
 const GLOBAL_POWERS = MATCH_VERSION >= GLOBAL_SPECIAL_POWER_FROM;
@@ -177,13 +184,14 @@ function buildActors() {
   };
   const build = q => Object.fromEntries(KIND_IDS.map(k => [k, (ART_PASS&&commercialGeometry(k,q)) || ((MATCH_VERSION>=VISIBILITY_VERSION && k==='dragoon' && compactDragoonModels[q]) || (DEFENSE_LAB && refreshedModels[q][k]) || unitModels[q][k])()]));
   looks.std = { ...build('std'), commander }; looks.high = { ...build('high'), commander: detailCommander() };
+  if(WARBRINGER_GAIT)for(const q of ['std','high'])groundArt.bakeWarbringerWave(looks[q].warbringer);
   for(const kind of KIND_IDS)if(Object.keys(looks.std[kind]).some(p=>p.endsWith(':L')||p.endsWith(':R')))wingedKinds.add(kind);
   squads = {}; commanders = {};
   for (const s of L.SEATS) {
     const M = W.seatMats[s.id];
     squads[s.id] = Object.fromEntries(KIND_IDS.map(k => {
       const capacity = VISUAL_POLISH ? initialSquadCapacity(k) : MAX;
-      const gait = ART_PASS && usesGroundGait(k) ? groundGaitBuffer(capacity) : null;
+      const gait = ART_PASS && hasBattleGait(k) ? groundGaitBuffer(capacity) : null;
       return [k, Object.keys(looks.std[k]).map(part => { // 第一個部件必須是本體（點選與高度以它為準）
       const [material, tag] = part.split(':'), base = (artMaterials(k,s.id) || { hull: M.paint, dark: W.MAT.black, lamp: M.glow })[material];
       const x = inst(looks.std[k][part], gait ? withGroundGait(base,k) : base, capacity);
@@ -718,6 +726,7 @@ function start(id, seed = (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0) {
   inBattle = false; audio.setPhase('opening', true); // 每局重新隨機選開場曲
   mouse = null; dossier.reset();
   $('log').replaceChildren(); W.clear(fallGroup); shots.live = []; puffs.live = []; prevPos = new Map(); gaitTravel.clear(); flightBank.clear(); prevShots = new Map(); prevTurretShots = new Map();
+  if(WARBRINGER_GAIT){warbringerCount=0;warbringerBudget.reset();}
   buildPads(); setFraming(false); setView(L.parseView(seat ? `seat:${seat}` : 'team:A'), true); shopUi(); $('cover').hidden = true; canvas.focus(); hud();
   if(FIELD_CONTROLS)resize(); // Pack the first frame after the dock becomes visible.
   matchClock?.reset(document.hidden ? null : performance.now());
@@ -809,10 +818,17 @@ function tick() {
   if (ART_PASS) {
     for (const id of flightBank.keys()) if (!prevPos.has(id)) flightBank.delete(id);
     for (const u of state.units) {
-      const gait=usesGroundGait(u.kind), bank=usesFlightBank(u.kind);
+      const gait=hasBattleGait(u.kind) && (u.kind!=='warbringer'||!warbringerStatic), bank=usesFlightBank(u.kind);
       if (!gait&&!bank) continue;
       const p=prevPos.get(u.id), dx=p?u.x-p[0]:0, dz=p?u.z-p[1]:0;
-      if (gait) gaitTravel.set(u.id,advanceGroundGait(u.kind,gaitTravel.get(u.id),Math.hypot(dx,dz)));
+      if (gait) {
+        const prior=gaitTravel.get(u.id);
+        const step=Math.hypot(dx,dz);
+        if(u.kind!=='warbringer') gaitTravel.set(u.id,advanceGroundGait(u.kind,prior,step));
+        else if(portraitAtlas || step>1.5) { if(prior)gaitTravel.delete(u.id); } // no gait on teleports/compact map
+        else if(step>.002 || prior?.weight>0 || prior?.fromWeight>0)
+          gaitTravel.set(u.id,advanceGroundGait(u.kind,prior,step)); // rest: no per-step pose allocation
+      }
       if (bank) {
         const active=!u.motion||u.motion.speed>0;
         flightBank.set(u.id,advanceFlightBank(u.kind,flightBank.get(u.id),active?dx:0,active?dz:0,u.seat));
@@ -1069,9 +1085,34 @@ function coreHudLayout(){
   }
   return {w,h,safe,personal,poseToken:poseRevision,...personalHudRects};
 }
-function draw(dt, k) {
+// Only on a detail-mode transition. Null instanceColor + the cached original
+// material use the exact static program, without uploading a gait buffer.
+// Retain each JS buffer across switches; release GPU bindings on downgrade.
+function syncWarbringerBudget(frameMs){
+  const limited=warbringerBudget.sample(warbringerCount,frameMs,mode==='play'&&!document.hidden&&!portraitAtlas);
+  const want=!!portraitAtlas||limited;
+  if(want===warbringerStatic)return;
+  warbringerStatic=want;
+  for(const {id} of L.SEATS){
+    const slots=squads[id].warbringer, cap=slots[0].instanceMatrix.count;
+    const retained=slots[0].userData.savedCrawlerBuffer;
+    const gait=want?null:(retained?.count===cap?retained:groundGaitBuffer(cap));
+    if(want)slots[0].userData.savedCrawlerBuffer=slots[0].instanceColor;
+    for(const mesh of slots){
+      if(want)mesh.dispose();
+      mesh.instanceColor=gait;
+      const base=artMaterials('warbringer',id,display.quality)[mesh.userData.material];
+      mesh.material=want?base:withGroundGait(base,'warbringer');
+    }
+  }
+  // Start the next visible stride from neutral rather than resuming a stale
+  // high-amplitude pose. Only a transition visits these records.
+  for(const u of state?.units??[])if(u.kind==='warbringer')gaitTravel.delete(u.id);
+}
+function draw(dt, k, frameMs) {
   if (ART_PASS) {
     syncArtBattleMeshes();
+    if(WARBRINGER_GAIT)syncWarbringerBudget(frameMs);
     groundGaitVisible.value=portraitAtlas?0:1;
   }
   let bars = 0, shade = 0; const counts = drawCounters.reset();
@@ -1147,6 +1188,7 @@ function draw(dt, k) {
   coreStatus.update(state, (state?.tick ?? 0) + k, camera, UNIT_BARS_ONLY || display.bars, compactPadLabels, relColor,
     NEW_FIELD?coreHudLayout():null);
   shopFog?.update(seat,view,(state?.tick??0)/S.HZ,!!state && mode!=='menu');
+  if(WARBRINGER_GAIT)warbringerCount=counts.N.warbringer+counts.S.warbringer+counts.E.warbringer+counts.W.warbringer;
   const troopBars=bars;
   for (const s of L.SEATS) {
     for (const kind of KIND_IDS) {
@@ -1321,7 +1363,7 @@ function frame(now) {
         project:projectCombatSound});
     }
   }
-  draw(dt, mode === 'play' ? Math.min(1, CLOCK_RECOVERY ? matchClock.debtTicks : accumulator * S.HZ) : 1);
+  draw(dt, mode === 'play' ? Math.min(1, CLOCK_RECOVERY ? matchClock.debtTicks : accumulator * S.HZ) : 1,frameMs);
   dossier?.frame?.(now,frameMs);
   if (mouse && state && mode !== 'menu' && !display.engineering && (!NEW_FIELD || $('panel').open) && now >= hoverAt) {
     const moved = hoverAt === 0;
@@ -1478,7 +1520,7 @@ try {
   }else $('card').innerHTML='<h3>無法啟動 3D</h3><p>此裝置或瀏覽器無法使用 WebGL，這一版沒有 2D 備援。</p>';
 }
 // 供自動核對：唯讀快照
-window.__dev02 = { ...(orbitBackdrop?{orbit:orbitBackdrop.info}:{}), ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
+window.__dev02 = { ...(WARBRINGER_GAIT?{warbringerGait:()=>({count:warbringerCount,static:warbringerStatic,limited:warbringerBudget.limited,atlas:!!portraitAtlas,buffers:L.SEATS.filter(({id})=>!!squads[id].warbringer[0].instanceColor).length})}:{}), ...(orbitBackdrop?{orbit:orbitBackdrop.info}:{}), ...(shopFog?{shopFog:shopFog.info}:{}), ...(dossier?.frameInfo ? {dossier:dossier.frameInfo} : {}), ...(SCENE_SPECIAL_DECK?{specialZones:()=>S.SEAT_IDS.map(id=>{const z=specialZoneFor(id,MATCH_DIM);return {id,positions:z.ringPositions,sign:z.sign};})}:{}), audio: () => ({...audio.info(),combat:combatAudio?.info()??null}), wings: wingTilts, cores: () => coreStatus.info(), coreReach: () => coreStatus.reach(), snapshot: () => state && JSON.parse(JSON.stringify(state)), record: () => record && JSON.parse(JSON.stringify(record)), log: () => JSON.parse(JSON.stringify(logRows)), digest: () => state && S.digest(state), mode: () => mode, surface: () => ({ active: SF.surface(), busy: surfaceBusy, bytes: SF.bytes, textures: renderer.info.memory.textures }), display: () => ({ ...display, barsDrawn: UNIT_BARS_ONLY ? visibleUnitBars : !!barBack?.visible && barBack.count, structureBarsDrawn:visibleStructureBars, markers:markerGroup.children.length, logShown: !($('engineering-panel').hidden || !$('panel').open || !display.log), logRows: $('log').children.length }), view: () => L.viewKey(view), framing: () => overview ? 'overview' : 'near', quality: () => ({ active: display.quality, pixelRatio: renderer.getPixelRatio(), canvas: [renderer.domElement.width, renderer.domElement.height], props: { ...HS.props }, sceneVisible: HS.group.visible }), info: () => ({ heights: Object.fromEntries(KIND_IDS.map(k => [k, [...new Set(S.SEAT_IDS.flatMap(id => { const mesh = squads[id][k][0]; return Array.from({ length: mesh.count }, (_, i) => Math.round(mesh.instanceMatrix.array[i * 16 + 13] * 100) / 100); }))]])), shadows: shadows.count, projectiles: { dragoon: orbs.count, mutalisk: glaives.count, hydralisk: darts.count, wraith: missiles.count, scout: bolts.count, ...(MATCH_VERSION>=10 ? {battlecruiser:cruiserPulse.count} : {}), ...(EXPANSION?{guardian:acid.count,valkyrie:halo.count,warbringer:scarab.count}:{}) }, drawn: Object.fromEntries(KIND_IDS.map(k => [k, S.SEAT_IDS.reduce((n, id) => n + squads[id][k][0].count, 0)])), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, bodyTriangles: { ...bodyTriangles } }),
   screen: (x, z, y = .1) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; }, pad: i => S.padWorld(seat, i, MATCH_DIM), padModels: () => padModels.children.map(g => ({ seat: g.userData.seat, pad: g.userData.pad, kind: MATCH_PADS[g.userData.pad].kind, visible: g.visible, yaw: g.rotation.y })), padModel: i => { const m = padModels.children.find(o => o.userData.pad === i && o.userData.seat === seat); return m && [m.position.x, m.position.y + .8, m.position.z]; }, inside: () => { pose(); const b = [1e9, 1e9, -1e9, -1e9]; for (const p of L.framePoints(view, ARENA)) { const [x, y] = window.__dev02.screen(p[0], p[2], p[1]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b[0] >= safe.l - 1 && b[1] >= safe.t - 1 && b[2] <= safe.l + safe.w + 1 && b[3] <= safe.t + safe.h + 1; } };
 
 if (PERSONAL_NEAR_55) window.__dev02.cameraElevation = () =>
