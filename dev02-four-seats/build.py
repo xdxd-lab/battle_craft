@@ -577,3 +577,14 @@ contact_release.write_text(warbringer_release.read_text()
     .replace('"./combat.mjs": "./combat.mjs?v=667",',
              '"./combat.mjs": "./combat.mjs?v=667",\n    "./scarab-contact.mjs": "./scarab-contact.mjs?v=667",', 1))
 print(f'{contact_release} ({contact_release.stat().st_size:,} bytes)')
+
+# v6-68: opt in to distance-driven Warbringer art; game rules and replay stay 69.
+crawler_release = ROOT / 'battle_craft-v6-68.html'
+crawler_release.write_text(contact_release.read_text()
+    .replace('v6-67', 'v6-68')
+    .replace('聖甲蟲近身接觸', '掠奪者行軍姿態')
+    .replace('data-art615="true"', 'data-art615="true" data-warbringer-gait="true"', 1)
+    .replace('src="./main.js?v=667"', 'src="./main.js?v=668"')
+    .replace('"./scarab-contact.mjs": "./scarab-contact.mjs?v=667",',
+             '"./scarab-contact.mjs": "./scarab-contact.mjs?v=667",\n    "./ground-motion-art.js": "./ground-motion-art.js?v=668",', 1))
+print(f'{crawler_release} ({crawler_release.stat().st_size:,} bytes)')
