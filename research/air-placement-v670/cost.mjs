@@ -1,5 +1,5 @@
 import fs from'node:fs';import{performance}from'node:perf_hooks';
-import{reserveAirWave}from'../dev02-four-seats/air-spawn.mjs';import{DAT_EXTENTS}from'../dev02-four-seats/combat-reach.mjs';
+import{reserveAirWave}from'../../dev02-four-seats/air-spawn.mjs';import{DAT_EXTENTS}from'../../dev02-four-seats/combat-reach.mjs';
 const source=JSON.parse(fs.readFileSync('./dev02-four-seats/qa-air-placement-source-v670.json','utf8')).fixtures,median=(v,f=.5)=>[...v].sort((a,b)=>a-b)[Math.ceil(f*v.length)-1];
 const extents=DAT_EXTENTS.guardian,far=Array.from({length:512},(_,i)=>({x:1000+(i%32)*48,z:1000+Math.floor(i/32)*48,extents}));
 for(const farN of [0,512]){

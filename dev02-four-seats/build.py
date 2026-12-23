@@ -595,8 +595,10 @@ print(f'{crawler_release} ({crawler_release.stat().st_size:,} bytes)')
 # file so a browser with cached v6-68 modules never mixes rules for format 70.
 # Historical entry HTML and their replay formats stay intact.
 worker_release=ROOT / 'verify-record-v669.worker.mjs'
-subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={worker_release}'],check=True)
+# Preserve the existing published format 70 verifier artifact in later builds.
+if not worker_release.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                    '--format=esm','--minify',f'--outfile={worker_release}'],check=True)
 page=crawler_release.read_text().replace('v6-68','v6-69').replace('掠奪者行軍姿態','失守席殘兵')
 page=page.replace('data-match="69"', 'data-match="70" data-record-worker="./verify-record-v669.worker.mjs"',1)
 page=page.replace('src="./main.js?v=668"','src="./main.js?v=669"')
@@ -640,3 +642,17 @@ page=page[:m.start(1)]+json.dumps({'imports':imports},indent=2)+page[m.end(1):]
 residual_release=ROOT/'battle_craft-v6-69.html'
 residual_release.write_text(page)
 print(f'{residual_release} ({residual_release.stat().st_size:,} bytes; {len(imports)} import mappings)')
+
+# v6-70: separately gated source calibrations. Keep original match formats,
+# complete purchase transactions and the prior versioned verifier artifact.
+placement_worker_release=ROOT/'verify-record-v670.worker.mjs'
+subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={placement_worker_release}'],check=True)
+placement_release=ROOT/'battle_craft-v6-70.html'
+placement_release.write_text(residual_release.read_text()
+    .replace('v6-69','v6-70')
+    .replace('失守席殘兵','原圖判定校準')
+    .replace('data-match="70"','data-match="71"',1)
+    .replace('verify-record-v669.worker.mjs','verify-record-v670.worker.mjs')
+    .replace('?v=669','?v=670'))
+print(f'{placement_release} ({placement_release.stat().st_size:,} bytes)')
