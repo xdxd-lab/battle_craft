@@ -639,6 +639,7 @@ while todo:
         if len(spec)>1:imports[tk+'?'+spec[1]]=tk+'?v=669'
         todo.append(target)
 imports.pop('./halo-cap.mjs',None) # introduced in F73; old import-map bytes stay pinned
+imports.pop('./halo-air-finder.mjs',None) # introduced in F76; insert only in its entry
 page=page[:m.start(1)]+json.dumps({'imports':imports},indent=2)+page[m.end(1):]
 residual_release=ROOT/'battle_craft-v6-69.html'
 residual_release.write_text(page)
@@ -716,3 +717,19 @@ lossless_release.write_text(tower_once_release.read_text()
     .replace('verify-record-v673.worker.mjs','verify-record-v674.worker.mjs')
     .replace('?v=673','?v=674'))
 print(f'{lossless_release} ({lossless_release.stat().st_size:,} bytes)')
+
+# F76: source-supported Halo pending/area and Corsair rare-point fixes.
+# Keep F75 and all historical workers byte-identical when already present.
+air_followup_worker=ROOT/'verify-record-v675.worker.mjs'
+if not air_followup_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={air_followup_worker}'],check=True)
+air_followup_release=ROOT/'battle_craft-v6-75.html'
+air_followup_release.write_text(lossless_release.read_text()
+    .replace('v6-74','v6-75')
+    .replace('已付款部隊保留待發','女武神與海盜攻擊機校準')
+    .replace('data-match="75"','data-match="76"',1)
+    .replace('verify-record-v674.worker.mjs','verify-record-v675.worker.mjs')
+    .replace('?v=674','?v=675')
+    .replace('    "./halo-cap.mjs":','    "./halo-air-finder.mjs": "./halo-air-finder.mjs?v=675",\n    "./halo-cap.mjs":',1))
+print(f'{air_followup_release} ({air_followup_release.stat().st_size:,} bytes)')

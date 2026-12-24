@@ -1,0 +1,15 @@
+check	exit	evidence
+base	0	official F75 v6-74 game source ee06fb153eceb0ba44e3dbbc34f12cc9579b4a38, handoff main 3cfd96cc3b436f5a5108c5fddfa94221074ba1b0
+build	0	npm run build; repeated after excluding the new alias from historical entry generation; F76 alias exactly one, 86 historical HTML/worker files byte-identical
+npm test	0	all scripted tests, current and historical records with strict version/end/digest
+test:v675	0	255 Halo pending/area/tower/cap; 1152 native geometry; 960 paid-control; 735 compact Corsair/480 actual step; 256 directions; 256 normal; 2560 old-point
+native shape	0	full 1152 native fixed-point actual web step: F75 224 discrepancies -> F76 0; F75 previous baseline CSV byte-identical
+Corsair complete lab	0	full 147456 geometry/3025 actual step, 256 directions/256 nonshift, 2560 old points; F74/75 -39,0 -> F76 -40,0 actual first launch
+legacy replay comparison	0	43 historical + 3 F74 four-seat replay results exact from full Corsair lab
+historical replay regression	0	43 prior goldens and cadence suite
+legacy full step parity	0	formats 69..75, seeds 17/421, 8400 steps and 8966 events, deepEqual
+old controlled transfer traces	0	F75 620 controls; 17486 births, 90520 traces, 620 summary, 14163 impacts, 1032 commands: each CSV byte-identical
+combined controls	0	F76 all 620 per-shooter first31 counts same as previously vetted event+death; 2 later differences traced to intended area damage and target survival, not gate/order
+legacy suites	0	test:v670, test:v671, test:v672, test:v673, test:v674 (incl stress), test:v650, test:scarab, test:combat
+actual Chromium HTTP warm profile	0	F75 N 215 ticks digest 708bbd2b; F76 S 256 ticks digest 8b0b1fc8; actual shop click, own save and import verified. F76 frozen worker also verifies F75. Zero page errors. Renderer calls 854/837; smoke not performance proof
+physical Mac / phone / Blizzard 2009 client	not-tested	Cloud Linux Chromium 158.0.8127.0 ANGLE SwiftShader only; same-family SCX + pinned OpenBW source controls

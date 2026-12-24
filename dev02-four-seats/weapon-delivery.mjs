@@ -93,6 +93,45 @@ export function sourceAtBoxPoint(shooter,bounds,scale){
     }else return [x*scale,z*scale];
   }
 }
+// Version-gated original-pixel displacement after the rare miss roll.
+export const CORSAIR_FIXED_OFFSET_VERSION=76;
+// Negative of the pinned OpenBW direction table multiplied by 30 px and
+// converted to integer XY; index 0 points north, 64 east. This is not a
+// different miss chance, angle, target point, or splash radius.
+const CORSAIR_MISS_OFFSET=Int8Array.of(
+    0, 30,   0, 30,  -1, 30,  -2, 30,  -2, 30,  -3, 30,  -4, 30,  -5, 30,
+   -5, 30,  -6, 30,  -7, 30,  -7, 29,  -8, 29,  -9, 29, -10, 29, -10, 29,
+  -11, 28, -12, 28, -12, 28, -13, 27, -14, 27, -14, 27, -15, 26, -16, 26,
+  -16, 25, -17, 25, -17, 25, -18, 24, -18, 24, -19, 23, -20, 23, -20, 22,
+  -21, 22, -21, 21, -22, 21, -22, 20, -23, 19, -23, 19, -24, 18, -24, 18,
+  -24, 17, -25, 17, -25, 16, -26, 15, -26, 15, -26, 14, -27, 13, -27, 13,
+  -27, 12, -28, 11, -28, 11, -28, 10, -28,  9, -28,  8, -29,  8, -29,  7,
+  -29,  6, -29,  6, -29,  5, -29,  4, -29,  3, -29,  3, -30,  2, -30,  1,
+  -30,  0, -30,  0, -30, -1, -29, -2, -29, -2, -29, -3, -29, -4, -29, -5,
+  -29, -5, -29, -6, -29, -7, -28, -7, -28, -8, -28, -9, -28,-10, -28,-10,
+  -27,-11, -27,-12, -27,-12, -26,-13, -26,-14, -26,-14, -25,-15, -25,-16,
+  -24,-16, -24,-17, -24,-17, -23,-18, -23,-18, -22,-19, -22,-20, -21,-20,
+  -21,-21, -20,-21, -20,-22, -19,-22, -18,-23, -18,-23, -17,-24, -17,-24,
+  -16,-24, -16,-25, -15,-25, -14,-26, -14,-26, -13,-26, -12,-27, -12,-27,
+  -11,-27, -10,-28, -10,-28,  -9,-28,  -8,-28,  -7,-28,  -7,-29,  -6,-29,
+   -5,-29,  -5,-29,  -4,-29,  -3,-29,  -2,-29,  -2,-29,  -1,-30,   0,-30,
+    0,-30,   1,-30,   2,-30,   3,-29,   3,-29,   4,-29,   5,-29,   6,-29,
+    6,-29,   7,-29,   8,-29,   8,-28,   9,-28,  10,-28,  11,-28,  11,-28,
+   12,-27,  13,-27,  13,-27,  14,-26,  15,-26,  15,-26,  16,-25,  17,-25,
+   17,-24,  18,-24,  18,-24,  19,-23,  19,-23,  20,-22,  21,-22,  21,-21,
+   22,-21,  22,-20,  23,-20,  23,-19,  24,-18,  24,-18,  25,-17,  25,-17,
+   25,-16,  26,-16,  26,-15,  27,-14,  27,-14,  27,-13,  28,-12,  28,-12,
+   28,-11,  29,-10,  29,-10,  29, -9,  29, -8,  29, -7,  30, -7,  30, -6,
+   30, -5,  30, -5,  30, -4,  30, -3,  30, -2,  30, -2,  30, -1,  30,  0,
+   30,  0,  30,  1,  30,  2,  30,  3,  30,  3,  30,  4,  30,  5,  30,  6,
+   30,  6,  30,  7,  30,  8,  29,  8,  29,  9,  29, 10,  29, 11,  29, 11,
+   28, 12,  28, 13,  28, 13,  27, 14,  27, 15,  27, 15,  26, 16,  26, 17,
+   25, 17,  25, 18,  25, 18,  24, 19,  24, 19,  23, 20,  23, 21,  22, 21,
+   22, 22,  21, 22,  21, 23,  20, 23,  19, 24,  19, 24,  18, 25,  18, 25,
+   17, 25,  17, 26,  16, 26,  15, 27,  15, 27,  14, 27,  13, 28,  13, 28,
+   12, 28,  11, 29,  11, 29,  10, 29,   9, 29,   8, 29,   8, 30,   7, 30,
+    6, 30,   6, 30,   5, 30,   4, 30,   3, 30,   3, 30,   2, 30,   1, 30
+);
 // Independent deterministic rolls for Corsair only. OpenBW draws from a
 // shared RNG; retaining that global sequence is outside the web sim.
 export function corsairFlareRoll(seed,shot,stream) {
@@ -105,6 +144,10 @@ export function corsairFlarePoint(shooter,target,version,seed,shot) {
   // Air dodge chance is zero, but Brood War uses an inclusive byte comparison.
   if((corsairFlareRoll(seed,shot,1)&255)!==0)return [x,z];
   const facing=shooter.motion?.heading??((shooter.dx||shooter.dz)?Math.atan2(shooter.dz,shooter.dx):Math.atan2(target.z-shooter.z,target.x-shooter.x));
+  if(version>=CORSAIR_FIXED_OFFSET_VERSION){
+    const i=((Math.round(facing*128/Math.PI)+64)%256+256)%256, px=weaponScaleFor(version);
+    return [x+CORSAIR_MISS_OFFSET[2*i]*px,z+CORSAIR_MISS_OFFSET[2*i+1]*px];
+  }
   const h=Math.round(facing*128/Math.PI)*Math.PI/128, px=weaponScaleFor(version);
   return [x-Math.floor(Math.cos(h)*30+1e-8)*px,z-Math.floor(Math.sin(h)*30+1e-8)*px];
 }
