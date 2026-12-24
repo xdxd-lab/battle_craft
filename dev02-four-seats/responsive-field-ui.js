@@ -109,6 +109,12 @@ const CSS = `
  color:#dffbff;background:#102630;font:650 calc(11px * var(--field-ui))/1.7 system-ui;white-space:nowrap;
  pointer-events:none;
 }
+#v18-field-pending{
+ position:absolute;left:0;max-width:calc(50% - 46px * var(--field-ui));overflow:hidden;
+ text-overflow:ellipsis;color:#ffe3a6;background:#262531;border:1px solid #a99876;border-radius:4px;
+ padding:0 calc(5px * var(--field-ui));font:650 calc(11px * var(--field-ui))/1.7 system-ui;white-space:nowrap;
+ pointer-events:none;
+}
 #v18-field-shop-status .shop-status-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #v18-field-shop-status .shop-status-state{flex:none}
 @media(forced-colors:active){
@@ -270,7 +276,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
   const powerRow=makeRow('特殊能力','powerRow'),towerRow=makeRow('購買砲塔','towerRow');
   shop.before(dock);dock.append(actions,shop);
   const amount=document.createElement('span');amount.id='v18-core-minerals';amount.hidden=true;amount.dataset.coreMinerals='';
-  let shopStatus=null, statusName=null, statusState=null;
+  let shopStatus=null, statusName=null, statusState=null, pendingStatus=null;
   if(onShop){
     dock.dataset.dockMinerals='';
     if(shopPads){
@@ -280,7 +286,12 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       statusName=document.createElement('span');statusName.className='shop-status-name';
       statusState=document.createElement('span');statusState.className='shop-status-state';
       shopStatus.append(statusName,statusState);
-      meta.append(amount,shopStatus);dock.insertBefore(meta,shop);
+      meta.append(amount,shopStatus);
+      if(context().pendingDeployment!==undefined){
+        pendingStatus=document.createElement('span');pendingStatus.id='v18-field-pending';pendingStatus.hidden=true;
+        meta.append(pendingStatus);
+      }
+      dock.insertBefore(meta,shop);
     }else dock.insertBefore(amount,shop);
   }
   else document.body.append(amount);
@@ -383,6 +394,11 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     dock.hidden=!show;
     if(onShop)amount.hidden=!show||!c.alive||c.mode==='end';
     else if(!show||!c.alive||c.mode==='end')amount.hidden=true;
+    if(pendingStatus){
+      const n=c.pendingDeployment??0,text=`待發 ${n}`;
+      pendingStatus.hidden=!show||!c.alive||c.mode==='end'||!n;
+      if(pendingStatus.textContent!==text){pendingStatus.textContent=text;pendingStatus.setAttribute('aria-label',`已付款待入場 ${n} 隻`);}
+    }
     if(shopStatus) {
       const summary=show&&c.alive&&c.mode!=='end'?describeShopChoice(shopPads,c.gold,c.shopChoice,c.pad):'';
       if(shopStatus.dataset.summary!==summary){

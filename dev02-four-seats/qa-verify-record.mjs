@@ -22,7 +22,7 @@ for (const [version, commands] of [
   [11, [command('tower')]], [16, [command('special', { power: 'clear' })]],
   [18, [shop, shop, command('tower', { kind: 'photon' })]],
   [67, [command('dir', { x: 0, z: 0 }), command('repair'), command('special', { power: 'control' }), shop]],
-  [68, [shop, command('stop')]], [69, [shop, command('stop')]], [70, [shop, command('stop')]], [71, [shop, command('stop')]], [72, [shop, command('stop')]], [73, [shop, command('stop')]], [74, [shop, command('stop')]],
+  [68, [shop, command('stop')]], [69, [shop, command('stop')]], [70, [shop, command('stop')]], [71, [shop, command('stop')]], [72, [shop, command('stop')]], [73, [shop, command('stop')]], [74, [shop, command('stop')]], [75, [shop, command('stop')]],
 ]) {
   const record = exported({ version, commands, seed: 0xffffffff });
   const result = check(record);
@@ -36,7 +36,7 @@ assert.equal(verifyRecord(' '.repeat(MAX_BYTES + 1)).code, 'size');
 for (const x of [null, [], 'text', {}, sample, 1]) assert.equal(verifyRecord(x).ok, false);
 invalid('format', { digest: undefined });
 invalid('format', { unknown: 1 });
-for (const version of [0, 26, 27, 75, '67', 1.2]) invalid('version', { version });
+for (const version of [0, 26, 27, 76, '67', 1.2]) invalid('version', { version });
 for (const seed of [-1, 1.5, 2**32, '1', null]) invalid('seed', { seed });
 for (const bots of [['N', 'N'], ['Q'], null, 'N']) invalid('bots', { bots });
 for (const ticks of [-1, 54001, 1.5, '5']) invalid('ticks', { ticks });

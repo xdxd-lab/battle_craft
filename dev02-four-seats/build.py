@@ -691,8 +691,9 @@ print(f'{halo_release} ({halo_release.stat().st_size:,} bytes)')
 
 # F74: the original non-preserved purchased-tower triggers. Older verifiers stay pinned.
 tower_once_worker=ROOT/'verify-record-v673.worker.mjs'
-subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={tower_once_worker}'],check=True)
+if not tower_once_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                    '--format=esm','--minify',f'--outfile={tower_once_worker}'],check=True)
 tower_once_release=ROOT/'battle_craft-v6-73.html'
 tower_once_release.write_text(halo_release.read_text()
     .replace('v6-72','v6-73')
@@ -701,3 +702,17 @@ tower_once_release.write_text(halo_release.read_text()
     .replace('verify-record-v672.worker.mjs','verify-record-v673.worker.mjs')
     .replace('?v=672','?v=673'))
 print(f'{tower_once_release} ({tower_once_release.stat().st_size:,} bytes)')
+
+# F75: paid units cannot be lost to deployment congestion. Preserve F74 worker and pages.
+lossless_worker=ROOT/'verify-record-v674.worker.mjs'
+if not lossless_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                    '--format=esm','--minify',f'--outfile={lossless_worker}'],check=True)
+lossless_release=ROOT/'battle_craft-v6-74.html'
+lossless_release.write_text(tower_once_release.read_text()
+    .replace('v6-73','v6-74')
+    .replace('三種砲塔各限購一次','已付款部隊保留待發')
+    .replace('data-match="74"','data-match="75"',1)
+    .replace('verify-record-v673.worker.mjs','verify-record-v674.worker.mjs')
+    .replace('?v=673','?v=674'))
+print(f'{lossless_release} ({lossless_release.stat().st_size:,} bytes)')
