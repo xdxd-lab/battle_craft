@@ -25,6 +25,7 @@
     "test:v647": "node dev02-four-seats/qa-v647-trio-calibration.mjs && node dev02-four-seats/qa-v646-base-layout.mjs --v647 && node dev02-four-seats/qa-new-shop-trio-combat.mjs --v647",
     "test:v670": "node dev02-four-seats/qa-air-placement-v670.mjs && node dev02-four-seats/qa-hyperion-ata-normal.mjs && node dev02-four-seats/qa-paid-tower-solid-v670.mjs",
     "test:v671": "node dev02-four-seats/qa-archon-splash-v671.mjs",
+    "test:v673": "node dev02-four-seats/qa-tower-once-v673.mjs",
     "test:v672": "node dev02-four-seats/qa-halo-cap-v672.mjs"
   },
   "devDependencies": {

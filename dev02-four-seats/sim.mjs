@@ -17,7 +17,7 @@ import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
 import { createGroundOccupancy, movementExtents } from './ground-occupancy.mjs';
 
-import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
+import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, ONCE_PER_TOWER_KIND_VERSION, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
 export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
@@ -308,6 +308,8 @@ GEOMETRY[DEFEAT_RESIDUAL_VERSION]=GEOMETRY[SCARAB_EARLY_CONTACT_VERSION];
 GEOMETRY[SPEED_AIR_PLACEMENT_VERSION]=GEOMETRY[DEFEAT_RESIDUAL_VERSION];
 GEOMETRY[ARCHON_STRUCTURE_SPLASH_VERSION]=GEOMETRY[SPEED_AIR_PLACEMENT_VERSION];
 GEOMETRY[HALO_BULLET_CAP_VERSION]=GEOMETRY[ARCHON_STRUCTURE_SPLASH_VERSION];
+export { ONCE_PER_TOWER_KIND_VERSION };
+GEOMETRY[ONCE_PER_TOWER_KIND_VERSION]=GEOMETRY[HALO_BULLET_CAP_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -337,6 +339,7 @@ export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {})
   for (const s of L.SEATS) {
     const home = homeFor(version), [x, z] = toWorld(s.id, home.x, home.z, dim);
     state.seats[s.id] = { id: s.id, team: s.team, alive: true, gold: economyFor(version).startGold, hp: coreMax(version), commander: { x, z, dx: 0, dz: 0 }, goal: null, dir: null, pad: -1, nextBuy: 0, waiting: false, buys: 0, spent: 0, deployed: 0, lost: 0, kills: 0 };
+    if(version>=ONCE_PER_TOWER_KIND_VERSION)state.seats[s.id].usedTowerKinds=[];
     if (version>=PYLON_CORE_FROM) state.seats[s.id].sh=coreShieldMax(version);
     if (version>=SPEED_FIXED_DEFENSE_FROM) state.seats[s.id].fixedTowers=openingTowers(s.id,dim,version);
     if (version >= FIELD_CONTROLS_VERSION) Object.assign(state.seats[s.id],{shopChoice:null,shopPath:null});

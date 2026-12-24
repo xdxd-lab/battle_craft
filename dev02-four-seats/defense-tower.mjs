@@ -8,6 +8,7 @@ import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
 import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
 import { scaleCoins } from './special-powers.mjs';
 
+export const ONCE_PER_TOWER_KIND_VERSION = 74;
 export const DEFENSE_VERSION = 11;
 export const VISIBILITY_VERSION = 12;
 export const DEFENSE_TUNING_VERSION = 13;
@@ -97,10 +98,14 @@ export function buyTower(state, seat, dim, emit, kind) {
   if (state.version >= TOWER_VARIANTS_VERSION) {
     const spec=towerSpec(state.version,kind);
     if (!spec || !seat?.alive || seat.gold < spec.cost) return false;
+    // Non-preserved SPEED #42–53: eligibility belongs to the seat and purchase kind, not the living building.
+    const once=state.version>=ONCE_PER_TOWER_KIND_VERSION;
+    if(once && seat.usedTowerKinds.includes(kind))return false;
     const [x,z]=towerPosition(seat.id,dim), old=seat.tower;
     // Each replacement is an independent object in the one slot; an old
     // in-flight hit cannot damage the newly paid-for body.
     seat.gold-=spec.cost;seat.spent+=spec.cost;
+    if(once)seat.usedTowerKinds.push(kind);
     const t=seat.tower={x,z,hp:spec.hp,sh:spec.shield,kind,id:(old?.id??0)+1,next:framesAt(state.tick)};
     emit('tower-build',seat.id,{x,z,hp:t.hp,sh:t.sh,cost:spec.cost,kind,towerId:t.id,replaced:old?.kind??null});
     return true;

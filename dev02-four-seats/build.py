@@ -676,7 +676,8 @@ print(f'{archon_release} ({archon_release.stat().st_size:,} bytes)')
 
 # F73: Halo-only allocation gate. Keep F72 verifier and historical entries.
 halo_worker=ROOT/'verify-record-v672.worker.mjs'
-subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+if not halo_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
                 '--format=esm','--minify',f'--outfile={halo_worker}'],check=True)
 halo_release=ROOT/'battle_craft-v6-72.html'
 halo_release.write_text(archon_release.read_text()
@@ -687,3 +688,16 @@ halo_release.write_text(archon_release.read_text()
     .replace('?v=671','?v=672')
     .replace('    "./air-reroute.mjs":','    "./halo-cap.mjs": "./halo-cap.mjs?v=672",\n    "./air-reroute.mjs":',1))
 print(f'{halo_release} ({halo_release.stat().st_size:,} bytes)')
+
+# F74: the original non-preserved purchased-tower triggers. Older verifiers stay pinned.
+tower_once_worker=ROOT/'verify-record-v673.worker.mjs'
+subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={tower_once_worker}'],check=True)
+tower_once_release=ROOT/'battle_craft-v6-73.html'
+tower_once_release.write_text(halo_release.read_text()
+    .replace('v6-72','v6-73')
+    .replace('女武神彈體門檻','三種砲塔各限購一次')
+    .replace('data-match="73"','data-match="74"',1)
+    .replace('verify-record-v672.worker.mjs','verify-record-v673.worker.mjs')
+    .replace('?v=672','?v=673'))
+print(f'{tower_once_release} ({tower_once_release.stat().st_size:,} bytes)')
