@@ -1,0 +1,190 @@
+{
+  "direct": {
+    "still": {
+      "n": 864,
+      "F77": 676,
+      "afterWorse": 0,
+      "F76": 580
+    },
+    "still-origin": {
+      "n": 864,
+      "F77": 784,
+      "afterWorse": 0,
+      "F76": 652
+    },
+    "corner": {
+      "n": 288,
+      "F77": 282,
+      "afterWorse": 0,
+      "F76": 144
+    },
+    "corner-origin": {
+      "n": 288,
+      "F77": 282,
+      "afterWorse": 0,
+      "F76": 144
+    },
+    "far": {
+      "n": 800,
+      "F77": 589,
+      "afterWorse": 0,
+      "F76": 589
+    },
+    "far-origin": {
+      "n": 800,
+      "F77": 588,
+      "afterWorse": 0,
+      "F76": 588
+    },
+    "real": {
+      "n": 928,
+      "F77": 762,
+      "afterWorse": 0,
+      "F76": 476
+    },
+    "real-origin": {
+      "n": 928,
+      "F77": 786,
+      "afterWorse": 0,
+      "F76": 490
+    },
+    "transit": {
+      "n": 128,
+      "F77": 104,
+      "afterWorse": 0,
+      "F76": 60
+    },
+    "transit-origin": {
+      "n": 128,
+      "F77": 104,
+      "afterWorse": 0,
+      "F76": 60
+    }
+  },
+  "structure": {
+    "76-0": {
+      "n": 2860,
+      "validTarget": 2860,
+      "earlyN": 1428,
+      "sameEarly": 1372,
+      "sameAll": 2680
+    },
+    "76-1": {
+      "n": 2860,
+      "validTarget": 2860,
+      "earlyN": 1428,
+      "sameEarly": 1402,
+      "sameAll": 2677
+    },
+    "77-0": {
+      "n": 2860,
+      "validTarget": 2860,
+      "earlyN": 1428,
+      "sameEarly": 1380,
+      "sameAll": 2688
+    },
+    "77-1": {
+      "n": 2860,
+      "validTarget": 2860,
+      "earlyN": 1428,
+      "sameEarly": 1428,
+      "sameAll": 2703
+    }
+  },
+  "finder": {
+    "web-76": {
+      "n": 7392,
+      "sameAmount": 7168,
+      "nativePositive": 3792,
+      "webPositive": 4016
+    },
+    "web-77": {
+      "n": 7392,
+      "sameAmount": 7392,
+      "nativePositive": 3792,
+      "webPositive": 3792
+    },
+    "full-76": {
+      "n": 3024,
+      "sameAmount": 2912,
+      "nativePositive": 1672,
+      "webPositive": 1784
+    },
+    "full-77": {
+      "n": 3024,
+      "sameAmount": 3024,
+      "nativePositive": 1672,
+      "webPositive": 1672
+    }
+  },
+  "muzzle_not_for_release": {
+    "hold-actual-heading": {
+      "n": 615,
+      "oldPlace": 306,
+      "newPlace": 319,
+      "oldContact": 582,
+      "newContact": 581,
+      "regressionsContact": 5
+    },
+    "hold-source-quantized-heading": {
+      "n": 615,
+      "oldPlace": 306,
+      "newPlace": 615,
+      "oldContact": 582,
+      "newContact": 615,
+      "regressionsContact": 0
+    },
+    "turn-actual-heading": {
+      "n": 504,
+      "oldPlace": 205,
+      "newPlace": 212,
+      "oldContact": 426,
+      "newContact": 426,
+      "regressionsContact": 0
+    },
+    "turn-source-quantized-heading": {
+      "n": 504,
+      "oldPlace": 205,
+      "newPlace": 449,
+      "oldContact": 426,
+      "newContact": 492,
+      "regressionsContact": 12
+    }
+  },
+  "sunken": {
+    "sourceAllocationControls": 640,
+    "baselinePointExact": 8,
+    "candidatePointExact": 640,
+    "actualWebLaunches": 80,
+    "sourceRealLaunchAndImpact": 707,
+    "sourceSamePointAndFiveFrames": 707,
+    "oldTargetReferenceStillPresent": 704,
+    "oldTargetReferenceCleared": 3
+  },
+  "joint": {
+    "scenarios": 96,
+    "ticks": 9600,
+    "launches": 192,
+    "scarabImpacts": 192,
+    "sunkenDamage": 64,
+    "sunkenCoordinatesChangedSteps": 160,
+    "otherStateAndEventsExact": true
+  },
+  "baseline": {
+    "release": "v6-75",
+    "format": 76,
+    "commit": "5040f2ece5fd58ef53b151f74f73a1a779d2856f",
+    "tree": "637c2485eaa63ea44a495f7f1c0675e20713f260"
+  },
+  "legacy": {
+    "n": 12,
+    "ticks": 21600,
+    "events": 50916,
+    "exact": true
+  },
+  "replay": {
+    "n": 14,
+    "ticksPerRecord": 600,
+    "allDigestsAccepted": true
+  }
+}

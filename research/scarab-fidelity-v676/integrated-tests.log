@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:v676
+> node dev02-four-seats/qa-scarab-contact-v676.mjs && node dev02-four-seats/qa-scarab-finder-v676.mjs && node dev02-four-seats/qa-sunken-point-v676.mjs && node dev02-four-seats/qa-scarab-sunken-combined-v676.mjs
+
+Scarab start: 672 gate controls, 3008 native unit layouts, 2860 structure layouts (each F76/F77, stock/native launch). [["still",864,580,676,652,784],["corner",288,144,282,144,282],["far",800,589,589,588,588],["real",928,476,762,490,786],["transit",128,60,104,60,104],["structures",false,1428,1372,1380,2680,2688],["structures",true,1428,1402,1428,2677,2703]]
+injected: F76 7168/7392, F77 7392/7392; direct HP/shield loss exact
+liveLaunch: F76 2912/3024, F77 3024/3024; direct HP/shield loss exact
+{"n":640,"badOld":632,"pointExact":640,"stepGeometry":80,"oldExact":0}
+{"scenarios":96,"ticks":9600,"launches":192,"scarabImpacts":192,"sunkenDamage":64,"sunkenCoordinatesChangedSteps":160,"otherStateAndEventsExact":true}

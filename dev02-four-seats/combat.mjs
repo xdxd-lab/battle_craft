@@ -38,6 +38,12 @@ const DRAGOON_EDGE_RANGE_FROM = 13;
 export const HALO_INVINCIBLE_FILTER_VERSION = 76; // Ineligible for BOTH rounds of Halo splash.
 export const DRAGOON_TRACK_RANGE_FROM = 14;
 export const SCARAB_BUILDING_SPLASH_VERSION = 56;
+// #82 first enumerates the source's interior unit-finder rectangle in the
+// 60-pixel square, then checks the distance to its exterior combat box.
+// This is only Scarab impact eligibility. Halo's F76 finder stays separate.
+export const SCARAB_SPLASH_FINDER_VERSION = 77;
+const scarabFinderAllows=(box,x,z)=>box.l<=x+60&&box.r-1>=x-60&&box.t<=z+60&&box.b-1>=z-60;
+
 export const WARBRINGER_FIDELITY_VERSION = 68;
 export const DEFEAT_RESIDUAL_VERSION = 70;
 export const ARCHON_STRUCTURE_SPLASH_VERSION = 72;
@@ -562,6 +568,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       }
     } else if(h.specialFlight){
       const air=h.specialFlight==='halo';
+      const sourceScarabFinder=h.specialFlight==='scarab'&&state.version>=SCARAB_SPLASH_FINDER_VERSION;
+      const ix=sourceScarabFinder?Math.floor(h.x/playPx+1e-10):0;
+      const iz=sourceScarabFinder?Math.floor(h.z/playPx+1e-10):0;
       const nearby=[];
       for(const t of units){
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
@@ -573,6 +582,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         const impactScale=coherent?playPx:air&&t.id===h.target?h.pixelScale:undefined;
         const box=(impactScale?boxes:impactBoxes).get(t.id);
         if(air&&state.version>=HALO_FINDER_EDGE_VERSION&&!haloFinderAllows(box,h.x,h.z,impactScale))continue;
+        if(sourceScarabFinder&&!scarabFinderAllows(box,ix,iz))continue;
         const gap=pointWeaponGapPx(box,h.x,h.z,impactScale);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
@@ -589,13 +599,15 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         // hurt by having its own box inside the blast.
         for(const [id,structures] of Object.entries(newStructures)){
           if(id===h.seat||!structures)continue;
-          const corePart=ringDamageDivisor(pointWeaponGapPx(structures.core,h.x,h.z,playPx),[20,40,60]);
+          const corePart=sourceScarabFinder&&!scarabFinderAllows(structures.core,ix,iz)?0:
+            ringDamageDivisor(pointWeaponGapPx(structures.core,h.x,h.z,playPx),[20,40,60]);
           if(corePart){
             const hit=damageCore(id,spec,corePart);
             if(hit&&(dealt===null||(id===h.core&&!h.tower)))dealt=hit;
           }
           for(const {t,box} of structures.towers){
-            const part=ringDamageDivisor(pointWeaponGapPx(box,h.x,h.z,playPx),[20,40,60]);
+            const part=sourceScarabFinder&&!scarabFinderAllows(box,ix,iz)?0:
+              ringDamageDivisor(pointWeaponGapPx(box,h.x,h.z,playPx),[20,40,60]);
             if(!part)continue;
             const hit=hitTower(state,id,spec.damage,spec.attack,part,emit,t.id);
             if(hit&&(dealt===null||(id===h.core&&h.tower&&t.id===h.towerId)))dealt=hit;

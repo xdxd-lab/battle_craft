@@ -1,0 +1,15 @@
+initialized 75 N
+selected 75 N
+stepped 75 N
+verified-ui 75 N
+{"release":75,"version":76,"seat":"N","w":390,"h":844,"ticks":225,"commands":1,"own":"驗證通過 · 對局進行中\n模擬 76 · 種子 17 · 225 步 · 摘要 b4237a38","verdicts":[{"ok":true,"version":76,"seed":17,"ticks":225,"expected":"b4237a38","actual":"b4237a38","winner":null}],"display":{"calls":849,"version":76,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"},"errors":[]}
+initialized 76 W
+selected 76 W
+stepped 76 W
+verified-ui 76 W
+{"release":76,"version":77,"seat":"W","w":390,"h":844,"ticks":205,"commands":1,"own":"驗證通過 · 對局進行中\n模擬 77 · 種子 17 · 205 步 · 摘要 7d1b21f7","verdicts":[{"ok":true,"version":77,"seed":17,"ticks":205,"expected":"7d1b21f7","actual":"7d1b21f7","winner":null},{"ok":true,"version":76,"seed":17,"ticks":225,"expected":"b4237a38","actual":"b4237a38","winner":null}],"display":{"calls":836,"version":77,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"},"errors":[]}
+initialized 76 E
+selected 76 E
+stepped 76 E
+verified-ui 76 E
+{"release":76,"version":77,"seat":"E","w":1280,"h":800,"ticks":19,"commands":1,"own":"驗證通過 · 對局進行中\n模擬 77 · 種子 17 · 19 步 · 摘要 bb1ec8ee","verdicts":[{"ok":true,"version":77,"seed":17,"ticks":19,"expected":"bb1ec8ee","actual":"bb1ec8ee","winner":null}],"display":{"calls":820,"version":77,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"},"errors":[]}
