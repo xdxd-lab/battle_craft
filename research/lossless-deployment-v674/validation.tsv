@@ -1,0 +1,19 @@
+check	status	evidence
+baseline F74 SHA	0	6907a045ee0222af3dd67f6bc0842eb5f646dca3; 12 key blobs checked against GitHub
+npm test	0	full scripted tests
+npm run build	0	F75 HTML and worker generated
+qa-lossless-deployment-v674	0	704 air cases; 111 noncomplete including 16 no-arrival;72 F74-clear parity;40 ground no-placement;16 ground partial, mixed/control/death/loss/end and economy
+qa-lossless-deployment-stress-v674	0	5600/960 pending units; every paid ID landed exactly once in fixture
+npm run test:scarab	0	Warbringer staging, launch, Scarab contact etc
+npm run test:v670	0	2112 geometry; 704 fixtures,228 paid-tower obstacle scenarios
+npm run test:v671	0	90 source-controlled Archon cases
+npm run test:v672	0	12 controlled Halo cases
+npm run test:v673	0	96 tower cases and supported format checks
+npm run test:v650	0	legacy local-wait regression
+qa-extended-attack-cadence	0	43 historical replay baselines
+legacy-parity.mjs	0	formats 67..74, 9600 steps,10272 events, full-state exact parity
+F69-F74 frozen verifier hashes	0	all five existing v669-v673 bundles SHA256 identical
+F74 HTML	0	byte-identical to baseline
+Chromium158 actual rendered official F75 HTTP entry	0	390x844, 352 ticks, real seat/shop click, actual frozen F75 worker verified digest 7d769d08; browser errors 0
+Chromium158 synthetic rendered N-seat 7/10 partial	limited	Paid 10, arrival 7, pending 3, debit 500; correctly rendered own pending badge and notice, feedback text reports 7, left badge has pointer-events:none and no intersection with minerals/status/shop rect. Wall-clock pulse already expired when sampled in SwiftShader; strict live pulse assertion did not pass; other 3 rendered seats not completed. All four seats passed headless simulation. Optional fixture mutation-observer harness updated but not rerun.
+Physical phone / Mac	not tested	Cloud Linux only; no native client claims.

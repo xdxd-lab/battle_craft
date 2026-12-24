@@ -8,7 +8,7 @@ import { KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, framesAt, unitStats, rosterFo
 import { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION, ARCHON_STRUCTURE_SPLASH_VERSION, HALO_BULLET_CAP_VERSION, stepRoster } from './combat.mjs';
 export { DRAGOON_TRACK_RANGE_FROM, DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange, SCARAB_BUILDING_SPLASH_VERSION, WARBRINGER_FIDELITY_VERSION, DEFEAT_RESIDUAL_VERSION, ARCHON_STRUCTURE_SPLASH_VERSION, HALO_BULLET_CAP_VERSION } from './combat.mjs';
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, DAT_EXTENTS, weaponScaleFor } from './combat-reach.mjs';
-import { reserveAirWave, SPEED_AIR_SPAWN_VERSION, SPEED_AIR_PLACEMENT_VERSION } from './air-spawn.mjs';
+import { reserveAirWave, sourceAirPrefix, SPEED_AIR_SPAWN_VERSION, SPEED_AIR_PLACEMENT_VERSION } from './air-spawn.mjs';
 export { SPEED_AIR_SPAWN_VERSION, SPEED_AIR_PLACEMENT_VERSION };
 export { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM } from './combat-reach.mjs';
 import { SOURCE_ATTACK_VERSION, EXTENDED_SOURCE_ATTACK_VERSION } from './source-attack-cadence.mjs';
@@ -310,6 +310,10 @@ GEOMETRY[ARCHON_STRUCTURE_SPLASH_VERSION]=GEOMETRY[SPEED_AIR_PLACEMENT_VERSION];
 GEOMETRY[HALO_BULLET_CAP_VERSION]=GEOMETRY[ARCHON_STRUCTURE_SPLASH_VERSION];
 export { ONCE_PER_TOWER_KIND_VERSION };
 GEOMETRY[ONCE_PER_TOWER_KIND_VERSION]=GEOMETRY[HALO_BULLET_CAP_VERSION];
+// F75 / v6-74: explicit fairness exception for purchases under congestion.
+// Paid units never vanish because the virtual source or landing zone is full.
+export const LOSSLESS_DEPLOYMENT_VERSION=75;
+GEOMETRY[LOSSLESS_DEPLOYMENT_VERSION]=GEOMETRY[ONCE_PER_TOWER_KIND_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -336,10 +340,12 @@ export function createSim({ seed = 1, bots = SEAT_IDS, version = VERSION } = {})
   if (!Object.hasOwn(GEOMETRY, version)) throw new RangeError(`不支援的模擬版本：${version}`);
   const { dim } = GEOMETRY[version];
   const state = { version, seed: seed >>> 0, tick: 0, mode: 'play', winner: null, serial: 0, units: [], seats: {}, bots: {} };
+  if (version>=LOSSLESS_DEPLOYMENT_VERSION)state.paidDeployments=[];
   for (const s of L.SEATS) {
     const home = homeFor(version), [x, z] = toWorld(s.id, home.x, home.z, dim);
     state.seats[s.id] = { id: s.id, team: s.team, alive: true, gold: economyFor(version).startGold, hp: coreMax(version), commander: { x, z, dx: 0, dz: 0 }, goal: null, dir: null, pad: -1, nextBuy: 0, waiting: false, buys: 0, spent: 0, deployed: 0, lost: 0, kills: 0 };
     if(version>=ONCE_PER_TOWER_KIND_VERSION)state.seats[s.id].usedTowerKinds=[];
+    if(version>=LOSSLESS_DEPLOYMENT_VERSION)Object.assign(state.seats[s.id],{paidUnits:0,pendingDeployment:0,forfeitedDeployment:0});
     if (version>=PYLON_CORE_FROM) state.seats[s.id].sh=coreShieldMax(version);
     if (version>=SPEED_FIXED_DEFENSE_FROM) state.seats[s.id].fixedTowers=openingTowers(s.id,dim,version);
     if (version >= FIELD_CONTROLS_VERSION) Object.assign(state.seats[s.id],{shopChoice:null,shopPath:null});
@@ -465,9 +471,9 @@ export function targetOf(state, seat) { // 對側核心；失守後改為另一�
   return SEAT_IDS.find(id => state.seats[id].team !== state.seats[seat].team && state.seats[id].alive) ?? null;
 }
 // Reservation is a pure placement query: no debit, IDs, unit creation or movement.
-function reserveGroundRecruit(state,s,p,dim,firstId,blockers) {
+function reserveGroundRecruit(state,s,p,dim,firstId,blockers,partial=null) {
   const index=L.seatIndex(s.id), spawn=L.spawnRadial(s.id,dim), core=L.coreRadial(s.id,dim);
-  const drafts = Array.from({length:p.count}, (_,i) => {
+  const allDrafts = Array.from({length:p.count}, (_,i) => {
     // Keep wider Dragoons in ranks toward the road instead of putting the
     // end of a large batch behind the first rank and against the solid core.
     const rank = Math.floor(i/4), width = Math.min(4,p.count-rank*4);
@@ -481,10 +487,13 @@ function reserveGroundRecruit(state,s,p,dim,firstId,blockers) {
     const [x,z] = turn(draft,index);
     return {id:firstId+i,seat:s.id,kind:p.kind,x,z};
   });
-  // Do not spend, increment serials or start the cooldown when the whole wave
+  const drafts=partial ? allDrafts.filter(d=>partial.ids.has(d.id)) : allDrafts;
+  if(partial&&drafts.every(d=>partial.failed.has(`${d.seat}:${d.kind}:${d.x}:${d.z}`)))
+    return drafts.map(()=>null);
+  // In legacy formats do not spend, increment serials or start the cooldown when the whole wave
   // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
   const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
-  let spots = occupancy.reserveWave(drafts);
+  let spots = partial ? null : occupancy.reserveWave(drafts);
   if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
     // Only after normal placement fails: try a short strip toward this
     // seat's Pylon, stopping before the innermost pair of cannon footprints.
@@ -500,7 +509,7 @@ function reserveGroundRecruit(state,s,p,dim,firstId,blockers) {
         extra.push({x,z});
       }
     }
-    spots=occupancy.reserveWave(drafts,extra);
+    spots=occupancy.reserveWave(drafts,extra,partial?.failed??null);
   }
   return spots;
 }
@@ -536,8 +545,110 @@ function transferPaidWarbringers(state,beforePurchases,dim,emit) {
   }
   state.scarabStaging=retained;
 }
+// A paid wave is off-field stock, not a body that can be targeted or pushed.
+// It owns immutable IDs and original rank indices. The pending roster has no
+// virtual shared-world placement limit and no hidden expiration/cap.
+function landingAirBlockers(state,ox,oz,scale) {
+  const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
+  return state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
+    .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
+}
+function newDeploymentPass() { return {groundFailed:new Set(), airFailed:new Set()}; }
+
+function landPaidWave(state,wave,dim,pass) {
+  const s=state.seats[wave.seat], kind=wave.kind, air=KINDS[kind].air;
+  if(!s.alive || !wave.units.length)return [];
+  let spots;
+  if(air) {
+    const key=`${s.id}:${kind}`;
+    if(pass.airFailed.has(key))return [];
+    const scale=weaponScaleFor(state.version), [ox,oz]=turn([0,-L.spawnRadial(s.id,dim)],L.seatIndex(s.id));
+    const prefix=sourceAirPrefix({count:wave.units.length,extents:DAT_EXTENTS[kind],blockers:landingAirBlockers(state,ox,oz,scale)});
+    if(!prefix.length){pass.airFailed.add(key);return [];}
+    spots=prefix.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));
+    // A new placement changes the source's first-blocker search; only memoize
+    // failures within an unchanged occupancy snapshot.
+    pass.airFailed.clear();
+    if(prefix.length<wave.units.length)pass.airFailed.add(key);
+  } else {
+    spots=reserveGroundRecruit(state,s,{kind,count:wave.requested},dim,wave.firstId,state.units,
+      {ids:new Set(wave.units.map(u=>u.id)),failed:pass.groundFailed});
+  }
+  const landed=[],remaining=[];
+  for(let i=0;i<wave.units.length;i++){
+    const u=wave.units[i],spot=spots?.[i];
+    if(!spot){remaining.push(u);continue;}
+    u.x=spot.x;u.z=spot.z;u.target=targetOf(state,s.id);
+    landed.push(u);
+  }
+  if(landed.length) {
+    // Pending IDs can be older than already-arrived troops. Never change the
+    // order of the existing combatants; merge the new ones by their paid IDs.
+    const existing=state.units;
+    if(!existing.length||existing[existing.length-1].id<landed[0].id)existing.push(...landed);
+    else {
+      const inserted=[];
+      let i=0,j=0;
+      while(i<existing.length&&j<landed.length)inserted.push(existing[i].id<landed[j].id?existing[i++]:landed[j++]);
+      state.units=inserted.concat(existing.slice(i),landed.slice(j));
+    }
+    wave.units=remaining;s.deployed+=landed.length;s.pendingDeployment-=landed.length;
+  }
+  return landed.map(u=>u.id);
+}
+function buyPaidWave(state,s,p,emit,dim) {
+  const target=targetOf(state,s.id), latBase=s.paidUnits, firstId=state.serial+1, units=[];
+  s.gold-=p.cost;s.spent+=p.cost;s.buys++;s.paidUnits+=p.count;s.pendingDeployment+=p.count;
+  for(let i=0;i<p.count;i++){
+    const id=++state.serial;
+    units.push({id,seat:s.id,team:s.team,hp:RULES.unitHp,cd:0,lat:((latBase+i)%5-2)*1.25,target,foe:0,dx:0,dz:0,
+      ...unitStats(p.kind,state.version),...(p.kind==='warbringer'?{scarabs:0}:{})});
+  }
+  const wave={seat:s.id,kind:p.kind,firstId,requested:p.count,units};
+  const ids=units.map(u=>u.id);
+  // Unblocked ordinary purchases keep the existing immediate Web timing.
+  // Older stock on the same layer gets the next placement opportunity first.
+  // The two layers do not share capacity. Warbringer always waits for #4 refill.
+  const backlog=state.paidDeployments.some(w=>w.seat===s.id&&KINDS[w.kind].air===KINDS[p.kind].air&&
+    (w.kind!=='warbringer'||w.units[0].scarabs===WARBRINGER_CAPACITY));
+  const landed=p.kind==='warbringer'||backlog ? [] : landPaidWave(state,wave,dim,newDeploymentPass());
+  if(wave.units.length)state.paidDeployments.push(wave);
+  const pending=wave.units.length;
+  // F75 explicit paid IDs, and this purchase's immediate landing subset.
+  // A later deploy event reports only newly placed IDs, not another payment.
+  emit('buy',s.id,{cost:p.cost,count:p.count,gold:s.gold,label:p.label,units:ids,kind:p.kind,
+    ...(pending?{staged:true}:{}),arrived:landed.length,arrivedUnits:landed,pending});
+  return true;
+}
+function transferPaidDeployments(state,beforePurchases,dim,emit){
+  if(!state.paidDeployments.length)return;
+  const pass=newDeploymentPass(), retained=[];
+  for(const wave of state.paidDeployments) {
+    const s=state.seats[wave.seat];
+    if(!s.alive)throw new Error('defeated seat retained paid stock');
+    // A purchase that happened this pulse is after the corresponding native
+    // transfer opportunity. Preserve Warbringer's original refill gate.
+    if(wave.firstId>beforePurchases){retained.push(wave);continue;}
+    if(wave.kind==='warbringer')for(const u of wave.units)u.scarabs=WARBRINGER_CAPACITY;
+    const ids=landPaidWave(state,wave,dim,pass);
+    if(ids.length)emit('deploy',s.id,{kind:wave.kind,count:ids.length,units:ids,pending:wave.units.length});
+    if(wave.units.length)retained.push(wave);
+  }
+  state.paidDeployments=retained;
+}
+function cancelDefeatedDeployments(state,fallen,emit){
+  const keep=[];
+  for(const w of state.paidDeployments){
+    if(!fallen.includes(w.seat)){keep.push(w);continue;}
+    const s=state.seats[w.seat], count=w.units.length;
+    s.pendingDeployment-=count;s.forfeitedDeployment+=count;
+    emit('deployment-forfeit',w.seat,{kind:w.kind,count,units:w.units.map(u=>u.id),reason:'defeat'});
+  }
+  state.paidDeployments=keep;
+}
 function recruit(state, s, p, emit, dim) {
   if (s.gold < p.cost) return false;
+  if(state.version>=LOSSLESS_DEPLOYMENT_VERSION)return buyPaidWave(state,s,p,emit,dim);
   const ids = [], target = targetOf(state,s.id), index = L.seatIndex(s.id);
   const spawn=L.spawnRadial(s.id,dim);
   const staged=state.version>=WARBRINGER_FIDELITY_VERSION && p.kind==='warbringer';
@@ -725,6 +836,7 @@ function stepCores(state, coreDamage, emit) {
   if (!fallen.length) return;
   // 同一步失守的核心一起生效，再改派、再判終局
   for (const id of fallen) { const s = state.seats[id]; s.alive = false; s.goal = s.dir = null; s.pad = -1; s.waiting = false; emit('fall', id, { gold: s.gold }); }
+  if(state.version>=LOSSLESS_DEPLOYMENT_VERSION)cancelDefeatedDeployments(state,fallen,emit);
   if (state.scarabStaging?.length) state.scarabStaging=state.scarabStaging.filter(w=>!fallen.includes(w.seat));
   const standing = t => SEAT_IDS.some(id => state.seats[id].team === t && state.seats[id].alive);
   const a = standing('A'), b = standing('B');
@@ -798,7 +910,9 @@ export function step(state, commands = []) {
     // #4 follows combat, but precedes the original purchase trigger #35.
     if(frame!==framesAt(state.tick-1)&&speedScarabRefillFrame(frame)) {
       refillSpeedScarabs(state,beforePurchases,WARBRINGER_CAPACITY);
-      if(state.version>=WARBRINGER_FIDELITY_VERSION) transferPaidWarbringers(state,beforePurchases,dim,emit);
+      if(state.version>=LOSSLESS_DEPLOYMENT_VERSION) {
+        if(state.mode==='play')transferPaidDeployments(state,beforePurchases,dim,emit);
+      } else if(state.version>=WARBRINGER_FIDELITY_VERSION) transferPaidWarbringers(state,beforePurchases,dim,emit);
     }
   }
   return events;

@@ -248,7 +248,9 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     terrain,
     // All-or-nothing wave placement. The caller should debit and allocate IDs only
     // after success; failed waves stay unpurchased and can retry on later ticks.
-    reserveWave(drafts,overflow=[]) {
+    // F75 caller passes a Set to opt into per-draft partial results. Failed
+    // candidates can only become less available as this pass adds bodies.
+    reserveWave(drafts,overflow=[],partial=null) {
       const reserved = [], placed = [];
       const rollback = () => { for (const u of reserved) { leaveCell(u); bodies.delete(u.id); } return null; };
       const ids = new Set();
@@ -257,6 +259,8 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
         ids.add(d.id);
       }
       for (const d of drafts) {
+        const stamp=partial&&`${d.seat}:${d.kind}:${d.x}:${d.z}`;
+        if(partial?.has(stamp)) {placed.push(null);continue;}
         const shape = usedShape(d);
         if (!Number.isFinite(d.x) || !Number.isFinite(d.z)) return rollback();
         if (!shape) { placed.push({x:d.x,z:d.z}); continue; }
@@ -276,7 +280,12 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
           }
         }
         if (!found) found=overflow.find(({x,z})=>clear({shape},x,z,0,0));
-        if (!found) return rollback();
+        if (!found) {
+          if(!partial)return rollback();
+          // Each draft has its own anchor/footprint. Keep trying later drafts;
+          // an unavailable position does not imply a whole wave cannot move.
+          partial.add(stamp);placed.push(null);continue;
+        }
         reserved.push(put({...d,...found}));
         placed.push(found);
       }
