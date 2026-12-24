@@ -316,7 +316,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     button.setAttribute('aria-label',`${label} ${costText(cost)}`);
     button.title=`${detail}。${tower?'有舊塔時，購買即取代。':''}`;
     button.append(name,price);row.append(button);
-    const get=()=>{const c=context();return {c,enabled:active(c),affordable:c.gold>=cost};};
+    const get=()=>{const c=context(), used=!!(tower&&c.usedTowerKinds?.includes(key));return {c,used,enabled:active(c)&&!used,affordable:c.gold>=cost&&!used};};
     const trigger=()=>{
       const {c,enabled,affordable}=get();
       if(!enabled)return;
@@ -332,7 +332,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       else onPointerAction?.();
     };
     button.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();});
-    buttons.push({button,key,get,trigger,tower});
+    buttons.push({button,key,get,trigger,tower,label,price,normalPrice:price.textContent,normalTitle:button.title});
   }
   for(const [key,label] of Object.entries(SPECIAL_POWER_LABELS))
     makeButton(powerRow,{key,label,cost:costs[key],detail:globalPowers?(key==='clear'?'清除全地圖非免疫敵軍':'接管全地圖非免疫敵軍'):POWER_SCOPE[key],tower:false});
@@ -397,8 +397,14 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
       }
     }
     if(!show){lastPose=-1;return;}
-    for(const {button,key,get,tower} of buttons){
-      const {enabled,affordable}=get();
+    for(const {button,key,get,tower,label,price,normalPrice,normalTitle} of buttons){
+      const {enabled,affordable,used}=get();
+      if(tower&&c.usedTowerKinds && button.dataset.used!==String(used)){
+        button.dataset.used=String(used);
+        price.textContent=used?'已購買':normalPrice;
+        button.title=normalTitle+'每席每種限購一次；替換或摧毀後不會重置。';
+        button.setAttribute('aria-label',used?label+'，本局已購買，無法再購':label+' '+normalPrice);
+      }
       if(button.disabled===enabled)button.disabled=!enabled;
       const can=String(affordable), installed=String(tower&&c.tower===key);
       if(button.dataset.affordable!==can)button.dataset.affordable=can;
