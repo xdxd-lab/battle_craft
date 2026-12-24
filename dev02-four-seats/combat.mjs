@@ -22,6 +22,8 @@ import { SHOP_TRIO_CALIBRATION_VERSION } from './new-shop-trio-stats.mjs';
 import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './scourge-pursuit.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
+import { beginHaloCap } from './halo-cap.mjs';
+export { HALO_BULLET_CAP_VERSION } from './halo-cap.mjs';
 
 // v6-70: only current formats add the live paid building to ordinary ground movement.
 // Older replays keep pre-v71 passage; spawn checks already use the same geometry.
@@ -273,6 +275,21 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   });
   // 第二階段：飛行中的投射物前進
   const arrived = [], flying = [];
+  const haloCap=beginHaloCap(state,frame);
+  function permitHalo(rocket,launcher){
+    if(!haloCap)return true;
+    if(!haloCap.acceptHalo())return false;
+    // A rejected allocation does not advance the per-ship scatter index.
+    rocket.offset=launcher.haloIndex??0;
+    launcher.haloIndex=(rocket.offset+1)%HALO_OFFSETS.length;
+    const [ox,oz]=HALO_OFFSETS[rocket.offset], px=rocket.pixelScale??WORLD_PER_PX;
+    rocket.tx=rocket.anchorX+ox*px;rocket.tz=rocket.anchorZ+oz*px;
+    delete rocket.anchorX;delete rocket.anchorZ;
+    if(!launcher.haloVolleySound){
+      launcher.haloVolleySound=true;emit('launch',rocket.seat,{from:rocket.from,shot:rocket.id,kind:rocket.kind},true);
+    }
+    return true;
+  }
   const routed=state.version>=SCARAB_ROUTING_VERSION;
   const scarabTerrain=routed&&state.shots.some(s=>s.specialFlight==='scarab')?
     scarabObstacles(Object.entries(newStructures??{}).flatMap(([id,q])=>q?
@@ -285,6 +302,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       if(frames&&frame>=s.releaseFrame&&!s.visible){
         const launcher=alive.get(s.from);
         if(!launcher || launcher.hp<=0 || launcher.seat!==s.seat)continue;
+        if(haloCap&&!permitHalo(s,launcher))continue;
         const a=launcher.motion?.heading??Math.atan2(s.tz-launcher.z,s.tx-launcher.x);
         const px=s.pixelScale??WORLD_PER_PX;
         s.x=launcher.x+Math.cos(a)*20*px;s.z=launcher.z+Math.sin(a)*20*px;
@@ -307,6 +325,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       const clip=(x,z)=>clampWalk(x,z,dim);
       if(pursuitInputs && !s.core && destination && !pursuitInputs.has(t.id))
         pursuitInputs.set(t.id,scarabTargetMotion(t,unitPlans.get(t.id),state.version));
+      const wasArmed=s.detonate!==undefined;
       const end=routed?stepRoutedScarab(s,destination,scarabBox,frame,clip,state.version,scarabTerrain,
         s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target))
         :coherent?advanceSourceScarab(s,destination,scarabBox,frame,clip,state.version)
@@ -317,6 +336,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
             s.tower?s.core+':'+s.towerId:s.core,pursuitInputs?.get(s.target));
           if(due!==undefined)s.detonate=due;
         }
+        if(haloCap&&!wasArmed&&s.detonate!==undefined)haloCap.add(s);
         flying.push(s);
       }
       else if(end==='explode')arrived.push(s);
@@ -372,6 +392,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       noteAttackFired(u,p,frame);
     } else if (u.cd) return;
     if(!usesSourceCadence(u.kind,state.version))u.cd = spec.cooldown;
+    const shotsBefore=state.shots.length, arrivedBefore=arrived.length, instantBefore=instant.length;
     if (u.kind==='zealot') {
       // iscript 163: two attackmelee opcodes two source frames apart.
       const hit={kind:u.kind,from:u.id,seat:u.seat,team:u.team,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,hits:1};
@@ -389,6 +410,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       });
     } else if(u.kind==='valkyrie'){
       const next=u.haloIndex??0;
+      if(haloCap){u.haloIndex=next;u.haloVolleySound=false;}
       const scaled=state.version>=EXTENDED_SOURCE_ATTACK_VERSION, px=scaled?weaponScaleFor(state.version):WORLD_PER_PX;
       for(let k=0;k<HALO_RELEASE_FRAMES.length;k++){
         const offset=(next+k)%HALO_OFFSETS.length, [dx,dz]=HALO_OFFSETS[offset];
@@ -397,11 +419,17 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         const rocket={id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,specialFlight:'halo',offset,
           visible:releaseFrame===frame,releaseFrame,expires:releaseFrame+255,side,heading:bearing+side*Math.PI/2,...(scaled?{pixelScale:px}:{}),speed:0,
           x:u.x+Math.cos(bearing)*20*px,z:u.z+Math.sin(bearing)*20*px,tx:x+dx*px,tz:z+dz*px,airTarget:true};
+        if(haloCap){
+          // Reserve the legacy shot IDs/pair schedule; only a successful
+          // source-frame release acquires a bullet slot, offset and sound.
+          rocket.anchorX=x;rocket.anchorZ=z;
+          if(releaseFrame===frame&&!permitHalo(rocket,u))continue;
+        }
         if(scaled&&frames&&releaseFrame===frame&&advanceHalo(rocket,p.hit,frame))arrived.push(rocket);
         else state.shots.push(rocket);
-        if(k===0)emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
+        if(!haloCap&&k===0)emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
       }
-      u.haloIndex=(next+HALO_RELEASE_FRAMES.length)%HALO_OFFSETS.length;
+      if(!haloCap)u.haloIndex=(next+HALO_RELEASE_FRAMES.length)%HALO_OFFSETS.length;
     } else if(u.kind==='warbringer'){
       if(state.version>=WARBRINGER_FIDELITY_VERSION) u.scarabOrderUntil=frame+SCARAB_ORDER_FRAMES;
       if(state.version>=SPEED_SCARAB_REFILL_FROM) u.scarabs--;
@@ -469,6 +497,11 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         ? u.kind==='goliath'&&shopTrio?sourceAtTargetPoint(u,p.hit,state.version):targetPoint(u,p.hit)
         : [x,z];
       emit('shot', u.seat, { from: u.id, x:ix, z:iz, ...(p.core ? { core: p.core, ...mark } : { to: p.hit.id }), ...(delivery?.mode === 'atTarget' ? {atTarget:true} : {}), ...(shopTrio?{kind:u.kind}:{}) }, true);
+    }
+    if(haloCap&&u.kind!=='valkyrie'){
+      for(let n=shotsBefore;n<state.shots.length;n++)haloCap.add(state.shots[n]);
+      for(let n=arrivedBefore;n<arrived.length;n++)haloCap.add(arrived[n]);
+      for(let n=instantBefore;n<instant.length;n++)haloCap.add(instant[n]);
     }
   });
   // 第四階段：依固定順序結算傷害
@@ -658,7 +691,14 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   }
   // Bounce decisions see all impact damage, but precede tower fire and movement.
   queueBounces(state, arrived, alive, dim, ownershipChanges, physicalCoreRadius);
-  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes,alive);
+  if(haloCap){
+    // A bouncing Glaive is still one active object, not a new retirement
+    // at each intermediate impact. Keep only the final impact sprite tail.
+    const continuing=new Set(state.shots.filter(s=>s.kind==='mutalisk').map(s=>s.id));
+    for(const s of arrived)if(!continuing.has(s.id))haloCap.retire(s);
+    for(const s of instant)haloCap.retire(s);
+  }
+  if(state.version>=DEFENSE_VERSION)fireTowers(state,units,killer,emit,impactBoxes,frame,frames,boxes,alive,haloCap?.retire);
   // The same-step fall is decided after combat and movement in stepCores.
   // Capture the actual pre-move endpoint only when there will be a fall: no
   // new per-unit allocation or state fields on ordinary, all-live steps.

@@ -638,6 +638,7 @@ while todo:
         if not target.is_file() or target.suffix not in ('.js','.mjs') or target.is_relative_to(VENDOR):continue
         if len(spec)>1:imports[tk+'?'+spec[1]]=tk+'?v=669'
         todo.append(target)
+imports.pop('./halo-cap.mjs',None) # introduced in F73; old import-map bytes stay pinned
 page=page[:m.start(1)]+json.dumps({'imports':imports},indent=2)+page[m.end(1):]
 residual_release=ROOT/'battle_craft-v6-69.html'
 residual_release.write_text(page)
@@ -661,8 +662,9 @@ print(f'{placement_release} ({placement_release.stat().st_size:,} bytes)')
 
 # F72 changes one game's shockwave semantics. Previous two workers are pinned.
 archon_worker=ROOT/'verify-record-v671.worker.mjs'
-subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={archon_worker}'],check=True)
+if not archon_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                    '--format=esm','--minify',f'--outfile={archon_worker}'],check=True)
 archon_release=ROOT/'battle_craft-v6-71.html'
 archon_release.write_text(placement_release.read_text()
     .replace('v6-70','v6-71')
@@ -671,3 +673,17 @@ archon_release.write_text(placement_release.read_text()
     .replace('verify-record-v670.worker.mjs','verify-record-v671.worker.mjs')
     .replace('?v=670','?v=671'))
 print(f'{archon_release} ({archon_release.stat().st_size:,} bytes)')
+
+# F73: Halo-only allocation gate. Keep F72 verifier and historical entries.
+halo_worker=ROOT/'verify-record-v672.worker.mjs'
+subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={halo_worker}'],check=True)
+halo_release=ROOT/'battle_craft-v6-72.html'
+halo_release.write_text(archon_release.read_text()
+    .replace('v6-71','v6-72')
+    .replace('破壞能震波與建築','女武神彈體門檻')
+    .replace('data-match="72"','data-match="73"',1)
+    .replace('verify-record-v671.worker.mjs','verify-record-v672.worker.mjs')
+    .replace('?v=671','?v=672')
+    .replace('    "./air-reroute.mjs":','    "./halo-cap.mjs": "./halo-cap.mjs?v=672",\n    "./air-reroute.mjs":',1))
+print(f'{halo_release} ({halo_release.stat().st_size:,} bytes)')
