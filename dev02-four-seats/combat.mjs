@@ -7,7 +7,7 @@ import { airPair, createAirCrowd, airDisperse, clampAir } from './air-spacing.mj
 import { hasAirShortcut, approachAirCore } from './air-reroute.mjs';
 import { createGroundOccupancy } from './ground-occupancy.mjs';
 import { deliveryFor, placeFixedShot, advanceFixedShot, placeSeekingShot, advanceSeekingShot,
-  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint, sourceAtTargetPoint, corsairFlareRoll, corsairFlarePoint } from './weapon-delivery.mjs';
+  firstBounceTarget, unitGap, shockwaveRing, SCOURGE_CONTACT, targetPoint, sourceAtTargetPoint, sourceAtBoxPoint, sourceShockwaveDivisor, corsairFlareRoll, corsairFlarePoint } from './weapon-delivery.mjs';
 import { EXPANSION_VERSION, SHOP_TRIO_VERSION, SHOP_TRIO_KINDS, KINDS, CORE, PYLON_CORE, PYLON_CORE_FROM, kindFor, plateFor, BOUNCE_RADIUS, SHIELD_REGEN, framesAt, canTarget, applyDamage, weaponOf } from './roster.mjs';
 
 import { DEFENSE_VERSION, TOWER_VARIANTS_VERSION, TOWER, towerWeaponBox, regenerateTowerShields, hitTower, fireTowers, towerForHit, seatTowers, fixedGroundBuildings } from './defense-tower.mjs';
@@ -34,6 +34,7 @@ export const DRAGOON_TRACK_RANGE_FROM = 14;
 export const SCARAB_BUILDING_SPLASH_VERSION = 56;
 export const WARBRINGER_FIDELITY_VERSION = 68;
 export const DEFEAT_RESIDUAL_VERSION = 70;
+export const ARCHON_STRUCTURE_SPLASH_VERSION = 72;
 const residual = (state,u) => state.version>=DEFEAT_RESIDUAL_VERSION && !state.seats[u.seat].alive;
 
 // The source's neutral units keep the original sprite owner; enemy tests use
@@ -440,7 +441,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       emit('launch',u.seat,{from:u.id,shot:shot.id,kind:u.kind,effect:shot.effect,x:ix,z:iz,target:shot.target},true);
       instant.push(shot);
     } else if(delivery?.mode==='effect'||delivery?.mode==='suicide'){
-      const [ix,iz]=delivery.mode==='suicide' ? [u.x,u.z] : p.core?[x,z]:targetPoint(u,p.hit,state.version);
+      const useSourceArea=u.kind==='archon'&&state.version>=ARCHON_STRUCTURE_SPLASH_VERSION;
+      const bounds=useSourceArea?(p.core?(tower?towerWeaponBox(tower,state.version):newStructures[p.core].core):boxes.get(p.hit.id)):null;
+      const [ix,iz]=useSourceArea?sourceAtBoxPoint(u,bounds,playPx):delivery.mode==='suicide' ? [u.x,u.z] : p.core?[x,z]:targetPoint(u,p.hit,state.version);
       const shot={id:++state.shotSerial,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.core?0:p.hit.id,core:p.core,...mark,hop:0,effect:delivery.mode,x:ix,z:iz,due:frame+delivery.delay};
       if (ownershipChanges && delivery.mode === 'effect') shot.launchTick = state.tick;
       state.shots.push(shot);
@@ -491,6 +494,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   }
   for (const h of [...arrived, ...instant.sort((a, b) => a.from - b.from)]) {
     const spec = weaponOf(h.kind, !!h.w,state.version), divisor = 3 ** h.hop;
+    const sourceShock=h.kind==='archon'&&h.effect==='effect'&&state.version>=ARCHON_STRUCTURE_SPLASH_VERSION;
     let dealt = null;
     if(h.expired){
       emit('fizzle',h.seat,{shot:h.id,kind:h.kind,hop:h.hop,x:h.x,z:h.z,target:h.target},true);
@@ -555,9 +559,9 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         }
       }else if(!air&&h.tower&&(!routed||!h.lost))dealt=hitTower(state,h.core,spec.damage,spec.attack,1,emit,h.towerId)??dealt;
       else if(!air&&!h.tower&&h.core&&(!routed||!h.lost))dealt=damageCore(h.core,spec,1)??dealt;
-    } else if (h.tower) {
+    } else if (h.tower && !sourceShock) {
       dealt=hitTower(state,h.core,spec.damage,spec.attack,divisor,emit,h.towerId);
-    } else if (h.core) {
+    } else if (h.core && !sourceShock) {
       dealt=damageCore(h.core,spec,divisor);
     } else if(h.effect==='corsair-flare'){
       // OpenBW weapon 100's air-splash: the direct hit appears within the
@@ -609,10 +613,35 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         // Collateral rules are unchanged except for newly friendly converts
         // since this shockwave was released.
         if (ownershipChanges && t.team === h.team && t.controlledAt > h.launchTick) continue;
-        const ring=shockwaveRing(t,h.x,h.z,state.version);
-        if(ring<0)continue;
-        const d = damageUnit(t, h, spec, 2 ** ring);
+        if(sourceShock && t.invincible)continue;
+        let q;
+        if(sourceShock){
+          q=sourceShockwaveDivisor(boxes.get(t.id),h.x,h.z,playPx);
+          if(!q)continue;
+        }else{
+          const ring=shockwaveRing(t,h.x,h.z,state.version);
+          if(ring<0)continue;
+          q=2 ** ring;
+        }
+        const d = damageUnit(t, h, spec, q);
         if(t.id===h.target||dealt===null)dealt=d;
+      }
+      // Resolve the fixed blast once across living mobile and stationary
+      // targets. Own seat is immune; an allied player is a different owner.
+      if(sourceShock)for(const [seat,structures] of Object.entries(newStructures)){
+        if(!structures||seat===h.seat)continue;
+        const corePart=sourceShockwaveDivisor(structures.core,h.x,h.z,playPx);
+        if(corePart){
+          const d=damageCore(seat,spec,corePart);
+          if(d&&(dealt===null||h.core===seat&&!h.tower))dealt=d;
+        }
+        for(const {t,box} of structures.towers){
+          if(t.hp<=0)continue;
+          const part=sourceShockwaveDivisor(box,h.x,h.z,playPx);
+          if(!part)continue;
+          const d=hitTower(state,seat,spec.damage,spec.attack,part,emit,t.id);
+          if(d&&(dealt===null||h.core===seat&&h.tower&&h.towerId===t.id))dealt=d;
+        }
       }
     } else {
       const t = alive.get(h.target);

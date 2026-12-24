@@ -76,6 +76,9 @@ export function targetPoint(shooter,target,version=0) {
 // the inner DAT bounds to the shooter; shrink those bounds by integer quarters.
 export function sourceAtTargetPoint(shooter,target,version){
   const scale=weaponScaleFor(version), bounds=weaponBoxPx(target.kind,target.x,target.z,version);
+  return sourceAtBoxPoint(shooter,bounds,scale);
+}
+export function sourceAtBoxPoint(shooter,bounds,scale){
   const {l,t}=bounds, r=bounds.r-1,b=bounds.b-1;
   const mx=Math.floor((r-l)/4),mz=Math.floor((b-t)/4);
   const x0=l+Math.floor((r-l)/2),z0=t+Math.floor((b-t)/2);
@@ -112,6 +115,15 @@ export function shockwaveRing(u,x,z,version=10) {
   const scaled=version>=PIXEL_COHERENCE_VERSION;
   const gap=pointWeaponGapPx(weaponBoxPx(u.kind,u.x,u.z,scaled?version:undefined),x,z,scaled?weaponScaleFor(version):undefined);
   return gap<=3 ? 0 : gap<=15 ? 1 : gap<=30 ? 2 : -1;
+}
+
+// Weapon 71: source finder uses the inner sprite rectangle, then damage
+// tests the outer DAT box. A 30-px right/bottom gap and left/top gap can differ.
+export function sourceShockwaveDivisor(box,x,z,scale) {
+  const ix=Math.floor(x/scale+1e-10), iz=Math.floor(z/scale+1e-10);
+  if(box.l>ix+30||box.r-1<ix-30||box.t>iz+30||box.b-1<iz-30)return 0;
+  const gap=pointWeaponGapPx(box,x,z,scale);
+  return gap<=3?1:gap<=15?2:gap<=30?4:0;
 }
 
 const seeking = (mode, muzzle,speed,accel,turn, lifetime,offset=0) => ({mode,muzzle,speed,accel,turn:turn*Math.PI/128,lifetime,offset,angle: mode==='bounce'?Math.PI/8:offset?Math.PI/4:Math.PI});

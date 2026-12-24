@@ -646,8 +646,10 @@ print(f'{residual_release} ({residual_release.stat().st_size:,} bytes; {len(impo
 # v6-70: separately gated source calibrations. Keep original match formats,
 # complete purchase transactions and the prior versioned verifier artifact.
 placement_worker_release=ROOT/'verify-record-v670.worker.mjs'
-subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={placement_worker_release}'],check=True)
+# Already-published F71 verifier is immutable on subsequent builds.
+if not placement_worker_release.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                    '--format=esm','--minify',f'--outfile={placement_worker_release}'],check=True)
 placement_release=ROOT/'battle_craft-v6-70.html'
 placement_release.write_text(residual_release.read_text()
     .replace('v6-69','v6-70')
@@ -656,3 +658,16 @@ placement_release.write_text(residual_release.read_text()
     .replace('verify-record-v669.worker.mjs','verify-record-v670.worker.mjs')
     .replace('?v=669','?v=670'))
 print(f'{placement_release} ({placement_release.stat().st_size:,} bytes)')
+
+# F72 changes one game's shockwave semantics. Previous two workers are pinned.
+archon_worker=ROOT/'verify-record-v671.worker.mjs'
+subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={archon_worker}'],check=True)
+archon_release=ROOT/'battle_craft-v6-71.html'
+archon_release.write_text(placement_release.read_text()
+    .replace('v6-70','v6-71')
+    .replace('原圖判定校準','破壞能震波與建築')
+    .replace('data-match="71"','data-match="72"',1)
+    .replace('verify-record-v670.worker.mjs','verify-record-v671.worker.mjs')
+    .replace('?v=670','?v=671'))
+print(f'{archon_release} ({archon_release.stat().st_size:,} bytes)')

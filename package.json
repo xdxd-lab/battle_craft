@@ -23,7 +23,8 @@
     "test:v650": "node dev02-four-seats/qa-v650-no-local-wait.mjs",
     "test:v648": "node dev02-four-seats/qa-source-regeneration.mjs",
     "test:v647": "node dev02-four-seats/qa-v647-trio-calibration.mjs && node dev02-four-seats/qa-v646-base-layout.mjs --v647 && node dev02-four-seats/qa-new-shop-trio-combat.mjs --v647",
-    "test:v670": "node dev02-four-seats/qa-air-placement-v670.mjs && node dev02-four-seats/qa-hyperion-ata-normal.mjs && node dev02-four-seats/qa-paid-tower-solid-v670.mjs"
+    "test:v670": "node dev02-four-seats/qa-air-placement-v670.mjs && node dev02-four-seats/qa-hyperion-ata-normal.mjs && node dev02-four-seats/qa-paid-tower-solid-v670.mjs",
+    "test:v671": "node dev02-four-seats/qa-archon-splash-v671.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0"
