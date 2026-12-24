@@ -1,0 +1,4 @@
+mixed 78 before 78 after 80 offset 0 2 nonhalo 81
+mixed 79 before 79 after 80 offset 0 1 nonhalo 81
+mixed 80 before 80 after 80 offset 0 0 nonhalo 81
+mixed 81 before 81 after 81 offset 0 0 nonhalo 82
