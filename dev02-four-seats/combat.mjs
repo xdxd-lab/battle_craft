@@ -23,7 +23,10 @@ import { SPECIAL_POWER_VERSION } from './special-powers.mjs';
 import { SCOURGE_PURSUIT_VERSION, scourgePursuitPoint, scourgeTarget } from './scourge-pursuit.mjs';
 import { SPEED_PYLON_EXTENTS } from './speed-combat-stats.mjs';
 import { beginHaloCap } from './halo-cap.mjs';
+import { HALO_FINDER_EDGE_VERSION, haloFinderAllows } from './halo-air-finder.mjs';
+export { HALO_FINDER_EDGE_VERSION } from './halo-air-finder.mjs';
 export { HALO_BULLET_CAP_VERSION } from './halo-cap.mjs';
+export const HALO_PENDING_TARGET_VERSION = 76; // New matches only: no unlaunched rockets for a missing/dead original target.
 
 // v6-70: only current formats add the live paid building to ordinary ground movement.
 // Older replays keep pre-v71 passage; spawn checks already use the same geometry.
@@ -32,6 +35,7 @@ const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, prepareSourceTargetRows, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
+export const HALO_INVINCIBLE_FILTER_VERSION = 76; // Ineligible for BOTH rounds of Halo splash.
 export const DRAGOON_TRACK_RANGE_FROM = 14;
 export const SCARAB_BUILDING_SPLASH_VERSION = 56;
 export const WARBRINGER_FIDELITY_VERSION = 68;
@@ -302,6 +306,10 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
       if(frames&&frame>=s.releaseFrame&&!s.visible){
         const launcher=alive.get(s.from);
         if(!launcher || launcher.hp<=0 || launcher.seat!==s.seat)continue;
+        if(state.version>=HALO_PENDING_TARGET_VERSION){
+          const original=alive.get(s.target);
+          if(!original||original.hp<=0)continue;
+        }
         if(haloCap&&!permitHalo(s,launcher))continue;
         const a=launcher.motion?.heading??Math.atan2(s.tz-launcher.z,s.tx-launcher.x);
         const px=s.pixelScale??WORLD_PER_PX;
@@ -559,10 +567,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
         if(t.hp<=0||KINDS[t.kind].air!==air||t.seat===h.seat)continue;
         // Keep a previously hostile target from being hit after a control transfer.
         if(t.id===h.target&&t.team===h.team)continue;
+        if(air&&state.version>=HALO_INVINCIBLE_FILTER_VERSION&&t.invincible)continue;
         // v52 corrected only the primary Halo target. v53 opts into aligned
         // special-effect radii on all targets; older replays retain their boxes.
         const impactScale=coherent?playPx:air&&t.id===h.target?h.pixelScale:undefined;
-        const gap=pointWeaponGapPx((impactScale?boxes:impactBoxes).get(t.id),h.x,h.z,impactScale);
+        const box=(impactScale?boxes:impactBoxes).get(t.id);
+        if(air&&state.version>=HALO_FINDER_EDGE_VERSION&&!haloFinderAllows(box,h.x,h.z,impactScale))continue;
+        const gap=pointWeaponGapPx(box,h.x,h.z,impactScale);
         if(gap<=(air?100:60))nearby.push({unit:t,gap});
       }
       const targets=air?haloHits(h,nearby,state.seed):nearby.map(o=>({unit:o.unit,divisor:ringDamageDivisor(o.gap,[20,40,60])}));

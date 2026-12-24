@@ -27,7 +27,8 @@
     "test:v671": "node dev02-four-seats/qa-archon-splash-v671.mjs",
     "test:v673": "node dev02-four-seats/qa-tower-once-v673.mjs",
     "test:v672": "node dev02-four-seats/qa-halo-cap-v672.mjs",
-    "test:v674": "node dev02-four-seats/qa-lossless-deployment-v674.mjs && node dev02-four-seats/qa-lossless-deployment-stress-v674.mjs"
+    "test:v674": "node dev02-four-seats/qa-lossless-deployment-v674.mjs && node dev02-four-seats/qa-lossless-deployment-stress-v674.mjs",
+    "test:v675": "node dev02-four-seats/qa-halo-followup-v675.mjs && node dev02-four-seats/qa-halo-geometry-v675.mjs && node dev02-four-seats/qa-halo-control-v675.mjs && node dev02-four-seats/qa-corsair-offset-v675.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0"
