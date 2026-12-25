@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T23:02:06.807Z",
+  "as_of": "2026-12-25T23:12:22.039Z",
   "status": "complete",
-  "total_files": 212,
-  "complete_files": 212,
-  "total_parts": 447,
-  "uploaded_parts": 447,
+  "total_files": 214,
+  "complete_files": 214,
+  "total_parts": 450,
+  "uploaded_parts": 450,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5039,6 +5039,45 @@
           "size": 3917,
           "sha256": "ed51a20e72667e985e0674bd03b011d8b86a0dadce5244ac197aa1ef28b73a21",
           "git_blob": "331df779d877da655944ca51098ba8412117855a",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F77-guard-policy-round5.zip",
+      "size": 4507129,
+      "sha256": "8751fe54c0a32ad5505426cb9fb5f483ba6265423fd92b44785c59666f7da313",
+      "original_sha256": "8751fe54c0a32ad5505426cb9fb5f483ba6265423fd92b44785c59666f7da313",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-guard-policy-round5.zip/BattleCraft-Scourge-F77-guard-policy-round5.zip.part001",
+          "size": 2400000,
+          "sha256": "a5504a0d0e54150cb8d5691713b5412e1e7df853fe0788ff67918246c2445d5b",
+          "git_blob": "f24fc7e91f1d06ce885a1e9223048afbe8b2fd6e",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-guard-policy-round5.zip/BattleCraft-Scourge-F77-guard-policy-round5.zip.part002",
+          "size": 2107129,
+          "sha256": "8aea301971a4f1114857f8af956f3284991062c07e26fd2b01718e7fe214a76c",
+          "git_blob": "2ca16c53c93a2d09b5fc40eafc632a7ee533310b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scourge-round5.png",
+      "size": 242462,
+      "sha256": "7ff3b681f9d25fb3027dafe8310e3969ad60448249c7f40da43bb18e70f395fc",
+      "original_sha256": "7ff3b681f9d25fb3027dafe8310e3969ad60448249c7f40da43bb18e70f395fc",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scourge-round5.png",
+          "size": 242462,
+          "sha256": "7ff3b681f9d25fb3027dafe8310e3969ad60448249c7f40da43bb18e70f395fc",
+          "git_blob": "9fffc88ca9526d396c368359dc362d366fc49ec4",
           "status": "uploaded"
         }
       ]
