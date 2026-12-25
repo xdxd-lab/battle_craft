@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:21:29.001Z",
+  "as_of": "2026-12-25T17:22:21.478Z",
   "status": "complete",
-  "total_files": 198,
-  "complete_files": 198,
-  "total_parts": 423,
-  "uploaded_parts": 423,
+  "total_files": 199,
+  "complete_files": 199,
+  "total_parts": 425,
+  "uploaded_parts": 425,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4745,6 +4745,29 @@
           "size": 320566,
           "sha256": "a8a567aa46d8295b24b6a904fc3fb54cff61b408851b73a50d0436f46638301d",
           "git_blob": "faa6bd96ec2512611a17823f620fe57c809c2255",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F77-lifecycle-Astra62-round2.zip",
+      "size": 4162979,
+      "sha256": "2e00a7fba95f78024e80da319e6476a74da651824c6c286a3fd09eba19fa1e4a",
+      "original_sha256": "2e00a7fba95f78024e80da319e6476a74da651824c6c286a3fd09eba19fa1e4a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-lifecycle-Astra62-round2.zip/BattleCraft-Scourge-F77-lifecycle-Astra62-round2.zip.part001",
+          "size": 2400000,
+          "sha256": "e08824c5431bd17723ddfbbc6fbb454bd44ab751ca00599cc7ddfe0d6e47365b",
+          "git_blob": "8cfbce1b4e429b30456a760a270aa560e9ee2b87",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-lifecycle-Astra62-round2.zip/BattleCraft-Scourge-F77-lifecycle-Astra62-round2.zip.part002",
+          "size": 1762979,
+          "sha256": "aec435d62be55608e59e85fe290858ac9532829afffadb0b84f29443a2b0f60d",
+          "git_blob": "01fa2c0b213034b3efbbcd6bad197973347b9b84",
           "status": "uploaded"
         }
       ]
