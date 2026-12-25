@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:57:19.146Z",
+  "as_of": "2026-12-25T17:00:33.583Z",
   "status": "in_progress",
   "total_files": 191,
-  "complete_files": 174,
+  "complete_files": 183,
   "total_parts": 412,
-  "uploaded_parts": 346,
+  "uploaded_parts": 369,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -1697,31 +1697,36 @@
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part002",
           "size": 2400000,
           "sha256": "96de8c0162ecb48931cba51219b6cf4bf1e06ca1af1bdb0d988e268de9e36775",
-          "status": "pending"
+          "git_blob": "ce0fc8ee2fcccd98c0cc3c396b6ca831130afb98",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part003",
           "size": 2400000,
           "sha256": "4ecb641cc9f8bcc2ce45adf5b015da4a412f76325c5d0f14df5e9698ca8d5c93",
-          "status": "pending"
+          "git_blob": "ac06ecba7c0b3e1f90f734399d703c0c8edf825c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part004",
           "size": 2400000,
           "sha256": "b333dc1e3f8afe8781953d309e2a742e7540f38e545575c2936b6d6f493a497d",
-          "status": "pending"
+          "git_blob": "0d37d2760da2b8a1d5f949682c1b7c78e6a99547",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part005",
           "size": 2400000,
           "sha256": "5fea157cce11c46e5ec2feb2061fead050ec908b3b0fb6aaf3244ebe1b7cf56e",
-          "status": "pending"
+          "git_blob": "d7ca716b0e6731b58d7b6dfaedbada775e73bd3b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part006",
           "size": 2400000,
           "sha256": "a532e7d89de25d81fd71b709f44674f66a25c57db31bd99e1357234f245f5191",
-          "status": "pending"
+          "git_blob": "323c88708bf9d8b665cf307bde60610c746a0248",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part007",
@@ -1743,37 +1748,43 @@
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part001",
           "size": 2400000,
           "sha256": "bd86adb9cf7016fc12ea9860aa61db62bbb9e574e011a586b623bf1ae25ab411",
-          "status": "pending"
+          "git_blob": "8295b6876af7d458c348cb536787ea94465e71db",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part002",
           "size": 2400000,
           "sha256": "028f11f7fdde57915bab28d7579362eff00ab2b053c1784f555c4cc0a459de1a",
-          "status": "pending"
+          "git_blob": "024eeba97e6544e951bc8b3be830ece87dec76f4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part003",
           "size": 2400000,
           "sha256": "f555e2531822e722c5b459a1dd69f322051335c63f958b3e0ae56e895974d834",
-          "status": "pending"
+          "git_blob": "c5eebdd40c6df802adba4961f3a3c9ebca0db274",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part004",
           "size": 2400000,
           "sha256": "7c2e2e1a5a0b8d5df2802558478e86d89f3bf3a5f1414feb12a380035d6c1bff",
-          "status": "pending"
+          "git_blob": "4ca4c4c5557d7451c5268c9176219ab2188dc679",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part005",
           "size": 2400000,
           "sha256": "73f227d22de481c3d7ebb5429c8cf1c3da59121c5e175ed42b17874b882ac90c",
-          "status": "pending"
+          "git_blob": "1a745f6b4e7882025ce5cae3551bcd4075391bdf",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part006",
           "size": 2400000,
           "sha256": "c6283af29b0a2b78b5966bc62c6013562e2e9de93739508a01dd872e2e99715f",
-          "status": "pending"
+          "git_blob": "c5dd616a08f80e3387d8aba670be5a0eee30d120",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part007",
@@ -1811,7 +1822,8 @@
           "path": "archives/parts/BattleCraft-v6-32-scourge-trace.zip/BattleCraft-v6-32-scourge-trace.zip.part001",
           "size": 2400000,
           "sha256": "865a1e45c30d7e5ef042c21b2da19298d896b75ff449e08eac6cedaf0fe87bb9",
-          "status": "pending"
+          "git_blob": "d63fb11b8e1c2cba259795df087f232e0d001194",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v6-32-scourge-trace.zip/BattleCraft-v6-32-scourge-trace.zip.part002",
@@ -2105,7 +2117,8 @@
           "path": "archives/parts/BattleCraft-v668-Scarab-candidate-lab-20261224.zip/BattleCraft-v668-Scarab-candidate-lab-20261224.zip.part001",
           "size": 2400000,
           "sha256": "236b2275657de73488a3f4587dbfe8f5cebec3b524cf10b48884a170fa3daf6e",
-          "status": "pending"
+          "git_blob": "44505c9eced3e4af6744e7ad87df518df8b5732f",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-Scarab-candidate-lab-20261224.zip/BattleCraft-v668-Scarab-candidate-lab-20261224.zip.part002",
@@ -2159,7 +2172,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-report.zip/BattleCraft-v668-air-native-model-report.zip.part001",
           "size": 2400000,
           "sha256": "e2d1f34f9d039d0d688e59cb7ce7905bf831d9b07c922c734c95c337a867fb2f",
-          "status": "pending"
+          "git_blob": "9d6c87df5aec1747a7503f8b3b22b8ec27d0935f",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-report.zip/BattleCraft-v668-air-native-model-report.zip.part002",
@@ -2181,7 +2195,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-source-raw.zip/BattleCraft-v668-air-native-model-source-raw.zip.part001",
           "size": 2400000,
           "sha256": "89f63a1ca090165ff5e4917d410d5c44b4a0a4bd173d28c318a80d9ca4ed182b",
-          "status": "pending"
+          "git_blob": "2f1814a2d97a46128eaaefab49feb21ae056cc69",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-source-raw.zip/BattleCraft-v668-air-native-model-source-raw.zip.part002",
@@ -2203,7 +2218,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-combat-raw.zip/BattleCraft-v668-air-native-model-web-combat-raw.zip.part001",
           "size": 2400000,
           "sha256": "5e02d44031eb8a90ab189648d3bd13aaa08084b64a44e131b970498862fc2efd",
-          "status": "pending"
+          "git_blob": "e25fddc8ff5046ce2564c61856b555df5fde7211",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-combat-raw.zip/BattleCraft-v668-air-native-model-web-combat-raw.zip.part002",
@@ -2225,25 +2241,29 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part001",
           "size": 2400000,
           "sha256": "8a8357c54a5ae913a3c24f07a6a0a356aa44fd3512eee0fe4edabb485665433e",
-          "status": "pending"
+          "git_blob": "0ca9870f996252324c8bde4fee54158422a4f4b1",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part002",
           "size": 2400000,
           "sha256": "f0c74ba821cf8225222108d70edc766ad52731bc1a83fee82eb716278ca075aa",
-          "status": "pending"
+          "git_blob": "4664e99293ff1ffa889d36c71ed45efd0f282448",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part003",
           "size": 2400000,
           "sha256": "922bbf620ebf52771379288774a22bd95d6d8285cb886085a12525dbff338258",
-          "status": "pending"
+          "git_blob": "14ba66517567f9fb9558c4bceafc4ad821431c6d",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part004",
           "size": 2400000,
           "sha256": "f36979771e5328150e3a37c532e3b81fe9ba418109b65f53858ee5d71779a951",
-          "status": "pending"
+          "git_blob": "eca88f12a82bdf2b9fdf08170f5cc4166461929a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part005",
@@ -2481,13 +2501,15 @@
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part001",
           "size": 2400000,
           "sha256": "bd82035412b33cbfa4aac1f5bbab70c62f34a029687bb9504a5b28125316ec73",
-          "status": "pending"
+          "git_blob": "abd9fdb14572d67fb4ccf26c9723196d27e69f8f",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part002",
           "size": 2400000,
           "sha256": "5862cc68d873fbe0d3dc6a0d7a52b434278a59466527a33b7b9f814b97dadb58",
-          "status": "pending"
+          "git_blob": "f207b183a77ed89c532556993592e6386856f9aa",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part003",
@@ -4361,7 +4383,8 @@
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-03.zip/BattleCraft-Scourge-20261226-Sol-Raw-03.zip.part004",
           "size": 2400000,
           "sha256": "2be277d3c8d2fd2fed1d8563f2ef531318c6064a35b01ce3b6236d3f5597ab6e",
-          "status": "pending"
+          "git_blob": "3a792d9b928338dec9c3a6dcf60d4509e9a1a791",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-03.zip/BattleCraft-Scourge-20261226-Sol-Raw-03.zip.part005",
