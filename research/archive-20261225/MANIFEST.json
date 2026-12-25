@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:07:09.415Z",
+  "as_of": "2026-12-25T17:08:51.605Z",
   "status": "complete",
-  "total_files": 191,
-  "complete_files": 191,
-  "total_parts": 412,
-  "uploaded_parts": 412,
+  "total_files": 194,
+  "complete_files": 194,
+  "total_parts": 415,
+  "uploaded_parts": 415,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4605,6 +4605,54 @@
           "size": 1746,
           "sha256": "24232fed44a2b584ba2e521feee57b9216352ba9c1fea5bc0ee22c6c75d2164f",
           "git_blob": "a2f3c86f15eb6d7341c1acac0b50958055ff0551",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-edge-holdouts-Astra.zip",
+      "size": 1509867,
+      "sha256": "b3457d0ee0c19a94171afbbe1da5e66f169670b2533d09f276f88320970c3341",
+      "original_sha256": "b3457d0ee0c19a94171afbbe1da5e66f169670b2533d09f276f88320970c3341",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-Scarab-F77-edge-holdouts-Astra.zip",
+          "size": 1509867,
+          "sha256": "b3457d0ee0c19a94171afbbe1da5e66f169670b2533d09f276f88320970c3341",
+          "git_blob": "7bf218ad123be324fb3c14b2109fab8fdd421814",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-F77-edge-holdouts.png",
+      "size": 166549,
+      "sha256": "29eb6d914edafb1e8f2403d2517237c22a774ea3b03a0472222907ca1a1c8816",
+      "original_sha256": "29eb6d914edafb1e8f2403d2517237c22a774ea3b03a0472222907ca1a1c8816",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/Scarab-F77-edge-holdouts.png",
+          "size": 166549,
+          "sha256": "29eb6d914edafb1e8f2403d2517237c22a774ea3b03a0472222907ca1a1c8816",
+          "git_blob": "49ad26414158d1cad890e2e9db082be561d32b7e",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-Warbringer-loss-and-route-20261226.zip",
+      "size": 1461953,
+      "sha256": "fbc8e2581259bad768ba8d803472d9f563abbfcd5e36011ac1aa8a3ce92e5b6d",
+      "original_sha256": "fbc8e2581259bad768ba8d803472d9f563abbfcd5e36011ac1aa8a3ce92e5b6d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-Warbringer-loss-and-route-20261226.zip",
+          "size": 1461953,
+          "sha256": "fbc8e2581259bad768ba8d803472d9f563abbfcd5e36011ac1aa8a3ce92e5b6d",
+          "git_blob": "8d6c07d5fce15e960c48f197318c2652a154ac2e",
           "status": "uploaded"
         }
       ]
