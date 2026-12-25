@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T23:14:54.849Z",
+  "as_of": "2026-12-25T23:26:12.732Z",
   "status": "complete",
-  "total_files": 220,
-  "complete_files": 220,
-  "total_parts": 461,
-  "uploaded_parts": 461,
+  "total_files": 221,
+  "complete_files": 221,
+  "total_parts": 462,
+  "uploaded_parts": 462,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5209,6 +5209,22 @@
           "size": 330972,
           "sha256": "79e438974bd0fe557eb4d0fb758351fe4cc3d8ffe59abf33fe62f5df7a1ac2d8",
           "git_blob": "429ffd8aac8d250e88a4813a590989438d7de40e",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "SCARAB-PURCHASE-CONTROL-GATE-20261226.md",
+      "size": 2953,
+      "sha256": "a54219d78e6b0f3d06a411789b19b17d7476bf1df3aecb27c20b28bd0ce6451d",
+      "original_sha256": "a54219d78e6b0f3d06a411789b19b17d7476bf1df3aecb27c20b28bd0ce6451d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/SCARAB-PURCHASE-CONTROL-GATE-20261226.md",
+          "size": 2953,
+          "sha256": "a54219d78e6b0f3d06a411789b19b17d7476bf1df3aecb27c20b28bd0ce6451d",
+          "git_blob": "e1cac0906fe43a2db2210f9d46b8a7adc64bbd7c",
           "status": "uploaded"
         }
       ]
