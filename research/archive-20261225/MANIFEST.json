@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:25:03.278Z",
+  "as_of": "2026-12-25T16:28:17.299Z",
   "status": "in_progress",
   "total_files": 176,
   "complete_files": 143,
   "total_parts": 321,
-  "uploaded_parts": 149,
+  "uploaded_parts": 173,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -199,7 +199,8 @@
           "path": "archives/parts/BC-v664-range-research.zip/BC-v664-range-research.zip.part002",
           "size": 483750,
           "sha256": "53750e0ab01d61b4c01e605b62fb338c3ed64e88c1d4000981c9b97f859371b2",
-          "status": "pending"
+          "git_blob": "a14761b5bfe06442421f94af4d00e76d6f32428f",
+          "status": "uploaded"
         }
       ]
     },
@@ -444,7 +445,8 @@
           "path": "archives/parts/BattleCraft-20261222-0200-研究對照.zip/BattleCraft-20261222-0200-研究對照.zip.part002",
           "size": 819711,
           "sha256": "ef9c37b6878dd153efb373a4765988e687266f43c0f9bc681a362171893cdfd4",
-          "status": "pending"
+          "git_blob": "195d0a007887ef31d8c503dc84f42d9c3e88a1e3",
+          "status": "uploaded"
         }
       ]
     },
@@ -561,7 +563,8 @@
           "path": "archives/parts/BattleCraft-F72-airkeys-and-repulsion.zip/BattleCraft-F72-airkeys-and-repulsion.zip.part002",
           "size": 1612474,
           "sha256": "0d5a6f1e1e5ed1ef2caf9fc23ea2479826fcca41a18aa62aae97726dfa4209a4",
-          "status": "pending"
+          "git_blob": "d640ecca0656a55c5e9b3aab6d9780048d117a73",
+          "status": "uploaded"
         }
       ]
     },
@@ -636,7 +639,8 @@
           "path": "archives/parts/BattleCraft-F75-Scourge-arrival-phase-night.zip/BattleCraft-F75-Scourge-arrival-phase-night.zip.part002",
           "size": 1216354,
           "sha256": "bb85fcc0583332fa14dd7ce5236f08771c5b436a46f8b2daae73bf681101d914",
-          "status": "pending"
+          "git_blob": "5910267bd780cf11111caa0975118e865c0a8584",
+          "status": "uploaded"
         }
       ]
     },
@@ -681,7 +685,8 @@
           "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part006",
           "size": 1532030,
           "sha256": "4c98f2265659fd6205c395552ba3b13dbe527e51ae3c1fbacb31b4e6312f11c4",
-          "status": "pending"
+          "git_blob": "ae7676590cefe545f1f044f91a0d7e6ad527764d",
+          "status": "uploaded"
         }
       ]
     },
@@ -756,7 +761,8 @@
           "path": "archives/parts/BattleCraft-F75-purchase-phase-continuous-1224.zip/BattleCraft-F75-purchase-phase-continuous-1224.zip.part002",
           "size": 334996,
           "sha256": "d7bcf9e262933e96c920adc14a57754e68bb719d3a2d49a3ca4f708ef239582e",
-          "status": "pending"
+          "git_blob": "fed0cb3c4407fad3b90807234a84a8a3d5c069d6",
+          "status": "uploaded"
         }
       ]
     },
@@ -943,7 +949,8 @@
           "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part003",
           "size": 1670607,
           "sha256": "6e5c95c9adb0041da15068b0af1bfabba3fc6f438fb57360e62e8e9f42f0f2dd",
-          "status": "pending"
+          "git_blob": "e267ac7ba76c5d9b33d576f68277ff18862734d5",
+          "status": "uploaded"
         }
       ]
     },
@@ -1091,7 +1098,8 @@
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part023",
           "size": 427564,
           "sha256": "534e3e7c13fcbb574995d17959319e2589a344af47624c4bb8ff9f05bd91284c",
-          "status": "pending"
+          "git_blob": "d1490087e88a61a7427238f1e9f8490a601a52ca",
+          "status": "uploaded"
         }
       ]
     },
@@ -1331,7 +1339,8 @@
           "path": "archives/parts/BattleCraft-Scourge-F72-Cross-20261224.zip/BattleCraft-Scourge-F72-Cross-20261224.zip.part002",
           "size": 490099,
           "sha256": "3bed9400c2932a92bb375b70ec68ecbe63485ca9e2b5387b58a6dec8c53cceee",
-          "status": "pending"
+          "git_blob": "66d65aeee59fdc7ea5e7fd64b04bb693cf973f04",
+          "status": "uploaded"
         }
       ]
     },
@@ -1424,7 +1433,8 @@
           "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part006",
           "size": 1233042,
           "sha256": "d9b80a1553a16bbc3c58cad7d434b358c071c63b885f87bb191076cbfe0f5e68",
-          "status": "pending"
+          "git_blob": "ca6061ed77d01781184243e265d01c19461d6b12",
+          "status": "uploaded"
         }
       ]
     },
@@ -1509,7 +1519,8 @@
           "path": "archives/parts/BattleCraft-ground-collision-stage-20261224.zip/BattleCraft-ground-collision-stage-20261224.zip.part002",
           "size": 733803,
           "sha256": "82a464302263f17fb7a21c94f2a2943ef8516ac56f1e865a5aa83c33ada6461e",
-          "status": "pending"
+          "git_blob": "80b0ad4abe1dfd306602791214610032b6ffb402",
+          "status": "uploaded"
         }
       ]
     },
@@ -1646,7 +1657,8 @@
           "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part007",
           "size": 1841530,
           "sha256": "e7b389fb40edf062efc3c7513641834b2063661cc1f15d2576d6ea2e2d1a3177",
-          "status": "pending"
+          "git_blob": "3a3d1eb568c459d928b0cc77b3c50e0d864c1868",
+          "status": "uploaded"
         }
       ]
     },
@@ -1697,7 +1709,8 @@
           "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part007",
           "size": 1841330,
           "sha256": "b2b0c492f9664629cfcb19f01158b082cc562572fd1f120faaf7ae5043e212c1",
-          "status": "pending"
+          "git_blob": "d0fb681432a28e34db94c189b6f83e9bd9da3ab8",
+          "status": "uploaded"
         }
       ]
     },
@@ -1734,7 +1747,8 @@
           "path": "archives/parts/BattleCraft-v6-32-scourge-trace.zip/BattleCraft-v6-32-scourge-trace.zip.part002",
           "size": 1778334,
           "sha256": "77324bb4ef992f8a9666b5ddc38429ab675fa08f2645c03438db008d5e574205",
-          "status": "pending"
+          "git_blob": "17bc015cf8997a712e623a0e50e1e915523e7500",
+          "status": "uploaded"
         }
       ]
     },
@@ -2027,7 +2041,8 @@
           "path": "archives/parts/BattleCraft-v668-Scarab-candidate-lab-20261224.zip/BattleCraft-v668-Scarab-candidate-lab-20261224.zip.part002",
           "size": 1037336,
           "sha256": "42bfefe8d50338fd761793407f4534d02c70125395cac29bd68f8c51209b1585",
-          "status": "pending"
+          "git_blob": "d8796a512bd6cb6f38d9392c745c734cdb485f58",
+          "status": "uploaded"
         }
       ]
     },
@@ -2080,7 +2095,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-report.zip/BattleCraft-v668-air-native-model-report.zip.part002",
           "size": 1000915,
           "sha256": "0c842d64bd78e88ce890215b0cef37601a1fb7ddc153944ce395c989ffd1de2f",
-          "status": "pending"
+          "git_blob": "20dc6453eb497e39864d4b215a3123cdce75f20a",
+          "status": "uploaded"
         }
       ]
     },
@@ -2101,7 +2117,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-source-raw.zip/BattleCraft-v668-air-native-model-source-raw.zip.part002",
           "size": 1078734,
           "sha256": "7c4b0c4f702acc9fb229874493fe5ae373186f8a150a3d7b845717dd6775e5be",
-          "status": "pending"
+          "git_blob": "aa314ba89d2e009cde8e8ea6129659ad8344be67",
+          "status": "uploaded"
         }
       ]
     },
@@ -2122,7 +2139,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-combat-raw.zip/BattleCraft-v668-air-native-model-web-combat-raw.zip.part002",
           "size": 1571040,
           "sha256": "ddc240e45674af08c128393df118592f76e40ac4c9ef00cdc4a66cce60e34aba",
-          "status": "pending"
+          "git_blob": "61bfcfe20fcd008bb0f7ba5ddb9b4a1895377ab5",
+          "status": "uploaded"
         }
       ]
     },
@@ -2161,7 +2179,8 @@
           "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part005",
           "size": 1054173,
           "sha256": "4777556ee7895bb166fe2d8a8bdf0f92a8c35cebe2f2ac96dc7921bfd075c9d9",
-          "status": "pending"
+          "git_blob": "d21ddf8818b649ecb59b47b15852bcbe80fd988d",
+          "status": "uploaded"
         }
       ]
     },
@@ -2359,7 +2378,8 @@
           "path": "archives/parts/BattleCraft-v674-Scarab-path-contact-gates-round2.zip/BattleCraft-v674-Scarab-path-contact-gates-round2.zip.part002",
           "size": 870417,
           "sha256": "5cef896672d0e68445a23b7b06e08de931abc63fee004e2a114ba3188b50d3de",
-          "status": "pending"
+          "git_blob": "fd6951dde3ef8f264a58a666c862371dc5cb91c0",
+          "status": "uploaded"
         }
       ]
     },
@@ -2540,7 +2560,8 @@
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part026",
           "size": 1228916,
           "sha256": "37cd15f1337698cff149f1f3533eeaf4df902307a90d4d152834c262381648d7",
-          "status": "pending"
+          "git_blob": "c8483f253cddbba0e207b0bbd69cb847fb95c2af",
+          "status": "uploaded"
         }
       ]
     },
@@ -2819,7 +2840,8 @@
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part007",
           "size": 900019,
           "sha256": "196943f1477feef88711831885c8931c243bdf4fb12609e1eca57c109620ad68",
-          "status": "pending"
+          "git_blob": "5e6dc8558b55e541a8330dc2f1f48bf86202d194",
+          "status": "uploaded"
         }
       ]
     },
@@ -3302,7 +3324,8 @@
           "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part007",
           "size": 431422,
           "sha256": "dbf14482e9ee0a90cd8ddc792b45d9a17277b5697a093d8b488b039a48209368",
-          "status": "pending"
+          "git_blob": "c91ba944e137c719c1144f3c47c19b3cae336bb3",
+          "status": "uploaded"
         }
       ]
     },
@@ -3341,7 +3364,8 @@
           "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part005",
           "size": 1758848,
           "sha256": "0d47848a7ee051d42b0b3b52d0f731956cc42509f4f273978b6077a2e6d6f444",
-          "status": "pending"
+          "git_blob": "eb323842a4a5baac47d7ab4601e8b65fa5bbfdd3",
+          "status": "uploaded"
         }
       ]
     },
