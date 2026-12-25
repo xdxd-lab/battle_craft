@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:37:12.263Z",
+  "as_of": "2026-12-25T16:43:51.718Z",
   "status": "in_progress",
-  "total_files": 179,
-  "complete_files": 154,
-  "total_parts": 325,
-  "uploaded_parts": 219,
+  "total_files": 183,
+  "complete_files": 160,
+  "total_parts": 333,
+  "uploaded_parts": 251,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -970,13 +970,15 @@
           "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part001",
           "size": 2400000,
           "sha256": "a4f1d33c58b8d0b0eba6015bcca4933dbbbcbc17623fcdd5765ed6edfee8b395",
-          "status": "pending"
+          "git_blob": "a122b9c9e5d6d4969f460c0d93e0e9e4d7bc2ff9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part002",
           "size": 2400000,
           "sha256": "cb1fa7d1873e03751720c47ca6cb3871d29a71ff2519325ef5b7a1d0a5cac0a3",
-          "status": "pending"
+          "git_blob": "6f84e52e841d1b66322fa7b2a526b09aebe910fc",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part003",
@@ -1005,127 +1007,148 @@
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part002",
           "size": 2400000,
           "sha256": "9b147bf4dc2536d3182c5887df39840929d4f4a42b720d7e7facc1c449532f79",
-          "status": "pending"
+          "git_blob": "51d44bf922284159f4ff59952008471d9f7954ab",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part003",
           "size": 2400000,
           "sha256": "84e6e7e3058173b8ed484191a691cd22a89cfb61cc9e84af27c468d74de5d76f",
-          "status": "pending"
+          "git_blob": "53d17cd067d0849c56519bb6187554bc09525938",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part004",
           "size": 2400000,
           "sha256": "47732074b3a73a2cab55312148d5216d44b82b76b85b0f0983e1172f77adacb0",
-          "status": "pending"
+          "git_blob": "5f3d10c0c185858cd62bb81e5742f939ed69d48a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part005",
           "size": 2400000,
           "sha256": "0fe8edb73d0f01ee11e4bf1e1ddf17ed8983976504e441ef9b8bf96051516933",
-          "status": "pending"
+          "git_blob": "b4e7666ba7ee56031d8f27256badaf007dfc6638",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part006",
           "size": 2400000,
           "sha256": "6cc7c96c126fc70e2cd8fa5c4781864c4286e4b9b355ba761b205a1c305cb213",
-          "status": "pending"
+          "git_blob": "bb7ac2ff688e2f5c1c5706eb264690e5d14ad7c5",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part007",
           "size": 2400000,
           "sha256": "a3d1706682733db98964bf6cf83c9eab6a30a293dd98b9217bd81ee192469e7a",
-          "status": "pending"
+          "git_blob": "4b4aab17a43e51a5aab17afdce481e8278dbef9b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part008",
           "size": 2400000,
           "sha256": "d5d42847d09c6a81358ef3724943e79884f5fbe9cc5f3665d3ed9cc80fd400c2",
-          "status": "pending"
+          "git_blob": "9b985026d0dc5fa6a9cebafbc8d7266fca088b99",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part009",
           "size": 2400000,
           "sha256": "f1978f70199480a6544ff44cd148ba721e35305d1445c00f01e7c154479bba12",
-          "status": "pending"
+          "git_blob": "df0975f6217eb9ba9d0f89b1000fc2273635331c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part010",
           "size": 2400000,
           "sha256": "e9ddf7d85d6e053400cd637b58d825d9ab994042d1999ca2239e46312bf0f9c4",
-          "status": "pending"
+          "git_blob": "ada54ae667c9742f0afb04f4f71d64983ad3baf6",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part011",
           "size": 2400000,
           "sha256": "73fee3b502b4c9e222aae44941d2857198293072fb960f2d59cc582c8a426ce2",
-          "status": "pending"
+          "git_blob": "a347dcb24d5493f44bb73b9116630b4e4f2492c4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part012",
           "size": 2400000,
           "sha256": "87e63da7c2ad3213ddb58dc1b5d88a8ed51f7d39b2522e1e48fd2117a9c7d8e4",
-          "status": "pending"
+          "git_blob": "224651fd29599daedfb83d6cf29a2663328e093c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part013",
           "size": 2400000,
           "sha256": "5267959f0bd8b67b1385c2101c744fe7a5ba4c97b80a28f3c4d992e5e7a9e52e",
-          "status": "pending"
+          "git_blob": "05419c97992f63fccd0a4637e30cb2c54d46774a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part014",
           "size": 2400000,
           "sha256": "d5fc599c4efcd8e1bc89ba3cc5e1020f24e1ded7678241bf2755c3552a53a62e",
-          "status": "pending"
+          "git_blob": "dcb7281be94fa6d2de64dcd73d4ad98687b8e75a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part015",
           "size": 2400000,
           "sha256": "9276fa9da25d50f433675fd4d4579fad60570ebe470bc8efeabb686e6378523e",
-          "status": "pending"
+          "git_blob": "cc83ae79ce3cdf4354b6d1e68e72eb0353c48e6e",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part016",
           "size": 2400000,
           "sha256": "b4392081f1e05ecb1f5435486e500a4f8eb65c9fe9999ec0f44b9418628127d9",
-          "status": "pending"
+          "git_blob": "d338ca5f09853627f0024304357e5cfd9517d42d",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part017",
           "size": 2400000,
           "sha256": "7379fe5853ec2a57085127020ea546b25611858db90228cfd6facc8004f6f267",
-          "status": "pending"
+          "git_blob": "bdc39533f1651f32e7f7c3ad577bce34968b4dc9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part018",
           "size": 2400000,
           "sha256": "303e4d49dde91e4b99b0225ea6e9f9f04c1047f57172414d334cb135a95b2715",
-          "status": "pending"
+          "git_blob": "63a45469778407c62ed001d108446baeebf6d362",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part019",
           "size": 2400000,
           "sha256": "3a63931f665485ece3a4cafaba1be40f9f9327ff13b34ea58fa63f652f6b1248",
-          "status": "pending"
+          "git_blob": "14a9bfa540f19ba4c167c5703fc11d26de9a11c5",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part020",
           "size": 2400000,
           "sha256": "6c7a65f63b1a37f821c6b7274f257fb69f7f462242f4cc51f36a673e05564e5a",
-          "status": "pending"
+          "git_blob": "e678514b6a920611d78b4a761f585ba937069034",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part021",
           "size": 2400000,
           "sha256": "b9f086605b80c78d1a3b6fd7fc8e9471b51c648125a8bfd2a1d40c1c81fa164b",
-          "status": "pending"
+          "git_blob": "f7f5e3d3d999f8e98339738c91b9350ee4eae4e2",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part022",
           "size": 2400000,
           "sha256": "2134d1bccb1a2e70588165a1da15dc36ed7c0e818c2dc428800ee09a5310de7b",
-          "status": "pending"
+          "git_blob": "d5a4c4a87f9a24793219fc495559f2164855fe12",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part023",
@@ -1163,7 +1186,8 @@
           "path": "archives/parts/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip.part001",
           "size": 2400000,
           "sha256": "9f7fb32266cab0db671947f424e88bee8ee9c8209bce1cdacf8551f06adafe3c",
-          "status": "pending"
+          "git_blob": "7b94fee73e5f17239196db80ed96fe2e369060a6",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip.part002",
@@ -3782,6 +3806,98 @@
           "size": 439751,
           "sha256": "e593bcb18908298338746f796375c31ab0ec23caaf3ebfd698059b7df953471d",
           "git_blob": "62d5bd1cbc8f9f88affb7ff7787b6e29dda23875",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-route-replan-Sol.zip",
+      "size": 8253945,
+      "sha256": "5318caf275039d44cb73d519ab4f4954b5da1b3165e8660270f07015d60c4826",
+      "original_sha256": "5318caf275039d44cb73d519ab4f4954b5da1b3165e8660270f07015d60c4826",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-route-replan-Sol.zip/BattleCraft-Scarab-F77-route-replan-Sol.zip.part001",
+          "size": 2400000,
+          "sha256": "f41d68f6dec9e21ef80ec6e01c591a9e6d646d637a6027ff111eafc0d4d6206c",
+          "git_blob": "0b6583ca4884e996f33e5d78d499ac2458929927",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-route-replan-Sol.zip/BattleCraft-Scarab-F77-route-replan-Sol.zip.part002",
+          "size": 2400000,
+          "sha256": "fd67c78ba7af1f4b4dc9d77ccdff5e77a21dc3774a993cd26205323dcec310f7",
+          "git_blob": "2d4ff7165c6eb4cdfe69128631ac64161bd74ef9",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-route-replan-Sol.zip/BattleCraft-Scarab-F77-route-replan-Sol.zip.part003",
+          "size": 2400000,
+          "sha256": "d169147896a835398a1055ddf85cabc4092730c0df5212fa33e5546959540bab",
+          "git_blob": "a24a7545a35bfe021082b86c281cd6b7c1e13b9b",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-route-replan-Sol.zip/BattleCraft-Scarab-F77-route-replan-Sol.zip.part004",
+          "size": 1053945,
+          "sha256": "32c93a81b385715e81bbdbf1a1ebe435a4900cb4b53502b746376de803a6f556",
+          "git_blob": "252d841dc04f8da24251000fe0d78f19c947c1f9",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-Sol-final-checks.zip",
+      "size": 1572357,
+      "sha256": "595631eef9368aa2360865d6e1a7150d2783b256f5147942a94223100c10f0a2",
+      "original_sha256": "595631eef9368aa2360865d6e1a7150d2783b256f5147942a94223100c10f0a2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-F77-Sol-final-checks.zip",
+          "size": 1572357,
+          "sha256": "595631eef9368aa2360865d6e1a7150d2783b256f5147942a94223100c10f0a2",
+          "git_blob": "b3dc1c52a1dad45d86a6990300857855f3024aa6",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Warbringer-F77-Sol-followup.zip",
+      "size": 995377,
+      "sha256": "28ab6f0fe94001cf3d2fc2fa4a6c49747b1e3633d29ad2753e24a7f7fcc20b80",
+      "original_sha256": "28ab6f0fe94001cf3d2fc2fa4a6c49747b1e3633d29ad2753e24a7f7fcc20b80",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Warbringer-F77-Sol-followup.zip",
+          "size": 995377,
+          "sha256": "28ab6f0fe94001cf3d2fc2fa4a6c49747b1e3633d29ad2753e24a7f7fcc20b80",
+          "git_blob": "f7249274b1368876880b6d4b2fd495fb24a6c09c",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-20261226-Sol-Final-Research.zip",
+      "size": 3220020,
+      "sha256": "dab9315644b89eb311e946239e3ede1f1f2cb21cb5a8dce1afa2630a2c2b3e2d",
+      "original_sha256": "dab9315644b89eb311e946239e3ede1f1f2cb21cb5a8dce1afa2630a2c2b3e2d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Final-Research.zip/BattleCraft-Scourge-20261226-Sol-Final-Research.zip.part001",
+          "size": 2400000,
+          "sha256": "3742a81853efdc93a5825b6857c5c3414505fb4d42e7b21e15e269fd2770ad37",
+          "git_blob": "f8c81d88d92465dca6f397ee3a07bf8de73c4f13",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Final-Research.zip/BattleCraft-Scourge-20261226-Sol-Final-Research.zip.part002",
+          "size": 820020,
+          "sha256": "b524624bebd3983e30ab5a45aa1e55f8c0e7e82c5ef146a761aedecb5563fdb6",
+          "git_blob": "0e15db63df07fa4623260f9d5ef469de12347e37",
           "status": "uploaded"
         }
       ]
