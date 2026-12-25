@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:06:44.806Z",
-  "status": "in_progress",
+  "as_of": "2026-12-25T17:07:09.415Z",
+  "status": "complete",
   "total_files": 191,
-  "complete_files": 190,
+  "complete_files": 191,
   "total_parts": 412,
-  "uploaded_parts": 411,
+  "uploaded_parts": 412,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -2750,7 +2750,8 @@
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part004",
           "size": 2400000,
           "sha256": "da99868b055e9b71d4dba0569165d43a2e72cfb358df1346f16ca330d0b08aa9",
-          "status": "pending"
+          "git_blob": "5a1994bff57eb27c845597f36852e5e1eff6450a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part005",
