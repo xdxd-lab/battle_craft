@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:31:58.222Z",
+  "as_of": "2026-12-25T16:37:12.263Z",
   "status": "in_progress",
-  "total_files": 176,
-  "complete_files": 151,
-  "total_parts": 321,
-  "uploaded_parts": 197,
+  "total_files": 179,
+  "complete_files": 154,
+  "total_parts": 325,
+  "uploaded_parts": 219,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -816,37 +816,43 @@
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part005",
           "size": 2400000,
           "sha256": "279f791649bc93de8d13db5a28f1cc7ea5f8832b6933a1dcb7e62bd3917897db",
-          "status": "pending"
+          "git_blob": "5d653bc3dc678060ac8bc0a765b9476cc943fa35",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part006",
           "size": 2400000,
           "sha256": "817c2fc3b93ab7c6f2581e490352be2fcc902e4b0949cde9d7edbd7010cb8f21",
-          "status": "pending"
+          "git_blob": "2e5125a6621a8dbe3f2b671df71b69193543f5d2",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part007",
           "size": 2400000,
           "sha256": "25e29488cfb1db28c9401ed8a63f39dcc7133a872559bbff1cba02c04732f91c",
-          "status": "pending"
+          "git_blob": "2f40e0c45248eb801829bc5162086303291c9cbe",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part008",
           "size": 2400000,
           "sha256": "a1551719e7800c84d870afe01a03ac89d8cb65cd0e4eba3e38c516bdb59bf190",
-          "status": "pending"
+          "git_blob": "e738a22f57219b1751f365ef17ebdaa6396a8d63",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part009",
           "size": 2400000,
           "sha256": "6087a0749d09597a6a9084fdf91a98f898904c867d3641163c9deec265115d6f",
-          "status": "pending"
+          "git_blob": "11a9604306343f2259c40e1847b19db90f9235a6",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part010",
           "size": 2400000,
           "sha256": "2bcb8e9f1d5d34fe9c2ff51ecd29242a2d56d7e2ff7436e330508c39a07c517d",
-          "status": "pending"
+          "git_blob": "7dfcb67df551e356f52c658ce7cdbdf159fa05c9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part011",
@@ -858,31 +864,36 @@
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part012",
           "size": 2400000,
           "sha256": "93d9a6e195cc447acc399642924362dae7d97fd8dc342e69b179bf6b38055b56",
-          "status": "pending"
+          "git_blob": "7652c398cdce4ddb62d89e6a1026290eae98be7c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part013",
           "size": 2400000,
           "sha256": "698c4e50ec3dc56ebcd386435c38ca99191ee0745810e773bfc45b28cbd70d9e",
-          "status": "pending"
+          "git_blob": "29693165e650cfe3c42a2fbd4424539c9a138e12",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part014",
           "size": 2400000,
           "sha256": "58d64a1d8b96b4748a4a96409b08e8677244e28ea9029ba5fdea110b85156b16",
-          "status": "pending"
+          "git_blob": "6a7869c78b4584958c0eb43bb3390e84a0bf115c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part015",
           "size": 2400000,
           "sha256": "adc907724a6ccc4fb7a3e8ab488b39780c388b6d4bea67be9205844ea9edf2ee",
-          "status": "pending"
+          "git_blob": "0f29c98c938798bb778ebc4ed33ae6b44a82a0a4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part016",
           "size": 2400000,
           "sha256": "ae2940fdf214a37cdd345b00e4fbe43ffa81d6e518429533bbc47e679edaf4bb",
-          "status": "pending"
+          "git_blob": "7b5038bd4005566d629082235c0faefa6ee9b8f4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part017",
@@ -894,43 +905,50 @@
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part018",
           "size": 2400000,
           "sha256": "24f7532d1010ce96d42152b6c748ac78e43265e14946e9d89ecccf1728eae31e",
-          "status": "pending"
+          "git_blob": "12554b38c7ba59ef4d6cafa3535d02b0f4cffa94",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part019",
           "size": 2400000,
           "sha256": "e524155aad100af32e17971c48d64b6b68a7f75d198cebc8df70d60f21c2990a",
-          "status": "pending"
+          "git_blob": "a48b70b3892b8fe7378dd6ddf5a7b9b82478adfd",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part020",
           "size": 2400000,
           "sha256": "ee840819e1cc5087ffb65bd5e7ef2b301e939bed30af9ba3bcb01adbd1de617f",
-          "status": "pending"
+          "git_blob": "f5625e2b5437e6edc7f9ad89cd2c27ff4b609551",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part021",
           "size": 2400000,
           "sha256": "359b839f310755ed98b5fcd3d21caa1105eccf894f5437ea685682a82da43c9d",
-          "status": "pending"
+          "git_blob": "b66f6d6f85c6bf1ac02968507790e2eaaa2cb780",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part022",
           "size": 2400000,
           "sha256": "bf59fa03367368c4c6ea58884a04885f6182dbad3547bdc124a6839e94785a0d",
-          "status": "pending"
+          "git_blob": "d4a0a474fa2eecc64482df119e39f62cb99367c3",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part023",
           "size": 2400000,
           "sha256": "006116d26a9a1eec204bbb7f7048a25f5da2e6d3d0ae7c0bb49f4ff942ff8726",
-          "status": "pending"
+          "git_blob": "42da94198ef4ec4eae5f1f7968f01d33f2499285",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part024",
           "size": 2400000,
           "sha256": "e8a9bf32aeea8652314a65986fc1b9d2592c7536cb76e3562f7897c722510d67",
-          "status": "pending"
+          "git_blob": "08ce6805da8a298e5fcc7786d899fb5be3bf077e",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part025",
@@ -3709,6 +3727,61 @@
           "size": 383463,
           "sha256": "31679a9cfd6818fa4a94ae4a426b2138b13a67b52c52c18146cd6ff3f9715379",
           "git_blob": "1de7d235152e499ba48944696d17f03b64d9433b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-Sol-phase-checkpoint.zip",
+      "size": 657585,
+      "sha256": "da486142084ee688b193848022d878b8a7eab2fed998b1963090d9086fd8eca0",
+      "original_sha256": "da486142084ee688b193848022d878b8a7eab2fed998b1963090d9086fd8eca0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-F77-Sol-phase-checkpoint.zip",
+          "size": 657585,
+          "sha256": "da486142084ee688b193848022d878b8a7eab2fed998b1963090d9086fd8eca0",
+          "git_blob": "ef4747658b4541679c63139f48f7ea285a64749b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Warbringer-F77-Sol-junction.zip",
+      "size": 1429433,
+      "sha256": "6ca9cf6d373fb4d36c1546431d031da0c17c30239b3c149d890375d0e200c0a7",
+      "original_sha256": "6ca9cf6d373fb4d36c1546431d031da0c17c30239b3c149d890375d0e200c0a7",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Warbringer-F77-Sol-junction.zip",
+          "size": 1429433,
+          "sha256": "6ca9cf6d373fb4d36c1546431d031da0c17c30239b3c149d890375d0e200c0a7",
+          "git_blob": "ec582ee933d2fb28a93dbe87a1b82393664bf1a0",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-20261226-Sol-Research.zip",
+      "size": 2839751,
+      "sha256": "0ab899a8a778f5c23eade2b78b5960d7d252ec92bdb2605e0ef4604af6757862",
+      "original_sha256": "0ab899a8a778f5c23eade2b78b5960d7d252ec92bdb2605e0ef4604af6757862",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Research.zip/BattleCraft-Scourge-20261226-Sol-Research.zip.part001",
+          "size": 2400000,
+          "sha256": "72453c634d5ee374f317613fe26cd844444acee3f9be9ceea1becfdf0f2e2bd5",
+          "git_blob": "9526f05aa56f2d97cc062e32bfd777e88223a1be",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Research.zip/BattleCraft-Scourge-20261226-Sol-Research.zip.part002",
+          "size": 439751,
+          "sha256": "e593bcb18908298338746f796375c31ab0ec23caaf3ebfd698059b7df953471d",
+          "git_blob": "62d5bd1cbc8f9f88affb7ff7787b6e29dda23875",
           "status": "uploaded"
         }
       ]
