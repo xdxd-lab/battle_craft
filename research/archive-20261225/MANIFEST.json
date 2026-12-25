@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T22:41:58.189Z",
+  "as_of": "2026-12-25T23:02:06.807Z",
   "status": "complete",
-  "total_files": 211,
-  "complete_files": 211,
-  "total_parts": 446,
-  "uploaded_parts": 446,
+  "total_files": 212,
+  "complete_files": 212,
+  "total_parts": 447,
+  "uploaded_parts": 447,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5023,6 +5023,22 @@
           "size": 188105,
           "sha256": "ccf80713b264a64191c5fb8d3a9585dac44342dff8fb77e4e88e4e1255fbdf42",
           "git_blob": "1c53bbf517515e372d8b70c543c2a5019143ed17",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "ASTRA-SOL-ROUND5-PLAN-20261226.md",
+      "size": 3917,
+      "sha256": "ed51a20e72667e985e0674bd03b011d8b86a0dadce5244ac197aa1ef28b73a21",
+      "original_sha256": "ed51a20e72667e985e0674bd03b011d8b86a0dadce5244ac197aa1ef28b73a21",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/ASTRA-SOL-ROUND5-PLAN-20261226.md",
+          "size": 3917,
+          "sha256": "ed51a20e72667e985e0674bd03b011d8b86a0dadce5244ac197aa1ef28b73a21",
+          "git_blob": "331df779d877da655944ca51098ba8412117855a",
           "status": "uploaded"
         }
       ]
