@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T23:12:22.039Z",
+  "as_of": "2026-12-25T23:14:54.849Z",
   "status": "complete",
-  "total_files": 214,
-  "complete_files": 214,
-  "total_parts": 450,
-  "uploaded_parts": 450,
+  "total_files": 220,
+  "complete_files": 220,
+  "total_parts": 461,
+  "uploaded_parts": 461,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5078,6 +5078,137 @@
           "size": 242462,
           "sha256": "7ff3b681f9d25fb3027dafe8310e3969ad60448249c7f40da43bb18e70f395fc",
           "git_blob": "9fffc88ca9526d396c368359dc362d366fc49ec4",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip",
+      "size": 11465628,
+      "sha256": "c5821034045b1f2c3e0657066beef9827d085b500236355f9270995fb55b118c",
+      "original_sha256": "c5821034045b1f2c3e0657066beef9827d085b500236355f9270995fb55b118c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip.part001",
+          "size": 2400000,
+          "sha256": "d8e356c2be45c9f26acf82b7a677e2939ef6fa26210991beed2b12302b300b32",
+          "git_blob": "489837f3e58c3824b2fafad1b7464e4fdb662f84",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip.part002",
+          "size": 2400000,
+          "sha256": "f92bc803fe147fdca16d57a54eafa82d643660406d8e2e7bd55ba7e9a5bc8e1a",
+          "git_blob": "27b34536b66c7531464d050e23b21b5febc88259",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip.part003",
+          "size": 2400000,
+          "sha256": "5bb8b007c2c399f9b1eecf40f5062a68ce91f3a9f96711826a7e5770fc552476",
+          "git_blob": "d1001ac2df8373c5b2f608e6c74137cbcc627c20",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip.part004",
+          "size": 2400000,
+          "sha256": "d0e7e475df1dacbe00a618e95fb7d7bee9ed430ddd4b9b8a63d357abf5c4441b",
+          "git_blob": "fe0f10f341896d5e93ca2f87116093148094fd0f",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip/BattleCraft-Scarab-F77-tower-lifecycle-Sol-round5.zip.part005",
+          "size": 1865628,
+          "sha256": "1593dfb3ed7713651ec882000d2298c717745db5f65f0667e67be6f6ee504624",
+          "git_blob": "e847c15a506d33a1fc2365e81fedb357de3d2f0a",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Warbringer-F77-natural-combat-Sol-round5.zip",
+      "size": 2724329,
+      "sha256": "7cc2e4330649a5b9b0baaffc92754a4b1e95d635014037d36f5a033e478f4d5b",
+      "original_sha256": "7cc2e4330649a5b9b0baaffc92754a4b1e95d635014037d36f5a033e478f4d5b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Warbringer-F77-natural-combat-Sol-round5.zip/BattleCraft-Warbringer-F77-natural-combat-Sol-round5.zip.part001",
+          "size": 2400000,
+          "sha256": "1ad42641768c163b8ef26edcb4cb119df0db41a2a5bfd05701c18ed552718342",
+          "git_blob": "eac156a5df218af3433410b99d96d582ef37b807",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Warbringer-F77-natural-combat-Sol-round5.zip/BattleCraft-Warbringer-F77-natural-combat-Sol-round5.zip.part002",
+          "size": 324329,
+          "sha256": "56ae4c395afde090175a61e2c60ad3f4bf7f050748949e53cba526ea27262b7b",
+          "git_blob": "e1b91deacd7928bfea6853539225898022fa82a3",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "ASTRA-SOL-ROUND5-20261226.md",
+      "size": 5101,
+      "sha256": "662513b044bd37627ef671b360d39d004dcded45dd458cf31aedb215724e1439",
+      "original_sha256": "662513b044bd37627ef671b360d39d004dcded45dd458cf31aedb215724e1439",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/ASTRA-SOL-ROUND5-20261226.md",
+          "size": 5101,
+          "sha256": "662513b044bd37627ef671b360d39d004dcded45dd458cf31aedb215724e1439",
+          "git_blob": "c0a09342a904becde155ae8b07aaf9e5514251b2",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-round5.png",
+      "size": 256858,
+      "sha256": "5080645487cfacc037132d57514b3ff2cd10d1ca7b6e78e7b8d302c3da017e2b",
+      "original_sha256": "5080645487cfacc037132d57514b3ff2cd10d1ca7b6e78e7b8d302c3da017e2b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scarab-round5.png",
+          "size": 256858,
+          "sha256": "5080645487cfacc037132d57514b3ff2cd10d1ca7b6e78e7b8d302c3da017e2b",
+          "git_blob": "64ff2dab6a174efdcc5b06450e3eaad200e82e4d",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-spawn-witness.png",
+      "size": 124807,
+      "sha256": "4b68b25e43f23d9af49a537ff05dec49b838000a8709541f028a7b12f7ecb219",
+      "original_sha256": "4b68b25e43f23d9af49a537ff05dec49b838000a8709541f028a7b12f7ecb219",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scarab-spawn-witness.png",
+          "size": 124807,
+          "sha256": "4b68b25e43f23d9af49a537ff05dec49b838000a8709541f028a7b12f7ecb219",
+          "git_blob": "f15192d50cc4639f47adf8c5ef0a4942c57be974",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "warbringer-round5.png",
+      "size": 330972,
+      "sha256": "79e438974bd0fe557eb4d0fb758351fe4cc3d8ffe59abf33fe62f5df7a1ac2d8",
+      "original_sha256": "79e438974bd0fe557eb4d0fb758351fe4cc3d8ffe59abf33fe62f5df7a1ac2d8",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/warbringer-round5.png",
+          "size": 330972,
+          "sha256": "79e438974bd0fe557eb4d0fb758351fe4cc3d8ffe59abf33fe62f5df7a1ac2d8",
+          "git_blob": "429ffd8aac8d250e88a4813a590989438d7de40e",
           "status": "uploaded"
         }
       ]
