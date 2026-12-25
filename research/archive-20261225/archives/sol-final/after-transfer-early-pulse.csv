@@ -1,0 +1,179 @@
+case,web_earlier_frame,actor,actual_native_launch_frame,actual_native_target,source_target_on_earlier_frame,source_gap,source_timer,why
+k2m0q4h1s17p0a1b0_arr33,62,30,71,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr33_rev,45,1,54,103,103,5,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr33_rev,73,18,82,106,106,19,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr33_rev,71,19,80,106,106,41,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr34,63,30,72,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr34_rev,45,1,54,103,103,5,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr34_rev,72,18,81,106,106,20,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr34_rev,72,19,81,106,106,42,0,same target but not in 3px
+k2m0q4h1s17p0a1b0_arr35,64,30,73,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr33,64,17,73,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr33_rev,39,1,48,103,103,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr34,72,7,81,101,105,54,0,different native target or none
+k2m0q4h1s17p147a1b0_arr34,72,8,81,101,105,53,0,different native target or none
+k2m0q4h1s17p147a1b0_arr34,65,17,74,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr34,72,26,81,101,105,37,0,different native target or none
+k2m0q4h1s17p147a1b0_arr34,72,27,81,101,105,49,0,different native target or none
+k2m0q4h1s17p147a1b0_arr34_rev,39,1,48,103,103,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr35,73,7,82,101,105,54,0,different native target or none
+k2m0q4h1s17p147a1b0_arr35,73,8,82,101,105,53,0,different native target or none
+k2m0q4h1s17p147a1b0_arr35,66,17,75,106,106,6,0,same target but not in 3px
+k2m0q4h1s17p147a1b0_arr35,73,26,82,101,105,37,0,different native target or none
+k2m0q4h1s17p147a1b0_arr35,73,27,82,101,105,49,0,different native target or none
+k2m1q4h1s17p0a1b0_arr33,44,4,53,105,105,4,0,same target but not in 3px
+k2m1q4h1s17p0a1b0_arr33,53,16,62,101,105,78,0,different native target or none
+k2m1q4h1s17p0a1b0_arr33,55,18,64,101,105,75,0,different native target or none
+k2m1q4h1s17p0a1b0_arr33,53,30,62,101,105,68,0,different native target or none
+k2m1q4h1s17p0a1b0_arr33_rev,47,2,56,105,105,29,0,same target but not in 3px
+k2m1q4h1s17p0a1b0_arr33_rev,53,15,62,101,105,78,0,different native target or none
+k2m1q4h1s17p0a1b0_arr34,44,4,53,105,105,4,0,same target but not in 3px
+k2m1q4h1s17p0a1b0_arr34,54,16,63,101,105,79,0,different native target or none
+k2m1q4h1s17p0a1b0_arr34,54,30,63,101,105,69,0,different native target or none
+k2m1q4h1s17p0a1b0_arr34_rev,47,2,56,105,105,29,0,same target but not in 3px
+k2m1q4h1s17p0a1b0_arr34_rev,54,16,63,101,105,81,0,different native target or none
+k2m1q4h1s17p0a1b0_arr34_rev,56,18,65,101,105,76,0,different native target or none
+k2m1q4h1s17p0a1b0_arr34_rev,54,30,63,101,105,69,0,different native target or none
+k2m1q4h1s17p0a1b0_arr35,44,4,53,105,105,4,0,same target but not in 3px
+k2m1q4h1s17p0a1b0_arr35,55,30,64,101,105,69,0,different native target or none
+k2m1q4h1s17p147a1b0_arr33,42,1,51,105,105,12,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr33,39,3,48,105,105,14,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr33_rev,43,4,52,105,105,11,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr33_rev,53,30,62,101,105,78,0,different native target or none
+k2m1q4h1s17p147a1b0_arr34,42,1,51,105,105,12,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr34,39,3,48,105,105,14,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr34_rev,43,4,52,105,105,11,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr35,42,1,51,105,105,12,0,same target but not in 3px
+k2m1q4h1s17p147a1b0_arr35,39,3,48,105,105,14,0,same target but not in 3px
+k2m2q4h1s17p147a1b0_arr35,156,33,165,106,106,43,0,same target but not in 3px
+hold_k0m0q4s42p31,47,1,56,103,103,28,0,same target but not in 3px
+hold_k0m0q4s42p31,47,4,56,103,103,18,0,same target but not in 3px
+hold_k0m0q4s42p31,80,11,89,105,105,29,0,same target but not in 3px
+hold_k0m0q4s42p31,62,17,71,106,106,33,0,same target but not in 3px
+hold_k0m0q4s42p31,82,18,91,105,105,26,0,same target but not in 3px
+hold_k0m0q4s42p31,62,30,71,106,106,32,0,same target but not in 3px
+hold_k0m0q4s727p79,47,1,56,103,103,27,0,same target but not in 3px
+hold_k0m0q4s727p79,47,4,56,103,103,18,0,same target but not in 3px
+hold_k0m0q17s42p31,65,26,74,105,105,16,0,same target but not in 3px
+hold_k0m1q0s42p31,38,33,47,104,104,15,0,same target but not in 3px
+hold_k0m1q0s727p79,38,8,47,104,104,33,0,same target but not in 3px
+hold_k0m1q0s727p79,38,9,47,104,104,25,0,same target but not in 3px
+hold_k0m1q0s727p79,38,28,47,104,104,31,0,same target but not in 3px
+hold_k0m1q0s727p79,38,33,47,104,104,12,0,same target but not in 3px
+hold_k0m1q4s42p31,47,1,56,101,101,50,0,same target but not in 3px
+hold_k0m1q4s42p31,38,3,47,103,103,12,0,same target but not in 3px
+hold_k0m1q4s727p79,47,1,56,101,101,45,0,same target but not in 3px
+hold_k0m1q4s727p79,64,10,73,104,104,39,0,same target but not in 3px
+hold_k0m1q17s42p31,47,1,56,104,104,31,0,same target but not in 3px
+hold_k0m1q17s42p31,47,4,56,104,104,26,0,same target but not in 3px
+hold_k0m1q17s42p31,47,6,56,104,104,4,0,same target but not in 3px
+hold_k0m1q17s42p31,47,7,56,104,104,8,0,same target but not in 3px
+hold_k0m1q17s42p31,47,8,56,104,104,13,0,same target but not in 3px
+hold_k0m1q17s42p31,47,9,56,104,104,8,0,same target but not in 3px
+hold_k0m1q17s42p31,47,11,56,104,104,5,0,same target but not in 3px
+hold_k0m1q17s42p31,47,33,56,104,104,20,0,same target but not in 3px
+hold_k0m1q17s727p79,47,1,56,104,104,30,0,same target but not in 3px
+hold_k0m1q17s727p79,47,4,56,104,104,28,0,same target but not in 3px
+hold_k0m1q17s727p79,47,6,56,104,104,7,0,same target but not in 3px
+hold_k0m1q17s727p79,47,7,56,104,104,5,0,same target but not in 3px
+hold_k0m1q17s727p79,47,8,56,104,104,7,0,same target but not in 3px
+hold_k0m1q17s727p79,47,30,56,104,104,21,0,same target but not in 3px
+hold_k0m1q17s727p79,47,33,56,104,104,17,0,same target but not in 3px
+hold_k0m2q0s727p79,38,14,47,103,103,22,0,same target but not in 3px
+hold_k0m2q0s727p79,38,16,47,103,103,19,0,same target but not in 3px
+hold_k0m2q0s727p79,38,35,47,103,103,22,0,same target but not in 3px
+hold_k0m2q17s42p31,47,30,56,103,103,26,0,same target but not in 3px
+hold_k0m2q17s42p31,47,35,56,103,103,24,0,same target but not in 3px
+hold_k0m2q17s727p79,47,30,56,103,103,17,0,same target but not in 3px
+hold_k0m3q4s42p31,47,1,56,103,103,28,0,same target but not in 3px
+hold_k0m3q4s42p31,47,4,56,103,103,18,0,same target but not in 3px
+hold_k0m3q4s42p31,80,11,89,105,105,29,0,same target but not in 3px
+hold_k0m3q4s42p31,62,17,71,106,106,33,0,same target but not in 3px
+hold_k0m3q4s42p31,82,18,91,105,105,26,0,same target but not in 3px
+hold_k0m3q4s42p31,62,30,71,106,106,32,0,same target but not in 3px
+hold_k0m3q4s727p79,47,1,56,103,103,27,0,same target but not in 3px
+hold_k0m3q4s727p79,47,4,56,103,103,18,0,same target but not in 3px
+hold_k0m3q17s42p31,65,26,74,105,105,16,0,same target but not in 3px
+hold_k1m0q0s42p31,29,18,38,103,103,4,0,same target but not in 3px
+hold_k1m0q0s42p31,29,19,38,103,103,16,0,same target but not in 3px
+hold_k1m0q0s727p79,29,19,38,103,103,15,0,same target but not in 3px
+hold_k1m0q4s727p79,64,17,73,105,106,14,0,different native target or none
+hold_k1m0q17s42p31,29,30,38,103,103,5,0,same target but not in 3px
+hold_k1m0q17s727p79,29,30,38,103,103,5,0,same target but not in 3px
+hold_k1m1q0s42p31,38,9,47,104,104,22,0,same target but not in 3px
+hold_k1m1q0s42p31,29,18,38,103,103,10,0,same target but not in 3px
+hold_k1m1q0s42p31,38,28,47,104,104,25,0,same target but not in 3px
+hold_k1m1q0s42p31,38,33,47,104,104,8,0,same target but not in 3px
+hold_k1m1q0s727p79,38,8,47,104,104,25,0,same target but not in 3px
+hold_k1m1q0s727p79,38,9,47,104,104,18,0,same target but not in 3px
+hold_k1m1q0s727p79,29,18,38,103,103,14,0,same target but not in 3px
+hold_k1m1q0s727p79,38,28,47,104,104,24,0,same target but not in 3px
+hold_k1m1q0s727p79,38,33,47,104,104,5,0,same target but not in 3px
+hold_k1m1q4s727p79,47,1,56,101,101,29,0,same target but not in 3px
+hold_k1m1q4s727p79,47,4,56,101,101,29,0,same target but not in 3px
+hold_k1m1q4s727p79,62,17,71,103,103,7,0,same target but not in 3px
+hold_k1m1q17s727p79,56,18,65,105,105,19,0,same target but not in 3px
+hold_k1m3q0s42p31,29,4,38,103,103,6,0,same target but not in 3px
+hold_k1m3q0s42p31,29,18,38,103,103,4,0,same target but not in 3px
+hold_k1m3q0s42p31,29,19,38,103,103,5,0,same target but not in 3px
+hold_k1m3q0s727p79,29,4,38,103,103,8,0,same target but not in 3px
+hold_k1m3q0s727p79,29,19,38,103,103,4,0,same target but not in 3px
+hold_k1m3q17s727p79,29,4,38,103,103,9,0,same target but not in 3px
+hold_k1m3q17s727p79,29,30,38,103,103,5,0,same target but not in 3px
+hold_k2m0q4s727p79,47,4,56,103,103,23,0,same target but not in 3px
+hold_k2m1q0s42p31,47,8,56,101,105,70,0,different native target or none
+hold_k2m1q0s42p31,47,20,56,101,105,80,0,different native target or none
+hold_k2m1q0s727p79,47,20,56,101,105,67,0,different native target or none
+hold_k2m1q0s727p79,47,32,56,101,105,89,0,different native target or none
+hold_k2m1q4s727p79,56,1,65,105,105,23,0,same target but not in 3px
+hold_k2m1q4s727p79,56,4,65,105,105,28,0,same target but not in 3px
+hold_k2m3q0s42p31,47,1,56,105,105,14,0,same target but not in 3px
+hold_k2m3q0s42p31,56,5,65,106,105,23,0,different native target or none
+hold_k2m3q0s42p31,56,11,65,106,105,20,0,different native target or none
+hold_k2m3q0s42p31,47,13,56,105,105,8,0,same target but not in 3px
+hold_k2m3q0s42p31,47,14,56,105,105,7,0,same target but not in 3px
+hold_k2m3q0s42p31,47,15,56,105,105,9,0,same target but not in 3px
+hold_k2m3q0s42p31,56,20,65,106,105,15,0,different native target or none
+hold_k2m3q0s42p31,56,21,65,106,105,20,0,different native target or none
+hold_k2m3q0s42p31,56,31,65,106,105,26,0,different native target or none
+hold_k2m3q0s42p31,47,35,56,105,105,6,0,same target but not in 3px
+hold_k2m3q17s42p31,47,1,56,105,105,15,0,same target but not in 3px
+hold_k2m3q17s42p31,56,5,65,106,105,26,0,different native target or none
+hold_k2m3q17s42p31,56,11,65,106,105,23,0,different native target or none
+hold_k2m3q17s42p31,47,13,56,105,105,8,0,same target but not in 3px
+hold_k2m3q17s42p31,47,14,56,105,105,8,0,same target but not in 3px
+hold_k2m3q17s42p31,47,15,56,105,105,10,0,same target but not in 3px
+hold_k2m3q17s42p31,56,18,65,106,105,25,0,different native target or none
+hold_k0m1q4s42p31_hp3,80,16,89,105,104,33,0,different native target or none
+hold_k0m3q4s42p31_create,47,1,56,103,103,26,0,same target but not in 3px
+hold_k0m3q4s42p31_create,47,4,56,103,103,17,0,same target but not in 3px
+hold_k0m3q4s727p79_create,47,1,56,103,103,28,0,same target but not in 3px
+hold_k0m3q4s727p79_create,47,4,56,103,103,17,0,same target but not in 3px
+hold_k0m3q4s727p79_create,71,9,80,104,104,28,0,same target but not in 3px
+hold_k0m3q4s727p79_create,71,14,80,104,104,21,0,same target but not in 3px
+hold_k0m3q4s727p79_create,71,15,80,104,104,17,0,same target but not in 3px
+hold_k0m3q4s727p79_create,71,28,80,104,104,30,0,same target but not in 3px
+hold_k0m3q4s727p79_create,71,33,80,104,104,7,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,5,80,106,106,24,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,8,80,104,104,22,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,14,80,104,104,14,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,15,80,104,104,9,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,20,80,106,106,23,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,27,80,104,104,25,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,28,80,104,104,24,0,same target but not in 3px
+hold_k1m3q4s42p31_create,53,30,62,103,103,10,0,same target but not in 3px
+hold_k1m3q4s42p31_create,71,33,80,104,104,6,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,8,80,104,104,23,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,9,80,104,104,18,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,10,80,106,106,23,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,14,80,104,104,11,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,16,80,106,106,25,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,17,80,106,106,18,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,19,80,106,106,21,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,20,80,106,106,22,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,28,80,104,104,22,0,same target but not in 3px
+hold_k1m3q4s727p79_create,71,33,80,104,104,7,0,same target but not in 3px
+hold_k2m3q4s42p31_create,47,1,56,105,105,7,0,same target but not in 3px
+hold_k2m3q4s42p31_create,56,4,65,106,105,9,0,different native target or none
+hold_k2m3q4s42p31_create,62,29,71,102,105,175,0,different native target or none
+hold_k2m3q4s42p31_create,62,34,71,102,105,177,0,different native target or none

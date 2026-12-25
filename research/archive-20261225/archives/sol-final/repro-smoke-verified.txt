@@ -1,0 +1,8 @@
+2026-12-26 Taipei: rebuilt the Final research ZIP in a clean temp folder from the pinned web revision and the earlier verified OpenBW compatibility trace; every item SHA256SUMS matched. Four fixtures drawn independently across known / heldout / alert / create-on-arrival groups; terminal event lines matched the original laboratory outputs byte-for-byte (B/P detailed trace disabled for this check).
+F77 stock diagnostic mode 0: 4 controls, 901 lines, SHA256 074c89ce5e07432442e450561766cfd3ffba2b7e71880eb13ed044ae5f4dc3c6
+Transfer first-frame measurement diagnostic mode 88039: 4 controls, 1,040 lines, SHA256 9112ba327c60950e85fe0742bc191474c92da71f2a8123ff1ce9d00822866849
+Neither check writes to any GitHub repo or production site.
+
+Late checks after the research ZIP was sealed:
+- All three four-seat bot seeds with research flags disabled: 9,000 F77 steps and 35,180 events both in the untouched and instrumented engine. See disabled-all-path-smoke.csv. This is Node evidence, not browser/device QA.
+- In the measured-transfer diagnostic, among 178 same-actor/same-target launches from web that were exactly one 9-frame pulse earlier, every corresponding native pulse ran: 142 checked the same target but it was still outside 3 original px, and 36 had another target or none. Stage synchronization did not remove this cause. The source is a pinned OpenBW/SPEED compatibility conversion, not Blizzard client proof. The paired rows are after-transfer-early-pulse.csv; stage-pulse-final.py requires the unzipped Final, Supplement-Raw, and earlier native archive. Run from the extracted Final directory after preparing lab/fixtures.json.
