@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:13:41.412Z",
+  "as_of": "2026-12-25T17:17:36.598Z",
   "status": "complete",
-  "total_files": 195,
-  "complete_files": 195,
-  "total_parts": 417,
-  "uploaded_parts": 417,
+  "total_files": 197,
+  "complete_files": 197,
+  "total_parts": 421,
+  "uploaded_parts": 421,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4676,6 +4676,52 @@
           "size": 1824812,
           "sha256": "0ae8997465bfddd24cea914a5d2e93ff59d069d181d828a7508ee4a338402a15",
           "git_blob": "98032125aaa00b432dd19ac8d8a1a9c4feb6da65",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-shortpath-clock-Astra.zip",
+      "size": 5630574,
+      "sha256": "d0ac07516317ce50aaa8c0d5dba9c9df7feb9db2795fe0fd0af8030e769b0864",
+      "original_sha256": "d0ac07516317ce50aaa8c0d5dba9c9df7feb9db2795fe0fd0af8030e769b0864",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip.part001",
+          "size": 2400000,
+          "sha256": "af1eab4de20a5f5baaf600930f1603eb136a95fc4479f1163ed22911175f7bc2",
+          "git_blob": "b4702d7b43dd6ad2775cc3d126eaad7e2e5cbaea",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip.part002",
+          "size": 2400000,
+          "sha256": "98e86bf7d3c2d7c8dd1534c11982773afadbbc3835ff5dc1ee58546635fa751b",
+          "git_blob": "bfd0d79074160563e86fdafeefd1e65697471e0d",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip/BattleCraft-Scarab-F77-shortpath-clock-Astra.zip.part003",
+          "size": 830574,
+          "sha256": "07727f25cba4f36ff9513932cb5ff757bbcbe8ae0df6078c7e2492d7ea6372a0",
+          "git_blob": "7e3a709a27f8c8f6e2413dcf01e709d08da71559",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-shortpath-clock.png",
+      "size": 223319,
+      "sha256": "bd0d36e602fce24b540b0de853b3deaa5202e910b3d8dcff2f2e43dad26ce28c",
+      "original_sha256": "bd0d36e602fce24b540b0de853b3deaa5202e910b3d8dcff2f2e43dad26ce28c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/Scarab-shortpath-clock.png",
+          "size": 223319,
+          "sha256": "bd0d36e602fce24b540b0de853b3deaa5202e910b3d8dcff2f2e43dad26ce28c",
+          "git_blob": "51397232c0f4e75a237b5755283351e6570a0e10",
           "status": "uploaded"
         }
       ]
