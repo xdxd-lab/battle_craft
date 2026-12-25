@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:00:33.583Z",
+  "as_of": "2026-12-25T17:03:38.872Z",
   "status": "in_progress",
   "total_files": 191,
   "complete_files": 183,
   "total_parts": 412,
-  "uploaded_parts": 369,
+  "uploaded_parts": 392,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -2435,7 +2435,8 @@
           "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part001",
           "size": 2400000,
           "sha256": "cca43738ff530c07c967b0d4d956a736402c38f83431481539ba6784ff2dce6d",
-          "status": "pending"
+          "git_blob": "7088d619549ca22df476118f9c38f95fcdc6d953",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part002",
@@ -2515,61 +2516,71 @@
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part003",
           "size": 2400000,
           "sha256": "685384428981edd2655f3b9e299e86c65dfd3ddf463eecb38b8fb2ceca343976",
-          "status": "pending"
+          "git_blob": "0c0d5ee622bccb56fbc2657c1d2f0dae83e77152",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part004",
           "size": 2400000,
           "sha256": "164075c410e09ca46730ce16bf82ee4a0b40c5b75a8b5889838bd95a561ff275",
-          "status": "pending"
+          "git_blob": "c8ec7f13a1834525ca31bb540cc700a04f703bd2",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part005",
           "size": 2400000,
           "sha256": "bca3c7260800f4a6c1d037a31715eadd6a3b0d3a1193b8e7b3a9268aeaa1bf1c",
-          "status": "pending"
+          "git_blob": "735ab30bc8f424602f220d3d16f9a341920c1354",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part006",
           "size": 2400000,
           "sha256": "0b259f609fb76e335eae5d52e8a45ef9ee6662b33f04a27d40e69cc165788ad5",
-          "status": "pending"
+          "git_blob": "a33818880aabbb4d4f8e6a729720510e55587fa3",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part007",
           "size": 2400000,
           "sha256": "7bac059faed4ecaf57944cbb6caab8abb33e41e6477e6da260185b2cd0555e78",
-          "status": "pending"
+          "git_blob": "68f6bca11a499cbc4e2bb19a3c4e1203599de1b9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part008",
           "size": 2400000,
           "sha256": "98ae5fbeb4a6e1809ec1889f2991fd259f0fdedd21537902514b142fe0aa3cbb",
-          "status": "pending"
+          "git_blob": "0f6976f12e9b05eeb85c6e45cc630efaa774832a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part009",
           "size": 2400000,
           "sha256": "3aef05f37e4751a88ba1a01e14d7b34f232807f685806d7311841fb7f05fd3f2",
-          "status": "pending"
+          "git_blob": "e0eb40a69686415d0e6a6c4081766c10f8d2ac17",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part010",
           "size": 2400000,
           "sha256": "b7bd1d1f9076efa7a46738a8ec5bd9d1611c140e4beb85991271dd18ea6c105d",
-          "status": "pending"
+          "git_blob": "309bac803fb1279a8c1381244ed233f39ccd9515",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part011",
           "size": 2400000,
           "sha256": "24879067042e5c5c1a980d3247697973bd8ba0acffdf4c783b90c8b446b3b222",
-          "status": "pending"
+          "git_blob": "81fb6ce48a0b146f6cc82728693fac97a00e3078",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part012",
           "size": 2400000,
           "sha256": "2d340f4d69d71141023befed9f3092cfa4ac627c61e54db56b9ca468702cccb6",
-          "status": "pending"
+          "git_blob": "a82896b0540334f5dac69c1523f0e5dc5333691a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part013",
@@ -2581,73 +2592,85 @@
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part014",
           "size": 2400000,
           "sha256": "3d6fd474c3979190bf893cc8e768b98fd1e6fc3929733e9656e8ab1a297fdd36",
-          "status": "pending"
+          "git_blob": "c6f5697f0043ff40f38c4cce86fda4447211b884",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part015",
           "size": 2400000,
           "sha256": "3a9198198b319806cc2a67bb5d132aadef12f4a44b5b202abfcd7b9be43265f2",
-          "status": "pending"
+          "git_blob": "1aa0573107b601837ac274677572f0b570976aba",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part016",
           "size": 2400000,
           "sha256": "6d18a221458036cb161c1a79f37e2b014088d49e4d3554b46371fc49583dea1f",
-          "status": "pending"
+          "git_blob": "eceae766590f56c92645f8ac12454b7d43c8287b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part017",
           "size": 2400000,
           "sha256": "3c5044fce6dfd0874fc79fa8a9312455f9e79e31b27d9ca6fa4c5205099ac725",
-          "status": "pending"
+          "git_blob": "15d5db4fbb800c8678dfe1bec226abd4fa2138b7",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part018",
           "size": 2400000,
           "sha256": "048b13e5226dcbc860bcb669944e265eb91ea4b8bb45876f20356035395d1cbb",
-          "status": "pending"
+          "git_blob": "446e7acad202f1c1d8e1ff9eb8ee2d8a2529c327",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part019",
           "size": 2400000,
           "sha256": "eafa39d71ad8d9e5e98028137a0b10d31978eb17aa84385c7a83a45aa6053066",
-          "status": "pending"
+          "git_blob": "c050aa55abc33e1bbf5db8378788e77c33647e4e",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part020",
           "size": 2400000,
           "sha256": "9e9a37bb61cab87f3c6ca64136cebfffceb32c2f50c6ea14dc235f5f37da562c",
-          "status": "pending"
+          "git_blob": "6e7b35bc824bd5a7b7d50cc6d7980546c9fb23c8",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part021",
           "size": 2400000,
           "sha256": "4b55d03747d342180d8598d8924223a7c3d5e0243a6fd500f8bfb24261ba4d97",
-          "status": "pending"
+          "git_blob": "fd336ebe9698306e5c7e24cfdc513692c4112997",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part022",
           "size": 2400000,
           "sha256": "e2fc8c15c7ad7727179e0f2697ecf00ac60ad367c173f50b93440a3a30dd3392",
-          "status": "pending"
+          "git_blob": "22d379fc8ac457adb8c64b9e0466a2f029d9901b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part023",
           "size": 2400000,
           "sha256": "d2f317b691b3997a33a57647a1fa503557b2e8723d898a24b5657981171891c2",
-          "status": "pending"
+          "git_blob": "68dde4948a26ad4386d9183c6d925a2646dd4909",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part024",
           "size": 2400000,
           "sha256": "dc37ac1bc22966043cc31897e263dc2571c1a7796c75c73ed07687af65155b37",
-          "status": "pending"
+          "git_blob": "1e0abc7d2d3b6c4f47495856aef98def4c4ce5ca",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part025",
           "size": 2400000,
           "sha256": "32f4deeb0a0b6cf5f7d9cd8b4f1486610fde82d4db31ec835502a73582200e53",
-          "status": "pending"
+          "git_blob": "0e7929b505774380baa4972257b273e3f6a35765",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part026",
