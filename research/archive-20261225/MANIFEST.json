@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:22:21.478Z",
+  "as_of": "2026-12-25T20:12:43.025Z",
   "status": "complete",
-  "total_files": 199,
-  "complete_files": 199,
-  "total_parts": 425,
-  "uploaded_parts": 425,
+  "total_files": 200,
+  "complete_files": 200,
+  "total_parts": 427,
+  "uploaded_parts": 427,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4768,6 +4768,29 @@
           "size": 1762979,
           "sha256": "aec435d62be55608e59e85fe290858ac9532829afffadb0b84f29443a2b0f60d",
           "git_blob": "01fa2c0b213034b3efbbcd6bad197973347b9b84",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F77-repulsion-lifecycle-round3.zip",
+      "size": 3146528,
+      "sha256": "351bb2a9c7d64432ff4bc9083755ae5b2e22adc7488ea5b79dbd108fca02aacb",
+      "original_sha256": "351bb2a9c7d64432ff4bc9083755ae5b2e22adc7488ea5b79dbd108fca02aacb",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-repulsion-lifecycle-round3.zip/BattleCraft-Scourge-F77-repulsion-lifecycle-round3.zip.part001",
+          "size": 2400000,
+          "sha256": "a23a63106f3f0eae202dd7f458332d679e5d1a96c419bde360562011bf530698",
+          "git_blob": "6b1a1dce5c4f91164660ec6338947350af44b5c5",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-repulsion-lifecycle-round3.zip/BattleCraft-Scourge-F77-repulsion-lifecycle-round3.zip.part002",
+          "size": 746528,
+          "sha256": "507b9f5409180680b56b52726af54cb30ccc6218847b8e3d6eb06b795b0dee1b",
+          "git_blob": "efc0f863ef876ac54006e13e3ac3826173a950c5",
           "status": "uploaded"
         }
       ]
