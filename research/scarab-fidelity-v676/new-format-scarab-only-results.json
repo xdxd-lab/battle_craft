@@ -1,0 +1,222 @@
+[
+  {
+    "seed": 2049,
+    "style": "four-bot",
+    "ticks": [
+      5400,
+      5400
+    ],
+    "peaks": [
+      332,
+      332
+    ],
+    "events": [
+      22156,
+      23546
+    ],
+    "compared": 919,
+    "divergence": {
+      "tick": 919,
+      "frame": 729,
+      "changedEventsF76": [],
+      "changedEventsF77": [],
+      "recipients": [
+        {
+          "shot": 663,
+          "unit": 170,
+          "kind": "zergling",
+          "box": {
+            "l": -118,
+            "t": 44,
+            "r": -102,
+            "b": 60
+          },
+          "point": [
+            -94,
+            120
+          ],
+          "gap": 60,
+          "oldHP": 225,
+          "newHP": 300
+        }
+      ],
+      "early": []
+    }
+  },
+  {
+    "seed": 42,
+    "style": "north-warbringer",
+    "ticks": [
+      5400,
+      5400
+    ],
+    "peaks": [
+      499,
+      510
+    ],
+    "events": [
+      21653,
+      21638
+    ],
+    "compared": 1867,
+    "divergence": {
+      "tick": 1867,
+      "frame": 1481,
+      "changedEventsF76": [],
+      "changedEventsF77": [],
+      "recipients": [
+        {
+          "shot": 1371,
+          "unit": 494,
+          "kind": "marine",
+          "box": {
+            "l": -494,
+            "t": -30,
+            "r": -477,
+            "b": -10
+          },
+          "point": [
+            -417,
+            -39
+          ],
+          "gap": 60,
+          "oldHP": 225,
+          "newHP": 300
+        }
+      ],
+      "early": []
+    }
+  },
+  {
+    "seed": 17,
+    "style": "four-bot",
+    "ticks": [
+      5400,
+      5400
+    ],
+    "peaks": [
+      368,
+      410
+    ],
+    "events": [
+      25154,
+      24996
+    ],
+    "compared": 3620,
+    "divergence": {
+      "tick": 3620,
+      "frame": 2873,
+      "changedEventsF76": [],
+      "changedEventsF77": [],
+      "recipients": [
+        {
+          "shot": 4349,
+          "unit": 1172,
+          "kind": "hydralisk",
+          "box": {
+            "l": -65,
+            "t": 601,
+            "r": -44,
+            "b": 624
+          },
+          "point": [
+            16,
+            598
+          ],
+          "gap": 60,
+          "oldHP": 125.03125,
+          "newHP": 200.03125
+        }
+      ],
+      "early": []
+    }
+  },
+  {
+    "seed": 2049,
+    "style": "north-warbringer",
+    "ticks": [
+      5400,
+      5400
+    ],
+    "peaks": [
+      391,
+      391
+    ],
+    "events": [
+      24272,
+      24284
+    ],
+    "compared": 3154,
+    "divergence": {
+      "tick": 3154,
+      "frame": 2503,
+      "changedEventsF76": [],
+      "changedEventsF77": [],
+      "recipients": [
+        {
+          "shot": 4735,
+          "unit": 843,
+          "kind": "warbringer",
+          "box": {
+            "l": -68,
+            "t": 262,
+            "r": -36,
+            "b": 294
+          },
+          "point": [
+            -72,
+            354
+          ],
+          "gap": 60,
+          "oldHP": 1125,
+          "newHP": 1200
+        }
+      ],
+      "early": []
+    }
+  },
+  {
+    "seed": 551,
+    "style": "air-ground-mixed",
+    "ticks": [
+      5400,
+      5400
+    ],
+    "peaks": [
+      594,
+      574
+    ],
+    "events": [
+      13345,
+      13269
+    ],
+    "compared": 1412,
+    "divergence": {
+      "tick": 1412,
+      "frame": 1120,
+      "changedEventsF76": [],
+      "changedEventsF77": [],
+      "recipients": [
+        {
+          "shot": 665,
+          "unit": 152,
+          "kind": "warbringer",
+          "box": {
+            "l": -435,
+            "t": 58,
+            "r": -403,
+            "b": 90
+          },
+          "point": [
+            -343,
+            60
+          ],
+          "gap": 60,
+          "oldHP": 975,
+          "newHP": 1050
+        }
+      ],
+      "early": []
+    }
+  }
+]

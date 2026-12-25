@@ -1,0 +1,170 @@
+[
+  {
+    "version": 69,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "b224a30f",
+    "actual": "b224a30f",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 69,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "2f395f50",
+    "actual": "2f395f50",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 72,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "ae541240",
+    "actual": "ae541240",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 72,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "69b8f79e",
+    "actual": "69b8f79e",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 73,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "d956c29d",
+    "actual": "d956c29d",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 73,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "d9376cfa",
+    "actual": "d9376cfa",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 74,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "f05572da",
+    "actual": "f05572da",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 74,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "27da0031",
+    "actual": "27da0031",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 75,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "363fd40c",
+    "actual": "363fd40c",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 75,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "177337a0",
+    "actual": "177337a0",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 76,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "69c77205",
+    "actual": "69c77205",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 76,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "5f7543b6",
+    "actual": "5f7543b6",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 77,
+    "bots": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "expected": "727832a2",
+    "actual": "727832a2",
+    "ticks": 600,
+    "ok": true
+  },
+  {
+    "version": 77,
+    "bots": [
+      "E",
+      "W"
+    ],
+    "expected": "c3bda8b8",
+    "actual": "c3bda8b8",
+    "ticks": 600,
+    "ok": true
+  }
+]

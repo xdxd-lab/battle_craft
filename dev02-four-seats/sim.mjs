@@ -317,6 +317,10 @@ GEOMETRY[LOSSLESS_DEPLOYMENT_VERSION]=GEOMETRY[ONCE_PER_TOWER_KIND_VERSION];
 // F76 / v6-75: source-supported air weapon corrections; no movement geometry change.
 export const AIR_WEAPON_FOLLOWUP_VERSION=76;
 GEOMETRY[AIR_WEAPON_FOLLOWUP_VERSION]=GEOMETRY[LOSSLESS_DEPLOYMENT_VERSION];
+// F77 / v6-76: live-target pre-stride Scarab contact, and independent
+// #82 finder boundary. No change to movement or placement geometry.
+export const SCARAB_FIDELITY_VERSION=77;
+GEOMETRY[SCARAB_FIDELITY_VERSION]=GEOMETRY[AIR_WEAPON_FOLLOWUP_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);

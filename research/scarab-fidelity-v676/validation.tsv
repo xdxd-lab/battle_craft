@@ -1,0 +1,21 @@
+check	exit_code	result
+build	0	Complete final 3-gate generated site; recovered first temporary ENOSPC by releasing our processing scratch; no historic file overwritten.
+worker	0	New F77 bundled verifier; prior Worker bytes unchanged.
+npm_test	0	Full existing suite; source/motion/roster/audio/visibility/verifier all passed.
+test:v676	0	Final exact 4-stage command. 672 start gates; 3008 unit and 2860 building native layouts each stock/source launch F76/F77; splash injected7392/full3024 exact; Sunken640/80 exact; joint96/9600.
+test:v670	0	Air placement, Hyperion normal type, paid turret solids.
+test:v671	0	Archon splash.
+test:v672	0	Halo projectile cap.
+test:v673	0	Per-kind one-use paid turret.
+test:v674	0	Lossless paid deployment and stress.
+test:v675	0	255 Halo launch/cap/ownership,1152 native geometry,960 paid-control, Corsair offset controls.
+test:scarab	0	Prior routing/prediction/building splash/launch/staging/contact.
+test:combat	0	Prior occupancy/key/delivery/Scourge controls.
+test:defense	0	Prior defense AI/variants/UI/art/geometry and 2835 box controls.
+extended_attack_cadence	0	85 phase runs,17 attack-target pairs,43 historical replay baselines, deterministic sim52.
+legacy_exact_F76	0	12 scenes across F69,72,73,74,75,76. 21600 steps,50916 events; all entire state and ordered events exact.
+sunken_old_direct	0	640 prior F76 allocations and 7200 legacy steps/9862 ordered events exact across F72-F76.
+historical_page_worker_bytes	0	91 existing tracked HTML/Worker files including old dev05 entry byte-identical; new import map106 same keys104 versioned/2 static vendor.
+browser_warm_390x844	0	Actual F76 N225 ticks b4237a38 then F77 W205 ticks 7d1b21f7; both downloaded digests verified by new Worker; no page errors.
+browser_1280x800	0	Actual F77 E19 ticks bb1ec8ee, purchase, record export/import UI and worker pass, zero page errors.
+record_verifier_controls	0	14 600-step exports F69/72/73/74/75/76/77, exactly accepted by final verifier.

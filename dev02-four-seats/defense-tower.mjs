@@ -5,10 +5,14 @@ import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SOURCE_REGENERATION_VERSION, SOURCE_HP_REGEN_256, SOURCE_TOWER_HP_REGEN_KINDS } from './source-regeneration.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
 import { weaponBoxFromExtents, weaponGapPx } from './combat-reach.mjs';
-import { placeSeekingShot, advanceSeekingShot, targetPoint } from './weapon-delivery.mjs';
+import { placeSeekingShot, advanceSeekingShot, targetPoint, sourceAtTargetPoint } from './weapon-delivery.mjs';
 import { scaleCoins } from './special-powers.mjs';
 
 export const ONCE_PER_TOWER_KIND_VERSION = 74;
+// #53 (Sunken) appears at the inner target box clipped along the source line.
+// The damage target and five-frame delivery remain unchanged.
+export const SUNKEN_SOURCE_POINT_VERSION = 77;
+
 export const DEFENSE_VERSION = 11;
 export const VISIBILITY_VERSION = 12;
 export const DEFENSE_TUNING_VERSION = 13;
@@ -227,7 +231,7 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, sca
       id:++state.shotSerial,seat:seat.id,kind:t.kind,towerId:t.id,target:best.id,air:KINDS[best.kind].air,delivery:delivery.mode,
     };
     if(delivery.mode==='atTarget'){
-      const [x,z]=targetPoint(t,best);
+      const [x,z]=state.version>=SUNKEN_SOURCE_POINT_VERSION&&t.kind==='sunken' ? sourceAtTargetPoint(t,best,state.version) : targetPoint(t,best);
       Object.assign(shot,{x,z,tx:x,tz:z,due:frame+delivery.delay});
       state.towerShots.push(shot);
     }else{

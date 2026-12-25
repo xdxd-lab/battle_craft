@@ -1,0 +1,110 @@
+[
+  {
+    "version": 76,
+    "seed": 2049,
+    "style": "four-bot",
+    "ticks": 1800,
+    "events": 5448,
+    "peak": 301,
+    "digest": "56a61eb2d51f641b8eaed4b32ca822da0097afb21bb6b5d90f11c70a78938641"
+  },
+  {
+    "version": 76,
+    "seed": 42,
+    "style": "north-warbringer",
+    "ticks": 1800,
+    "events": 3336,
+    "peak": 270,
+    "digest": "9c34475b40f55982fb3bc08e83488253e6060f547591ab13d7252176b535971c"
+  },
+  {
+    "version": 76,
+    "seed": 8181,
+    "style": "mixed-halo",
+    "ticks": 1800,
+    "events": 3054,
+    "peak": 237,
+    "digest": "b6aef4e29b5e75131b76fb6bdec465afccf5e72ad070aae7cc51c12c563b2a72"
+  },
+  {
+    "version": 76,
+    "seed": 4314,
+    "style": "two-manual",
+    "ticks": 1800,
+    "events": 2620,
+    "peak": 319,
+    "digest": "8d210075fb997cd694d4e33bf669a820261006edd8dc17bb9d7993f4dc9b31b3"
+  },
+  {
+    "version": 75,
+    "seed": 2049,
+    "style": "four-bot",
+    "ticks": 1800,
+    "events": 5394,
+    "peak": 299,
+    "digest": "8fcd7c682cfbe12b5f581ed8e9087ace58aa83875c3c6c35d42f0e23e5b3d8c5"
+  },
+  {
+    "version": 75,
+    "seed": 42,
+    "style": "north-warbringer",
+    "ticks": 1800,
+    "events": 3443,
+    "peak": 269,
+    "digest": "f51af10198bf6ec81df2819af4b607cf444242682aac2efd4fc333c9babe9a94"
+  },
+  {
+    "version": 75,
+    "seed": 17,
+    "style": "four-bot",
+    "ticks": 1800,
+    "events": 6295,
+    "peak": 238,
+    "digest": "d96cf05a8a982f4344c7e481e8b8847a57bed02cc26d441ca2331442e65414f8"
+  },
+  {
+    "version": 75,
+    "seed": 4314,
+    "style": "two-manual",
+    "ticks": 1800,
+    "events": 2700,
+    "peak": 324,
+    "digest": "2a797cb567be9caea268d051487f1774045df88f3513ccc5842cd5c555e4bd39"
+  },
+  {
+    "version": 74,
+    "seed": 42,
+    "style": "north-warbringer",
+    "ticks": 1800,
+    "events": 3443,
+    "peak": 269,
+    "digest": "3a9da21909ca2672f4a5410b07b012ce6347b6fcad4fd6c024b803ec7abaa9ab"
+  },
+  {
+    "version": 73,
+    "seed": 2049,
+    "style": "four-bot",
+    "ticks": 1800,
+    "events": 5394,
+    "peak": 299,
+    "digest": "48e8644568b4e5b8572c5a3dca9e3b4ff5bcc70661d6258ee15aa9811d11f9b3"
+  },
+  {
+    "version": 72,
+    "seed": 17,
+    "style": "four-bot",
+    "ticks": 1800,
+    "events": 6295,
+    "peak": 238,
+    "digest": "48caca9a971f892277f65f938dce840c8cbf9eff4edaa9060ef504a10712b6aa"
+  },
+  {
+    "version": 69,
+    "seed": 42,
+    "style": "north-warbringer",
+    "ticks": 1800,
+    "events": 3494,
+    "peak": 271,
+    "digest": "527de583716617f68c5220c2b06f4d0ebaa1b6fe02c38ea809646ea785ca6191"
+  }
+]

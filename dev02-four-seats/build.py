@@ -733,3 +733,18 @@ air_followup_release.write_text(lossless_release.read_text()
     .replace('?v=674','?v=675')
     .replace('    "./halo-cap.mjs":','    "./halo-air-finder.mjs": "./halo-air-finder.mjs?v=675",\n    "./halo-cap.mjs":',1))
 print(f'{air_followup_release} ({air_followup_release.stat().st_size:,} bytes)')
+
+# F77: source Scarab live target contact and splash finder, only in new games.
+# The historical F76 page and verifier remain independent.
+scarab_fidelity_worker=ROOT/'verify-record-v676.worker.mjs'
+if not scarab_fidelity_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={scarab_fidelity_worker}'],check=True)
+scarab_fidelity_release=ROOT/'battle_craft-v6-76.html'
+scarab_fidelity_release.write_text(air_followup_release.read_text()
+    .replace('v6-75','v6-76')
+    .replace('女武神與海盜攻擊機校準','聖甲蟲接觸、濺射與沉沒殖體落點')
+    .replace('data-match="76"','data-match="77"',1)
+    .replace('verify-record-v675.worker.mjs','verify-record-v676.worker.mjs')
+    .replace('?v=675','?v=676'))
+print(f'{scarab_fidelity_release} ({scarab_fidelity_release.stat().st_size:,} bytes)')
