@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:09:17.393Z",
+  "as_of": "2026-12-25T16:11:19.853Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 38,
+  "complete_files": 54,
   "total_parts": 321,
-  "uploaded_parts": 39,
+  "uploaded_parts": 55,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -235,7 +235,8 @@
           "path": "archives/BC-workers-affinity.png",
           "size": 111621,
           "sha256": "94ed8b98e7f8fc1ec4fa2a386c89bb7cb6400a5fac62e187447108133aa46c64",
-          "status": "pending"
+          "git_blob": "9e47f9971d130c5b0d802390806e3d8a95d4e48f",
+          "status": "uploaded"
         }
       ]
     },
@@ -440,7 +441,8 @@
           "path": "archives/BattleCraft-2and4-control.png",
           "size": 119590,
           "sha256": "101f61272fe07f3d15e4705058a236f2bf499abb0ae982a262448cd6b86e9167",
-          "status": "pending"
+          "git_blob": "0263edf6081c39f84fc35396d656564aef5573e8",
+          "status": "uploaded"
         }
       ]
     },
@@ -1396,7 +1398,8 @@
           "path": "archives/BattleCraft-distance-debt.png",
           "size": 120926,
           "sha256": "d1430d7ea04e1bf200f51eb86f60c731ac8e7b15907bc15b070e5cd64d4c7185",
-          "status": "pending"
+          "git_blob": "3d62e54e9bb870b5c9542ade6f7ed927e5f40455",
+          "status": "uploaded"
         }
       ]
     },
@@ -2136,7 +2139,8 @@
           "path": "archives/BattleCraft-v668-bot-defense-20261224.zip",
           "size": 97098,
           "sha256": "b1f5df0c8f38f581b503bab5cac98ae85b86bdf0f9094ffcfbd822164ff79d55",
-          "status": "pending"
+          "git_blob": "cac55bcd9a99823b908cf662f737ae9f0890aa06",
+          "status": "uploaded"
         }
       ]
     },
@@ -2167,7 +2171,8 @@
           "path": "archives/BattleCraft-v668-havoc-20261224.zip",
           "size": 109934,
           "sha256": "053cf49d9101adb52c0740800e4afcd0c2090459ede786738f10c342b8312412",
-          "status": "pending"
+          "git_blob": "8ceecb12eddd142e05d51f4b24c692ddd1a11639",
+          "status": "uploaded"
         }
       ]
     },
@@ -2839,7 +2844,8 @@
           "path": "archives/BattleCraft-決策來源稽核.html",
           "size": 111615,
           "sha256": "9e221082c2cfcff731162191eb7209f78f244b6e98c6de604680df37b163530a",
-          "status": "pending"
+          "git_blob": "308b1eaebb9a88187d0c3ec4055f449b2aaa08c3",
+          "status": "uploaded"
         }
       ]
     },
@@ -2884,7 +2890,8 @@
           "path": "archives/BattleCraft-道路縮放示意.png",
           "size": 110003,
           "sha256": "f8580b63dad58dff89a3e62e09ac7c9a66e66b78147366d4b81866188bd6b953",
-          "status": "pending"
+          "git_blob": "7d91e51e308724624dce902751aa0b232e24abe2",
+          "status": "uploaded"
         }
       ]
     },
@@ -2929,7 +2936,8 @@
           "path": "archives/OpenBW-掠奪者恢復行軍.png",
           "size": 112148,
           "sha256": "04ff64fdc74ec2c9e8a44df71538a052d9c223c5fdedd345b78de9d59c58db04",
-          "status": "pending"
+          "git_blob": "3f7f00cedcd6aa1d8b6a4afb453d54c77478b599",
+          "status": "uploaded"
         }
       ]
     },
@@ -2944,7 +2952,8 @@
           "path": "archives/OpenBW-索敵走訪次序(1).png",
           "size": 119282,
           "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
-          "status": "pending"
+          "git_blob": "e0374111e6bf8216a4d6b1852ca6b116d9d623c7",
+          "status": "uploaded"
         }
       ]
     },
@@ -2959,7 +2968,8 @@
           "path": "archives/OpenBW-索敵走訪次序.png",
           "size": 119282,
           "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
-          "status": "pending"
+          "git_blob": "e0374111e6bf8216a4d6b1852ca6b116d9d623c7",
+          "status": "uploaded"
         }
       ]
     },
@@ -3110,7 +3120,8 @@
           "path": "archives/Scarab-static-vs-needs-stride-v674.png",
           "size": 124261,
           "sha256": "e4c5dd72b9a9d62ee549c536ed00ebd0c41fac69d511b3cce3c9ef192704d354",
-          "status": "pending"
+          "git_blob": "a6e8e71610e1ba632b7f5f283d5c2342b41c96c2",
+          "status": "uploaded"
         }
       ]
     },
@@ -3140,7 +3151,8 @@
           "path": "archives/battle-craft-speed-unit-ids.png",
           "size": 113325,
           "sha256": "1b31eaba53c54f2125138fdf6b70f6bedfac8af172d92581b36d5170332ec1bf",
-          "status": "pending"
+          "git_blob": "0cc6c5710bc278b6f8950d6dbee2deb050f660fe",
+          "status": "uploaded"
         }
       ]
     },
@@ -3155,7 +3167,8 @@
           "path": "archives/battlecraft-center-walkability.png",
           "size": 78686,
           "sha256": "183297f7be453b2fbc9c728728a98af2d264af373e2efc96ca4a3cadaee18fce",
-          "status": "pending"
+          "git_blob": "25d69387fa1487cd04aea22b6b021ad2586a1516",
+          "status": "uploaded"
         }
       ]
     },
@@ -3383,7 +3396,8 @@
           "path": "archives/scarab-mobile-occupancy-tests.zip",
           "size": 69343,
           "sha256": "715a02df831c4348198ca340998c037c2bb8de6ea5e6857523d1ff0991171b3c",
-          "status": "pending"
+          "git_blob": "938ade1b5c232f7341906c433284d3856b1fe7b6",
+          "status": "uploaded"
         }
       ]
     },
@@ -3413,7 +3427,8 @@
           "path": "archives/scarab-openbw-per-frame.csv",
           "size": 64981,
           "sha256": "c5ae2a341327b1d94f014442a790779ef23d717b95944e23f40b06cef0d45560",
-          "status": "pending"
+          "git_blob": "257f1c25e3d8eed135dd7d112dc4f90110a1d8e8",
+          "status": "uploaded"
         }
       ]
     },
@@ -3491,7 +3506,8 @@
           "path": "archives/scourge-contact-geometry-f72.png",
           "size": 120140,
           "sha256": "293a1f155869e08ac0047447c36f672123a735ff4d2a725a32e1849fb87f09fd",
-          "status": "pending"
+          "git_blob": "47df1b009bc594cb94d674e9506d5180715fdeff",
+          "status": "uploaded"
         }
       ]
     },
