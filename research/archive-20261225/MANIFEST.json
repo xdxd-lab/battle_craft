@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T20:12:43.025Z",
+  "as_of": "2026-12-25T20:13:52.114Z",
   "status": "complete",
-  "total_files": 200,
-  "complete_files": 200,
-  "total_parts": 427,
-  "uploaded_parts": 427,
+  "total_files": 201,
+  "complete_files": 201,
+  "total_parts": 431,
+  "uploaded_parts": 431,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4791,6 +4791,43 @@
           "size": 746528,
           "sha256": "507b9f5409180680b56b52726af54cb30ccc6218847b8e3d6eb06b795b0dee1b",
           "git_blob": "efc0f863ef876ac54006e13e3ac3826173a950c5",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-shortpath-collision-round3.zip",
+      "size": 9279469,
+      "sha256": "e7f69185f2d9156641d14ae70114c7097ad50c715ea92ec58506495eee391a5d",
+      "original_sha256": "e7f69185f2d9156641d14ae70114c7097ad50c715ea92ec58506495eee391a5d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-collision-round3.zip/BattleCraft-Scarab-F77-shortpath-collision-round3.zip.part001",
+          "size": 2400000,
+          "sha256": "4186f3fa38bf2fae56de4f76cf3bdf42148d9cd7593f48e11628d5879349eece",
+          "git_blob": "3755cf42a048683a2fc474c96eabca0045e279c2",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-collision-round3.zip/BattleCraft-Scarab-F77-shortpath-collision-round3.zip.part002",
+          "size": 2400000,
+          "sha256": "c9f91d39f648a558d5011da54a107a7426a04e25b8b3df6af11e87b6c3a5ecbf",
+          "git_blob": "4598886c0302b96e1aa773b9e9e08d8b148f25d5",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-collision-round3.zip/BattleCraft-Scarab-F77-shortpath-collision-round3.zip.part003",
+          "size": 2400000,
+          "sha256": "a70bba529db8622e27051b37ec3a25f61afd1ee91f9b4c7d3dcef3a8e174ae56",
+          "git_blob": "cf5dda0c886d7f806a7c0107280bae6dd2c459fc",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scarab-F77-shortpath-collision-round3.zip/BattleCraft-Scarab-F77-shortpath-collision-round3.zip.part004",
+          "size": 2079469,
+          "sha256": "aab05da2a65fdcdcfc150e962a904edc62f0b9bc504d027c7323c702fabd4ba9",
+          "git_blob": "724647a56161b15dde96e7b25be5f23913a6aaaa",
           "status": "uploaded"
         }
       ]
