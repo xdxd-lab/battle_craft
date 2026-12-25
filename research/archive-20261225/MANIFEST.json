@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T23:26:12.732Z",
+  "as_of": "2026-12-25T23:58:34.439Z",
   "status": "complete",
-  "total_files": 221,
-  "complete_files": 221,
-  "total_parts": 462,
-  "uploaded_parts": 462,
+  "total_files": 224,
+  "complete_files": 224,
+  "total_parts": 465,
+  "uploaded_parts": 465,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5225,6 +5225,54 @@
           "size": 2953,
           "sha256": "a54219d78e6b0f3d06a411789b19b17d7476bf1df3aecb27c20b28bd0ce6451d",
           "git_blob": "e1cac0906fe43a2db2210f9d46b8a7adc64bbd7c",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Battle-Craft-Mining-Lab.zip",
+      "size": 11537,
+      "sha256": "bf3a2332a4afd9389f5d8934051b1764fe37eec900cae1031d4377e1a130e124",
+      "original_sha256": "bf3a2332a4afd9389f5d8934051b1764fe37eec900cae1031d4377e1a130e124",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/recovered-20261226/Battle-Craft-Mining-Lab.zip",
+          "size": 11537,
+          "sha256": "bf3a2332a4afd9389f5d8934051b1764fe37eec900cae1031d4377e1a130e124",
+          "git_blob": "21a972068cda52e0ed5c1ddcea19bc0ae68606cc",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Mining-Lab-2009-placement.scx",
+      "size": 6634,
+      "sha256": "980abb07546135d0fb916df01076a5e2cb651b77695f412c4fe2b036361a127f",
+      "original_sha256": "980abb07546135d0fb916df01076a5e2cb651b77695f412c4fe2b036361a127f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/recovered-20261226/Mining-Lab-2009-placement.scx",
+          "size": 6634,
+          "sha256": "980abb07546135d0fb916df01076a5e2cb651b77695f412c4fe2b036361a127f",
+          "git_blob": "5a68910b907b0ed8666dbacbed25ad76edf2dcca",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "SOURCE-RECOVERY-20261226.md",
+      "size": 2309,
+      "sha256": "c3852c594bfea330881b90bcfbe0df68402fa90a0c4740360823cbeeec39569a",
+      "original_sha256": "c3852c594bfea330881b90bcfbe0df68402fa90a0c4740360823cbeeec39569a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/recovered-20261226/SOURCE-RECOVERY-20261226.md",
+          "size": 2309,
+          "sha256": "c3852c594bfea330881b90bcfbe0df68402fa90a0c4740360823cbeeec39569a",
+          "git_blob": "121bc4324dcc0971503f234ad5df7fc960cb74c8",
           "status": "uploaded"
         }
       ]
