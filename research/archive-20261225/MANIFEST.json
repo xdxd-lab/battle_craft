@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:15:18.046Z",
+  "as_of": "2026-12-25T16:18:18.704Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 78,
+  "complete_files": 101,
   "total_parts": 321,
-  "uploaded_parts": 79,
+  "uploaded_parts": 102,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -143,7 +143,8 @@
           "path": "archives/BC-v664-bounds-debt.png",
           "size": 261160,
           "sha256": "63421c773db6b2a9d22e712dce5047f6e57768850a061a9fbace5cd26ae94db5",
-          "status": "pending"
+          "git_blob": "c63180163e597af39cebde9ea7da5546d3f6a0a2",
+          "status": "uploaded"
         }
       ]
     },
@@ -257,7 +258,8 @@
           "path": "archives/BC-workers-debt.png",
           "size": 237825,
           "sha256": "8d702ce17e9864a45ad88a0bdebd3c91acfe8c4bd9ee6120156980f7077d030f",
-          "status": "pending"
+          "git_blob": "3b93c670340490d50b0c8ad6196b3605a87a49a5",
+          "status": "uploaded"
         }
       ]
     },
@@ -272,7 +274,8 @@
           "path": "archives/BC-workers-step.png",
           "size": 231471,
           "sha256": "2acc4b1d0f3d54902e8ec8db57ff858871ae1c1e982f57cc674fc8059e32789a",
-          "status": "pending"
+          "git_blob": "4f0912bc21ed6fdfe679c3102cd27928235783a8",
+          "status": "uploaded"
         }
       ]
     },
@@ -381,7 +384,8 @@
           "path": "archives/BattleCraft-20261221-Grid-Comparison.png",
           "size": 378470,
           "sha256": "bbfec67420dcbca6577b1165535727d29d3849399aa95d3b6364361d49bb8b5c",
-          "status": "pending"
+          "git_blob": "231b3303351c0b506eceb548657be3b1e35a317e",
+          "status": "uploaded"
         }
       ]
     },
@@ -396,7 +400,8 @@
           "path": "archives/BattleCraft-20261221-Grid-Pressure.png",
           "size": 343331,
           "sha256": "de4713c074711d620c6f40e9ce71b4f27e4a726e2612dbe7f09046d925c74615",
-          "status": "pending"
+          "git_blob": "c573609190ff29418160c64bccfcfe0e3703b41d",
+          "status": "uploaded"
         }
       ]
     },
@@ -1126,7 +1131,8 @@
           "path": "archives/BattleCraft-Guardian-Scourge-Crosscheck.zip",
           "size": 360638,
           "sha256": "9c75dee0795f3c7b5a1771d77af52f5ebbc991ec8d60e04cf400dd836d3d496f",
-          "status": "pending"
+          "git_blob": "48c13afd45d90a11dc372c47565819a8ce332047",
+          "status": "uploaded"
         }
       ]
     },
@@ -1218,7 +1224,8 @@
           "path": "archives/BattleCraft-Scarab-lost-target-research.zip",
           "size": 360775,
           "sha256": "2b34783959008d072d37d60063f0d033aa583db25217dbee8dbf14afb331bc54",
-          "status": "pending"
+          "git_blob": "249d2ca544e33f291e5de08a3f69d59d99dd97b9",
+          "status": "uploaded"
         }
       ]
     },
@@ -1793,7 +1800,8 @@
           "path": "archives/BattleCraft-v6-60-worker-comparison.png",
           "size": 238059,
           "sha256": "d1cedf5f873a67e7f5a254431f2be48774e63f771f476dd298be972153e4eddc",
-          "status": "pending"
+          "git_blob": "dc9d1cf83d76222a675b667f60957c21f9846246",
+          "status": "uploaded"
         }
       ]
     },
@@ -1854,7 +1862,8 @@
           "path": "archives/BattleCraft-v660-AB-data.zip",
           "size": 361281,
           "sha256": "4febb3be456c5620a041663c7dfc2d29e3432c08831e2a4fce384a8c92707be6",
-          "status": "pending"
+          "git_blob": "9d20efb9b838099408b587df5b855a70116d351b",
+          "status": "uploaded"
         }
       ]
     },
@@ -1869,7 +1878,8 @@
           "path": "archives/BattleCraft-v660-Claude-before-after.png",
           "size": 259622,
           "sha256": "22c40e321e33eb66cb4d47ba9db33f33bd40803a78396a8c205bb41bc681a307",
-          "status": "pending"
+          "git_blob": "1c8060c7a7287a5c802d74fbe96c7c502b3dc005",
+          "status": "uploaded"
         }
       ]
     },
@@ -1915,7 +1925,8 @@
           "path": "archives/BattleCraft-v661-perf-candidates.png",
           "size": 239813,
           "sha256": "03470ce49b50b03df6ac31ef3bf77b970cf215d3e41c15b102e5bce49fefbe9b",
-          "status": "pending"
+          "git_blob": "a96e3e1504d78b80c9ce2849d086e5189466d235",
+          "status": "uploaded"
         }
       ]
     },
@@ -1930,7 +1941,8 @@
           "path": "archives/BattleCraft-v661-perf-candidates.zip",
           "size": 271485,
           "sha256": "a284782f55309eec93d5c5f449cfa607c3e05ad8a583049b3e6c45ed1fa122f3",
-          "status": "pending"
+          "git_blob": "50919849fec3ccd3872d71b65962c980aff0611f",
+          "status": "uploaded"
         }
       ]
     },
@@ -2231,7 +2243,8 @@
           "path": "archives/BattleCraft-v668-time-economy-audit.zip",
           "size": 357416,
           "sha256": "66e96f2c2692bdf0cfbcffeed98e4094fabaddfff5a00990d2aa74e137e75167",
-          "status": "pending"
+          "git_blob": "2b11ef47153da684f77fa00d3cd78bf6eb645fae",
+          "status": "uploaded"
         }
       ]
     },
@@ -2874,7 +2887,8 @@
           "path": "archives/BattleCraft-決策來源稽核資料.zip",
           "size": 238037,
           "sha256": "b19587e134227fee03a845d6fc9f01ae64f3f06e6f6e0a3a6acd136a69af4f4b",
-          "status": "pending"
+          "git_blob": "b754c4c09884e80e293e9318bd4c9ebf5e46b45d",
+          "status": "uploaded"
         }
       ]
     },
@@ -2921,7 +2935,8 @@
           "path": "archives/OpenBW-BattleCraft-benchmark.zip",
           "size": 261723,
           "sha256": "6146df6686fb4d1a64f9989d8b84ab354adc70d160afc80fd4df97788576b747",
-          "status": "pending"
+          "git_blob": "bfa0e7869a619f5e87ba1e3c33e864c492ecfab0",
+          "status": "uploaded"
         }
       ]
     },
@@ -2936,7 +2951,8 @@
           "path": "archives/OpenBW-vs-BattleCraft-v6-60.png",
           "size": 234547,
           "sha256": "d3bd84b0b9aa712a8453190959516422d70b17fde30bdd36ed00240b21755eb3",
-          "status": "pending"
+          "git_blob": "d97effc19981bb2e5002fabc74ff1c88fc36dcb9",
+          "status": "uploaded"
         }
       ]
     },
@@ -3015,7 +3031,8 @@
           "path": "archives/Scarab-5px-aperture-and-expiry-v674.png",
           "size": 290863,
           "sha256": "a27f8a08aa5a6d6317dcf40ecac33647c9fcb68a6c6c473f43f11c6953fbf962",
-          "status": "pending"
+          "git_blob": "37d61bb7e4f360f56e8dbfebf69596ac4bf13c68",
+          "status": "uploaded"
         }
       ]
     },
@@ -3030,7 +3047,8 @@
           "path": "archives/Scarab-F77-fidelity-validation.png",
           "size": 247294,
           "sha256": "ad7b15f435ec2fc7e5083a6c77b8ef9bdb8cb69661aedf5276909df8d2cc6522",
-          "status": "pending"
+          "git_blob": "1602966ede52dc587aecd349f7a7a43baf867bcd",
+          "status": "uploaded"
         }
       ]
     },
@@ -3125,7 +3143,8 @@
           "path": "archives/Scarab-size-contact-route-v674.png",
           "size": 266777,
           "sha256": "b348b0090090dd6cf8a5b1c52b2e00026cec71009ffc1d168cf68874087b584e",
-          "status": "pending"
+          "git_blob": "dd90c2e0514c5a7a5057d375683c23b345e8d2b8",
+          "status": "uploaded"
         }
       ]
     },
@@ -3325,7 +3344,8 @@
           "path": "archives/bc-compact-dragoon.png",
           "size": 242662,
           "sha256": "360c66bbb3c63491db84efa2931321a2fc608110e02148345f0260df5399889e",
-          "status": "pending"
+          "git_blob": "46e20488391012fe8fbf189209fac892350eda2e",
+          "status": "uploaded"
         }
       ]
     },
@@ -3340,7 +3360,8 @@
           "path": "archives/bc-unit-art-final-high.png",
           "size": 263811,
           "sha256": "16f408c398806356b5c3a70f0eed946bae216fc03fdf0ec8e2acc026ea239af4",
-          "status": "pending"
+          "git_blob": "1b8f231096f814bd418e6ad5181cdd225016af60",
+          "status": "uploaded"
         }
       ]
     },
@@ -3512,7 +3533,8 @@
           "path": "archives/scourge-box-zh.png",
           "size": 256585,
           "sha256": "2fae58ae8217b6b62299d295dd6ae0ceb6c0342ad9938ad9170a9b25b8f0e6d4",
-          "status": "pending"
+          "git_blob": "ec0e3b3f084a8662a9f0c7ddbcce5eb4e00aab7d",
+          "status": "uploaded"
         }
       ]
     },
@@ -3591,7 +3613,8 @@
           "path": "archives/warbringer-poses.png",
           "size": 383463,
           "sha256": "31679a9cfd6818fa4a94ae4a426b2138b13a67b52c52c18146cd6ff3f9715379",
-          "status": "pending"
+          "git_blob": "1de7d235152e499ba48944696d17f03b64d9433b",
+          "status": "uploaded"
         }
       ]
     }
