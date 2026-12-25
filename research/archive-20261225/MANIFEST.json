@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:18:18.704Z",
+  "as_of": "2026-12-25T16:21:50.616Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 101,
+  "complete_files": 124,
   "total_parts": 321,
-  "uploaded_parts": 102,
+  "uploaded_parts": 125,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -65,7 +65,8 @@
           "path": "archives/BC-v662-perf2-data.zip",
           "size": 863913,
           "sha256": "a8857cc584c6ee379486fbcf0883f78795bf847aa7df7019d02dafb3836c29ad",
-          "status": "pending"
+          "git_blob": "6fdf93d58fad6647350ff02508900f9894cb94a9",
+          "status": "uploaded"
         }
       ]
     },
@@ -227,7 +228,8 @@
           "path": "archives/BC-v675-phone-replay-junction-comparison.png",
           "size": 405103,
           "sha256": "5c94848a2e4379adfe079d6dc0d03134ed5c19cdfc71e5483018f24bd5b2a9ab",
-          "status": "pending"
+          "git_blob": "716068e7cfeada34d1f84aa033e734d8e36c74c5",
+          "status": "uploaded"
         }
       ]
     },
@@ -338,7 +340,8 @@
           "path": "archives/BattleCraft-2009-trigger-economy-phase-addendum.zip",
           "size": 460863,
           "sha256": "21a4c43efb23789e43b92ec004ad8abcfdd5754e9aaf68df0b75c6774181e69a",
-          "status": "pending"
+          "git_blob": "749d6f6234d584f04937f82573e580b6c81e7493",
+          "status": "uploaded"
         }
       ]
     },
@@ -369,7 +372,8 @@
           "path": "archives/BattleCraft-20261220-followup-research.zip",
           "size": 808916,
           "sha256": "c0b214963d4ce835b6246352d91b701ec37ff270811654d56d8a817d318b2750",
-          "status": "pending"
+          "git_blob": "7ba02f4ea0939f11993229bfe65545fd00ef40c5",
+          "status": "uploaded"
         }
       ]
     },
@@ -468,7 +472,8 @@
           "path": "archives/BattleCraft-3960047096-兵量時間軸.png",
           "size": 480802,
           "sha256": "f192ef934fa7e00f8542190f1951a353b305ed10d7fbcd34c9490ccf10e63d73",
-          "status": "pending"
+          "git_blob": "097a8de349af61e0e7a9808991997c18ab7c49b6",
+          "status": "uploaded"
         }
       ]
     },
@@ -483,7 +488,8 @@
           "path": "archives/BattleCraft-49與55度對照.png",
           "size": 700711,
           "sha256": "a6de639e951f8d91b4a2a0a85543f8d7d26a645fd4ad4765b01e60d25e95bc1a",
-          "status": "pending"
+          "git_blob": "b67127e2dca793eb85d4226ecdc5c8136e6dbddb",
+          "status": "uploaded"
         }
       ]
     },
@@ -498,7 +504,8 @@
           "path": "archives/BattleCraft-Air-Landing-20261224.zip",
           "size": 445486,
           "sha256": "c0bc7bd60fbd1fda7c5d677253da3714e4f83244b6f0b458e767a8845a93b5da",
-          "status": "pending"
+          "git_blob": "dd9b4fd8691bd0d4c35098d9fa32110673177bcb",
+          "status": "uploaded"
         }
       ]
     },
@@ -529,7 +536,8 @@
           "path": "archives/BattleCraft-F72-air-splash-audit-20261224.zip",
           "size": 553119,
           "sha256": "ec5c2a7af852e32a1f1c4f54fdfab49a6af44b42dfc81057b46d674c1b3f2849",
-          "status": "pending"
+          "git_blob": "0f167545c94f761dda97a87cee7d17110e0e42c4",
+          "status": "uploaded"
         }
       ]
     },
@@ -565,7 +573,8 @@
           "path": "archives/BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
           "size": 904124,
           "sha256": "12c1fb512fc8be511f131d2f81d9d8e98bb5b1a04599f1ee2abf7494cee9f2d4",
-          "status": "pending"
+          "git_blob": "dcfb0d142ffeafa705fa999de3dfeb0d3378ca6d",
+          "status": "uploaded"
         }
       ]
     },
@@ -1163,7 +1172,8 @@
           "path": "archives/BattleCraft-SPEED-partial-transfer-1224.zip",
           "size": 450806,
           "sha256": "6646dea8f59e0f2184cdbeaad7c6bf8dd1a4b044e81ff6d1ef85ad9f9b646c66",
-          "status": "pending"
+          "git_blob": "71a6488ae3c20c0193ea7318d3fe2b7be131d9b4",
+          "status": "uploaded"
         }
       ]
     },
@@ -1178,7 +1188,8 @@
           "path": "archives/BattleCraft-SPEED-staging-thresholds-1224.zip",
           "size": 597053,
           "sha256": "ee5f55ec439dffb1e4afa8524dc30aee6f2427b9b4b7da57a347bee7ea1e12e2",
-          "status": "pending"
+          "git_blob": "484b9af912cf6a7f3aff03d025cbc74fd8c5574e",
+          "status": "uploaded"
         }
       ]
     },
@@ -1240,7 +1251,8 @@
           "path": "archives/BattleCraft-Scarab-real-same-frame-death-controls-v2.zip",
           "size": 513624,
           "sha256": "6c49b3cfc49fd989e18a4f5ef2853a0159357db1e3548ff955550bba8539f4d6",
-          "status": "pending"
+          "git_blob": "b7d6e627e55b6e2b4681bb3fca64dc9ccdc75317",
+          "status": "uploaded"
         }
       ]
     },
@@ -1255,7 +1267,8 @@
           "path": "archives/BattleCraft-Scarab-real-same-frame-death-controls.zip",
           "size": 512461,
           "sha256": "f2ee65d497baf3b07d2a81b8118ba07b75c73d1d77bc8140294b42f9da03cd1b",
-          "status": "pending"
+          "git_blob": "01fde20b8f56f50a0b6b51136aaeca4b9eb7aa14",
+          "status": "uploaded"
         }
       ]
     },
@@ -1322,7 +1335,8 @@
           "path": "archives/BattleCraft-Scourge-order-phase-20261224.zip",
           "size": 556359,
           "sha256": "480b1bb501b01c2f02e8082f9209c54755f4c21a45fb80fc40ed180dc7e5ad8c",
-          "status": "pending"
+          "git_blob": "fc405a2aa48814cf42dea1118db6453746b67589",
+          "status": "uploaded"
         }
       ]
     },
@@ -1337,7 +1351,8 @@
           "path": "archives/BattleCraft-Worker-browser-round2.zip",
           "size": 927103,
           "sha256": "9bd0deb92bbe69b011274f5fdd974b41ddc78e94677f2d59b2e1fde5418f80ce",
-          "status": "pending"
+          "git_blob": "59522121627f3849be1e1a1fc93eb4096501bb00",
+          "status": "uploaded"
         }
       ]
     },
@@ -1753,7 +1768,8 @@
           "path": "archives/BattleCraft-v6-60-clock-trace.csv",
           "size": 643325,
           "sha256": "6b165804ec965c180377acec92347db9c7109efedfd53d4a0fc53a3d27b7583b",
-          "status": "pending"
+          "git_blob": "b8ebfc816ea8b94724e03fb6de47dcdaee0c4755",
+          "status": "uploaded"
         }
       ]
     },
@@ -1832,7 +1848,8 @@
           "path": "archives/BattleCraft-v6-60-worker-timing.csv",
           "size": 780864,
           "sha256": "8fbfa8bc7f2f69811124e8d02838a49f002b6d6eff62a27843eba74b22d96289",
-          "status": "pending"
+          "git_blob": "c30b79de374f699377eb36bc40a8d7e6cbed9dad",
+          "status": "uploaded"
         }
       ]
     },
@@ -1847,7 +1864,8 @@
           "path": "archives/BattleCraft-v6-68-Warbringer-art-bench.zip",
           "size": 399145,
           "sha256": "34c4c6cd6f653999e7385032fdbc07d32baa001f149fcfb59060869079cf204d",
-          "status": "pending"
+          "git_blob": "520966b412f024adf05438bbe6f54dcfd38246e6",
+          "status": "uploaded"
         }
       ]
     },
@@ -1910,7 +1928,8 @@
           "path": "archives/BattleCraft-v660-perf-20261213.zip",
           "size": 402422,
           "sha256": "7b7960364b949e40428210396e225a176d0281fd9c945ff8b1149ff5ea2b9456",
-          "status": "pending"
+          "git_blob": "27c9b50855019c1ff471fb3f5d6beb50796a6671",
+          "status": "uploaded"
         }
       ]
     },
@@ -2517,7 +2536,8 @@
           "path": "archives/BattleCraft-v674-air-flight-lifecycle-research.zip",
           "size": 841724,
           "sha256": "8f2201f60e4b432d1def230e5ab920db1b5fa53e8497370ea79ae60e42341fa0",
-          "status": "pending"
+          "git_blob": "fb7afb3ee46182156ca42e8c9f76e10c8131a81b",
+          "status": "uploaded"
         }
       ]
     },
@@ -2604,7 +2624,8 @@
           "path": "archives/BattleCraft-v674-ground-recovery-round2.zip",
           "size": 729586,
           "sha256": "a30b06a1023897a5296f64c95975723d911da270f0fbdcff67dd02e2303717d7",
-          "status": "pending"
+          "git_blob": "57231c02dbdd5d9bc3598063066aaa6d7df00852",
+          "status": "uploaded"
         }
       ]
     },
@@ -2840,7 +2861,8 @@
           "path": "archives/BattleCraft-掠奪者補彈對照-20261222.zip",
           "size": 568705,
           "sha256": "d9a32c5cb0a6ebcd83a3d48b9f0fa37ed008f7847f6bd8b9471fbc6f21d54bcd",
-          "status": "pending"
+          "git_blob": "1a1cdf0cc5d6e078fc361ed2638d9192f5e56ac1",
+          "status": "uploaded"
         }
       ]
     },
@@ -3391,7 +3413,8 @@
           "path": "archives/bc-v660-cross-clear.zip",
           "size": 551616,
           "sha256": "0f55ff6bf0e287e8fad6c8044c7c8314b88e1c40f67bc6965d04c634644cf2e0",
-          "status": "pending"
+          "git_blob": "d1f51d8d10266b2cb798ed7a17cb0edc15d376af",
+          "status": "uploaded"
         }
       ]
     },
