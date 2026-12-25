@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T22:36:40.702Z",
+  "as_of": "2026-12-25T22:41:58.189Z",
   "status": "complete",
-  "total_files": 205,
-  "complete_files": 205,
-  "total_parts": 440,
-  "uploaded_parts": 440,
+  "total_files": 211,
+  "complete_files": 211,
+  "total_parts": 446,
+  "uploaded_parts": 446,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4927,6 +4927,102 @@
           "size": 877225,
           "sha256": "3c5c28158a0c726b7396ba290dcabfa9f99bf207d11a16d43447036f713cb8b7",
           "git_blob": "3c242f18410499ba900546327b59d3711a489dac",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-tower-attributes-round4.zip",
+      "size": 1772912,
+      "sha256": "e3950807eaaaebdbf177e1d783328441f9124df7fea85e76485362f5276b5d39",
+      "original_sha256": "e3950807eaaaebdbf177e1d783328441f9124df7fea85e76485362f5276b5d39",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-Scarab-F77-tower-attributes-round4.zip",
+          "size": 1772912,
+          "sha256": "e3950807eaaaebdbf177e1d783328441f9124df7fea85e76485362f5276b5d39",
+          "git_blob": "ff859369b2c55ca617295f2d85a4bd9c4e12a494",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "ASTRA-ROUND4-20261226.md",
+      "size": 4231,
+      "sha256": "7731021445b993c2f318478b3638dcf4dcd139fba8afc181f9731b2127661631",
+      "original_sha256": "7731021445b993c2f318478b3638dcf4dcd139fba8afc181f9731b2127661631",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/ASTRA-ROUND4-20261226.md",
+          "size": 4231,
+          "sha256": "7731021445b993c2f318478b3638dcf4dcd139fba8afc181f9731b2127661631",
+          "git_blob": "88920f505d3f50830ca62af88fcc85b2c33a94a3",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-round4.png",
+      "size": 295075,
+      "sha256": "f995c3c834037dceffbb75ca7ddf8495682cb9a287d6cf67cf137e8f27728c54",
+      "original_sha256": "f995c3c834037dceffbb75ca7ddf8495682cb9a287d6cf67cf137e8f27728c54",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scarab-round4.png",
+          "size": 295075,
+          "sha256": "f995c3c834037dceffbb75ca7ddf8495682cb9a287d6cf67cf137e8f27728c54",
+          "git_blob": "2c7faf903cda39d92c78b6edf940d545201bfe85",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-round4-witness.png",
+      "size": 190415,
+      "sha256": "142357d91996d76af48ad16427a9df9d18b906147d8a15da5f60eeb041770e0a",
+      "original_sha256": "142357d91996d76af48ad16427a9df9d18b906147d8a15da5f60eeb041770e0a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scarab-round4-witness.png",
+          "size": 190415,
+          "sha256": "142357d91996d76af48ad16427a9df9d18b906147d8a15da5f60eeb041770e0a",
+          "git_blob": "a79009bb61a614b9c4acd51b243154d41fd7a1b9",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scourge-round4.png",
+      "size": 218959,
+      "sha256": "b68cbaa90cc7b57648a26606a7d04d04d5392d3a722700e94635209b3420813c",
+      "original_sha256": "b68cbaa90cc7b57648a26606a7d04d04d5392d3a722700e94635209b3420813c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/scourge-round4.png",
+          "size": 218959,
+          "sha256": "b68cbaa90cc7b57648a26606a7d04d04d5392d3a722700e94635209b3420813c",
+          "git_blob": "d739889407814b943eba09c7f1af5fe5fd70387e",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "warbringer-round4.png",
+      "size": 188105,
+      "sha256": "ccf80713b264a64191c5fb8d3a9585dac44342dff8fb77e4e88e4e1255fbdf42",
+      "original_sha256": "ccf80713b264a64191c5fb8d3a9585dac44342dff8fb77e4e88e4e1255fbdf42",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/warbringer-round4.png",
+          "size": 188105,
+          "sha256": "ccf80713b264a64191c5fb8d3a9585dac44342dff8fb77e4e88e4e1255fbdf42",
+          "git_blob": "1c53bbf517515e372d8b70c543c2a5019143ed17",
           "status": "uploaded"
         }
       ]
