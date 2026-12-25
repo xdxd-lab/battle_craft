@@ -1,0 +1,888 @@
+BattleCraft Dot first-run comparison | 2026-12-18 Asia/Taipei
+GitHub main pinned at 2da8b0e791d8d037a8300744793841620c89cce2
+Player v6-60; simulation/replay format 67. Compared with documented 59dbd1d baseline; only three documentation files changed.
+Browser commands capped at 540 s (UI) and 660 s (standalone unchanged replay). Exit 124 is timeout, not a replay mismatch verdict. No 26-row table emitted. Diagnostic results do not replace unchanged test results.
+The generated historical DEV05 layout HTML changes on build (588,449 -> 798,458 bytes); outer template matches both. No commit or deployment.
+Temporary checkout paths shortened in the logs.
+
+===== Runtime environment =====
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+Linux 6.18.64 x86_64 GNU/Linux
+2da8b0e791d8d037a8300744793841620c89cce2
+[ 'v20.18.0', '11.3.244.8-node.23', 'linux', 'x64', 'function' ]
+10.8.2
+Python 3.12.16
+NODE_OPTIONS=--experimental-detect-module --experimental-websocket
+
+
+===== Browser and WebGL environment =====
+Google Chrome for Testing 159.0.8154.59
+Chrome for Testing headless shell, ANGLE=swiftshader
+[
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36',
+  'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+  'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'
+]
+
+
+===== Non-browser exit codes =====
+npm-ci	0
+build	0
+npm-test	0
+defense	0
+cadence	0
+
+
+===== UI exit code =====
+browser	124
+
+
+===== Unmodified cross-engine replay exit code =====
+browser-replay	124
+
+
+===== npm ci =====
+
+added 2 packages in 3s
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+
+===== npm run build =====
+
+> build
+> python3 v3/build.py && python3 v4/build.py && python3 v5/build.py && python3 dev05-layout/build.py && python3 dev02-four-seats/build.py
+
+
+  v3/garden-layer.bundle.js  1.2mb ⚠️
+
+⚡ Done in 150ms
+<checkout>/v3/battle_craft-v3.html (1,235,491 bytes)
+
+  v4/game.bundle.js  1.4mb ⚠️
+
+⚡ Done in 185ms
+<checkout>/v4/battle_craft-v4.html (1,428,913 bytes)
+
+  v5/game.bundle.js  1.4mb ⚠️
+
+⚡ Done in 195ms
+<checkout>/v5/battle_craft-v5.html (1,433,285 bytes)
+
+  dev05-layout/scene.bundle.js  773.7kb
+
+⚡ Done in 226ms
+<checkout>/dev05-layout/battle_craft-dev05-layout.html (798,458 bytes)
+
+  dev02-four-seats/main.bundle.js  21.5mb ⚠️
+
+⚡ Done in 581ms
+<checkout>/dev02-four-seats/battle_craft-v6-0.html (12,370 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-0-offline.html (22,553,310 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-1.html (12,371 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-1-offline.html (22,553,311 bytes)
+<checkout>/dev02-four-seats/battle_craft-special-lab.html (12,423 bytes)
+<checkout>/dev02-four-seats/battle_craft-defense-lab.html (12,920 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-2.html (12,900 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-3-lab.html (12,924 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-3.html (12,898 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-4-lab.html (13,244 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-4.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-5.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-6.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-7.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-8.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-9.html (13,212 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-10.html (13,214 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-11.html (13,441 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-12.html (13,462 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-13-lab.html (13,500 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-14.html (13,460 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-15.html (13,466 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-16.html (13,778 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-17.html (14,208 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-19.html (14,230 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-20.html (14,309 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-21.html (14,334 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-22.html (14,322 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-25.html (14,297 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-26-pause-lab.html (14,458 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-26.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-27.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-28.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-29.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-30.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-31.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-32.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-33.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-34.html (14,432 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-35.html (14,460 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-36.html (14,458 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-37.html (14,485 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-38.html (14,485 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-39.html (14,488 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-41.html (14,522 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-42.html (14,522 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-43.html (14,646 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-44.html (14,655 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-45.html (14,652 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-47.html (14,655 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-48.html (14,688 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-50.html (14,819 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-51.html (14,852 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-52.html (14,882 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-53.html (14,901 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-54.html (14,930 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-55.html (14,936 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-56.html (14,969 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-57.html (15,101 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-58.html (16,452 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-59.html (18,067 bytes)
+<checkout>/dev02-four-seats/battle_craft-v6-60.html (18,646 bytes)
+
+
+===== npm test =====
+
+> test
+> node v5/qa-exact-functions.cjs && node dev05-layout/qa-layout.mjs && node dev02-four-seats/qa-sim.mjs && node dev02-four-seats/qa-roster.mjs && node dev02-four-seats/qa-roster-order.mjs && node dev02-four-seats/qa-motion.mjs && node dev02-four-seats/qa-audio.mjs && node dev02-four-seats/qa-audio-play.mjs && node dev02-four-seats/qa-combat-audio.mjs && node dev02-four-seats/qa-visibility.mjs && node dev02-four-seats/qa-verify-record.mjs
+
+{
+  "fiveGold": [
+    {
+      "tick": 1,
+      "seconds": "0.03"
+    },
+    {
+      "tick": 16,
+      "seconds": "0.53"
+    },
+    {
+      "tick": 90,
+      "seconds": "3.00"
+    },
+    {
+      "tick": 240,
+      "seconds": "8.00"
+    }
+  ],
+  "twelveGold": [
+    {
+      "tick": 360,
+      "seconds": "12.00"
+    },
+    {
+      "tick": 720,
+      "seconds": "24.00"
+    }
+  ],
+  "note": "Functions and income line were extracted from game.js; DOM, rendering and full combat were not exercised."
+}
+┌─────────┬──────────┬────────────┬─────────┬─────────┐
+│ (index) │ view     │ aspect     │ maxX    │ maxY    │
+├─────────┼──────────┼────────────┼─────────┼─────────┤
+│ 0       │ 'team:A' │ '16:9'     │ '0.701' │ '0.950' │
+│ 1       │ 'team:A' │ '4:3'      │ '0.934' │ '0.950' │
+│ 2       │ 'team:A' │ '19.5:9'   │ '0.575' │ '0.950' │
+│ 3       │ 'team:A' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 4       │ 'team:B' │ '16:9'     │ '0.701' │ '0.950' │
+│ 5       │ 'team:B' │ '4:3'      │ '0.934' │ '0.950' │
+│ 6       │ 'team:B' │ '19.5:9'   │ '0.575' │ '0.950' │
+│ 7       │ 'team:B' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 8       │ 'seat:N' │ '16:9'     │ '0.666' │ '0.950' │
+│ 9       │ 'seat:N' │ '4:3'      │ '0.889' │ '0.950' │
+│ 10      │ 'seat:N' │ '19.5:9'   │ '0.547' │ '0.950' │
+│ 11      │ 'seat:N' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 12      │ 'seat:W' │ '16:9'     │ '0.666' │ '0.950' │
+│ 13      │ 'seat:W' │ '4:3'      │ '0.889' │ '0.950' │
+│ 14      │ 'seat:W' │ '19.5:9'   │ '0.547' │ '0.950' │
+│ 15      │ 'seat:W' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 16      │ 'seat:S' │ '16:9'     │ '0.666' │ '0.950' │
+│ 17      │ 'seat:S' │ '4:3'      │ '0.889' │ '0.950' │
+│ 18      │ 'seat:S' │ '19.5:9'   │ '0.547' │ '0.950' │
+│ 19      │ 'seat:S' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 20      │ 'seat:E' │ '16:9'     │ '0.666' │ '0.950' │
+│ 21      │ 'seat:E' │ '4:3'      │ '0.889' │ '0.950' │
+│ 22      │ 'seat:E' │ '19.5:9'   │ '0.547' │ '0.950' │
+│ 23      │ 'seat:E' │ '直式9:16' │ '0.950' │ '0.455' │
+│ 24      │ 'plan'   │ '16:9'     │ '0.534' │ '0.950' │
+│ 25      │ 'plan'   │ '4:3'      │ '0.712' │ '0.950' │
+│ 26      │ 'plan'   │ '19.5:9'   │ '0.438' │ '0.950' │
+│ 27      │ 'plan'   │ '直式9:16' │ '0.950' │ '0.534' │
+└─────────┴──────────┴────────────┴─────────┴─────────┘
+┌─────────┬──────────────┬──────────┬─────────┬─────────┬──────────┬──────────┐
+│ (index) │ 甲席對敵標記 │ 色覺     │ 甲隊內  │ 乙隊內  │ 跨隊最近 │ 敵我標記 │
+├─────────┼──────────────┼──────────┼─────────┼─────────┼──────────┼──────────┤
+│ 0       │ '0.163'      │ '一般'   │ '0.266' │ '0.183' │ '0.253'  │ '0.416'  │
+│ 1       │ '0.100'      │ '紅色弱' │ '0.216' │ '0.200' │ '0.236'  │ '0.372'  │
+│ 2       │ '0.043'      │ '綠色弱' │ '0.265' │ '0.150' │ '0.247'  │ '0.271'  │
+│ 3       │ '0.176'      │ '藍色弱' │ '0.247' │ '0.166' │ '0.171'  │ '0.258'  │
+└─────────┴──────────────┴──────────┴─────────┴─────────┴──────────┴──────────┘
+DEV05 layout QA: OK
+┌─────────┬──────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────┐
+│ (index) │ 案例                                                             │ 摘要                                                           │
+├─────────┼──────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ 0       │ '購兵 tick 與 v5 原函式一致'                                     │ '四席 × 兩信標'                                                │
+│ 1       │ '到達前不扣款、離開後停止、未開放信標不購兵、錢包互不影響'       │ ''                                                             │
+│ 2       │ '連續與重複移動指令不增加成交；非法指令無效；指揮官不離開購買區' │ ''                                                             │
+│ 3       │ '四臂有效長度、獨立長形購買區與出兵後攻擊對側核心'               │ '四臂 36.2 → 43.44，四區 15 × 9'                               │
+│ 4       │ '同步傷害：互殺同 tick 同亡，與陣列順序無關'                     │ ''                                                             │
+│ 5       │ '兩軸部隊依平面距離接敵'                                         │ ''                                                             │
+│ 6       │ '最後核心同一步失守為平手；同步失守先全部生效'                   │ ''                                                             │
+│ 7       │ '對側失守：經中央改派、路線可重現、失守席停購、存活部隊續戰'     │ ''                                                             │
+│ 8       │ '同一輸入重跑一致；中途序列化續跑一致；亂數種子不同則不同'       │ ''                                                             │
+│ 9       │ '任意 32 位元種子：四席亂數流與鄰近種子皆不重複'                 │ ''                                                             │
+│ 10      │ '全電腦 60 局：皆有終局；帳目、邊界、部隊數逐步相符；換席不偏袒' │ '甲 29／乙 27／平 4，最長 720 秒，鏡像偏差 0.0e+0'             │
+│ 11      │ '玩家全程不動也會終局'                                           │ '終局 82、80、87、82 秒'                                       │
+│ 12      │ '驗收案例：固定種子 20261126，南席在兩版幾何重跑'                │ 'v1 A 116 秒 55681272 053eeabc；v2 A 134 秒 cff9297f 85a19c65' │
+└─────────┴──────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────┘
+DEV02 sim QA: OK
+┌─────────┬─────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ 案例                                                                                            │ 摘要                                                                                                                                                                                                                                            │
+├─────────┼─────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '定案例題：100 點 E 打 40 盾'                                                                   │ '輕 30／中 45／重 60'                                                                                                                                                                                                                           │
+│ 1       │ 'E 對本體 50／75／100%；N 與彈跳皆 100%'                                                        │ ''                                                                                                                                                                                                                                              │
+│ 2       │ '盾不足 1 點不吸收；滿 1 點才吸收'                                                              │ ''                                                                                                                                                                                                                                              │
+│ 3       │ '1/256 捨去與 0.5 點下限'                                                                       │ ''                                                                                                                                                                                                                                              │
+│ 4       │ '回盾：每 frame 7/256、交戰中不中斷、不超過上限'                                                │ '30 tick = 23 frame'                                                                                                                                                                                                                            │
+│ 5       │ '光球：延遲命中，抵達前血量不變'                                                                │ '13 tick（0.43 秒）'                                                                                                                                                                                                                            │
+│ 6       │ '目標飛行中死亡：無傷害、不改追、不傷旁邊單位'                                                  │ ''                                                                                                                                                                                                                                              │
+│ 7       │ '射手飛行中死亡：仍命中，擊殺歸原席'                                                            │ ''                                                                                                                                                                                                                                              │
+│ 8       │ '彈跳：最多再跳兩次，傷害 9／3／1，三目標互異且依序抵達'                                        │ ''                                                                                                                                                                                                                                              │
+│ 9       │ '彈跳：只有一或兩個目標時不回彈；不打友軍；半徑外不選'                                          │ ''                                                                                                                                                                                                                                              │
+│ 10      │ '彈跳：同距取小編號'                                                                            │ ''                                                                                                                                                                                                                                              │
+│ 11      │ '彈跳：中間一跳目標死亡仍續跳；射手死亡後不續彈'                                                │ ''                                                                                                                                                                                                                                              │
+│ 12      │ '合法目標：三兵種可打地面與空中；僅對地規格會濾掉空中'                                          │ ''                                                                                                                                                                                                                                              │
+│ 13      │ '同 tick 多發打同一目標：只陣亡一次、擊殺不重複'                                                │ ''                                                                                                                                                                                                                                              │
+│ 14      │ '核心：六兵種可攻擊，視為重裝甲'                                                                │ ''                                                                                                                                                                                                                                              │
+│ 15      │ '四席信標：版本 5 三兵種＋未開放、版本 6 六兵種、版本 7 九兵種；扣款、兵種與數值正確；每次一隻' │ 'v5 陸戰隊 7.5金、重騎兵 12金、飛螳 14金；v6 陸戰隊 7.5金、重騎兵 12金、飛螳 14金、刺蛇 9金、破壞能 28金、死靈戰機 17金；v7 陸戰隊 7.5金、重騎兵 12金、飛螳 14金、刺蛇 9金、破壞能 28金、死靈戰機 17金、戰鬥巡洋艦 40金、斥候 24金、自殺蟲 6金' │
+│ 16      │ '版本 6 全電腦 60 局：皆終局、帳目相符、6 兵種都有購買與陣亡；固定摘要'                         │ '勝場 {"A":21,"B":39}；62／105／338 秒；購買 {"hydralisk":874,"wraith":573,"mutalisk":649,"marine":2334,"dragoon":760,"archon":393}；c037ba37 6207bb5a'                                                                                         │
+│ 17      │ '版本 7 全電腦 60 局：皆終局、帳目相符、9 兵種都有購買與陣亡；固定摘要'                         │ '勝場 {"A":33,"B":27}；77／124／373 秒；購買 {"wraith":1180,"archon":1257,"marine":4304,"hydralisk":1619,"mutalisk":1218,"dragoon":1462,"scout":1011,"scourge":1270,"battlecruiser":576}；f358976c 172c0740'                                    │
+│ 18      │ '可重現完整終局：固定種子加玩家指令，重跑與中途序列化一致'                                      │ 'B 144 秒 b2b76a9e 8a855c0b'                                                                                                                                                                                                                    │
+│ 19      │ '飛行與地面：飛螳在空中、重騎兵在地面，兩者皆可攻空與地'                                        │ ''                                                                                                                                                                                                                                              │
+│ 20      │ '版本 4 道路可通行寬加 10%（視覺同步）；版本 3 維持原寬'                                        │ 'v3 ±3.6、v4 ±3.96'                                                                                                                                                                                                                             │
+│ 21      │ '版本 4 全電腦 60 局：皆終局，部隊不出道路、交會區與核心平台'                                   │ '勝場 {"A":34,"B":26}；最寬 3.96；5a70a7ff d6d987b7'                                                                                                                                                                                            │
+│ 22      │ '版本 5 經濟：48 金起、每秒 2 金、陸戰隊 7.5；舊版維持 12／每秒 1／5'                           │ ''                                                                                                                                                                                                                                              │
+│ 23      │ '版本 8 每次 4.5 金：30 Hz 上每 75 步恰四次，舊核心不變'                                        │ ''                                                                                                                                                                                                                                              │
+│ 24      │ '版本 8 戰鬥巡洋艦：單筆 40 金生出 3 艘；發錢的同一步可成交；舊版仍 1 艘'                       │ ''                                                                                                                                                                                                                                              │
+│ 25      │ '半金門檻：7 金不能買、湊到 7.5 以上才成交，餘額保留半金'                                       │ ''                                                                                                                                                                                                                                              │
+│ 26      │ '版本 5 全電腦 60 局：終局、金幣帳逐秒相符、各席單一兵種不超過繪製上限；固定摘要'               │ '勝場 {"B":26,"A":34}；最長 235 秒；單席單兵種峰值 20；2007c247 46e76872'                                                                                                                                                                       │
+│ 27      │ '版本 6 三新兵種：BWAPI 原版 hp／盾／傷害／冷卻／射程 px 與層別'                                │ '刺蛇 80／E10、破壞能 10＋350／N30 濺射、死靈式戰機 120／對地 N8、對空 E20'                                                                                                                                                                     │
+│ 28      │ '刺蛇 E 依體型 50／75／100%；E 不濺射'                                                          │ '輕 5／中 7.5／重 10；鄰兵 0'                                                                                                                                                                                                                   │
+│ 29      │ '死靈式戰機：對地即時 N 8、對空投射物 E 20（打輕甲 10），冷卻依武器'                            │ '對地 8、對空 10、刺蛇打死靈式戰機 10'                                                                                                                                                                                                          │
+│ 30      │ '破壞能：主目標整發，濺射 100／50／25% 依距離；不傷己席，可傷隊友；盾先扣不套體型'              │ '半徑 0.152／0.759／1.519；隊友受 50%、己席 0'                                                                                                                                                                                                  │
+│ 31      │ '版本 6 購買區：6 信標互不重疊、不出購買區、指揮官可走到、開場不在信標上'                       │ ''                                                                                                                                                                                                                                              │
+│ 32      │ '版本 7 購買區：9 信標互不重疊、不出購買區、指揮官可走到、開場不在信標上'                       │ ''                                                                                                                                                                                                                                              │
+│ 33      │ '版本 7 三新兵種：BWAPI 原版 hp／盾／護甲／傷害／冷卻／射程 px 與層別；每次一隻'                │ ''                                                                                                                                                                                                                                              │
+│ 34      │ '基礎護甲：版本 7 才生效；先扣盾、再扣護甲、再乘體型，下限 0.5'                                 │ '陸戰隊→戰鬥巡洋艦 6→3；刺蛇→重騎兵 10→9'                                                                                                                                                                                                       │
+│ 35      │ '斥候：對地即時 N 8；對空投射物 E 14×2（打輕甲 7＋7），冷卻依武器'                              │ '打陸戰隊 8、打飛螳 14、打戰鬥巡洋艦 22'                                                                                                                                                                                                        │
+│ 36      │ '自殺蟲：只打空中、接觸自爆（自己陣亡、不算對方擊殺、攻擊者得擊殺）；不攻擊核心與地面'          │ '打死靈式戰機 110（剩 10）、殘血飛螳擊殺計自殺蟲席'                                                                                                                                                                                             │
+│ 37      │ '玩家全程不動也會終局'                                                                          │ '153、148、123、139 秒'                                                                                                                                                                                                                         │
+└─────────┴─────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+BC01 roster QA: OK
+Roster: 180 full steps each for v3, v8, v17 and v67 match 5f4af9d.
+V6-0 movement: 9 profiles, full source frames, turn/brake/stop, v7/v8 original fire and spacing, deterministic replay
+(node:206) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/audio.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+┌─────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ 案例                                                                                                       │ 摘要                                                                                                                                                                                                                                                                                                                                       │
+├─────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '9 兵種各有一個音效：短、有聲、不削波、收尾歸零、可重現'                                                   │ 'marine 0.16 秒 RMS 0.13 約 819 Hz；dragoon 0.45 秒 RMS 0.17 約 129 Hz；mutalisk 0.24 秒 RMS 0.20 約 600 Hz；hydralisk 0.18 秒 RMS 0.13 約 1778 Hz；archon 0.4 秒 RMS 0.17 約 1304 Hz；wraith 0.22 秒 RMS 0.25 約 1177 Hz；battlecruiser 0.42 秒 RMS 0.17 約 295 Hz；scout 0.2 秒 RMS 0.23 約 2650 Hz；scourge 0.32 秒 RMS 0.15 約 972 Hz' │
+│ 1       │ '9 個音效彼此可區分（亮度兩兩相差 8% 以上）'                                                               │ 'marine 819、dragoon 129、mutalisk 600、hydralisk 1778、archon 1304、wraith 1177、battlecruiser 295、scout 2650、scourge 972'                                                                                                                                                                                                              │
+│ 2       │ '合成背景音樂（2026-11-27 起不播放，保留對照）：24 秒循環、不削波、接點無跳變、各小節皆有聲'               │ '24 秒，小節 RMS 0.15～0.17'                                                                                                                                                                                                                                                                                                               │
+│ 3       │ '不從網路或外部路徑載入音檔：合成器不碰音檔；播放端只解碼呼叫端傳入的內嵌曲檔'                             │ ''                                                                                                                                                                                                                                                                                                                                         │
+│ 4       │ '曲目表：開場／激戰各三首、id 不重複、檔案存在、授權為 CC0 或 CC BY 4.0（須署名）；單檔 HTML 內嵌位元相同' │ 'airy 744847 B、pulse 830424 B、urgent 659583 B、space-battle 1042016 B、claimed-by-the-void 2317209 B、volatile-reaction 1886816 B'                                                                                                                                                                                                       │
+│ 5       │ '激戰觸發：任一核心首次受損或滿 BATTLE_AT_SECONDS 秒，取較早者'                                            │ '90 秒'                                                                                                                                                                                                                                                                                                                                    │
+│ 6       │ '循環區間：略過頭尾補零（上限 TRIM_LIMIT），兩聲道取有聲者'                                                │ ''                                                                                                                                                                                                                                                                                                                                         │
+└─────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+audio QA: OK
+(node:217) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/audio.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+┌─────────┬───────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ 案例                                                                                      │
+├─────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '暫停：窗口內不新啟動、舊音效立即停掉、恢復不續播、音樂只有一條且不重啟'                  │
+│ 1       │ '分頁隱藏：窗口內不新啟動、舊音效立即停掉、恢復不續播、音樂只有一條且不重啟'              │
+│ 2       │ '隱藏中解除暫停仍靜止；暫停中回到前景仍靜止'                                              │
+│ 3       │ '快速切換只以最後狀態為準'                                                                │
+│ 4       │ '關閉音效即停掉發聲中的音效，音樂不受影響；再開局清空'                                    │
+│ 5       │ '系統中斷：事件一到就清掉舊音效（不靠任何輸入），之後輸入恢復不續播'                      │
+│ 6       │ '系統自行恢復（沒有輸入、不呼叫 unlock／sync）：舊音效不續播，新音效照常'                 │
+│ 7       │ '漏掉中斷事件時，輸入恢復前的 sync 仍清掉舊音效'                                          │
+│ 8       │ '開場：隨機選一首開場曲，解碼後播放；略過頭尾補零設循環區間、從循環起點開始；sync 不重啟' │
+│ 9       │ '激戰：只切一次、交叉淡入（舊曲排程停止、新曲漸強）；舊曲播完即釋放解碼；再呼叫不換曲'    │
+│ 10      │ '新的一局：重新隨機選開場曲並交叉換曲'                                                    │
+│ 11      │ '解碼失敗：改選同階段其他曲；同階段全壞則不播音樂、不出錯'                                │
+│ 12      │ '開場正播時切激戰、激戰曲全解碼失敗：舊開場曲立即停、不再出聲'                            │
+│ 13      │ '音樂關閉：不解碼、不播放；播放中關閉立即停止；再打開重新播放同一首'                      │
+│ 14      │ '聲部滿載：未發聲的兵種搶占最擁擠兵種的最舊聲部；已在發聲的兵種與平均分配時照舊略過'      │
+└─────────┴───────────────────────────────────────────────────────────────────────────────────────────┘
+audio playback QA: OK
+combat-audio: grouping, expiry, last visible death, priority, cue semantics, six-voice cap and hidden state passed
+audio-focus: camera plane, HUD independence, muzzle position, near-first admission, across-frame priority and practical voice caps passed
+audio-focus: camera edge representative and independent regional playback passed
+(node:228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/audio.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+Shop visibility passed: self, teammate, enemies, invalid viewers and unchanged inputs.
+Record verification: historical and current exports, input validation, digest and end tick passed.
+
+
+===== npm run test:defense =====
+
+> test:defense
+> node dev02-four-seats/qa-bot-defense.mjs && node dev02-four-seats/qa-defense-integration.mjs && node dev02-four-seats/qa-defense-tower.mjs && node dev02-four-seats/qa-unit-art-refresh.mjs && node dev02-four-seats/qa-compact-dragoon.mjs && node dev02-four-seats/qa-defense-visibility.mjs && node dev02-four-seats/qa-dragoon-attack-v13.mjs && node dev02-four-seats/qa-dragoon-tracking-v14.mjs && node dev02-four-seats/qa-dragoon-range-v15.mjs && node dev02-four-seats/qa-special-powers-v16.mjs && node dev02-four-seats/qa-special-power-ui.mjs && node dev02-four-seats/qa-portrait-overview.mjs && node dev02-four-seats/qa-weapon-boxes-v17.mjs
+
+Defensive NPC QA OK: visible threats, reachable/affordable counters, urgency, recheck, waves, private data isolation
+{
+  enemy: 'battlecruiser',
+  chosen: 'archon',
+  orderTick: 32,
+  buyTick: 36,
+  orders: [
+    'archon',
+    'wraith',
+    'archon',
+    'hydralisk',
+    'hydralisk',
+    'hydralisk'
+  ],
+  hp: 2700
+}
+{
+  enemy: 'marine',
+  chosen: 'archon',
+  orderTick: 32,
+  buyTick: 36,
+  orders: [ 'archon', 'marine', 'archon', 'marine', 'marine', 'marine' ],
+  hp: 2700
+}
+Defense v11 replay determinism passed. 5f21ee35
+Defense tower: single paid slot, no old-version effect, isolated ground and air targets, diversion, destroyed tower cannot be rebuilt.
+(node:308) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/unit-art-refresh.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+archon: 1246 std / 3010 high triangles
+hydralisk: 2268 std / 5606 high triangles
+mutalisk: 1702 std / 4414 high triangles
+(node:320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/vendor/three.module.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+std: X/Y/Z 2.300,1.520,2.350 -> 1.331,1.555,1.422
+high: X/Y/Z 2.640,1.730,2.540 -> 1.331,1.628,1.448
+Sim 13 prototype wave stress: 3 batches; minimum Chebyshev centre separation 1.068
+Movement clearance, legacy DAT hitbox, fixed four tower slots and old economy verified.
+Dragoon v13: v12 crowd reproduced; edge range + target priority; stand, turn, wind-up and orb; valid locks retained.
+edge control {
+  launches: [],
+  impacts: [],
+  moved: 2.494487297315842,
+  seen: 13,
+  hash: '885baf77'
+} ; v14 {
+  launches: [ 22, 61 ],
+  impacts: [ 33, 72 ],
+  moved: 0.17716213050300916,
+  seen: 56,
+  hash: '7f485be4'
+}
+normal four-seat central clash { dragoon: 56, battlecruiser: 42 } { N: { landed: 40, first: 528 }, W: { landed: 63, first: 555 } }
+Stock four-seat 2v2 at t1250: {
+  old: {
+    dragoon: { launches: 111, impacts: 103, first: 528, firstHit: 537 },
+    battlecruiser: { launches: 85, impacts: 84, first: 895, firstHit: 898 }
+  },
+  trial: {
+    dragoon: { launches: 188, impacts: 179, first: 513, firstHit: 526 },
+    battlecruiser: { launches: 66, impacts: 65, first: 899, firstHit: 901 }
+  }
+}
+Dragoon trial v15: 3× movement width; tested both layers, strict boundary, hold, structures, existing BC combat and stock waves.
+Simulation 16: integer economy, unchanged timing and counts, protected homes, paid repeatable commands, ownership-safe impacts, deterministic replays.
+(node:387) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/special-power-ui.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+Special-power UI messages: resource, scope availability, spectators and result states.
+Compact special-power arming: 3-second clock, double tap, dynamic budget/target gates, cancel/switch and stale-round protection.
+Portrait overview: phone, 980px virtual layout, desktop restore and drawing buffer stability.
+(node:398) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/dev02-four-seats/portrait-overview.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+v17: 2,835 OpenBW unit-distance samples; 77 legal weapon pairs at / one pixel outside range; 4 forbidden pairs. v1–16 replay hashes preserved.
+
+
+===== node dev02-four-seats/qa-extended-attack-cadence.mjs --json =====
+{
+  "pairs": 17,
+  "runs": 85,
+  "legacyReplays": 43,
+  "candidateReplay": {
+    "final": "c4dbfaa9",
+    "events": "eba13681",
+    "hash": "4b8061d787e218838dcb100fc4599ca73082aa7782ad158ea36670e6d10b045e",
+    "tick": 2100,
+    "buys": 41
+  },
+  "summary": [
+    {
+      "kind": "marine",
+      "target": "marine",
+      "refID": 20,
+      "edgePx": 160,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 2,
+      "sourceRepeat": 0,
+      "legacyFirst": 2,
+      "legacyFirstGap": 15,
+      "candidateFirstGap": 15,
+      "sourceFirstHitAfterStart": 2,
+      "legacyFirstHitAfterStart": 2,
+      "candidateFirstHitAfterStart": 2,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        2
+      ],
+      "candidateObservedImpactOffsets": [
+        2
+      ]
+    },
+    {
+      "kind": "marine",
+      "target": "scout",
+      "refID": 20,
+      "edgePx": 160,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 2,
+      "sourceRepeat": 0,
+      "legacyFirst": 2,
+      "legacyFirstGap": 15,
+      "candidateFirstGap": 15,
+      "sourceFirstHitAfterStart": 2,
+      "legacyFirstHitAfterStart": 2,
+      "candidateFirstHitAfterStart": 2,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        2
+      ],
+      "candidateObservedImpactOffsets": [
+        2
+      ]
+    },
+    {
+      "kind": "mutalisk",
+      "target": "marine",
+      "refID": 55,
+      "edgePx": 96,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 31,
+      "candidateFirstGap": 32,
+      "sourceFirstHitAfterStart": 9,
+      "legacyFirstHitAfterStart": 15,
+      "candidateFirstHitAfterStart": 9,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        9
+      ],
+      "candidateObservedImpactOffsets": [
+        9
+      ]
+    },
+    {
+      "kind": "mutalisk",
+      "target": "scout",
+      "refID": 55,
+      "edgePx": 96,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 31,
+      "candidateFirstGap": 32,
+      "sourceFirstHitAfterStart": 9,
+      "legacyFirstHitAfterStart": 16,
+      "candidateFirstHitAfterStart": 9,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        9
+      ],
+      "candidateObservedImpactOffsets": [
+        9
+      ]
+    },
+    {
+      "kind": "archon",
+      "target": "marine",
+      "refID": 76,
+      "edgePx": 64,
+      "sourceStartAsRecorded": 19,
+      "sourceFirst": 4,
+      "sourceRepeat": 4,
+      "legacyFirst": 4,
+      "legacyFirstGap": 24,
+      "candidateFirstGap": 22,
+      "sourceFirstHitAfterStart": 7,
+      "legacyFirstHitAfterStart": 7,
+      "candidateFirstHitAfterStart": 7,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        7
+      ],
+      "candidateObservedImpactOffsets": [
+        7
+      ]
+    },
+    {
+      "kind": "archon",
+      "target": "scout",
+      "refID": 76,
+      "edgePx": 64,
+      "sourceStartAsRecorded": 19,
+      "sourceFirst": 4,
+      "sourceRepeat": 4,
+      "legacyFirst": 4,
+      "legacyFirstGap": 24,
+      "candidateFirstGap": 22,
+      "sourceFirstHitAfterStart": 7,
+      "legacyFirstHitAfterStart": 7,
+      "candidateFirstHitAfterStart": 7,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        7
+      ],
+      "candidateObservedImpactOffsets": [
+        7
+      ]
+    },
+    {
+      "kind": "wraith",
+      "target": "marine",
+      "refID": 21,
+      "edgePx": 160,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 31,
+      "candidateFirstGap": 32,
+      "sourceFirstHitAfterStart": 2,
+      "legacyFirstHitAfterStart": 7,
+      "candidateFirstHitAfterStart": 2,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        2
+      ],
+      "candidateObservedImpactOffsets": [
+        2
+      ]
+    },
+    {
+      "kind": "wraith",
+      "target": "scout",
+      "refID": 21,
+      "edgePx": 160,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 23,
+      "candidateFirstGap": 24,
+      "sourceFirstHitAfterStart": 11,
+      "legacyFirstHitAfterStart": 20,
+      "candidateFirstHitAfterStart": 11,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        11
+      ],
+      "candidateObservedImpactOffsets": [
+        11
+      ]
+    },
+    {
+      "kind": "battlecruiser",
+      "target": "marine",
+      "refID": 28,
+      "edgePx": 192,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 23,
+      "candidateFirstGap": 24,
+      "sourceFirstHitAfterStart": 2,
+      "legacyFirstHitAfterStart": 6,
+      "candidateFirstHitAfterStart": 2,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        2
+      ],
+      "candidateObservedImpactOffsets": [
+        2
+      ]
+    },
+    {
+      "kind": "battlecruiser",
+      "target": "scout",
+      "refID": 28,
+      "edgePx": 192,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 23,
+      "candidateFirstGap": 24,
+      "sourceFirstHitAfterStart": 2,
+      "legacyFirstHitAfterStart": 7,
+      "candidateFirstHitAfterStart": 2,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        2
+      ],
+      "candidateObservedImpactOffsets": [
+        2
+      ]
+    },
+    {
+      "kind": "scout",
+      "target": "marine",
+      "refID": 88,
+      "edgePx": 128,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 31,
+      "candidateFirstGap": 32,
+      "sourceFirstHitAfterStart": 0,
+      "legacyFirstHitAfterStart": 1,
+      "candidateFirstHitAfterStart": 0,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        0
+      ],
+      "candidateObservedImpactOffsets": [
+        0
+      ]
+    },
+    {
+      "kind": "scout",
+      "target": "scout",
+      "refID": 88,
+      "edgePx": 128,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 23,
+      "candidateFirstGap": 24,
+      "sourceFirstHitAfterStart": 17,
+      "legacyFirstHitAfterStart": 27,
+      "candidateFirstHitAfterStart": 17,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        17,
+        17
+      ],
+      "candidateObservedImpactOffsets": [
+        17,
+        17
+      ]
+    },
+    {
+      "kind": "guardian",
+      "target": "marine",
+      "refID": 44,
+      "edgePx": 256,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 31,
+      "candidateFirstGap": 32,
+      "sourceFirstHitAfterStart": 14,
+      "legacyFirstHitAfterStart": 27,
+      "candidateFirstHitAfterStart": 14,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        14
+      ],
+      "candidateObservedImpactOffsets": [
+        14
+      ]
+    },
+    {
+      "kind": "valkyrie",
+      "target": "scout",
+      "refID": 58,
+      "edgePx": 192,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 65,
+      "candidateFirstGap": 66,
+      "sourceFirstHitAfterStart": 18,
+      "legacyFirstHitAfterStart": 31,
+      "candidateFirstHitAfterStart": 18,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        18,
+        20,
+        29,
+        31,
+        38,
+        42,
+        49,
+        50
+      ],
+      "candidateObservedImpactOffsets": [
+        18,
+        20,
+        29,
+        31,
+        38,
+        42,
+        49,
+        50
+      ]
+    },
+    {
+      "kind": "zealot",
+      "target": "marine",
+      "refID": 77,
+      "edgePx": 15,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 3,
+      "sourceRepeat": 2,
+      "legacyFirst": 4,
+      "legacyFirstGap": 25,
+      "candidateFirstGap": 23,
+      "sourceFirstHitAfterStart": 3,
+      "legacyFirstHitAfterStart": 4,
+      "candidateFirstHitAfterStart": 3,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        3,
+        5
+      ],
+      "candidateObservedImpactOffsets": [
+        5
+      ]
+    },
+    {
+      "kind": "firebat",
+      "target": "marine",
+      "refID": 10,
+      "edgePx": 32,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 0,
+      "sourceRepeat": 0,
+      "legacyFirst": 1,
+      "legacyFirstGap": 23,
+      "candidateFirstGap": 24,
+      "sourceFirstHitAfterStart": 5,
+      "legacyFirstHitAfterStart": 6,
+      "candidateFirstHitAfterStart": 5,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        5,
+        6,
+        7
+      ],
+      "candidateObservedImpactOffsets": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "ultralisk",
+      "target": "marine",
+      "refID": 48,
+      "edgePx": 25,
+      "sourceStartAsRecorded": 1,
+      "sourceFirst": 4,
+      "sourceRepeat": 4,
+      "legacyFirst": 5,
+      "legacyFirstGap": 20,
+      "candidateFirstGap": 17,
+      "sourceFirstHitAfterStart": 4,
+      "legacyFirstHitAfterStart": 5,
+      "candidateFirstHitAfterStart": 4,
+      "candidateMinusSourceFirstHit": 0,
+      "sourceHitOffsets": [
+        4
+      ],
+      "candidateObservedImpactOffsets": [
+        4
+      ]
+    }
+  ]
+}
+
+
+===== npm run test:browser =====
+
+> test:browser
+> node dev02-four-seats/qa-hud-overlap.mjs && node v5/qa-browser.mjs && node dev02-four-seats/qa-browser.mjs
+
+PASS 667x375: 曲名可見，9 顆購兵按鈕無重疊且可點擊
+PASS 640x375: 曲名可見，9 顆購兵按鈕無重疊且可點擊
+PASS 740x360: 曲名可見，9 顆購兵按鈕無重疊且可點擊
+PASS 844x390: 曲名可見，9 顆購兵按鈕無重疊且可點擊
+PASS 1280x720: 曲名可見，9 顆購兵按鈕無重疊且可點擊
+(node:317) [MODULE_TYPELESS_PACKAGE_JSON] Warning: file://<checkout>/vendor/three.module.js parsed as an ES module because module syntax was detected; to avoid the performance penalty of syntax detection, add "type": "module" to <checkout>/package.json
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+===== npm run test:browser:replay =====
+
+> test:browser:replay
+> node dev02-four-seats/qa-browser.mjs --replay
+
+v6-60 tick 152
+v6-60 tick 3152
+
+
+===== Diagnostic: suppress browser GL draws; exit code =====
+replay-render-control	124
+
+
+===== Diagnostic: suppress browser GL draws; log =====
+
+> test:browser:replay
+> node dev02-four-seats/qa-browser.mjs --replay
+
+v6-60 tick 152
+v6-60 tick 3152
+v6-60 tick 6153
+四席：點信標購兵、HUD 與帳目相符、WASD 依鏡頭方向、數字鍵
+從選席玩到終局（單步、真實輸入）
+暫停、視角、觀戰
+方向鍵按下後、下一 tick 前暫停，暫停中放開：恢復後不移動、不扣款
+一般模式失焦：丟掉待處理輸入，停止方向移動，保留已生效點擊，維持手動暫停
+顯示設定：血條與事件紀錄獨立切換、重開可見近期事件、跨局與重載保留、保存受限可玩
+鍵盤操作設定：Space／Enter 連續切換、Tab 換開關，焦點留在按鈕且不暫停；點戰場後恢復操作
+主城：血量數字與損壞階段隨本體血量、血條開關連動、純呈現不改模擬
+
+
+===== Diagnostic: v6-60 only, skip renderer.render; exit code =====
+current-only-control	124
+
+
+===== Diagnostic: v6-60 only, skip renderer.render; log =====
+v6-60 tick 152
+v6-60 tick 3152
+v6-60 tick 6153
+
+
+===== Git status after build and core checks =====
+ M dev05-layout/battle_craft-dev05-layout.html

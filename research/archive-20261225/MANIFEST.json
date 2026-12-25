@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:07:31.488Z",
+  "as_of": "2026-12-25T16:09:17.393Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 22,
+  "complete_files": 38,
   "total_parts": 321,
-  "uploaded_parts": 23,
+  "uploaded_parts": 39,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -280,7 +280,8 @@
           "path": "archives/BattleCraft-13-Version-Audit-2026-12-03.zip",
           "size": 38152,
           "sha256": "b015aacfb891b585a08a7300f960adae1caf3ed7e7f350cff181a4f19eeca0ba",
-          "status": "pending"
+          "git_blob": "32267c15a30f1a53fc182305c1b49d33f8cd8f8a",
+          "status": "uploaded"
         }
       ]
     },
@@ -295,7 +296,8 @@
           "path": "archives/BattleCraft-2009-Attack-Candidate-2026-12-03.zip",
           "size": 54173,
           "sha256": "5586bf6d84de29a612a209590fe23c2ab1ca91c89e61657af4bd0a4037fff660",
-          "status": "pending"
+          "git_blob": "d4e76faf23baeeed1314d17c695c0ab585da4171",
+          "status": "uploaded"
         }
       ]
     },
@@ -310,7 +312,8 @@
           "path": "archives/BattleCraft-2009-attack-cadence-2026-12-01.zip",
           "size": 32051,
           "sha256": "d39201b3611e0943c3c5c02fa3a9ea08a9d96653b0aac74b4c9ae28a6b6a84a6",
-          "status": "pending"
+          "git_blob": "9837ab7cebd198be15ebf3be29c9c30db038d178",
+          "status": "uploaded"
         }
       ]
     },
@@ -497,7 +500,8 @@
           "path": "archives/BattleCraft-Dot-first-run-20261218.txt",
           "size": 63224,
           "sha256": "2625dfd9a9a5e0ba4108b4d6540fc59fec2cd0649ca9040bd5e362c83662139b",
-          "status": "pending"
+          "git_blob": "5d3ef649a59da988db3fcd0261f1151afea71f26",
+          "status": "uploaded"
         }
       ]
     },
@@ -701,7 +705,8 @@
           "path": "archives/BattleCraft-F75-post-arm-target-and-slot-controls.zip",
           "size": 34500,
           "sha256": "99670c370128cab5b55ce7b091f09b861b6ea2f8eaba9937cf67730a33b9d3e2",
-          "status": "pending"
+          "git_blob": "70f706d79f9db062f56a359eb20bfa8a5544ece4",
+          "status": "uploaded"
         }
       ]
     },
@@ -1128,7 +1133,8 @@
           "path": "archives/BattleCraft-SPEED-air-trade.zip",
           "size": 24978,
           "sha256": "25160be006f67175952dad0d30f41787daf3a5df88a5b1c4f933b67aef936f09",
-          "status": "pending"
+          "git_blob": "123fb32a80c96b40b95262f7f4eebcbb4fdcf987",
+          "status": "uploaded"
         }
       ]
     },
@@ -1509,7 +1515,8 @@
           "path": "archives/BattleCraft-targeting-20261222.zip",
           "size": 25117,
           "sha256": "ffc4b63a8b8ce358bc1b3da6d269a37c7c1f9e333f83558e935931bbbef5c5ca",
-          "status": "pending"
+          "git_blob": "c0cee87a595f1b3c60a5616775411ccbbcc8951b",
+          "status": "uploaded"
         }
       ]
     },
@@ -1524,7 +1531,8 @@
           "path": "archives/BattleCraft-v6-24-performance-2026-12-03.zip",
           "size": 20810,
           "sha256": "48a7a421224f61774e59cf0b3145e72e3a879bbf31b278ebd2ba3ed3e6c9620e",
-          "status": "pending"
+          "git_blob": "e7099f990dffe57d78ff8d4baca14bece1e2d7b8",
+          "status": "uploaded"
         }
       ]
     },
@@ -1539,7 +1547,8 @@
           "path": "archives/BattleCraft-v6-24-半速與卡頓對照.zip",
           "size": 18982,
           "sha256": "e9bdd39003a170a6e83a2bc46b90af40c841b65afc22367bf9f0899a1abab9cb",
-          "status": "pending"
+          "git_blob": "625373600d959d8628f52498839e9624285fd21f",
+          "status": "uploaded"
         }
       ]
     },
@@ -1786,7 +1795,8 @@
           "path": "archives/BattleCraft-v6-60-worker-deposits.csv",
           "size": 25068,
           "sha256": "3146ca200c021abeadd288d8af95347ea01f7edf150387b3675a0e3d81bba51a",
-          "status": "pending"
+          "git_blob": "ef3cd8dc7bddbb1787486b54a8720f7c154ea48c",
+          "status": "uploaded"
         }
       ]
     },
@@ -1921,7 +1931,8 @@
           "path": "archives/BattleCraft-v668-18units-combat-coefficients.zip",
           "size": 40261,
           "sha256": "75e17fd5754a99ee038e9c312f32474e03c37a32f3883c3b241a804167b73782",
-          "status": "pending"
+          "git_blob": "2e974938c80dbfea2d3b0e019de2bedf22bb70c7",
+          "status": "uploaded"
         }
       ]
     },
@@ -2140,7 +2151,8 @@
           "path": "archives/BattleCraft-v668-defeat-2026-12-24.zip",
           "size": 50994,
           "sha256": "606267e1adf935908e3a46e2b255fb51506ee9fc09817147bbba284442a3c5e3",
-          "status": "pending"
+          "git_blob": "caada9adad9c6216e2ed3de99ae4cf9582001fb7",
+          "status": "uploaded"
         }
       ]
     },
@@ -2170,7 +2182,8 @@
           "path": "archives/BattleCraft-v668-spatial-audit.zip",
           "size": 27447,
           "sha256": "0360e7c7136bf9a7292e7d61d118ce4b59da9870325a80245ab290fc05c70d70",
-          "status": "pending"
+          "git_blob": "3c7ea99ce93be19d9c715438d7be8c62e521123b",
+          "status": "uploaded"
         }
       ]
     },
@@ -2763,7 +2776,8 @@
           "path": "archives/BattleCraft-史料與CLI交接-2026-11-28.zip",
           "size": 48153,
           "sha256": "7a9f7d6fc8c982db8a96d474da2e37fb168127e0387f97791af2716364b18c91",
-          "status": "pending"
+          "git_blob": "b64e0183c33b238556ac209f577a0e36abd46422",
+          "status": "uploaded"
         }
       ]
     },
@@ -3337,7 +3351,8 @@
           "path": "archives/openbw-move-extra.zip",
           "size": 24891,
           "sha256": "d53ad2b63b8b9e06fac8d82c5cbc0aea1a4fe4f57759ed45ffe86798d632aa04",
-          "status": "pending"
+          "git_blob": "f5df4fc3f58dea493426725dfc69f54f9c24d9e1",
+          "status": "uploaded"
         }
       ]
     },
@@ -3413,7 +3428,8 @@
           "path": "archives/scarab-v666-corner-frames.csv",
           "size": 18320,
           "sha256": "ff2ed9d9ccc7b3b50184010c5484194509d1ec04fb83fe2571ba9014d35fbbb8",
-          "status": "pending"
+          "git_blob": "fff2c7fce185534d23c7f50aab0b4ca24ab13cba",
+          "status": "uploaded"
         }
       ]
     },
