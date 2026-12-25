@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:08:51.605Z",
+  "as_of": "2026-12-25T17:13:41.412Z",
   "status": "complete",
-  "total_files": 194,
-  "complete_files": 194,
-  "total_parts": 415,
-  "uploaded_parts": 415,
+  "total_files": 195,
+  "complete_files": 195,
+  "total_parts": 417,
+  "uploaded_parts": 417,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4653,6 +4653,29 @@
           "size": 1461953,
           "sha256": "fbc8e2581259bad768ba8d803472d9f563abbfcd5e36011ac1aa8a3ce92e5b6d",
           "git_blob": "8d6c07d5fce15e960c48f197318c2652a154ac2e",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F77-target-loss-Astra62.zip",
+      "size": 4224812,
+      "sha256": "079e18bb0961bd183877724eef8e8a4327edf2d513d6ecf8aa6f2c1d9148ff59",
+      "original_sha256": "079e18bb0961bd183877724eef8e8a4327edf2d513d6ecf8aa6f2c1d9148ff59",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-target-loss-Astra62.zip/BattleCraft-Scourge-F77-target-loss-Astra62.zip.part001",
+          "size": 2400000,
+          "sha256": "76ee5556f5029ac85f81c6a9af392dc68782c718be82cdbde975da747ca8cd92",
+          "git_blob": "62b17e200e32484f3ceb7010be851192c380a750",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-target-loss-Astra62.zip/BattleCraft-Scourge-F77-target-loss-Astra62.zip.part002",
+          "size": 1824812,
+          "sha256": "0ae8997465bfddd24cea914a5d2e93ff59d069d181d828a7508ee4a338402a15",
+          "git_blob": "98032125aaa00b432dd19ac8d8a1a9c4feb6da65",
           "status": "uploaded"
         }
       ]
