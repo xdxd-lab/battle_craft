@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T22:35:53.300Z",
+  "as_of": "2026-12-25T22:36:40.702Z",
   "status": "complete",
-  "total_files": 204,
-  "complete_files": 204,
-  "total_parts": 435,
-  "uploaded_parts": 435,
+  "total_files": 205,
+  "complete_files": 205,
+  "total_parts": 440,
+  "uploaded_parts": 440,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4883,6 +4883,50 @@
           "size": 112222,
           "sha256": "5ce01f55cfc9f7c32c8c2f2c13c7efb05fb406d86c78390b1c3c6f954e558681",
           "git_blob": "e6f4ce3ed2413b98c8a99d79fa9bdf2db4139d3f",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F77-stop-transition-round4.zip",
+      "size": 10477225,
+      "sha256": "64c85771626d730f51f71b4b5d7484cbe38e12922a1e242759a086893f03da5d",
+      "original_sha256": "64c85771626d730f51f71b4b5d7484cbe38e12922a1e242759a086893f03da5d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-stop-transition-round4.zip/BattleCraft-Scourge-F77-stop-transition-round4.zip.part001",
+          "size": 2400000,
+          "sha256": "669e39a5b20604e3a0032925484c3c70aa8f6398bca055256d51f28edf2e70a3",
+          "git_blob": "96995114175d1d1cd178a8122a063d3be9672c6f",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-stop-transition-round4.zip/BattleCraft-Scourge-F77-stop-transition-round4.zip.part002",
+          "size": 2400000,
+          "sha256": "a4b1b0f05c8c338ef709e2847bf2944926a0e98966434d544180f46a0407a297",
+          "git_blob": "d60fba1be08a486669554ace5530bc2f40fcd4b8",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-stop-transition-round4.zip/BattleCraft-Scourge-F77-stop-transition-round4.zip.part003",
+          "size": 2400000,
+          "sha256": "f9361835902e79055ccd5f0a6400627a8abacd908bdb229b28cfa8af110506a9",
+          "git_blob": "5589fc360d933f5f2cee76702e278096d0104475",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-stop-transition-round4.zip/BattleCraft-Scourge-F77-stop-transition-round4.zip.part004",
+          "size": 2400000,
+          "sha256": "c968eb2a6485bceed3c9d9e7cbd4c656d6eace4e4d99586a1addf83e8456ae89",
+          "git_blob": "244561c3c50379ad552fbec4028bdc2f6ebfbf4b",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F77-stop-transition-round4.zip/BattleCraft-Scourge-F77-stop-transition-round4.zip.part005",
+          "size": 877225,
+          "sha256": "3c5c28158a0c726b7396ba290dcabfa9f99bf207d11a16d43447036f713cb8b7",
+          "git_blob": "3c242f18410499ba900546327b59d3711a489dac",
           "status": "uploaded"
         }
       ]
