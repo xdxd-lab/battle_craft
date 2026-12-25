@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:17:36.598Z",
+  "as_of": "2026-12-25T17:21:29.001Z",
   "status": "complete",
-  "total_files": 197,
-  "complete_files": 197,
-  "total_parts": 421,
-  "uploaded_parts": 421,
+  "total_files": 198,
+  "complete_files": 198,
+  "total_parts": 423,
+  "uploaded_parts": 423,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4722,6 +4722,29 @@
           "size": 223319,
           "sha256": "bd0d36e602fce24b540b0de853b3deaa5202e910b3d8dcff2f2e43dad26ce28c",
           "git_blob": "51397232c0f4e75a237b5755283351e6570a0e10",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-Warbringer-order-phase-20261226.zip",
+      "size": 2720566,
+      "sha256": "9539c6bc204563ff354a1e52166bebf79de90243c31c069d57b9c8e0c709f24b",
+      "original_sha256": "9539c6bc204563ff354a1e52166bebf79de90243c31c069d57b9c8e0c709f24b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F77-Warbringer-order-phase-20261226.zip/BattleCraft-F77-Warbringer-order-phase-20261226.zip.part001",
+          "size": 2400000,
+          "sha256": "126332c073744cf7ddfb6608e8e71f5fd66fa15874c01503e8556ac52ba4ff0d",
+          "git_blob": "e406e7b12f93ffa69c0ef7d599cb49f8d4c76530",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F77-Warbringer-order-phase-20261226.zip/BattleCraft-F77-Warbringer-order-phase-20261226.zip.part002",
+          "size": 320566,
+          "sha256": "a8a567aa46d8295b24b6a904fc3fb54cff61b408851b73a50d0436f46638301d",
+          "git_blob": "faa6bd96ec2512611a17823f620fe57c809c2255",
           "status": "uploaded"
         }
       ]
