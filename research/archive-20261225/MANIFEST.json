@@ -1,0 +1,3543 @@
+{
+  "as_of": "2026-12-25T16:07:31.488Z",
+  "status": "in_progress",
+  "total_files": 176,
+  "complete_files": 22,
+  "total_parts": 321,
+  "uploaded_parts": 23,
+  "files": [
+    {
+      "name": "BC-replay-clock-precision-20261224.zip",
+      "size": 3216,
+      "sha256": "3a229d78505664630957707f023dcc01afe1010e94edb755786470d7ae1fc84e",
+      "original_sha256": "3a229d78505664630957707f023dcc01afe1010e94edb755786470d7ae1fc84e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-replay-clock-precision-20261224.zip",
+          "size": 3216,
+          "sha256": "3a229d78505664630957707f023dcc01afe1010e94edb755786470d7ae1fc84e",
+          "git_blob": "75715562aa1f2abe4f2946d1d914d9302c6b200e",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-replay-warm-cache-20261224.zip",
+      "size": 5372,
+      "sha256": "33ff200a4320e5ca13fb11035c0b50e0821a4bc99c5a04645669ecb48a29ffc5",
+      "original_sha256": "33ff200a4320e5ca13fb11035c0b50e0821a4bc99c5a04645669ecb48a29ffc5",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-replay-warm-cache-20261224.zip",
+          "size": 5372,
+          "sha256": "33ff200a4320e5ca13fb11035c0b50e0821a4bc99c5a04645669ecb48a29ffc5",
+          "git_blob": "0f78889af94d5f621d41c041aedd47c3e4bedc21",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-v662-debt-pulse.png",
+      "size": 191127,
+      "sha256": "837f3129f6f211eca58b328dd2bfd707891af8685009f97f633a7ed4548e0d5a",
+      "original_sha256": "837f3129f6f211eca58b328dd2bfd707891af8685009f97f633a7ed4548e0d5a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v662-debt-pulse.png",
+          "size": 191127,
+          "sha256": "837f3129f6f211eca58b328dd2bfd707891af8685009f97f633a7ed4548e0d5a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v662-perf2-data.zip",
+      "size": 863913,
+      "sha256": "a8857cc584c6ee379486fbcf0883f78795bf847aa7df7019d02dafb3836c29ad",
+      "original_sha256": "a8857cc584c6ee379486fbcf0883f78795bf847aa7df7019d02dafb3836c29ad",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v662-perf2-data.zip",
+          "size": 863913,
+          "sha256": "a8857cc584c6ee379486fbcf0883f78795bf847aa7df7019d02dafb3836c29ad",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v662-step-times.png",
+      "size": 163300,
+      "sha256": "edc81be0103c1bba71ce4840081a22d2f65d8985b264b459350ccd3333db489c",
+      "original_sha256": "edc81be0103c1bba71ce4840081a22d2f65d8985b264b459350ccd3333db489c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v662-step-times.png",
+          "size": 163300,
+          "sha256": "edc81be0103c1bba71ce4840081a22d2f65d8985b264b459350ccd3333db489c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v663-debt-pulse.png",
+      "size": 195007,
+      "sha256": "cf0eedc504aa5843511a64cf8b01190f36a0e418c29625538f2568f6c8239a8b",
+      "original_sha256": "cf0eedc504aa5843511a64cf8b01190f36a0e418c29625538f2568f6c8239a8b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v663-debt-pulse.png",
+          "size": 195007,
+          "sha256": "cf0eedc504aa5843511a64cf8b01190f36a0e418c29625538f2568f6c8239a8b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v663-key-research.zip",
+      "size": 999127,
+      "sha256": "e35cbd8488e4a5459d0453b72b8bce1b167be7964c9eb3719a052bde830488e6",
+      "original_sha256": "e35cbd8488e4a5459d0453b72b8bce1b167be7964c9eb3719a052bde830488e6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v663-key-research.zip",
+          "size": 999127,
+          "sha256": "e35cbd8488e4a5459d0453b72b8bce1b167be7964c9eb3719a052bde830488e6",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v663-numeric-keys.png",
+      "size": 200356,
+      "sha256": "2db552dcdbc96a198134543c7c50ae67dcbb581628190eef4bafcdd15218ad1a",
+      "original_sha256": "2db552dcdbc96a198134543c7c50ae67dcbb581628190eef4bafcdd15218ad1a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v663-numeric-keys.png",
+          "size": 200356,
+          "sha256": "2db552dcdbc96a198134543c7c50ae67dcbb581628190eef4bafcdd15218ad1a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v664-bounds-debt.png",
+      "size": 261160,
+      "sha256": "63421c773db6b2a9d22e712dce5047f6e57768850a061a9fbace5cd26ae94db5",
+      "original_sha256": "63421c773db6b2a9d22e712dce5047f6e57768850a061a9fbace5cd26ae94db5",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v664-bounds-debt.png",
+          "size": 261160,
+          "sha256": "63421c773db6b2a9d22e712dce5047f6e57768850a061a9fbace5cd26ae94db5",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v664-range-attribution.png",
+      "size": 188762,
+      "sha256": "b4b123735e4e06734eb853db0331361206fef30efbd72e5e1b3191794977e6e4",
+      "original_sha256": "b4b123735e4e06734eb853db0331361206fef30efbd72e5e1b3191794977e6e4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v664-range-attribution.png",
+          "size": 188762,
+          "sha256": "b4b123735e4e06734eb853db0331361206fef30efbd72e5e1b3191794977e6e4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v664-range-debt.png",
+      "size": 264921,
+      "sha256": "dbaed18f5fba312a22252301df3d89bcf3e187a800a36158b16c3404ed199fda",
+      "original_sha256": "dbaed18f5fba312a22252301df3d89bcf3e187a800a36158b16c3404ed199fda",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v664-range-debt.png",
+          "size": 264921,
+          "sha256": "dbaed18f5fba312a22252301df3d89bcf3e187a800a36158b16c3404ed199fda",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v664-range-research.zip",
+      "size": 2883750,
+      "sha256": "9a3fc3f2fce05ff11be1cdb429ba251154cc2defa06a2fe0e6d07c42887ee2a0",
+      "original_sha256": "9a3fc3f2fce05ff11be1cdb429ba251154cc2defa06a2fe0e6d07c42887ee2a0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BC-v664-range-research.zip/BC-v664-range-research.zip.part001",
+          "size": 2400000,
+          "sha256": "21d18d09abf0fdd8c9dae855781d8dfdecf1aa878b0a6cb34dd96c48597e5eb5",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BC-v664-range-research.zip/BC-v664-range-research.zip.part002",
+          "size": 483750,
+          "sha256": "53750e0ab01d61b4c01e605b62fb338c3ed64e88c1d4000981c9b97f859371b2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v664-range-step.png",
+      "size": 229962,
+      "sha256": "b170bf795e3ebfa5854013da0f60b0da67992e31b7e41fa9534374938d25f676",
+      "original_sha256": "b170bf795e3ebfa5854013da0f60b0da67992e31b7e41fa9534374938d25f676",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v664-range-step.png",
+          "size": 229962,
+          "sha256": "b170bf795e3ebfa5854013da0f60b0da67992e31b7e41fa9534374938d25f676",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-v675-phone-replay-junction-comparison.png",
+      "size": 405103,
+      "sha256": "5c94848a2e4379adfe079d6dc0d03134ed5c19cdfc71e5483018f24bd5b2a9ab",
+      "original_sha256": "5c94848a2e4379adfe079d6dc0d03134ed5c19cdfc71e5483018f24bd5b2a9ab",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-v675-phone-replay-junction-comparison.png",
+          "size": 405103,
+          "sha256": "5c94848a2e4379adfe079d6dc0d03134ed5c19cdfc71e5483018f24bd5b2a9ab",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-workers-affinity.png",
+      "size": 111621,
+      "sha256": "94ed8b98e7f8fc1ec4fa2a386c89bb7cb6400a5fac62e187447108133aa46c64",
+      "original_sha256": "94ed8b98e7f8fc1ec4fa2a386c89bb7cb6400a5fac62e187447108133aa46c64",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-workers-affinity.png",
+          "size": 111621,
+          "sha256": "94ed8b98e7f8fc1ec4fa2a386c89bb7cb6400a5fac62e187447108133aa46c64",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-workers-debt.png",
+      "size": 237825,
+      "sha256": "8d702ce17e9864a45ad88a0bdebd3c91acfe8c4bd9ee6120156980f7077d030f",
+      "original_sha256": "8d702ce17e9864a45ad88a0bdebd3c91acfe8c4bd9ee6120156980f7077d030f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-workers-debt.png",
+          "size": 237825,
+          "sha256": "8d702ce17e9864a45ad88a0bdebd3c91acfe8c4bd9ee6120156980f7077d030f",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BC-workers-step.png",
+      "size": 231471,
+      "sha256": "2acc4b1d0f3d54902e8ec8db57ff858871ae1c1e982f57cc674fc8059e32789a",
+      "original_sha256": "2acc4b1d0f3d54902e8ec8db57ff858871ae1c1e982f57cc674fc8059e32789a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BC-workers-step.png",
+          "size": 231471,
+          "sha256": "2acc4b1d0f3d54902e8ec8db57ff858871ae1c1e982f57cc674fc8059e32789a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-13-Version-Audit-2026-12-03.zip",
+      "size": 38152,
+      "sha256": "b015aacfb891b585a08a7300f960adae1caf3ed7e7f350cff181a4f19eeca0ba",
+      "original_sha256": "b015aacfb891b585a08a7300f960adae1caf3ed7e7f350cff181a4f19eeca0ba",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-13-Version-Audit-2026-12-03.zip",
+          "size": 38152,
+          "sha256": "b015aacfb891b585a08a7300f960adae1caf3ed7e7f350cff181a4f19eeca0ba",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-2009-Attack-Candidate-2026-12-03.zip",
+      "size": 54173,
+      "sha256": "5586bf6d84de29a612a209590fe23c2ab1ca91c89e61657af4bd0a4037fff660",
+      "original_sha256": "5586bf6d84de29a612a209590fe23c2ab1ca91c89e61657af4bd0a4037fff660",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-2009-Attack-Candidate-2026-12-03.zip",
+          "size": 54173,
+          "sha256": "5586bf6d84de29a612a209590fe23c2ab1ca91c89e61657af4bd0a4037fff660",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-2009-attack-cadence-2026-12-01.zip",
+      "size": 32051,
+      "sha256": "d39201b3611e0943c3c5c02fa3a9ea08a9d96653b0aac74b4c9ae28a6b6a84a6",
+      "original_sha256": "d39201b3611e0943c3c5c02fa3a9ea08a9d96653b0aac74b4c9ae28a6b6a84a6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-2009-attack-cadence-2026-12-01.zip",
+          "size": 32051,
+          "sha256": "d39201b3611e0943c3c5c02fa3a9ea08a9d96653b0aac74b4c9ae28a6b6a84a6",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-2009-trigger-economy-phase-addendum.zip",
+      "size": 460863,
+      "sha256": "21a4c43efb23789e43b92ec004ad8abcfdd5754e9aaf68df0b75c6774181e69a",
+      "original_sha256": "21a4c43efb23789e43b92ec004ad8abcfdd5754e9aaf68df0b75c6774181e69a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-2009-trigger-economy-phase-addendum.zip",
+          "size": 460863,
+          "sha256": "21a4c43efb23789e43b92ec004ad8abcfdd5754e9aaf68df0b75c6774181e69a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-2009-純移動對照.csv",
+      "size": 2405,
+      "sha256": "d783ffb4f2cd9b7ad0254d2f7d26777067b030b8b01ba31a5b57ec472a15a066",
+      "original_sha256": "d783ffb4f2cd9b7ad0254d2f7d26777067b030b8b01ba31a5b57ec472a15a066",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-2009-純移動對照.csv",
+          "size": 2405,
+          "sha256": "d783ffb4f2cd9b7ad0254d2f7d26777067b030b8b01ba31a5b57ec472a15a066",
+          "git_blob": "a9ee1dfbd5829c57d1df2dbd27622ae5f14ea964",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-20261220-followup-research.zip",
+      "size": 808916,
+      "sha256": "c0b214963d4ce835b6246352d91b701ec37ff270811654d56d8a817d318b2750",
+      "original_sha256": "c0b214963d4ce835b6246352d91b701ec37ff270811654d56d8a817d318b2750",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-20261220-followup-research.zip",
+          "size": 808916,
+          "sha256": "c0b214963d4ce835b6246352d91b701ec37ff270811654d56d8a817d318b2750",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-20261221-Grid-Comparison.png",
+      "size": 378470,
+      "sha256": "bbfec67420dcbca6577b1165535727d29d3849399aa95d3b6364361d49bb8b5c",
+      "original_sha256": "bbfec67420dcbca6577b1165535727d29d3849399aa95d3b6364361d49bb8b5c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-20261221-Grid-Comparison.png",
+          "size": 378470,
+          "sha256": "bbfec67420dcbca6577b1165535727d29d3849399aa95d3b6364361d49bb8b5c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-20261221-Grid-Pressure.png",
+      "size": 343331,
+      "sha256": "de4713c074711d620c6f40e9ce71b4f27e4a726e2612dbe7f09046d925c74615",
+      "original_sha256": "de4713c074711d620c6f40e9ce71b4f27e4a726e2612dbe7f09046d925c74615",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-20261221-Grid-Pressure.png",
+          "size": 343331,
+          "sha256": "de4713c074711d620c6f40e9ce71b4f27e4a726e2612dbe7f09046d925c74615",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-20261221-Grid-Research.zip",
+      "size": 1237042,
+      "sha256": "730cad42d7b3c5cd1f55423ca058aa47ec433732eafc9a067e85de5f65631ba8",
+      "original_sha256": "730cad42d7b3c5cd1f55423ca058aa47ec433732eafc9a067e85de5f65631ba8",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-20261221-Grid-Research.zip",
+          "size": 1237042,
+          "sha256": "730cad42d7b3c5cd1f55423ca058aa47ec433732eafc9a067e85de5f65631ba8",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-20261222-0200-研究對照.zip",
+      "size": 3219711,
+      "sha256": "4476a33e5e2f3eda75d8a60a879909f321e97a430ad894263e9ecfee3bd19bbe",
+      "original_sha256": "4476a33e5e2f3eda75d8a60a879909f321e97a430ad894263e9ecfee3bd19bbe",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-20261222-0200-研究對照.zip/BattleCraft-20261222-0200-研究對照.zip.part001",
+          "size": 2400000,
+          "sha256": "803776411df88b2f599b2bb1684305d6de729c0bafbd5c1ed4eba707e3380056",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-20261222-0200-研究對照.zip/BattleCraft-20261222-0200-研究對照.zip.part002",
+          "size": 819711,
+          "sha256": "ef9c37b6878dd153efb373a4765988e687266f43c0f9bc681a362171893cdfd4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-2and4-control.png",
+      "size": 119590,
+      "sha256": "101f61272fe07f3d15e4705058a236f2bf499abb0ae982a262448cd6b86e9167",
+      "original_sha256": "101f61272fe07f3d15e4705058a236f2bf499abb0ae982a262448cd6b86e9167",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-2and4-control.png",
+          "size": 119590,
+          "sha256": "101f61272fe07f3d15e4705058a236f2bf499abb0ae982a262448cd6b86e9167",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-3960047096-兵量時間軸.png",
+      "size": 480802,
+      "sha256": "f192ef934fa7e00f8542190f1951a353b305ed10d7fbcd34c9490ccf10e63d73",
+      "original_sha256": "f192ef934fa7e00f8542190f1951a353b305ed10d7fbcd34c9490ccf10e63d73",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-3960047096-兵量時間軸.png",
+          "size": 480802,
+          "sha256": "f192ef934fa7e00f8542190f1951a353b305ed10d7fbcd34c9490ccf10e63d73",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-49與55度對照.png",
+      "size": 700711,
+      "sha256": "a6de639e951f8d91b4a2a0a85543f8d7d26a645fd4ad4765b01e60d25e95bc1a",
+      "original_sha256": "a6de639e951f8d91b4a2a0a85543f8d7d26a645fd4ad4765b01e60d25e95bc1a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-49與55度對照.png",
+          "size": 700711,
+          "sha256": "a6de639e951f8d91b4a2a0a85543f8d7d26a645fd4ad4765b01e60d25e95bc1a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Air-Landing-20261224.zip",
+      "size": 445486,
+      "sha256": "c0bc7bd60fbd1fda7c5d677253da3714e4f83244b6f0b458e767a8845a93b5da",
+      "original_sha256": "c0bc7bd60fbd1fda7c5d677253da3714e4f83244b6f0b458e767a8845a93b5da",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Air-Landing-20261224.zip",
+          "size": 445486,
+          "sha256": "c0bc7bd60fbd1fda7c5d677253da3714e4f83244b6f0b458e767a8845a93b5da",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Dot-first-run-20261218.txt",
+      "size": 63224,
+      "sha256": "2625dfd9a9a5e0ba4108b4d6540fc59fec2cd0649ca9040bd5e362c83662139b",
+      "original_sha256": "2625dfd9a9a5e0ba4108b4d6540fc59fec2cd0649ca9040bd5e362c83662139b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Dot-first-run-20261218.txt",
+          "size": 63224,
+          "sha256": "2625dfd9a9a5e0ba4108b4d6540fc59fec2cd0649ca9040bd5e362c83662139b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F72-air-splash-audit-20261224.zip",
+      "size": 553119,
+      "sha256": "ec5c2a7af852e32a1f1c4f54fdfab49a6af44b42dfc81057b46d674c1b3f2849",
+      "original_sha256": "ec5c2a7af852e32a1f1c4f54fdfab49a6af44b42dfc81057b46d674c1b3f2849",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F72-air-splash-audit-20261224.zip",
+          "size": 553119,
+          "sha256": "ec5c2a7af852e32a1f1c4f54fdfab49a6af44b42dfc81057b46d674c1b3f2849",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F72-airkeys-and-repulsion.zip",
+      "size": 4012474,
+      "sha256": "5388c323eae6f0577498103b796c28ad9829e096f29285af5ee54357f50d8339",
+      "original_sha256": "5388c323eae6f0577498103b796c28ad9829e096f29285af5ee54357f50d8339",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F72-airkeys-and-repulsion.zip/BattleCraft-F72-airkeys-and-repulsion.zip.part001",
+          "size": 2400000,
+          "sha256": "bb61616e342618d0081789b1e053948829af70bdcd32eb97ed56f299f6bc0cd1",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F72-airkeys-and-repulsion.zip/BattleCraft-F72-airkeys-and-repulsion.zip.part002",
+          "size": 1612474,
+          "sha256": "0d5a6f1e1e5ed1ef2caf9fc23ea2479826fcca41a18aa62aae97726dfa4209a4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+      "size": 904124,
+      "sha256": "12c1fb512fc8be511f131d2f81d9d8e98bb5b1a04599f1ee2abf7494cee9f2d4",
+      "original_sha256": "12c1fb512fc8be511f131d2f81d9d8e98bb5b1a04599f1ee2abf7494cee9f2d4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+          "size": 904124,
+          "sha256": "12c1fb512fc8be511f131d2f81d9d8e98bb5b1a04599f1ee2abf7494cee9f2d4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Halo-cap-order-and-scarab-scourge-lifecycle.zip",
+      "size": 1249285,
+      "sha256": "ac9fa79a9c6205834163b5417cd0387ad94e5aa04be37589b830377edc1e5280",
+      "original_sha256": "ac9fa79a9c6205834163b5417cd0387ad94e5aa04be37589b830377edc1e5280",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F75-Halo-cap-order-and-scarab-scourge-lifecycle.zip",
+          "size": 1249285,
+          "sha256": "ac9fa79a9c6205834163b5417cd0387ad94e5aa04be37589b830377edc1e5280",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Scourge-DAT-box-night.zip",
+      "size": 2713394,
+      "sha256": "3daec543dcc3c02509361dee17c80f13ac8ef18d893886eafe622200f746c33a",
+      "original_sha256": "3daec543dcc3c02509361dee17c80f13ac8ef18d893886eafe622200f746c33a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-DAT-box-night.zip/BattleCraft-F75-Scourge-DAT-box-night.zip.part001",
+          "size": 2400000,
+          "sha256": "629fd5860ac1e43b49a447866c695a29184b278905c60f90f9ff0e0c7dbef8fb",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-DAT-box-night.zip/BattleCraft-F75-Scourge-DAT-box-night.zip.part002",
+          "size": 313394,
+          "sha256": "2078454c3449a7a378443206c93b19ff347ebc8b6c6c0c999ceee082154ab5a2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Scourge-arrival-phase-night.zip",
+      "size": 3616354,
+      "sha256": "0816938ecfe909edb81418a6bd82601ee4dd704233b05a340e4cf28b87d4ff6a",
+      "original_sha256": "0816938ecfe909edb81418a6bd82601ee4dd704233b05a340e4cf28b87d4ff6a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-arrival-phase-night.zip/BattleCraft-F75-Scourge-arrival-phase-night.zip.part001",
+          "size": 2400000,
+          "sha256": "ab906a063786abf5bf35b990ec012bbabc065ccee97fd8cb9032814bb5c7e953",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-arrival-phase-night.zip/BattleCraft-F75-Scourge-arrival-phase-night.zip.part002",
+          "size": 1216354,
+          "sha256": "bb85fcc0583332fa14dd7ce5236f08771c5b436a46f8b2daae73bf681101d914",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Scourge-order-clock-full.zip",
+      "size": 13532030,
+      "sha256": "0453b493d46faf086b06d99a3ebad834cc83b0e6d8f3d5adc8073d8393152802",
+      "original_sha256": "0453b493d46faf086b06d99a3ebad834cc83b0e6d8f3d5adc8073d8393152802",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part001",
+          "size": 2400000,
+          "sha256": "44ed3ab03b6b02a0a850dc334d02a1b80e2fd838a87a4278962a3f15f2cb2914",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part002",
+          "size": 2400000,
+          "sha256": "f02ba046731fb3d9116594465ce1de7bbebeff9f79cfbeba9590f8ff05f34b00",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part003",
+          "size": 2400000,
+          "sha256": "314f6a980a61fb92ddb10ad1b11d83bbd05c531820cafa93e8a2a72132fd0228",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part004",
+          "size": 2400000,
+          "sha256": "b047492ffb6a9f62809c8d898a11d60c238409492b6049e3f2ccb0f6ce3b8687",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part005",
+          "size": 2400000,
+          "sha256": "a4e84f293e0e5fe92b948a85339906e8404c6f1a6afff065a67a782cd4547cd3",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-full.zip/BattleCraft-F75-Scourge-order-clock-full.zip.part006",
+          "size": 1532030,
+          "sha256": "4c98f2265659fd6205c395552ba3b13dbe527e51ae3c1fbacb31b4e6312f11c4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-Scourge-order-clock-results.zip",
+      "size": 2702111,
+      "sha256": "be6c20c9d4ad050d576d12c40658c6f4c58c67bd6cd4b4420b12fba94f48b714",
+      "original_sha256": "be6c20c9d4ad050d576d12c40658c6f4c58c67bd6cd4b4420b12fba94f48b714",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-results.zip/BattleCraft-F75-Scourge-order-clock-results.zip.part001",
+          "size": 2400000,
+          "sha256": "1e228fa5f6fe37c690d1dfd60c25bbdd9a3187a745436e3002eaa53b1a7af5cb",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-results.zip/BattleCraft-F75-Scourge-order-clock-results.zip.part002",
+          "size": 302111,
+          "sha256": "30d0775019a29d7e3ec469cca2294243a9cbf4ca60b343270de68cb375a63cb9",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-distance-cutoff-1224-interim.zip",
+      "size": 1261971,
+      "sha256": "6d4263504f0d8d0bc46d8dfd1b746a4a2e1fba8ba86a73fbcd6eb687a85da12c",
+      "original_sha256": "6d4263504f0d8d0bc46d8dfd1b746a4a2e1fba8ba86a73fbcd6eb687a85da12c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F75-distance-cutoff-1224-interim.zip",
+          "size": 1261971,
+          "sha256": "6d4263504f0d8d0bc46d8dfd1b746a4a2e1fba8ba86a73fbcd6eb687a85da12c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-post-arm-target-and-slot-controls.zip",
+      "size": 34500,
+      "sha256": "99670c370128cab5b55ce7b091f09b861b6ea2f8eaba9937cf67730a33b9d3e2",
+      "original_sha256": "99670c370128cab5b55ce7b091f09b861b6ea2f8eaba9937cf67730a33b9d3e2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F75-post-arm-target-and-slot-controls.zip",
+          "size": 34500,
+          "sha256": "99670c370128cab5b55ce7b091f09b861b6ea2f8eaba9937cf67730a33b9d3e2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-purchase-phase-continuous-1224.zip",
+      "size": 2734996,
+      "sha256": "e7fd0815048d4e9cca4c5c2859071699a094a557fad6ea3e7c71163ba026e418",
+      "original_sha256": "e7fd0815048d4e9cca4c5c2859071699a094a557fad6ea3e7c71163ba026e418",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-purchase-phase-continuous-1224.zip/BattleCraft-F75-purchase-phase-continuous-1224.zip.part001",
+          "size": 2400000,
+          "sha256": "69940850d8438ab405bade3cfa204fb1e7391f86a919d0b9dbb1d5e7ce9d9bab",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-purchase-phase-continuous-1224.zip/BattleCraft-F75-purchase-phase-continuous-1224.zip.part002",
+          "size": 334996,
+          "sha256": "d7bcf9e262933e96c920adc14a57754e68bb719d3a2d49a3ca4f708ef239582e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-special-targets-raw.zip",
+      "size": 57757159,
+      "sha256": "b4d5bf8d99220fd6c5a8ff1e97b9eddfe17e0f64d79a6f332548c8827e4cc763",
+      "original_sha256": "b4d5bf8d99220fd6c5a8ff1e97b9eddfe17e0f64d79a6f332548c8827e4cc763",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "7dac8a892619e8c027814207d1fcbcd12fb959ffff2550c1192a6a9706616402",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part002",
+          "size": 2400000,
+          "sha256": "934186c9bf01c6885d697190f06dbb7c10b5d2819532af88e6aec18d53fa18ad",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part003",
+          "size": 2400000,
+          "sha256": "89e37a5dc20d428ae56b581595aeafc6db6aaea7bd105f7696964ec475f704e8",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part004",
+          "size": 2400000,
+          "sha256": "166ad45aa72483156182e8df987d3062fa57e56ebe94ba9e680742b1ba42c19b",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part005",
+          "size": 2400000,
+          "sha256": "279f791649bc93de8d13db5a28f1cc7ea5f8832b6933a1dcb7e62bd3917897db",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part006",
+          "size": 2400000,
+          "sha256": "817c2fc3b93ab7c6f2581e490352be2fcc902e4b0949cde9d7edbd7010cb8f21",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part007",
+          "size": 2400000,
+          "sha256": "25e29488cfb1db28c9401ed8a63f39dcc7133a872559bbff1cba02c04732f91c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part008",
+          "size": 2400000,
+          "sha256": "a1551719e7800c84d870afe01a03ac89d8cb65cd0e4eba3e38c516bdb59bf190",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part009",
+          "size": 2400000,
+          "sha256": "6087a0749d09597a6a9084fdf91a98f898904c867d3641163c9deec265115d6f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part010",
+          "size": 2400000,
+          "sha256": "2bcb8e9f1d5d34fe9c2ff51ecd29242a2d56d7e2ff7436e330508c39a07c517d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part011",
+          "size": 2400000,
+          "sha256": "726470d85ac74900f66eb9f1364861961a4702c48dfac00615c13ce17250841a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part012",
+          "size": 2400000,
+          "sha256": "93d9a6e195cc447acc399642924362dae7d97fd8dc342e69b179bf6b38055b56",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part013",
+          "size": 2400000,
+          "sha256": "698c4e50ec3dc56ebcd386435c38ca99191ee0745810e773bfc45b28cbd70d9e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part014",
+          "size": 2400000,
+          "sha256": "58d64a1d8b96b4748a4a96409b08e8677244e28ea9029ba5fdea110b85156b16",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part015",
+          "size": 2400000,
+          "sha256": "adc907724a6ccc4fb7a3e8ab488b39780c388b6d4bea67be9205844ea9edf2ee",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part016",
+          "size": 2400000,
+          "sha256": "ae2940fdf214a37cdd345b00e4fbe43ffa81d6e518429533bbc47e679edaf4bb",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part017",
+          "size": 2400000,
+          "sha256": "5b23102fe072db044acabbc443a311460d2110823ea6b461647c86e4cccd2b4c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part018",
+          "size": 2400000,
+          "sha256": "24f7532d1010ce96d42152b6c748ac78e43265e14946e9d89ecccf1728eae31e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part019",
+          "size": 2400000,
+          "sha256": "e524155aad100af32e17971c48d64b6b68a7f75d198cebc8df70d60f21c2990a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part020",
+          "size": 2400000,
+          "sha256": "ee840819e1cc5087ffb65bd5e7ef2b301e939bed30af9ba3bcb01adbd1de617f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part021",
+          "size": 2400000,
+          "sha256": "359b839f310755ed98b5fcd3d21caa1105eccf894f5437ea685682a82da43c9d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part022",
+          "size": 2400000,
+          "sha256": "bf59fa03367368c4c6ea58884a04885f6182dbad3547bdc124a6839e94785a0d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part023",
+          "size": 2400000,
+          "sha256": "006116d26a9a1eec204bbb7f7048a25f5da2e6d3d0ae7c0bb49f4ff942ff8726",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part024",
+          "size": 2400000,
+          "sha256": "e8a9bf32aeea8652314a65986fc1b9d2592c7536cb76e3562f7897c722510d67",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part025",
+          "size": 157159,
+          "sha256": "57be184c5b4c78f71cc94ea0520d29a96f68382bea2bc4c1ae01b187f204c6be",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F75-trigger-scheduler-1224.zip",
+      "size": 6470607,
+      "sha256": "17d2d091fa41d0f076028dc6f14f368aeedb07adaf87a88dd935948124c2d8ea",
+      "original_sha256": "17d2d091fa41d0f076028dc6f14f368aeedb07adaf87a88dd935948124c2d8ea",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part001",
+          "size": 2400000,
+          "sha256": "a4f1d33c58b8d0b0eba6015bcca4933dbbbcbc17623fcdd5765ed6edfee8b395",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part002",
+          "size": 2400000,
+          "sha256": "cb1fa7d1873e03751720c47ca6cb3871d29a71ff2519325ef5b7a1d0a5cac0a3",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F75-trigger-scheduler-1224.zip/BattleCraft-F75-trigger-scheduler-1224.zip.part003",
+          "size": 1670607,
+          "sha256": "6e5c95c9adb0041da15068b0af1bfabba3fc6f438fb57360e62e8e9f42f0f2dd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F76-Scourge-state-full.zip",
+      "size": 53227564,
+      "sha256": "e809f08da047d085441305d0b88e1a77da161d22603312723503fa4a0880f083",
+      "original_sha256": "e809f08da047d085441305d0b88e1a77da161d22603312723503fa4a0880f083",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part001",
+          "size": 2400000,
+          "sha256": "dd991c31b026dcdbccf196912a21e6a33306287df82a3132b16b1bd5eca9f86a",
+          "git_blob": "ece5f7ecba665e36ff47aa4eeae5fdb57b8abd9c",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part002",
+          "size": 2400000,
+          "sha256": "9b147bf4dc2536d3182c5887df39840929d4f4a42b720d7e7facc1c449532f79",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part003",
+          "size": 2400000,
+          "sha256": "84e6e7e3058173b8ed484191a691cd22a89cfb61cc9e84af27c468d74de5d76f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part004",
+          "size": 2400000,
+          "sha256": "47732074b3a73a2cab55312148d5216d44b82b76b85b0f0983e1172f77adacb0",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part005",
+          "size": 2400000,
+          "sha256": "0fe8edb73d0f01ee11e4bf1e1ddf17ed8983976504e441ef9b8bf96051516933",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part006",
+          "size": 2400000,
+          "sha256": "6cc7c96c126fc70e2cd8fa5c4781864c4286e4b9b355ba761b205a1c305cb213",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part007",
+          "size": 2400000,
+          "sha256": "a3d1706682733db98964bf6cf83c9eab6a30a293dd98b9217bd81ee192469e7a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part008",
+          "size": 2400000,
+          "sha256": "d5d42847d09c6a81358ef3724943e79884f5fbe9cc5f3665d3ed9cc80fd400c2",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part009",
+          "size": 2400000,
+          "sha256": "f1978f70199480a6544ff44cd148ba721e35305d1445c00f01e7c154479bba12",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part010",
+          "size": 2400000,
+          "sha256": "e9ddf7d85d6e053400cd637b58d825d9ab994042d1999ca2239e46312bf0f9c4",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part011",
+          "size": 2400000,
+          "sha256": "73fee3b502b4c9e222aae44941d2857198293072fb960f2d59cc582c8a426ce2",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part012",
+          "size": 2400000,
+          "sha256": "87e63da7c2ad3213ddb58dc1b5d88a8ed51f7d39b2522e1e48fd2117a9c7d8e4",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part013",
+          "size": 2400000,
+          "sha256": "5267959f0bd8b67b1385c2101c744fe7a5ba4c97b80a28f3c4d992e5e7a9e52e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part014",
+          "size": 2400000,
+          "sha256": "d5fc599c4efcd8e1bc89ba3cc5e1020f24e1ded7678241bf2755c3552a53a62e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part015",
+          "size": 2400000,
+          "sha256": "9276fa9da25d50f433675fd4d4579fad60570ebe470bc8efeabb686e6378523e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part016",
+          "size": 2400000,
+          "sha256": "b4392081f1e05ecb1f5435486e500a4f8eb65c9fe9999ec0f44b9418628127d9",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part017",
+          "size": 2400000,
+          "sha256": "7379fe5853ec2a57085127020ea546b25611858db90228cfd6facc8004f6f267",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part018",
+          "size": 2400000,
+          "sha256": "303e4d49dde91e4b99b0225ea6e9f9f04c1047f57172414d334cb135a95b2715",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part019",
+          "size": 2400000,
+          "sha256": "3a63931f665485ece3a4cafaba1be40f9f9327ff13b34ea58fa63f652f6b1248",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part020",
+          "size": 2400000,
+          "sha256": "6c7a65f63b1a37f821c6b7274f257fb69f7f462242f4cc51f36a673e05564e5a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part021",
+          "size": 2400000,
+          "sha256": "b9f086605b80c78d1a3b6fd7fc8e9471b51c648125a8bfd2a1d40c1c81fa164b",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part022",
+          "size": 2400000,
+          "sha256": "2134d1bccb1a2e70588165a1da15dc36ed7c0e818c2dc428800ee09a5310de7b",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-Scourge-state-full.zip/BattleCraft-F76-Scourge-state-full.zip.part023",
+          "size": 427564,
+          "sha256": "534e3e7c13fcbb574995d17959319e2589a344af47624c4bb8ff9f05bd91284c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F76-Scourge-state-results.zip",
+      "size": 1605871,
+      "sha256": "3e0ab018da86fd80638bd4b17a2079f26a124b2f244ce5b278afc6aad4dbdfd4",
+      "original_sha256": "3e0ab018da86fd80638bd4b17a2079f26a124b2f244ce5b278afc6aad4dbdfd4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-F76-Scourge-state-results.zip",
+          "size": 1605871,
+          "sha256": "3e0ab018da86fd80638bd4b17a2079f26a124b2f244ce5b278afc6aad4dbdfd4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F76-tower-source-cadence-and-geometry-research.zip",
+      "size": 7117852,
+      "sha256": "3dbc00fca766859521ea144755e7ab2f8e3d20452417a10824949791c778b479",
+      "original_sha256": "3dbc00fca766859521ea144755e7ab2f8e3d20452417a10824949791c778b479",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip.part001",
+          "size": 2400000,
+          "sha256": "9f7fb32266cab0db671947f424e88bee8ee9c8209bce1cdacf8551f06adafe3c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip.part002",
+          "size": 2400000,
+          "sha256": "62e0041091ed7b1058073a0f826dc86099f34931c466b386fe8230e20b0ba9af",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip/BattleCraft-F76-tower-source-cadence-and-geometry-research.zip.part003",
+          "size": 2317852,
+          "sha256": "99cc88a54d80a24c59a78b218af41b1576e6d65461f81d82cfc4ee92c9ca24bd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Guardian-Scourge-Crosscheck.zip",
+      "size": 360638,
+      "sha256": "9c75dee0795f3c7b5a1771d77af52f5ebbc991ec8d60e04cf400dd836d3d496f",
+      "original_sha256": "9c75dee0795f3c7b5a1771d77af52f5ebbc991ec8d60e04cf400dd836d3d496f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Guardian-Scourge-Crosscheck.zip",
+          "size": 360638,
+          "sha256": "9c75dee0795f3c7b5a1771d77af52f5ebbc991ec8d60e04cf400dd836d3d496f",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-SPEED-air-trade.zip",
+      "size": 24978,
+      "sha256": "25160be006f67175952dad0d30f41787daf3a5df88a5b1c4f933b67aef936f09",
+      "original_sha256": "25160be006f67175952dad0d30f41787daf3a5df88a5b1c4f933b67aef936f09",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-SPEED-air-trade.zip",
+          "size": 24978,
+          "sha256": "25160be006f67175952dad0d30f41787daf3a5df88a5b1c4f933b67aef936f09",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-SPEED-partial-transfer-1224.zip",
+      "size": 450806,
+      "sha256": "6646dea8f59e0f2184cdbeaad7c6bf8dd1a4b044e81ff6d1ef85ad9f9b646c66",
+      "original_sha256": "6646dea8f59e0f2184cdbeaad7c6bf8dd1a4b044e81ff6d1ef85ad9f9b646c66",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-SPEED-partial-transfer-1224.zip",
+          "size": 450806,
+          "sha256": "6646dea8f59e0f2184cdbeaad7c6bf8dd1a4b044e81ff6d1ef85ad9f9b646c66",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-SPEED-staging-thresholds-1224.zip",
+      "size": 597053,
+      "sha256": "ee5f55ec439dffb1e4afa8524dc30aee6f2427b9b4b7da57a347bee7ea1e12e2",
+      "original_sha256": "ee5f55ec439dffb1e4afa8524dc30aee6f2427b9b4b7da57a347bee7ea1e12e2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-SPEED-staging-thresholds-1224.zip",
+          "size": 597053,
+          "sha256": "ee5f55ec439dffb1e4afa8524dc30aee6f2427b9b4b7da57a347bee7ea1e12e2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-F77-distance-route.zip",
+      "size": 1208838,
+      "sha256": "82531871f55ce32e60004f67065a6fb4e6a908767a120737d573cf417c6f575d",
+      "original_sha256": "82531871f55ce32e60004f67065a6fb4e6a908767a120737d573cf417c6f575d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-F77-distance-route.zip",
+          "size": 1208838,
+          "sha256": "82531871f55ce32e60004f67065a6fb4e6a908767a120737d573cf417c6f575d",
+          "git_blob": "850162f2a627a9aeace69b550959e07e45c1c684",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-Path-vs-Recovery-research.zip",
+      "size": 1185170,
+      "sha256": "b4c864f7402ab581059ce3fab379f04e92b39fd94b9f2920e81a877681d701c8",
+      "original_sha256": "b4c864f7402ab581059ce3fab379f04e92b39fd94b9f2920e81a877681d701c8",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-Path-vs-Recovery-research.zip",
+          "size": 1185170,
+          "sha256": "b4c864f7402ab581059ce3fab379f04e92b39fd94b9f2920e81a877681d701c8",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-lost-target-research.zip",
+      "size": 360775,
+      "sha256": "2b34783959008d072d37d60063f0d033aa583db25217dbee8dbf14afb331bc54",
+      "original_sha256": "2b34783959008d072d37d60063f0d033aa583db25217dbee8dbf14afb331bc54",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-lost-target-research.zip",
+          "size": 360775,
+          "sha256": "2b34783959008d072d37d60063f0d033aa583db25217dbee8dbf14afb331bc54",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-real-same-frame-death-controls-v2.zip",
+      "size": 513624,
+      "sha256": "6c49b3cfc49fd989e18a4f5ef2853a0159357db1e3548ff955550bba8539f4d6",
+      "original_sha256": "6c49b3cfc49fd989e18a4f5ef2853a0159357db1e3548ff955550bba8539f4d6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-real-same-frame-death-controls-v2.zip",
+          "size": 513624,
+          "sha256": "6c49b3cfc49fd989e18a4f5ef2853a0159357db1e3548ff955550bba8539f4d6",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scarab-real-same-frame-death-controls.zip",
+      "size": 512461,
+      "sha256": "f2ee65d497baf3b07d2a81b8118ba07b75c73d1d77bc8140294b42f9da03cd1b",
+      "original_sha256": "f2ee65d497baf3b07d2a81b8118ba07b75c73d1d77bc8140294b42f9da03cd1b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scarab-real-same-frame-death-controls.zip",
+          "size": 512461,
+          "sha256": "f2ee65d497baf3b07d2a81b8118ba07b75c73d1d77bc8140294b42f9da03cd1b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-Delay-Sweep.zip",
+      "size": 1092930,
+      "sha256": "284f101a637c6d1cc3efdcde9829dd87b27cb7d2581a651e056d49466f6bd424",
+      "original_sha256": "284f101a637c6d1cc3efdcde9829dd87b27cb7d2581a651e056d49466f6bd424",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scourge-Delay-Sweep.zip",
+          "size": 1092930,
+          "sha256": "284f101a637c6d1cc3efdcde9829dd87b27cb7d2581a651e056d49466f6bd424",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-Directions.zip",
+      "size": 132691,
+      "sha256": "aa6ce9222f0671597034d797bf43fa52cfef1626ccbd758a448dda5fd7e4204a",
+      "original_sha256": "aa6ce9222f0671597034d797bf43fa52cfef1626ccbd758a448dda5fd7e4204a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scourge-Directions.zip",
+          "size": 132691,
+          "sha256": "aa6ce9222f0671597034d797bf43fa52cfef1626ccbd758a448dda5fd7e4204a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-F72-Cross-20261224.zip",
+      "size": 2890099,
+      "sha256": "242c908c1a1d76e51e560fe5001c06d392ffe6dab4a88188d54f28905a6bc143",
+      "original_sha256": "242c908c1a1d76e51e560fe5001c06d392ffe6dab4a88188d54f28905a6bc143",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F72-Cross-20261224.zip/BattleCraft-Scourge-F72-Cross-20261224.zip.part001",
+          "size": 2400000,
+          "sha256": "ea9b697f724406fdf209bfb6d4d1e8d8a29e9b8b3daeba4c1272c20e8c2ce131",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-Scourge-F72-Cross-20261224.zip/BattleCraft-Scourge-F72-Cross-20261224.zip.part002",
+          "size": 490099,
+          "sha256": "3bed9400c2932a92bb375b70ec68ecbe63485ca9e2b5387b58a6dec8c53cceee",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Scourge-order-phase-20261224.zip",
+      "size": 556359,
+      "sha256": "480b1bb501b01c2f02e8082f9209c54755f4c21a45fb80fc40ed180dc7e5ad8c",
+      "original_sha256": "480b1bb501b01c2f02e8082f9209c54755f4c21a45fb80fc40ed180dc7e5ad8c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Scourge-order-phase-20261224.zip",
+          "size": 556359,
+          "sha256": "480b1bb501b01c2f02e8082f9209c54755f4c21a45fb80fc40ed180dc7e5ad8c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-Worker-browser-round2.zip",
+      "size": 927103,
+      "sha256": "9bd0deb92bbe69b011274f5fdd974b41ddc78e94677f2d59b2e1fde5418f80ce",
+      "original_sha256": "9bd0deb92bbe69b011274f5fdd974b41ddc78e94677f2d59b2e1fde5418f80ce",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-Worker-browser-round2.zip",
+          "size": 927103,
+          "sha256": "9bd0deb92bbe69b011274f5fdd974b41ddc78e94677f2d59b2e1fde5418f80ce",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-accepted-windup-seven-research.zip",
+      "size": 1509621,
+      "sha256": "ce9e2dea1e3a999cc98a3dae08e12dc25a67fdba87578cbd3dd5df354c47f211",
+      "original_sha256": "ce9e2dea1e3a999cc98a3dae08e12dc25a67fdba87578cbd3dd5df354c47f211",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-accepted-windup-seven-research.zip",
+          "size": 1509621,
+          "sha256": "ce9e2dea1e3a999cc98a3dae08e12dc25a67fdba87578cbd3dd5df354c47f211",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-air-spawn-trial.zip",
+      "size": 13233042,
+      "sha256": "f1f9c3d3bda75cf519486a0df4e04b13a9acdbc136eab7c5f61c0bcd508e40dd",
+      "original_sha256": "4aaddc6fc303012fe419bb1d1e7bfaa060d7393dba4b2aa55bec01018df5c14c",
+      "sanitized": true,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part001",
+          "size": 2400000,
+          "sha256": "6a89b2b96eac38b07c5a2d9ad1642f9dc0175cc59b46e5b0d9e774fb948f1c60",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part002",
+          "size": 2400000,
+          "sha256": "84f85c458258cc00d252cbaeefaa6cf6925bf6bcae49213bd2b70eedb40025df",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part003",
+          "size": 2400000,
+          "sha256": "eea05b75248869b98ad6f5d466a4c409e23c1918364d7d03d074d0833eca2075",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part004",
+          "size": 2400000,
+          "sha256": "69d219f6b5cf75695153126f764d4b2935fb525dd18bb855ead7b46f40e4b0ea",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part005",
+          "size": 2400000,
+          "sha256": "24c396bda76a8712af9e27aeb72124eb27ea35db12cdce8b84fa95d658ca4953",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-air-spawn-trial.zip/BattleCraft-air-spawn-trial.zip.part006",
+          "size": 1233042,
+          "sha256": "d9b80a1553a16bbc3c58cad7d434b358c071c63b885f87bb191076cbfe0f5e68",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-distance-debt.png",
+      "size": 120926,
+      "sha256": "d1430d7ea04e1bf200f51eb86f60c731ac8e7b15907bc15b070e5cd64d4c7185",
+      "original_sha256": "d1430d7ea04e1bf200f51eb86f60c731ac8e7b15907bc15b070e5cd64d4c7185",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-distance-debt.png",
+          "size": 120926,
+          "sha256": "d1430d7ea04e1bf200f51eb86f60c731ac8e7b15907bc15b070e5cd64d4c7185",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-distance-followup.png",
+      "size": 173375,
+      "sha256": "b4000d7e49943c32f0c7e49c0254e2987f22cbdd88da635e74d77c0f73e56e20",
+      "original_sha256": "b4000d7e49943c32f0c7e49c0254e2987f22cbdd88da635e74d77c0f73e56e20",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-distance-followup.png",
+          "size": 173375,
+          "sha256": "b4000d7e49943c32f0c7e49c0254e2987f22cbdd88da635e74d77c0f73e56e20",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-dot-handoff-20261219.md",
+      "size": 6423,
+      "sha256": "9a2cdfa0573938700954da72b84ca2b248f2c7ebba5e9aa9d3de2e248d49c09f",
+      "original_sha256": "9a2cdfa0573938700954da72b84ca2b248f2c7ebba5e9aa9d3de2e248d49c09f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-dot-handoff-20261219.md",
+          "size": 6423,
+          "sha256": "9a2cdfa0573938700954da72b84ca2b248f2c7ebba5e9aa9d3de2e248d49c09f",
+          "git_blob": "71e92494b948dbe4a967f37f88f124abdb240f04",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-ground-collision-20261223.zip",
+      "size": 11543,
+      "sha256": "80626544bdd3dc66527f6f0269fbb0261ad45f9595b25e4864e17a8b247e36f1",
+      "original_sha256": "80626544bdd3dc66527f6f0269fbb0261ad45f9595b25e4864e17a8b247e36f1",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-ground-collision-20261223.zip",
+          "size": 11543,
+          "sha256": "80626544bdd3dc66527f6f0269fbb0261ad45f9595b25e4864e17a8b247e36f1",
+          "git_blob": "cef006bb331e2f869ef5e0d7a888cd181dd78343",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-ground-collision-stage-20261224.zip",
+      "size": 3133803,
+      "sha256": "df3c571ce12795c56be758b12b17321b245d12edaaed59ee4c6dc81183c6bf9b",
+      "original_sha256": "df3c571ce12795c56be758b12b17321b245d12edaaed59ee4c6dc81183c6bf9b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-ground-collision-stage-20261224.zip/BattleCraft-ground-collision-stage-20261224.zip.part001",
+          "size": 2400000,
+          "sha256": "874e81e79c2eb95c6ef80c465390e35134f10bbe1534a959ac24a34cf9c3c6af",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-ground-collision-stage-20261224.zip/BattleCraft-ground-collision-stage-20261224.zip.part002",
+          "size": 733803,
+          "sha256": "82a464302263f17fb7a21c94f2a2943ef8516ac56f1e865a5aa83c33ada6461e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-routing-20261222.zip",
+      "size": 147972,
+      "sha256": "6d07467da322ac86ec78f51440a9a5996a08fcf0fc5aaab5a22ad9221a00d8f4",
+      "original_sha256": "6d07467da322ac86ec78f51440a9a5996a08fcf0fc5aaab5a22ad9221a00d8f4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-routing-20261222.zip",
+          "size": 147972,
+          "sha256": "6d07467da322ac86ec78f51440a9a5996a08fcf0fc5aaab5a22ad9221a00d8f4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-routing-timing-addendum.zip",
+      "size": 2623410,
+      "sha256": "b30172466bd7ac46e4221d12942ad99f25cc8e810d01512f1b245e518d7fb783",
+      "original_sha256": "b30172466bd7ac46e4221d12942ad99f25cc8e810d01512f1b245e518d7fb783",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-routing-timing-addendum.zip/BattleCraft-routing-timing-addendum.zip.part001",
+          "size": 2400000,
+          "sha256": "a24f298a2dfd24ea7127f9ad743b37b79aea1fa221589a2dbaf629d33a4ac3e7",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-routing-timing-addendum.zip/BattleCraft-routing-timing-addendum.zip.part002",
+          "size": 223410,
+          "sha256": "1524f965036140587ecdc2a64ebacc4d461ac1d51c35f9ca7f2441485cb5ad5e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-targeting-20261222.zip",
+      "size": 25117,
+      "sha256": "ffc4b63a8b8ce358bc1b3da6d269a37c7c1f9e333f83558e935931bbbef5c5ca",
+      "original_sha256": "ffc4b63a8b8ce358bc1b3da6d269a37c7c1f9e333f83558e935931bbbef5c5ca",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-targeting-20261222.zip",
+          "size": 25117,
+          "sha256": "ffc4b63a8b8ce358bc1b3da6d269a37c7c1f9e333f83558e935931bbbef5c5ca",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-24-performance-2026-12-03.zip",
+      "size": 20810,
+      "sha256": "48a7a421224f61774e59cf0b3145e72e3a879bbf31b278ebd2ba3ed3e6c9620e",
+      "original_sha256": "48a7a421224f61774e59cf0b3145e72e3a879bbf31b278ebd2ba3ed3e6c9620e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-24-performance-2026-12-03.zip",
+          "size": 20810,
+          "sha256": "48a7a421224f61774e59cf0b3145e72e3a879bbf31b278ebd2ba3ed3e6c9620e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-24-半速與卡頓對照.zip",
+      "size": 18982,
+      "sha256": "e9bdd39003a170a6e83a2bc46b90af40c841b65afc22367bf9f0899a1abab9cb",
+      "original_sha256": "e9bdd39003a170a6e83a2bc46b90af40c841b65afc22367bf9f0899a1abab9cb",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-24-半速與卡頓對照.zip",
+          "size": 18982,
+          "sha256": "e9bdd39003a170a6e83a2bc46b90af40c841b65afc22367bf9f0899a1abab9cb",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-26-Safari-mouse-test.zip",
+      "size": 16241530,
+      "sha256": "11e720e855046ee05e14311348fe7e1be89110282b940e4a5ebccf4da268e8e5",
+      "original_sha256": "11e720e855046ee05e14311348fe7e1be89110282b940e4a5ebccf4da268e8e5",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part001",
+          "size": 2400000,
+          "sha256": "fe0feb73c5d0b823d977f88adb80abd4bd6f95db47b09ef5778c5f90862a1d72",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part002",
+          "size": 2400000,
+          "sha256": "96de8c0162ecb48931cba51219b6cf4bf1e06ca1af1bdb0d988e268de9e36775",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part003",
+          "size": 2400000,
+          "sha256": "4ecb641cc9f8bcc2ce45adf5b015da4a412f76325c5d0f14df5e9698ca8d5c93",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part004",
+          "size": 2400000,
+          "sha256": "b333dc1e3f8afe8781953d309e2a742e7540f38e545575c2936b6d6f493a497d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part005",
+          "size": 2400000,
+          "sha256": "5fea157cce11c46e5ec2feb2061fead050ec908b3b0fb6aaf3244ebe1b7cf56e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part006",
+          "size": 2400000,
+          "sha256": "a532e7d89de25d81fd71b709f44674f66a25c57db31bd99e1357234f245f5191",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-mouse-test.zip/BattleCraft-v6-26-Safari-mouse-test.zip.part007",
+          "size": 1841530,
+          "sha256": "e7b389fb40edf062efc3c7513641834b2063661cc1f15d2576d6ea2e2d1a3177",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-26-Safari-test.zip",
+      "size": 16241330,
+      "sha256": "94713c0cd7ae1fe7978f8b6c2153a5f4b0f3f7c5c82214a2f67ea0d97a7bc15d",
+      "original_sha256": "94713c0cd7ae1fe7978f8b6c2153a5f4b0f3f7c5c82214a2f67ea0d97a7bc15d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part001",
+          "size": 2400000,
+          "sha256": "bd86adb9cf7016fc12ea9860aa61db62bbb9e574e011a586b623bf1ae25ab411",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part002",
+          "size": 2400000,
+          "sha256": "028f11f7fdde57915bab28d7579362eff00ab2b053c1784f555c4cc0a459de1a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part003",
+          "size": 2400000,
+          "sha256": "f555e2531822e722c5b459a1dd69f322051335c63f958b3e0ae56e895974d834",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part004",
+          "size": 2400000,
+          "sha256": "7c2e2e1a5a0b8d5df2802558478e86d89f3bf3a5f1414feb12a380035d6c1bff",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part005",
+          "size": 2400000,
+          "sha256": "73f227d22de481c3d7ebb5429c8cf1c3da59121c5e175ed42b17874b882ac90c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part006",
+          "size": 2400000,
+          "sha256": "c6283af29b0a2b78b5966bc62c6013562e2e9de93739508a01dd872e2e99715f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-26-Safari-test.zip/BattleCraft-v6-26-Safari-test.zip.part007",
+          "size": 1841330,
+          "sha256": "b2b0c492f9664629cfcb19f01158b082cc562572fd1f120faaf7ae5043e212c1",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-32-air-formation-CLI.zip",
+      "size": 8105,
+      "sha256": "5cccf6fb898068ddc3ab29151fab1050a4ab937afa515375eb465c4ad9c67932",
+      "original_sha256": "5cccf6fb898068ddc3ab29151fab1050a4ab937afa515375eb465c4ad9c67932",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-32-air-formation-CLI.zip",
+          "size": 8105,
+          "sha256": "5cccf6fb898068ddc3ab29151fab1050a4ab937afa515375eb465c4ad9c67932",
+          "git_blob": "6c6d8f51ce6aaf3257c8e64d02b26ad5d8e247f2",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-32-scourge-trace.zip",
+      "size": 4178334,
+      "sha256": "51254a86c71f35c1ec8ac40ca47112aa457d4fed7924af377b71d92ba63f2586",
+      "original_sha256": "51254a86c71f35c1ec8ac40ca47112aa457d4fed7924af377b71d92ba63f2586",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v6-32-scourge-trace.zip/BattleCraft-v6-32-scourge-trace.zip.part001",
+          "size": 2400000,
+          "sha256": "865a1e45c30d7e5ef042c21b2da19298d896b75ff449e08eac6cedaf0fe87bb9",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v6-32-scourge-trace.zip/BattleCraft-v6-32-scourge-trace.zip.part002",
+          "size": 1778334,
+          "sha256": "77324bb4ef992f8a9666b5ddc38429ab675fa08f2645c03438db008d5e574205",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-33-followup.zip",
+      "size": 11761,
+      "sha256": "1f0b1e22e9f29f041ed6344eeaedcb86affbe70f015fffa6987922e772a5147a",
+      "original_sha256": "1f0b1e22e9f29f041ed6344eeaedcb86affbe70f015fffa6987922e772a5147a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-33-followup.zip",
+          "size": 11761,
+          "sha256": "1f0b1e22e9f29f041ed6344eeaedcb86affbe70f015fffa6987922e772a5147a",
+          "git_blob": "67a31dbaf1dc7e187033e4d986595a473e072910",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-33-scarab-update.zip",
+      "size": 15184,
+      "sha256": "15cd1e053c85d455ef800273857839387837566faaf86b089d0a5f46047b351a",
+      "original_sha256": "15cd1e053c85d455ef800273857839387837566faaf86b089d0a5f46047b351a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-33-scarab-update.zip",
+          "size": 15184,
+          "sha256": "15cd1e053c85d455ef800273857839387837566faaf86b089d0a5f46047b351a",
+          "git_blob": "3e997acd055376806c2d63258339edc2b0b82af3",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-clock-trace.csv",
+      "size": 643325,
+      "sha256": "6b165804ec965c180377acec92347db9c7109efedfd53d4a0fc53a3d27b7583b",
+      "original_sha256": "6b165804ec965c180377acec92347db9c7109efedfd53d4a0fc53a3d27b7583b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-clock-trace.csv",
+          "size": 643325,
+          "sha256": "6b165804ec965c180377acec92347db9c7109efedfd53d4a0fc53a3d27b7583b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-lag-timeline.png",
+      "size": 173872,
+      "sha256": "b20cc7abe957e4f491d4dbadfe7983670ab8638e4dba1a9ce5c524628a7db94f",
+      "original_sha256": "b20cc7abe957e4f491d4dbadfe7983670ab8638e4dba1a9ce5c524628a7db94f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-lag-timeline.png",
+          "size": 173872,
+          "sha256": "b20cc7abe957e4f491d4dbadfe7983670ab8638e4dba1a9ce5c524628a7db94f",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-platform-followup.txt",
+      "size": 2209,
+      "sha256": "9949d544557695942955711dba277f18468c3dac6970a85faae36541d64d67c0",
+      "original_sha256": "9949d544557695942955711dba277f18468c3dac6970a85faae36541d64d67c0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-platform-followup.txt",
+          "size": 2209,
+          "sha256": "9949d544557695942955711dba277f18468c3dac6970a85faae36541d64d67c0",
+          "git_blob": "6c6a0816768e75e825f910c543d80360fa3f51a3",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-worker-comparison.png",
+      "size": 238059,
+      "sha256": "d1cedf5f873a67e7f5a254431f2be48774e63f771f476dd298be972153e4eddc",
+      "original_sha256": "d1cedf5f873a67e7f5a254431f2be48774e63f771f476dd298be972153e4eddc",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-worker-comparison.png",
+          "size": 238059,
+          "sha256": "d1cedf5f873a67e7f5a254431f2be48774e63f771f476dd298be972153e4eddc",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-worker-deposits.csv",
+      "size": 25068,
+      "sha256": "3146ca200c021abeadd288d8af95347ea01f7edf150387b3675a0e3d81bba51a",
+      "original_sha256": "3146ca200c021abeadd288d8af95347ea01f7edf150387b3675a0e3d81bba51a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-worker-deposits.csv",
+          "size": 25068,
+          "sha256": "3146ca200c021abeadd288d8af95347ea01f7edf150387b3675a0e3d81bba51a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-60-worker-timing.csv",
+      "size": 780864,
+      "sha256": "8fbfa8bc7f2f69811124e8d02838a49f002b6d6eff62a27843eba74b22d96289",
+      "original_sha256": "8fbfa8bc7f2f69811124e8d02838a49f002b6d6eff62a27843eba74b22d96289",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-60-worker-timing.csv",
+          "size": 780864,
+          "sha256": "8fbfa8bc7f2f69811124e8d02838a49f002b6d6eff62a27843eba74b22d96289",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v6-68-Warbringer-art-bench.zip",
+      "size": 399145,
+      "sha256": "34c4c6cd6f653999e7385032fdbc07d32baa001f149fcfb59060869079cf204d",
+      "original_sha256": "34c4c6cd6f653999e7385032fdbc07d32baa001f149fcfb59060869079cf204d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v6-68-Warbringer-art-bench.zip",
+          "size": 399145,
+          "sha256": "34c4c6cd6f653999e7385032fdbc07d32baa001f149fcfb59060869079cf204d",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v660-AB-data.zip",
+      "size": 361281,
+      "sha256": "4febb3be456c5620a041663c7dfc2d29e3432c08831e2a4fce384a8c92707be6",
+      "original_sha256": "4febb3be456c5620a041663c7dfc2d29e3432c08831e2a4fce384a8c92707be6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v660-AB-data.zip",
+          "size": 361281,
+          "sha256": "4febb3be456c5620a041663c7dfc2d29e3432c08831e2a4fce384a8c92707be6",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v660-Claude-before-after.png",
+      "size": 259622,
+      "sha256": "22c40e321e33eb66cb4d47ba9db33f33bd40803a78396a8c205bb41bc681a307",
+      "original_sha256": "22c40e321e33eb66cb4d47ba9db33f33bd40803a78396a8c205bb41bc681a307",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v660-Claude-before-after.png",
+          "size": 259622,
+          "sha256": "22c40e321e33eb66cb4d47ba9db33f33bd40803a78396a8c205bb41bc681a307",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v660-four-seat-baseline.png",
+      "size": 129917,
+      "sha256": "cf3de157d7e268d61aa2c16f3457276699edfdad7300ed464a2d9e14e2c899d8",
+      "original_sha256": "cf3de157d7e268d61aa2c16f3457276699edfdad7300ed464a2d9e14e2c899d8",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v660-four-seat-baseline.png",
+          "size": 129917,
+          "sha256": "cf3de157d7e268d61aa2c16f3457276699edfdad7300ed464a2d9e14e2c899d8",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v660-perf-20261213.zip",
+      "size": 402422,
+      "sha256": "7b7960364b949e40428210396e225a176d0281fd9c945ff8b1149ff5ea2b9456",
+      "original_sha256": "7b7960364b949e40428210396e225a176d0281fd9c945ff8b1149ff5ea2b9456",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v660-perf-20261213.zip",
+          "size": 402422,
+          "sha256": "7b7960364b949e40428210396e225a176d0281fd9c945ff8b1149ff5ea2b9456",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v661-perf-candidates.png",
+      "size": 239813,
+      "sha256": "03470ce49b50b03df6ac31ef3bf77b970cf215d3e41c15b102e5bce49fefbe9b",
+      "original_sha256": "03470ce49b50b03df6ac31ef3bf77b970cf215d3e41c15b102e5bce49fefbe9b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v661-perf-candidates.png",
+          "size": 239813,
+          "sha256": "03470ce49b50b03df6ac31ef3bf77b970cf215d3e41c15b102e5bce49fefbe9b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v661-perf-candidates.zip",
+      "size": 271485,
+      "sha256": "a284782f55309eec93d5c5f449cfa607c3e05ad8a583049b3e6c45ed1fa122f3",
+      "original_sha256": "a284782f55309eec93d5c5f449cfa607c3e05ad8a583049b3e6c45ed1fa122f3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v661-perf-candidates.zip",
+          "size": 271485,
+          "sha256": "a284782f55309eec93d5c5f449cfa607c3e05ad8a583049b3e6c45ed1fa122f3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-18units-combat-coefficients.zip",
+      "size": 40261,
+      "sha256": "75e17fd5754a99ee038e9c312f32474e03c37a32f3883c3b241a804167b73782",
+      "original_sha256": "75e17fd5754a99ee038e9c312f32474e03c37a32f3883c3b241a804167b73782",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-18units-combat-coefficients.zip",
+          "size": 40261,
+          "sha256": "75e17fd5754a99ee038e9c312f32474e03c37a32f3883c3b241a804167b73782",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-Scarab-20261224.zip",
+      "size": 502012,
+      "sha256": "d8a2f19ea69d214021ae9e52a85fe3d05901ef9f051e02075776997844abb56c",
+      "original_sha256": "d8a2f19ea69d214021ae9e52a85fe3d05901ef9f051e02075776997844abb56c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-Scarab-20261224.zip",
+          "size": 502012,
+          "sha256": "d8a2f19ea69d214021ae9e52a85fe3d05901ef9f051e02075776997844abb56c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-Scarab-candidate-lab-20261224.zip",
+      "size": 3437336,
+      "sha256": "60869bdd8edc173e5c1a578260dfd0354c6f6ee2dce367c05f6ec660adbb9973",
+      "original_sha256": "60869bdd8edc173e5c1a578260dfd0354c6f6ee2dce367c05f6ec660adbb9973",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-Scarab-candidate-lab-20261224.zip/BattleCraft-v668-Scarab-candidate-lab-20261224.zip.part001",
+          "size": 2400000,
+          "sha256": "236b2275657de73488a3f4587dbfe8f5cebec3b524cf10b48884a170fa3daf6e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-Scarab-candidate-lab-20261224.zip/BattleCraft-v668-Scarab-candidate-lab-20261224.zip.part002",
+          "size": 1037336,
+          "sha256": "42bfefe8d50338fd761793407f4534d02c70125395cac29bd68f8c51209b1585",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-Scarab-candidate-validation.png",
+      "size": 176089,
+      "sha256": "2bfe736dc8d977b3dfd7b286548c0a8cdc9e1282cdd9ad0c41e8c703104a9111",
+      "original_sha256": "2bfe736dc8d977b3dfd7b286548c0a8cdc9e1282cdd9ad0c41e8c703104a9111",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-Scarab-candidate-validation.png",
+          "size": 176089,
+          "sha256": "2bfe736dc8d977b3dfd7b286548c0a8cdc9e1282cdd9ad0c41e8c703104a9111",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-Scarab-gate.png",
+      "size": 151127,
+      "sha256": "d49a0f53e291437b0f263b9df94cf8f043b92878b3d5701ec24953fdb79814bd",
+      "original_sha256": "d49a0f53e291437b0f263b9df94cf8f043b92878b3d5701ec24953fdb79814bd",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-Scarab-gate.png",
+          "size": 151127,
+          "sha256": "d49a0f53e291437b0f263b9df94cf8f043b92878b3d5701ec24953fdb79814bd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-air-native-model-report.zip",
+      "size": 3400915,
+      "sha256": "800d2c3e9e25f2a8a1c7582ae582e9bffa376ce77661802bb535c588da46ac0a",
+      "original_sha256": "800d2c3e9e25f2a8a1c7582ae582e9bffa376ce77661802bb535c588da46ac0a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-report.zip/BattleCraft-v668-air-native-model-report.zip.part001",
+          "size": 2400000,
+          "sha256": "e2d1f34f9d039d0d688e59cb7ce7905bf831d9b07c922c734c95c337a867fb2f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-report.zip/BattleCraft-v668-air-native-model-report.zip.part002",
+          "size": 1000915,
+          "sha256": "0c842d64bd78e88ce890215b0cef37601a1fb7ddc153944ce395c989ffd1de2f",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-air-native-model-source-raw.zip",
+      "size": 3478734,
+      "sha256": "300521ad97f4175817a550246f0027c0d489f37313a4a1216e5493f66adf4bef",
+      "original_sha256": "300521ad97f4175817a550246f0027c0d489f37313a4a1216e5493f66adf4bef",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-source-raw.zip/BattleCraft-v668-air-native-model-source-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "89f63a1ca090165ff5e4917d410d5c44b4a0a4bd173d28c318a80d9ca4ed182b",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-source-raw.zip/BattleCraft-v668-air-native-model-source-raw.zip.part002",
+          "size": 1078734,
+          "sha256": "7c4b0c4f702acc9fb229874493fe5ae373186f8a150a3d7b845717dd6775e5be",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-air-native-model-web-combat-raw.zip",
+      "size": 3971040,
+      "sha256": "b9bd6c3bb218b314adea44ab1e6ce5afecf60399942559afbf73adf558a091a7",
+      "original_sha256": "b9bd6c3bb218b314adea44ab1e6ce5afecf60399942559afbf73adf558a091a7",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-combat-raw.zip/BattleCraft-v668-air-native-model-web-combat-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "5e02d44031eb8a90ab189648d3bd13aaa08084b64a44e131b970498862fc2efd",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-combat-raw.zip/BattleCraft-v668-air-native-model-web-combat-raw.zip.part002",
+          "size": 1571040,
+          "sha256": "ddc240e45674af08c128393df118592f76e40ac4c9ef00cdc4a66cce60e34aba",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-air-native-model-web-movement-raw.zip",
+      "size": 10654173,
+      "sha256": "243c35603aa2a1c887e787758846969118c19b2959df57c11e92f87921337042",
+      "original_sha256": "243c35603aa2a1c887e787758846969118c19b2959df57c11e92f87921337042",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "8a8357c54a5ae913a3c24f07a6a0a356aa44fd3512eee0fe4edabb485665433e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part002",
+          "size": 2400000,
+          "sha256": "f0c74ba821cf8225222108d70edc766ad52731bc1a83fee82eb716278ca075aa",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part003",
+          "size": 2400000,
+          "sha256": "922bbf620ebf52771379288774a22bd95d6d8285cb886085a12525dbff338258",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part004",
+          "size": 2400000,
+          "sha256": "f36979771e5328150e3a37c532e3b81fe9ba418109b65f53858ee5d71779a951",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-native-model-web-movement-raw.zip/BattleCraft-v668-air-native-model-web-movement-raw.zip.part005",
+          "size": 1054173,
+          "sha256": "4777556ee7895bb166fe2d8a8bdf0f92a8c35cebe2f2ac96dc7921bfd075c9d9",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-air-repulse-grid-phase.zip",
+      "size": 4355205,
+      "sha256": "ee1f71e03c3f3690e9fabd1746be89d55c8ebe3f2b61496368eb7a5f3c2e04cd",
+      "original_sha256": "ee1f71e03c3f3690e9fabd1746be89d55c8ebe3f2b61496368eb7a5f3c2e04cd",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v668-air-repulse-grid-phase.zip/BattleCraft-v668-air-repulse-grid-phase.zip.part001",
+          "size": 2400000,
+          "sha256": "f6be242d6e264201cdd0a57cec6c3aa7a3b75dc2db96337ade75bfd52ae47317",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v668-air-repulse-grid-phase.zip/BattleCraft-v668-air-repulse-grid-phase.zip.part002",
+          "size": 1955205,
+          "sha256": "ebc2cd589c17eb8702c04922daae16f9889448fa2503e50228b4e40e945d876d",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-bot-defense-20261224.zip",
+      "size": 97098,
+      "sha256": "b1f5df0c8f38f581b503bab5cac98ae85b86bdf0f9094ffcfbd822164ff79d55",
+      "original_sha256": "b1f5df0c8f38f581b503bab5cac98ae85b86bdf0f9094ffcfbd822164ff79d55",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-bot-defense-20261224.zip",
+          "size": 97098,
+          "sha256": "b1f5df0c8f38f581b503bab5cac98ae85b86bdf0f9094ffcfbd822164ff79d55",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-defeat-2026-12-24.zip",
+      "size": 50994,
+      "sha256": "606267e1adf935908e3a46e2b255fb51506ee9fc09817147bbba284442a3c5e3",
+      "original_sha256": "606267e1adf935908e3a46e2b255fb51506ee9fc09817147bbba284442a3c5e3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-defeat-2026-12-24.zip",
+          "size": 50994,
+          "sha256": "606267e1adf935908e3a46e2b255fb51506ee9fc09817147bbba284442a3c5e3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-havoc-20261224.zip",
+      "size": 109934,
+      "sha256": "053cf49d9101adb52c0740800e4afcd0c2090459ede786738f10c342b8312412",
+      "original_sha256": "053cf49d9101adb52c0740800e4afcd0c2090459ede786738f10c342b8312412",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-havoc-20261224.zip",
+          "size": 109934,
+          "sha256": "053cf49d9101adb52c0740800e4afcd0c2090459ede786738f10c342b8312412",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-spatial-audit.zip",
+      "size": 27447,
+      "sha256": "0360e7c7136bf9a7292e7d61d118ce4b59da9870325a80245ab290fc05c70d70",
+      "original_sha256": "0360e7c7136bf9a7292e7d61d118ce4b59da9870325a80245ab290fc05c70d70",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-spatial-audit.zip",
+          "size": 27447,
+          "sha256": "0360e7c7136bf9a7292e7d61d118ce4b59da9870325a80245ab290fc05c70d70",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-targeting-20261224.zip",
+      "size": 996495,
+      "sha256": "5f23ebcc9677e8ba5a22c38ccedc273828bb08991676d497f554e96b3c0a2fdd",
+      "original_sha256": "5f23ebcc9677e8ba5a22c38ccedc273828bb08991676d497f554e96b3c0a2fdd",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-targeting-20261224.zip",
+          "size": 996495,
+          "sha256": "5f23ebcc9677e8ba5a22c38ccedc273828bb08991676d497f554e96b3c0a2fdd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-time-economy-audit.zip",
+      "size": 357416,
+      "sha256": "66e96f2c2692bdf0cfbcffeed98e4094fabaddfff5a00990d2aa74e137e75167",
+      "original_sha256": "66e96f2c2692bdf0cfbcffeed98e4094fabaddfff5a00990d2aa74e137e75167",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-time-economy-audit.zip",
+          "size": 357416,
+          "sha256": "66e96f2c2692bdf0cfbcffeed98e4094fabaddfff5a00990d2aa74e137e75167",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v668-weapon-commitment-matrix.zip",
+      "size": 997499,
+      "sha256": "c33f7be32957e84b527458b414442731dcc43df1d36db7af6c7ee128cba8458c",
+      "original_sha256": "c33f7be32957e84b527458b414442731dcc43df1d36db7af6c7ee128cba8458c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v668-weapon-commitment-matrix.zip",
+          "size": 997499,
+          "sha256": "c33f7be32957e84b527458b414442731dcc43df1d36db7af6c7ee128cba8458c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v669-old-target-retention-20261224.zip",
+      "size": 1417828,
+      "sha256": "7eb4d26529ada2a919f513015b5a1ce5f0886ba66a2a6a37beff00fa1b08a037",
+      "original_sha256": "7eb4d26529ada2a919f513015b5a1ce5f0886ba66a2a6a37beff00fa1b08a037",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v669-old-target-retention-20261224.zip",
+          "size": 1417828,
+          "sha256": "7eb4d26529ada2a919f513015b5a1ce5f0886ba66a2a6a37beff00fa1b08a037",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-F75-targeting-order-research.zip",
+      "size": 4968543,
+      "sha256": "3baa40eeac6e55e841614faa8b15bf2ab5de9227120f00421417b10385e38940",
+      "original_sha256": "3baa40eeac6e55e841614faa8b15bf2ab5de9227120f00421417b10385e38940",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part001",
+          "size": 2400000,
+          "sha256": "cca43738ff530c07c967b0d4d956a736402c38f83431481539ba6784ff2dce6d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part002",
+          "size": 2400000,
+          "sha256": "cec8d74781951c1781fe00a960bcf61e5445b79bfb344c8863a23c92e4deaaa4",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part003",
+          "size": 168543,
+          "sha256": "c36d8cdf410872a1397374b6cf4cda28bd330c868bd2d34f1ddb20ff673386ba",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-Scarab-path-contact-gates-round2.zip",
+      "size": 3270417,
+      "sha256": "9b6035b139917f7ac0515e7de3c9347188193f1f1c5af0e0107aaf81aace3178",
+      "original_sha256": "9b6035b139917f7ac0515e7de3c9347188193f1f1c5af0e0107aaf81aace3178",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v674-Scarab-path-contact-gates-round2.zip/BattleCraft-v674-Scarab-path-contact-gates-round2.zip.part001",
+          "size": 2400000,
+          "sha256": "f4c7243af0f02b8073d8e8e8a227ed53353a263eda830bd6e8dc46304ef69526",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-Scarab-path-contact-gates-round2.zip/BattleCraft-v674-Scarab-path-contact-gates-round2.zip.part002",
+          "size": 870417,
+          "sha256": "5cef896672d0e68445a23b7b06e08de931abc63fee004e2a114ba3188b50d3de",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-Scarab-size-contact-route-source-controls.zip",
+      "size": 1072951,
+      "sha256": "79f64f901c0ac27af1a96f2b8077bd21443333c40035587ae921f9d84cb8436e",
+      "original_sha256": "79f64f901c0ac27af1a96f2b8077bd21443333c40035587ae921f9d84cb8436e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v674-Scarab-size-contact-route-source-controls.zip",
+          "size": 1072951,
+          "sha256": "79f64f901c0ac27af1a96f2b8077bd21443333c40035587ae921f9d84cb8436e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-air-flight-lifecycle-raw.zip",
+      "size": 61228916,
+      "sha256": "93214f90d439e9f249dafeed7f85b633e23ba7e3b701f0a324aa57e13d1e8b28",
+      "original_sha256": "93214f90d439e9f249dafeed7f85b633e23ba7e3b701f0a324aa57e13d1e8b28",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "bd82035412b33cbfa4aac1f5bbab70c62f34a029687bb9504a5b28125316ec73",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part002",
+          "size": 2400000,
+          "sha256": "5862cc68d873fbe0d3dc6a0d7a52b434278a59466527a33b7b9f814b97dadb58",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part003",
+          "size": 2400000,
+          "sha256": "685384428981edd2655f3b9e299e86c65dfd3ddf463eecb38b8fb2ceca343976",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part004",
+          "size": 2400000,
+          "sha256": "164075c410e09ca46730ce16bf82ee4a0b40c5b75a8b5889838bd95a561ff275",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part005",
+          "size": 2400000,
+          "sha256": "bca3c7260800f4a6c1d037a31715eadd6a3b0d3a1193b8e7b3a9268aeaa1bf1c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part006",
+          "size": 2400000,
+          "sha256": "0b259f609fb76e335eae5d52e8a45ef9ee6662b33f04a27d40e69cc165788ad5",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part007",
+          "size": 2400000,
+          "sha256": "7bac059faed4ecaf57944cbb6caab8abb33e41e6477e6da260185b2cd0555e78",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part008",
+          "size": 2400000,
+          "sha256": "98ae5fbeb4a6e1809ec1889f2991fd259f0fdedd21537902514b142fe0aa3cbb",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part009",
+          "size": 2400000,
+          "sha256": "3aef05f37e4751a88ba1a01e14d7b34f232807f685806d7311841fb7f05fd3f2",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part010",
+          "size": 2400000,
+          "sha256": "b7bd1d1f9076efa7a46738a8ec5bd9d1611c140e4beb85991271dd18ea6c105d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part011",
+          "size": 2400000,
+          "sha256": "24879067042e5c5c1a980d3247697973bd8ba0acffdf4c783b90c8b446b3b222",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part012",
+          "size": 2400000,
+          "sha256": "2d340f4d69d71141023befed9f3092cfa4ac627c61e54db56b9ca468702cccb6",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part013",
+          "size": 2400000,
+          "sha256": "6a5569fdc9ebb17245614c1ac1e55e88833211a1f3883677714de147d5ab852b",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part014",
+          "size": 2400000,
+          "sha256": "3d6fd474c3979190bf893cc8e768b98fd1e6fc3929733e9656e8ab1a297fdd36",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part015",
+          "size": 2400000,
+          "sha256": "3a9198198b319806cc2a67bb5d132aadef12f4a44b5b202abfcd7b9be43265f2",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part016",
+          "size": 2400000,
+          "sha256": "6d18a221458036cb161c1a79f37e2b014088d49e4d3554b46371fc49583dea1f",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part017",
+          "size": 2400000,
+          "sha256": "3c5044fce6dfd0874fc79fa8a9312455f9e79e31b27d9ca6fa4c5205099ac725",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part018",
+          "size": 2400000,
+          "sha256": "048b13e5226dcbc860bcb669944e265eb91ea4b8bb45876f20356035395d1cbb",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part019",
+          "size": 2400000,
+          "sha256": "eafa39d71ad8d9e5e98028137a0b10d31978eb17aa84385c7a83a45aa6053066",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part020",
+          "size": 2400000,
+          "sha256": "9e9a37bb61cab87f3c6ca64136cebfffceb32c2f50c6ea14dc235f5f37da562c",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part021",
+          "size": 2400000,
+          "sha256": "4b55d03747d342180d8598d8924223a7c3d5e0243a6fd500f8bfb24261ba4d97",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part022",
+          "size": 2400000,
+          "sha256": "e2fc8c15c7ad7727179e0f2697ecf00ac60ad367c173f50b93440a3a30dd3392",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part023",
+          "size": 2400000,
+          "sha256": "d2f317b691b3997a33a57647a1fa503557b2e8723d898a24b5657981171891c2",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part024",
+          "size": 2400000,
+          "sha256": "dc37ac1bc22966043cc31897e263dc2571c1a7796c75c73ed07687af65155b37",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part025",
+          "size": 2400000,
+          "sha256": "32f4deeb0a0b6cf5f7d9cd8b4f1486610fde82d4db31ec835502a73582200e53",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part026",
+          "size": 1228916,
+          "sha256": "37cd15f1337698cff149f1f3533eeaf4df902307a90d4d152834c262381648d7",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-air-flight-lifecycle-research.zip",
+      "size": 841724,
+      "sha256": "8f2201f60e4b432d1def230e5ab920db1b5fa53e8497370ea79ae60e42341fa0",
+      "original_sha256": "8f2201f60e4b432d1def230e5ab920db1b5fa53e8497370ea79ae60e42341fa0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v674-air-flight-lifecycle-research.zip",
+          "size": 841724,
+          "sha256": "8f2201f60e4b432d1def230e5ab920db1b5fa53e8497370ea79ae60e42341fa0",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-four-seat-rendered-supplement.zip",
+      "size": 2252203,
+      "sha256": "7497682174649ac11ea1288adc890cd9ab096f4efaad5a448df640c54e6c85c2",
+      "original_sha256": "7497682174649ac11ea1288adc890cd9ab096f4efaad5a448df640c54e6c85c2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v674-four-seat-rendered-supplement.zip",
+          "size": 2252203,
+          "sha256": "7497682174649ac11ea1288adc890cd9ab096f4efaad5a448df640c54e6c85c2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-ground-recovery-round2-raw.zip",
+      "size": 18642185,
+      "sha256": "47c7312405495a5076b2f3fd5c3d743fe733f6af377be33a6ebff76b442e8419",
+      "original_sha256": "47c7312405495a5076b2f3fd5c3d743fe733f6af377be33a6ebff76b442e8419",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "1a25559a73ff2e6cf885096b09556b5747245209c57b33d3103b2649b31443d3",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part002",
+          "size": 2400000,
+          "sha256": "db7bff63fe05ac8f0fb1939fa36cb0b92d1059a347050b5ea87b230520337299",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part003",
+          "size": 2400000,
+          "sha256": "90b41f36864e078db6ad27e1365c7597e3634005d4b177c418ce4d7b918948e3",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part004",
+          "size": 2400000,
+          "sha256": "da99868b055e9b71d4dba0569165d43a2e72cfb358df1346f16ca330d0b08aa9",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part005",
+          "size": 2400000,
+          "sha256": "ba1e322505f482e2649f5c0da2553e6a7c0803135b56a50af9283dce4d8cb3ea",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part006",
+          "size": 2400000,
+          "sha256": "4a9ca5b39feeb22b59a5c698e790ce9d85c510af02c54148b7ff21f48b052776",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part007",
+          "size": 2400000,
+          "sha256": "e91213a28e3cc15235240dc3f9670b20172a1bad187fb7f11e544703245f6fcf",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part008",
+          "size": 1842185,
+          "sha256": "cce29333b9156d4d86a340e22f9443e5cd5de701c5c2ce9af72dbc41c641b94b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-ground-recovery-round2.zip",
+      "size": 729586,
+      "sha256": "a30b06a1023897a5296f64c95975723d911da270f0fbdcff67dd02e2303717d7",
+      "original_sha256": "a30b06a1023897a5296f64c95975723d911da270f0fbdcff67dd02e2303717d7",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v674-ground-recovery-round2.zip",
+          "size": 729586,
+          "sha256": "a30b06a1023897a5296f64c95975723d911da270f0fbdcff67dd02e2303717d7",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v674-ground-recovery.zip",
+      "size": 1979630,
+      "sha256": "dfaaf2d923a079d93eaaae43618e40c8f954a44edae63f330b918f5113bc810c",
+      "original_sha256": "dfaaf2d923a079d93eaaae43618e40c8f954a44edae63f330b918f5113bc810c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v674-ground-recovery.zip",
+          "size": 1979630,
+          "sha256": "dfaaf2d923a079d93eaaae43618e40c8f954a44edae63f330b918f5113bc810c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v675-accepted-attack-order-phase-research.zip",
+      "size": 6738766,
+      "sha256": "228f604067c6f81319b5d4d821f70325bf51b44d9a6898df25134985cabbba2f",
+      "original_sha256": "228f604067c6f81319b5d4d821f70325bf51b44d9a6898df25134985cabbba2f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part001",
+          "size": 2400000,
+          "sha256": "2afba369f11f24bc883d6125885090384ca32e55c05c8390e662a0efb5a1e3ea",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part002",
+          "size": 2400000,
+          "sha256": "0d63121038992c5f1016b390424e64f4c91da3d0e4e1d272501b6dbf1079875d",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part003",
+          "size": 1938766,
+          "sha256": "4816394ab9637a5f2b4fe913546b6bd5dfac3671232c9c8e0860443a192eb71a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v676-Scourge-geometry-clock.zip",
+      "size": 797470,
+      "sha256": "0e1220ccb81a84313a2dfb967d115657ef8226565e1263dd6dc747c2477a91c8",
+      "original_sha256": "db4fd59194c53294ed1af0330a0e04af2087c5064c0c66f4b593cfe03cc8ec86",
+      "sanitized": true,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v676-Scourge-geometry-clock.zip",
+          "size": 797470,
+          "sha256": "0e1220ccb81a84313a2dfb967d115657ef8226565e1263dd6dc747c2477a91c8",
+          "git_blob": "42ee1cfa1c4f9841d2e1176bfb8e205ccb593a63",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v676-Warbringer-route-order-lab.zip",
+      "size": 825573,
+      "sha256": "5378a8bd5c61c330f43612eb32b4762e79b63a0f4100acdad741153d03f14b5c",
+      "original_sha256": "5378a8bd5c61c330f43612eb32b4762e79b63a0f4100acdad741153d03f14b5c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v676-Warbringer-route-order-lab.zip",
+          "size": 825573,
+          "sha256": "5378a8bd5c61c330f43612eb32b4762e79b63a0f4100acdad741153d03f14b5c",
+          "git_blob": "9d7041da57b9400ef5ff512dc7b92448b682ae94",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v676-distance-boundary-and-target.png",
+      "size": 182040,
+      "sha256": "2365cef600ebe5816e3511a7e2108ab237334830a5b3f1d56db7795251eb3d06",
+      "original_sha256": "2365cef600ebe5816e3511a7e2108ab237334830a5b3f1d56db7795251eb3d06",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v676-distance-boundary-and-target.png",
+          "size": 182040,
+          "sha256": "2365cef600ebe5816e3511a7e2108ab237334830a5b3f1d56db7795251eb3d06",
+          "git_blob": "31c09698f613f45e6c21166eacb64936c7ae15bf",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v676-distance-comparison.zip",
+      "size": 483099,
+      "sha256": "5f2a5e5c61d198583eebd3fc84fa0a7fddb13af6835c6c380503667ac9263c11",
+      "original_sha256": "5f2a5e5c61d198583eebd3fc84fa0a7fddb13af6835c6c380503667ac9263c11",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v676-distance-comparison.zip",
+          "size": 483099,
+          "sha256": "5f2a5e5c61d198583eebd3fc84fa0a7fddb13af6835c6c380503667ac9263c11",
+          "git_blob": "67345578e2ca03fddce9eb5cda4233f25b32f202",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-v676-distance-time.png",
+      "size": 79642,
+      "sha256": "6e2874dbac425d78f4ad29a166ec2e3313ebea8a5ab2a60b3bbfd162486b83a3",
+      "original_sha256": "6e2874dbac425d78f4ad29a166ec2e3313ebea8a5ab2a60b3bbfd162486b83a3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-v676-distance-time.png",
+          "size": 79642,
+          "sha256": "6e2874dbac425d78f4ad29a166ec2e3313ebea8a5ab2a60b3bbfd162486b83a3",
+          "git_blob": "b57df4200c710c94d636dd7711eb18e57503c82f",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-worker-crosscheck.zip",
+      "size": 15300019,
+      "sha256": "08f0abba130651510bc89820d38ec2aa8474d0f62df321ccbef33f514671e1f0",
+      "original_sha256": "08f0abba130651510bc89820d38ec2aa8474d0f62df321ccbef33f514671e1f0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part001",
+          "size": 2400000,
+          "sha256": "95241dc912cc26f0daee025ef193cc9941360642ac1a0747faeb35fc3e6ac616",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part002",
+          "size": 2400000,
+          "sha256": "6ac0ff9fd5780286a3de7fa5b4182c5b7678ecce06ebfec6e393e22370f55f4e",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part003",
+          "size": 2400000,
+          "sha256": "fb54dbd12b5394fce91f27037cba1a2ecddae39dc4815a768e2bc67865685214",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part004",
+          "size": 2400000,
+          "sha256": "7f3ac96c10eabeab9cc6877b44ad14e2e3f35f87daeaaa490f30a6f9a540fed5",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part005",
+          "size": 2400000,
+          "sha256": "f57a326ad9911a2d6aa8de7a4f2131db95f103abbb0689883754b86216436135",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part006",
+          "size": 2400000,
+          "sha256": "020c0dcbb969205cd0c30c51c5c7244afa3e7b94d6fd3d6d377a1452615af6d0",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part007",
+          "size": 900019,
+          "sha256": "196943f1477feef88711831885c8931c243bdf4fb12609e1eca57c109620ad68",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-worker-followup.png",
+      "size": 187234,
+      "sha256": "0bb577ef230818f4d5b4b77f9348971c28238983cbee4253f61b6fc48429db64",
+      "original_sha256": "0bb577ef230818f4d5b4b77f9348971c28238983cbee4253f61b6fc48429db64",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-worker-followup.png",
+          "size": 187234,
+          "sha256": "0bb577ef230818f4d5b4b77f9348971c28238983cbee4253f61b6fc48429db64",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-史料與CLI交接-2026-11-28.zip",
+      "size": 48153,
+      "sha256": "7a9f7d6fc8c982db8a96d474da2e37fb168127e0387f97791af2716364b18c91",
+      "original_sha256": "7a9f7d6fc8c982db8a96d474da2e37fb168127e0387f97791af2716364b18c91",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-史料與CLI交接-2026-11-28.zip",
+          "size": 48153,
+          "sha256": "7a9f7d6fc8c982db8a96d474da2e37fb168127e0387f97791af2716364b18c91",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-堵路重新尋路對照.zip",
+      "size": 4044,
+      "sha256": "932268047c7f0502dcbeec977881fdaca59101b1d61a3f90f179f907204137b3",
+      "original_sha256": "932268047c7f0502dcbeec977881fdaca59101b1d61a3f90f179f907204137b3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-堵路重新尋路對照.zip",
+          "size": 4044,
+          "sha256": "932268047c7f0502dcbeec977881fdaca59101b1d61a3f90f179f907204137b3",
+          "git_blob": "ada92842bbc7f583744ab36cd6244c68271cb5bf",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-掠奪者補彈對照-20261222.zip",
+      "size": 568705,
+      "sha256": "d9a32c5cb0a6ebcd83a3d48b9f0fa37ed008f7847f6bd8b9471fbc6f21d54bcd",
+      "original_sha256": "d9a32c5cb0a6ebcd83a3d48b9f0fa37ed008f7847f6bd8b9471fbc6f21d54bcd",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-掠奪者補彈對照-20261222.zip",
+          "size": 568705,
+          "sha256": "d9a32c5cb0a6ebcd83a3d48b9f0fa37ed008f7847f6bd8b9471fbc6f21d54bcd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-採礦曲線工具.zip",
+      "size": 10164,
+      "sha256": "bdac43059ecaa3d51c718984e38c68e7c01a3f6da9d0c9b55ee059826de598e0",
+      "original_sha256": "bdac43059ecaa3d51c718984e38c68e7c01a3f6da9d0c9b55ee059826de598e0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-採礦曲線工具.zip",
+          "size": 10164,
+          "sha256": "bdac43059ecaa3d51c718984e38c68e7c01a3f6da9d0c9b55ee059826de598e0",
+          "git_blob": "4d82eebed17f4c13d49a3a4e1a617414aa7a75d9",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-決策來源稽核.html",
+      "size": 111615,
+      "sha256": "9e221082c2cfcff731162191eb7209f78f244b6e98c6de604680df37b163530a",
+      "original_sha256": "92315dc81243b4c68d5ffd2f560cbf00247266fe8075d5bac37c69d65967bcf7",
+      "sanitized": true,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-決策來源稽核.html",
+          "size": 111615,
+          "sha256": "9e221082c2cfcff731162191eb7209f78f244b6e98c6de604680df37b163530a",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-決策來源稽核資料.zip",
+      "size": 238037,
+      "sha256": "b19587e134227fee03a845d6fc9f01ae64f3f06e6f6e0a3a6acd136a69af4f4b",
+      "original_sha256": "fe26ed135aa86bdd489b4887b39279b6e23393dc7cb9edb0c08ca2ff92e640e7",
+      "sanitized": true,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-決策來源稽核資料.zip",
+          "size": 238037,
+          "sha256": "b19587e134227fee03a845d6fc9f01ae64f3f06e6f6e0a3a6acd136a69af4f4b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-自爆延遲對照.png",
+      "size": 188894,
+      "sha256": "71e1f20950dbb1ed8175fff5126c60fd42406bd9c619787d848b3063ca543837",
+      "original_sha256": "71e1f20950dbb1ed8175fff5126c60fd42406bd9c619787d848b3063ca543837",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-自爆延遲對照.png",
+          "size": 188894,
+          "sha256": "71e1f20950dbb1ed8175fff5126c60fd42406bd9c619787d848b3063ca543837",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-道路縮放示意.png",
+      "size": 110003,
+      "sha256": "f8580b63dad58dff89a3e62e09ac7c9a66e66b78147366d4b81866188bd6b953",
+      "original_sha256": "f8580b63dad58dff89a3e62e09ac7c9a66e66b78147366d4b81866188bd6b953",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/BattleCraft-道路縮放示意.png",
+          "size": 110003,
+          "sha256": "f8580b63dad58dff89a3e62e09ac7c9a66e66b78147366d4b81866188bd6b953",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-BattleCraft-benchmark.zip",
+      "size": 261723,
+      "sha256": "6146df6686fb4d1a64f9989d8b84ab354adc70d160afc80fd4df97788576b747",
+      "original_sha256": "6146df6686fb4d1a64f9989d8b84ab354adc70d160afc80fd4df97788576b747",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-BattleCraft-benchmark.zip",
+          "size": 261723,
+          "sha256": "6146df6686fb4d1a64f9989d8b84ab354adc70d160afc80fd4df97788576b747",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-vs-BattleCraft-v6-60.png",
+      "size": 234547,
+      "sha256": "d3bd84b0b9aa712a8453190959516422d70b17fde30bdd36ed00240b21755eb3",
+      "original_sha256": "d3bd84b0b9aa712a8453190959516422d70b17fde30bdd36ed00240b21755eb3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-vs-BattleCraft-v6-60.png",
+          "size": 234547,
+          "sha256": "d3bd84b0b9aa712a8453190959516422d70b17fde30bdd36ed00240b21755eb3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-掠奪者恢復行軍.png",
+      "size": 112148,
+      "sha256": "04ff64fdc74ec2c9e8a44df71538a052d9c223c5fdedd345b78de9d59c58db04",
+      "original_sha256": "04ff64fdc74ec2c9e8a44df71538a052d9c223c5fdedd345b78de9d59c58db04",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-掠奪者恢復行軍.png",
+          "size": 112148,
+          "sha256": "04ff64fdc74ec2c9e8a44df71538a052d9c223c5fdedd345b78de9d59c58db04",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-索敵走訪次序(1).png",
+      "size": 119282,
+      "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+      "original_sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-索敵走訪次序(1).png",
+          "size": 119282,
+          "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-索敵走訪次序.png",
+      "size": 119282,
+      "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+      "original_sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-索敵走訪次序.png",
+          "size": 119282,
+          "sha256": "cd4058ccad3060809b749e542ad85caec7b518fafce3b010ef2090c179302b8b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "OpenBW-走訪對照-重跑.zip",
+      "size": 8529,
+      "sha256": "9a4c62bea1964cc220aed472c0b802bab8d3f59df455e9a7f07d92b01b1096e6",
+      "original_sha256": "9a4c62bea1964cc220aed472c0b802bab8d3f59df455e9a7f07d92b01b1096e6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/OpenBW-走訪對照-重跑.zip",
+          "size": 8529,
+          "sha256": "9a4c62bea1964cc220aed472c0b802bab8d3f59df455e9a7f07d92b01b1096e6",
+          "git_blob": "6955ea6a64507760fc04372f73d8bc9c7579ae86",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-5px-aperture-and-expiry-v674.png",
+      "size": 290863,
+      "sha256": "a27f8a08aa5a6d6317dcf40ecac33647c9fcb68a6c6c473f43f11c6953fbf962",
+      "original_sha256": "a27f8a08aa5a6d6317dcf40ecac33647c9fcb68a6c6c473f43f11c6953fbf962",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-5px-aperture-and-expiry-v674.png",
+          "size": 290863,
+          "sha256": "a27f8a08aa5a6d6317dcf40ecac33647c9fcb68a6c6c473f43f11c6953fbf962",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-F77-fidelity-validation.png",
+      "size": 247294,
+      "sha256": "ad7b15f435ec2fc7e5083a6c77b8ef9bdb8cb69661aedf5276909df8d2cc6522",
+      "original_sha256": "ad7b15f435ec2fc7e5083a6c77b8ef9bdb8cb69661aedf5276909df8d2cc6522",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-F77-fidelity-validation.png",
+          "size": 247294,
+          "sha256": "ad7b15f435ec2fc7e5083a6c77b8ef9bdb8cb69661aedf5276909df8d2cc6522",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-actual-death-same-frame-order-v2.png",
+      "size": 164298,
+      "sha256": "9c59c26c4a819f7892d2196144239fae85aa13ee299958aa293971b8cc818fe3",
+      "original_sha256": "9c59c26c4a819f7892d2196144239fae85aa13ee299958aa293971b8cc818fe3",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-actual-death-same-frame-order-v2.png",
+          "size": 164298,
+          "sha256": "9c59c26c4a819f7892d2196144239fae85aa13ee299958aa293971b8cc818fe3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-actual-death-same-frame-order.png",
+      "size": 161724,
+      "sha256": "bef5315d3d90e0039079d79e2315abe136c4eae33a37e3eadae674b69046afe4",
+      "original_sha256": "bef5315d3d90e0039079d79e2315abe136c4eae33a37e3eadae674b69046afe4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-actual-death-same-frame-order.png",
+          "size": 161724,
+          "sha256": "bef5315d3d90e0039079d79e2315abe136c4eae33a37e3eadae674b69046afe4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-distance-vs-route.png",
+      "size": 154658,
+      "sha256": "21f8b92710e78c043d82e1ecddc18e92cc86bcccbe904d3da8575b33db0c9a2e",
+      "original_sha256": "21f8b92710e78c043d82e1ecddc18e92cc86bcccbe904d3da8575b33db0c9a2e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-distance-vs-route.png",
+          "size": 154658,
+          "sha256": "21f8b92710e78c043d82e1ecddc18e92cc86bcccbe904d3da8575b33db0c9a2e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-lost-reference-and-goal-study.png",
+      "size": 157400,
+      "sha256": "0ee392f6d58c75ec1da2f3b4c96963a9d56b854c3e454f6bb5bfcdd3e12a5052",
+      "original_sha256": "0ee392f6d58c75ec1da2f3b4c96963a9d56b854c3e454f6bb5bfcdd3e12a5052",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-lost-reference-and-goal-study.png",
+          "size": 157400,
+          "sha256": "0ee392f6d58c75ec1da2f3b4c96963a9d56b854c3e454f6bb5bfcdd3e12a5052",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-path-vs-recovery.png",
+      "size": 226013,
+      "sha256": "57aa09ce9899dd75aeac05be115380b8a57f69509ef5049018a7cff94aac10ac",
+      "original_sha256": "57aa09ce9899dd75aeac05be115380b8a57f69509ef5049018a7cff94aac10ac",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-path-vs-recovery.png",
+          "size": 226013,
+          "sha256": "57aa09ce9899dd75aeac05be115380b8a57f69509ef5049018a7cff94aac10ac",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-size-contact-route-v674.png",
+      "size": 266777,
+      "sha256": "b348b0090090dd6cf8a5b1c52b2e00026cec71009ffc1d168cf68874087b584e",
+      "original_sha256": "b348b0090090dd6cf8a5b1c52b2e00026cec71009ffc1d168cf68874087b584e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-size-contact-route-v674.png",
+          "size": 266777,
+          "sha256": "b348b0090090dd6cf8a5b1c52b2e00026cec71009ffc1d168cf68874087b584e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-static-vs-needs-stride-v674.png",
+      "size": 124261,
+      "sha256": "e4c5dd72b9a9d62ee549c536ed00ebd0c41fac69d511b3cce3c9ef192704d354",
+      "original_sha256": "e4c5dd72b9a9d62ee549c536ed00ebd0c41fac69d511b3cce3c9ef192704d354",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-static-vs-needs-stride-v674.png",
+          "size": 124261,
+          "sha256": "e4c5dd72b9a9d62ee549c536ed00ebd0c41fac69d511b3cce3c9ef192704d354",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Scarab-wall-holdout-v674.png",
+      "size": 187301,
+      "sha256": "0fa7b7f33b58aa64addef7b551d0a031cd3e529fe75d70681dd97c05e0e4d817",
+      "original_sha256": "0fa7b7f33b58aa64addef7b551d0a031cd3e529fe75d70681dd97c05e0e4d817",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/Scarab-wall-holdout-v674.png",
+          "size": 187301,
+          "sha256": "0fa7b7f33b58aa64addef7b551d0a031cd3e529fe75d70681dd97c05e0e4d817",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "battle-craft-speed-unit-ids.png",
+      "size": 113325,
+      "sha256": "1b31eaba53c54f2125138fdf6b70f6bedfac8af172d92581b36d5170332ec1bf",
+      "original_sha256": "1b31eaba53c54f2125138fdf6b70f6bedfac8af172d92581b36d5170332ec1bf",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/battle-craft-speed-unit-ids.png",
+          "size": 113325,
+          "sha256": "1b31eaba53c54f2125138fdf6b70f6bedfac8af172d92581b36d5170332ec1bf",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "battlecraft-center-walkability.png",
+      "size": 78686,
+      "sha256": "183297f7be453b2fbc9c728728a98af2d264af373e2efc96ca4a3cadaee18fce",
+      "original_sha256": "183297f7be453b2fbc9c728728a98af2d264af373e2efc96ca4a3cadaee18fce",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/battlecraft-center-walkability.png",
+          "size": 78686,
+          "sha256": "183297f7be453b2fbc9c728728a98af2d264af373e2efc96ca4a3cadaee18fce",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "battlecraft-ground-arrival-study.zip",
+      "size": 14831422,
+      "sha256": "f896c09103086cd6368b64b82c3622b8e5a57c05914c60ac5f76c51c241a3637",
+      "original_sha256": "f896c09103086cd6368b64b82c3622b8e5a57c05914c60ac5f76c51c241a3637",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part001",
+          "size": 2400000,
+          "sha256": "fddcd583bb2b845b3b28177def6fa02ddf95837bb908daf8dc5e4763b48320b4",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part002",
+          "size": 2400000,
+          "sha256": "eee45f0ffd0dd7a112fe71b0c64d5855b518ed930ca074bec825080ea2b53198",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part003",
+          "size": 2400000,
+          "sha256": "eb5fddf5af06575bbe9180d484ddeae921cbbd6f60daa5c29089a81e4266b160",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part004",
+          "size": 2400000,
+          "sha256": "faa8173d14b926fd31428ef81241a475ac6ef14b441b8cbc3d160d7d2fa8d347",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part005",
+          "size": 2400000,
+          "sha256": "1677a8cd8451fa0c833a1ea8fd0ffb2ca179df3110fb1fd5d9eed24faa4c2272",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part006",
+          "size": 2400000,
+          "sha256": "649f55b7604cfe22951897382e482c92cf332074ddfdb02667c7aa4ee3cf097a",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-study.zip/battlecraft-ground-arrival-study.zip.part007",
+          "size": 431422,
+          "sha256": "dbf14482e9ee0a90cd8ddc792b45d9a17277b5697a093d8b488b039a48209368",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "battlecraft-ground-arrival-web-raw.zip",
+      "size": 11358848,
+      "sha256": "734bb2f868163f8ddc3ac91b142bba6d0ed796bbd3b26e2165b43d3264cf86c9",
+      "original_sha256": "734bb2f868163f8ddc3ac91b142bba6d0ed796bbd3b26e2165b43d3264cf86c9",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part001",
+          "size": 2400000,
+          "sha256": "cb0d12d68c35e76ffa1499c75dc7ec12d7c990185b5c0e28a01ab13178f02719",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part002",
+          "size": 2400000,
+          "sha256": "2e322c28d0b9ec65d9b15f8c0a2b4b8451406581500f708ca98cffe1559927ed",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part003",
+          "size": 2400000,
+          "sha256": "837ddfc7c3ed4bf90af4eb60d1b9f27bae0df0d22f8df3b1802e376e8646a2d5",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part004",
+          "size": 2400000,
+          "sha256": "52357fddc8715c3c0bdf35e540ce51a8533b33f92451b9453e94f5a8fd86c317",
+          "status": "pending"
+        },
+        {
+          "path": "archives/parts/battlecraft-ground-arrival-web-raw.zip/battlecraft-ground-arrival-web-raw.zip.part005",
+          "size": 1758848,
+          "sha256": "0d47848a7ee051d42b0b3b52d0f731956cc42509f4f273978b6077a2e6d6f444",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "battlecraft-scourge-scatter-v634.zip",
+      "size": 6452,
+      "sha256": "bb618894deacd35dfd959329ac58b4c3a0aab57378a258677e8a6e5c36f4712b",
+      "original_sha256": "bb618894deacd35dfd959329ac58b4c3a0aab57378a258677e8a6e5c36f4712b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/battlecraft-scourge-scatter-v634.zip",
+          "size": 6452,
+          "sha256": "bb618894deacd35dfd959329ac58b4c3a0aab57378a258677e8a6e5c36f4712b",
+          "git_blob": "cf32ccd893048c5370338c143129ef3df3f88391",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "bc-attackmove-rephase.zip",
+      "size": 1135337,
+      "sha256": "60297c7b7c4e040874c4c6db919e9b72bb1cabf7b5633a64ccd701dcab0d5639",
+      "original_sha256": "60297c7b7c4e040874c4c6db919e9b72bb1cabf7b5633a64ccd701dcab0d5639",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/bc-attackmove-rephase.zip",
+          "size": 1135337,
+          "sha256": "60297c7b7c4e040874c4c6db919e9b72bb1cabf7b5633a64ccd701dcab0d5639",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "bc-compact-dragoon.png",
+      "size": 242662,
+      "sha256": "360c66bbb3c63491db84efa2931321a2fc608110e02148345f0260df5399889e",
+      "original_sha256": "360c66bbb3c63491db84efa2931321a2fc608110e02148345f0260df5399889e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/bc-compact-dragoon.png",
+          "size": 242662,
+          "sha256": "360c66bbb3c63491db84efa2931321a2fc608110e02148345f0260df5399889e",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "bc-unit-art-final-high.png",
+      "size": 263811,
+      "sha256": "16f408c398806356b5c3a70f0eed946bae216fc03fdf0ec8e2acc026ea239af4",
+      "original_sha256": "16f408c398806356b5c3a70f0eed946bae216fc03fdf0ec8e2acc026ea239af4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/bc-unit-art-final-high.png",
+          "size": 263811,
+          "sha256": "16f408c398806356b5c3a70f0eed946bae216fc03fdf0ec8e2acc026ea239af4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "bc-v644-1440-high-center.png",
+      "size": 1428587,
+      "sha256": "5cd62f7df497535e9608036ed1d7b845a7b52ee5dfa37786e40e4ccbff571758",
+      "original_sha256": "5cd62f7df497535e9608036ed1d7b845a7b52ee5dfa37786e40e4ccbff571758",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/bc-v644-1440-high-center.png",
+          "size": 1428587,
+          "sha256": "5cd62f7df497535e9608036ed1d7b845a7b52ee5dfa37786e40e4ccbff571758",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "bc-v660-cross-clear.zip",
+      "size": 551616,
+      "sha256": "0f55ff6bf0e287e8fad6c8044c7c8314b88e1c40f67bc6965d04c634644cf2e0",
+      "original_sha256": "0f55ff6bf0e287e8fad6c8044c7c8314b88e1c40f67bc6965d04c634644cf2e0",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/bc-v660-cross-clear.zip",
+          "size": 551616,
+          "sha256": "0f55ff6bf0e287e8fad6c8044c7c8314b88e1c40f67bc6965d04c634644cf2e0",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "openbw-move-extra.zip",
+      "size": 24891,
+      "sha256": "d53ad2b63b8b9e06fac8d82c5cbc0aea1a4fe4f57759ed45ffe86798d632aa04",
+      "original_sha256": "d53ad2b63b8b9e06fac8d82c5cbc0aea1a4fe4f57759ed45ffe86798d632aa04",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/openbw-move-extra.zip",
+          "size": 24891,
+          "sha256": "d53ad2b63b8b9e06fac8d82c5cbc0aea1a4fe4f57759ed45ffe86798d632aa04",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scarab-allied-dragoon-comparison.csv",
+      "size": 5277,
+      "sha256": "c70a355596674af242ab08be321765241036c1a649ab19ae1162eeb33f3d3c2c",
+      "original_sha256": "c70a355596674af242ab08be321765241036c1a649ab19ae1162eeb33f3d3c2c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-allied-dragoon-comparison.csv",
+          "size": 5277,
+          "sha256": "c70a355596674af242ab08be321765241036c1a649ab19ae1162eeb33f3d3c2c",
+          "git_blob": "a2a7caddd60de25d85a274a085dc1d3dbf1ae44b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-mobile-occupancy-tests.zip",
+      "size": 69343,
+      "sha256": "715a02df831c4348198ca340998c037c2bb8de6ea5e6857523d1ff0991171b3c",
+      "original_sha256": "715a02df831c4348198ca340998c037c2bb8de6ea5e6857523d1ff0991171b3c",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-mobile-occupancy-tests.zip",
+          "size": 69343,
+          "sha256": "715a02df831c4348198ca340998c037c2bb8de6ea5e6857523d1ff0991171b3c",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scarab-openbw-hitbox-frames.csv",
+      "size": 1913537,
+      "sha256": "453799cdc26fe851bfd13b12d3651317e2841fc40040b48671610d3a860db19b",
+      "original_sha256": "453799cdc26fe851bfd13b12d3651317e2841fc40040b48671610d3a860db19b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-openbw-hitbox-frames.csv",
+          "size": 1913537,
+          "sha256": "453799cdc26fe851bfd13b12d3651317e2841fc40040b48671610d3a860db19b",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scarab-openbw-per-frame.csv",
+      "size": 64981,
+      "sha256": "c5ae2a341327b1d94f014442a790779ef23d717b95944e23f40b06cef0d45560",
+      "original_sha256": "c5ae2a341327b1d94f014442a790779ef23d717b95944e23f40b06cef0d45560",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-openbw-per-frame.csv",
+          "size": 64981,
+          "sha256": "c5ae2a341327b1d94f014442a790779ef23d717b95944e23f40b06cef0d45560",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scarab-v666-corner-frames.csv",
+      "size": 18320,
+      "sha256": "ff2ed9d9ccc7b3b50184010c5484194509d1ec04fb83fe2571ba9014d35fbbb8",
+      "original_sha256": "ff2ed9d9ccc7b3b50184010c5484194509d1ec04fb83fe2571ba9014d35fbbb8",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-v666-corner-frames.csv",
+          "size": 18320,
+          "sha256": "ff2ed9d9ccc7b3b50184010c5484194509d1ec04fb83fe2571ba9014d35fbbb8",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scarab-v666-stop-after-contact-frames.csv",
+      "size": 18315,
+      "sha256": "3cc1602d86a1d666643cc8a0dae87334836999167ae5a24140df7eb964ad6b17",
+      "original_sha256": "3cc1602d86a1d666643cc8a0dae87334836999167ae5a24140df7eb964ad6b17",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-v666-stop-after-contact-frames.csv",
+          "size": 18315,
+          "sha256": "3cc1602d86a1d666643cc8a0dae87334836999167ae5a24140df7eb964ad6b17",
+          "git_blob": "a1486975e12c444f5841052854f6138621e0d1ea",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scarab-v666-web-per-frame.csv",
+      "size": 10342,
+      "sha256": "022ac07f628014a0deb7ab4a193f63495002e5daed9e3f8caf887ce9c0e37238",
+      "original_sha256": "022ac07f628014a0deb7ab4a193f63495002e5daed9e3f8caf887ce9c0e37238",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scarab-v666-web-per-frame.csv",
+          "size": 10342,
+          "sha256": "022ac07f628014a0deb7ab4a193f63495002e5daed9e3f8caf887ce9c0e37238",
+          "git_blob": "18b87f14187a3c77156183cb9895851cc10fee1b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "scourge-box-zh.png",
+      "size": 256585,
+      "sha256": "2fae58ae8217b6b62299d295dd6ae0ceb6c0342ad9938ad9170a9b25b8f0e6d4",
+      "original_sha256": "2fae58ae8217b6b62299d295dd6ae0ceb6c0342ad9938ad9170a9b25b8f0e6d4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scourge-box-zh.png",
+          "size": 256585,
+          "sha256": "2fae58ae8217b6b62299d295dd6ae0ceb6c0342ad9938ad9170a9b25b8f0e6d4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scourge-contact-geometry-f72.png",
+      "size": 120140,
+      "sha256": "293a1f155869e08ac0047447c36f672123a735ff4d2a725a32e1849fb87f09fd",
+      "original_sha256": "293a1f155869e08ac0047447c36f672123a735ff4d2a725a32e1849fb87f09fd",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scourge-contact-geometry-f72.png",
+          "size": 120140,
+          "sha256": "293a1f155869e08ac0047447c36f672123a735ff4d2a725a32e1849fb87f09fd",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scourge-geometry-and-clock.png",
+      "size": 149239,
+      "sha256": "70526d64993d0bdc9dd5c7f426f7fd43056a36dba77d8e9a636ec9ff1c766ad5",
+      "original_sha256": "70526d64993d0bdc9dd5c7f426f7fd43056a36dba77d8e9a636ec9ff1c766ad5",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scourge-geometry-and-clock.png",
+          "size": 149239,
+          "sha256": "70526d64993d0bdc9dd5c7f426f7fd43056a36dba77d8e9a636ec9ff1c766ad5",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "scourge-order-group-cross.png",
+      "size": 170028,
+      "sha256": "26338273419002a27464d8db332b7594ce136f64bed13c3071a98719872bfabc",
+      "original_sha256": "26338273419002a27464d8db332b7594ce136f64bed13c3071a98719872bfabc",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/scourge-order-group-cross.png",
+          "size": 170028,
+          "sha256": "26338273419002a27464d8db332b7594ce136f64bed13c3071a98719872bfabc",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "warbringer-comparison.png",
+      "size": 211903,
+      "sha256": "ec0bbd38cb189f10112852f4d8d361c2fc92ba90d7d8373ddee70e24102839d2",
+      "original_sha256": "ec0bbd38cb189f10112852f4d8d361c2fc92ba90d7d8373ddee70e24102839d2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/warbringer-comparison.png",
+          "size": 211903,
+          "sha256": "ec0bbd38cb189f10112852f4d8d361c2fc92ba90d7d8373ddee70e24102839d2",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "warbringer-poses.png",
+      "size": 383463,
+      "sha256": "31679a9cfd6818fa4a94ae4a426b2138b13a67b52c52c18146cd6ff3f9715379",
+      "original_sha256": "31679a9cfd6818fa4a94ae4a426b2138b13a67b52c52c18146cd6ff3f9715379",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/warbringer-poses.png",
+          "size": 383463,
+          "sha256": "31679a9cfd6818fa4a94ae4a426b2138b13a67b52c52c18146cd6ff3f9715379",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}
