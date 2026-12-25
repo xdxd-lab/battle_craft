@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:49:01.327Z",
+  "as_of": "2026-12-25T16:52:03.118Z",
   "status": "in_progress",
   "total_files": 191,
   "complete_files": 170,
   "total_parts": 412,
-  "uploaded_parts": 275,
+  "uploaded_parts": 299,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -3935,145 +3935,169 @@
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part002",
           "size": 2400000,
           "sha256": "47b7e8feb1563be6e5bff3b48e2c4c11690a3915d09fc99ea3bd3e0c1ff54753",
-          "status": "pending"
+          "git_blob": "b5231c13fae23ecf95f3c84ea7b9b6999ce2944d",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part003",
           "size": 2400000,
           "sha256": "2a519fdf31156e13a7deb0138664901f9f9640eebf0c57eb9c2cfb414594e9be",
-          "status": "pending"
+          "git_blob": "0310b2bc426cadad0a139e6ed18e239121ad19ac",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part004",
           "size": 2400000,
           "sha256": "bc6adc5fd967a82f9d8f694730696dfe14078e796b9d5b7ce86a79211dedc857",
-          "status": "pending"
+          "git_blob": "f31f31068a31143326654b3b61ac9d52d9e225c9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part005",
           "size": 2400000,
           "sha256": "93bd31b1d386022e4dc98dd983e56e116cd53e2f5256b215a58bce61f8d74aef",
-          "status": "pending"
+          "git_blob": "82226c666966213dd2cd4c14cbe5e6fb3ad8875e",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part006",
           "size": 2400000,
           "sha256": "e3da30989a8670f9d9547d3d8f63fce83326a581c83c31cc97fe54dda45bd0be",
-          "status": "pending"
+          "git_blob": "3583a5caf0450f6a8c92af27e936d684a0ad959a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part007",
           "size": 2400000,
           "sha256": "fe523f37d466ed434447c6f856df3d95893c3ec9b9d13fef4d3a6b9aaf7e5523",
-          "status": "pending"
+          "git_blob": "629e5c32337cc56dbabd9fe2316e830960e08b8a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part008",
           "size": 2400000,
           "sha256": "261eabd2e6b16daa2892315cc17933e288a6deac404253c1e8e14de87017e5c7",
-          "status": "pending"
+          "git_blob": "606f2f1d70253d27b569a89b8b41705f0bc3e2f6",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part009",
           "size": 2400000,
           "sha256": "4ece20492994c920badc3e7ac4105c7527992841d3b6ce418eced2eae976c322",
-          "status": "pending"
+          "git_blob": "64e28c506e20ac75bd01bd67c37931be976e4033",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part010",
           "size": 2400000,
           "sha256": "3265195d93e317dc1277833aaf8a0b6ac14d314d2af5cad2cc369b84b0825afd",
-          "status": "pending"
+          "git_blob": "7529cc369b582e783b2b648e8dc73671ff6fc983",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part011",
           "size": 2400000,
           "sha256": "7a8bde5236223244e4b89538c12f342ccd5c260f345ca4e2a51e45922ebd7c67",
-          "status": "pending"
+          "git_blob": "b2ad550b04a5ffbbd2e725e03362fb53fcbe0833",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part012",
           "size": 2400000,
           "sha256": "c84953fad6e5b3ec77248f79aa250bfbf80feb9dab317a1f4f22080739443f89",
-          "status": "pending"
+          "git_blob": "f923152b4737512ff50ea2ea261e1da56ded44ca",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part013",
           "size": 2400000,
           "sha256": "a13ea51aa0356e2eaec36643366210361350d1865172b560238409a2fc71a4c1",
-          "status": "pending"
+          "git_blob": "98942fed98799c12c66138120305357111742b04",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part014",
           "size": 2400000,
           "sha256": "dc41e213c2ba350a097de8d45505683ff11c9d992d585e1baa2bc77820768780",
-          "status": "pending"
+          "git_blob": "e51a95799c023e7c9166f030dba32f787d64d884",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part015",
           "size": 2400000,
           "sha256": "bf417ed71e084b1174bcc8f3ca351c4cd7e8bf93c82eabdcdddb4704ce0632be",
-          "status": "pending"
+          "git_blob": "90c32d8550b5b1fab4ad4cf033bba50032b6fd80",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part016",
           "size": 2400000,
           "sha256": "2801f7349098ad5b68f2233f945ac271e1b1e8172f9c8614d44d6c5cef324d56",
-          "status": "pending"
+          "git_blob": "70f43298f78711fc8b7a27d2f89bb3b130fe7d47",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part017",
           "size": 2400000,
           "sha256": "7b575bc7c884494d3e21759dd3d76d2774e231f777311cca18188efec9dbc2a4",
-          "status": "pending"
+          "git_blob": "f9b689f7817104b5fc37c4ffd81bec27c04f0dcb",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part018",
           "size": 2400000,
           "sha256": "23d65c42534568557b0e92e89b256c7a18d1909550624aedfcad3579bfcbf2a1",
-          "status": "pending"
+          "git_blob": "fb5aebbdc5bae736f91d7f52a1441f7cfd18082e",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part019",
           "size": 2400000,
           "sha256": "fb585af254946d04c35b40b8d432383ae8bc09eb10a80a74199f7296f8b26c28",
-          "status": "pending"
+          "git_blob": "36ec00cbd6725e9c9c1504a14d33d36aefcd8e73",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part020",
           "size": 2400000,
           "sha256": "64391beff1f9cfa77a54ded052144ea829b074cb304847c2c04cb96a4cfe0d15",
-          "status": "pending"
+          "git_blob": "eb7c51e0ef52c81385bf0acaa3ed5840ae025216",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part021",
           "size": 2400000,
           "sha256": "ce1a3b1b26f8f8e4cd5ac923b97d7fc8991d83cbfae24e9c80ee86543c4e6e3c",
-          "status": "pending"
+          "git_blob": "c1af849aae9b4969ad6be2548d967e898a938acd",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part022",
           "size": 2400000,
           "sha256": "d68947198d9d42d476f3c403207fcdfa5fc5b043491adaf530995953b1e5492f",
-          "status": "pending"
+          "git_blob": "a2f06a0e806d9fa58f6ecf5ead125126ff6ffc43",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part023",
           "size": 2400000,
           "sha256": "3f8e0ff6043601a257f133df127a125a4b82e659c9e7d6b51c7b4c624d476f80",
-          "status": "pending"
+          "git_blob": "378f339c970732519be49c5b54dff8886db800ba",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part024",
           "size": 2400000,
           "sha256": "e0427c778cf6e7d698ba69ebf6af9b33f100fb1c2ced888bcb36eb386476d070",
-          "status": "pending"
+          "git_blob": "4bc4ee5aa14950f0246f1d112934cd4f9adb8dda",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part025",
           "size": 2400000,
           "sha256": "30ee7aacfba3dde823a7d6bf7454b6a35f4dec8705207ac2bf98dade90018862",
-          "status": "pending"
+          "git_blob": "9b7ee5ecb4422be50ca596c71210211da566125c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-Scourge-20261226-Sol-Raw-01.zip/BattleCraft-Scourge-20261226-Sol-Raw-01.zip.part026",
