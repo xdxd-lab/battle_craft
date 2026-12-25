@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:11:19.853Z",
+  "as_of": "2026-12-25T16:15:18.046Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 54,
+  "complete_files": 78,
   "total_parts": 321,
-  "uploaded_parts": 55,
+  "uploaded_parts": 79,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -49,7 +49,8 @@
           "path": "archives/BC-v662-debt-pulse.png",
           "size": 191127,
           "sha256": "837f3129f6f211eca58b328dd2bfd707891af8685009f97f633a7ed4548e0d5a",
-          "status": "pending"
+          "git_blob": "e22729374472e7581383d4cb47d31a88d72fc207",
+          "status": "uploaded"
         }
       ]
     },
@@ -79,7 +80,8 @@
           "path": "archives/BC-v662-step-times.png",
           "size": 163300,
           "sha256": "edc81be0103c1bba71ce4840081a22d2f65d8985b264b459350ccd3333db489c",
-          "status": "pending"
+          "git_blob": "687bad8b3587315b3d03e5b9d4eb3d53800340d8",
+          "status": "uploaded"
         }
       ]
     },
@@ -94,7 +96,8 @@
           "path": "archives/BC-v663-debt-pulse.png",
           "size": 195007,
           "sha256": "cf0eedc504aa5843511a64cf8b01190f36a0e418c29625538f2568f6c8239a8b",
-          "status": "pending"
+          "git_blob": "69b448b048c4559ba4ea4ece26b7a8de20a9f1a2",
+          "status": "uploaded"
         }
       ]
     },
@@ -124,7 +127,8 @@
           "path": "archives/BC-v663-numeric-keys.png",
           "size": 200356,
           "sha256": "2db552dcdbc96a198134543c7c50ae67dcbb581628190eef4bafcdd15218ad1a",
-          "status": "pending"
+          "git_blob": "34bec4e41222c358e0c8e43d9ab30ce316cc04bf",
+          "status": "uploaded"
         }
       ]
     },
@@ -154,7 +158,8 @@
           "path": "archives/BC-v664-range-attribution.png",
           "size": 188762,
           "sha256": "b4b123735e4e06734eb853db0331361206fef30efbd72e5e1b3191794977e6e4",
-          "status": "pending"
+          "git_blob": "78be96e2ffd6921e9b8795a824ba6d44425c2b3c",
+          "status": "uploaded"
         }
       ]
     },
@@ -205,7 +210,8 @@
           "path": "archives/BC-v664-range-step.png",
           "size": 229962,
           "sha256": "b170bf795e3ebfa5854013da0f60b0da67992e31b7e41fa9534374938d25f676",
-          "status": "pending"
+          "git_blob": "fa22bdb4630530b2ab2458805aee3652f6974171",
+          "status": "uploaded"
         }
       ]
     },
@@ -1272,7 +1278,8 @@
           "path": "archives/BattleCraft-Scourge-Directions.zip",
           "size": 132691,
           "sha256": "aa6ce9222f0671597034d797bf43fa52cfef1626ccbd758a448dda5fd7e4204a",
-          "status": "pending"
+          "git_blob": "0b6a17dfc62bfd7250e63361ab707027dc7edeb4",
+          "status": "uploaded"
         }
       ]
     },
@@ -1414,7 +1421,8 @@
           "path": "archives/BattleCraft-distance-followup.png",
           "size": 173375,
           "sha256": "b4000d7e49943c32f0c7e49c0254e2987f22cbdd88da635e74d77c0f73e56e20",
-          "status": "pending"
+          "git_blob": "a67e08ae50cdde0cb0cbf435966a62d2c7cfa411",
+          "status": "uploaded"
         }
       ]
     },
@@ -1482,7 +1490,8 @@
           "path": "archives/BattleCraft-routing-20261222.zip",
           "size": 147972,
           "sha256": "6d07467da322ac86ec78f51440a9a5996a08fcf0fc5aaab5a22ad9221a00d8f4",
-          "status": "pending"
+          "git_blob": "74e570703a473d1c5911f37cdb3df4cd3b2c6ed4",
+          "status": "uploaded"
         }
       ]
     },
@@ -1752,7 +1761,8 @@
           "path": "archives/BattleCraft-v6-60-lag-timeline.png",
           "size": 173872,
           "sha256": "b20cc7abe957e4f491d4dbadfe7983670ab8638e4dba1a9ce5c524628a7db94f",
-          "status": "pending"
+          "git_blob": "36b06cf694a200e42ef9a0fd7c3363c01c7b4a25",
+          "status": "uploaded"
         }
       ]
     },
@@ -1874,7 +1884,8 @@
           "path": "archives/BattleCraft-v660-four-seat-baseline.png",
           "size": 129917,
           "sha256": "cf3de157d7e268d61aa2c16f3457276699edfdad7300ed464a2d9e14e2c899d8",
-          "status": "pending"
+          "git_blob": "9e25105678db4a28e95dc5610bcc277d27766a78",
+          "status": "uploaded"
         }
       ]
     },
@@ -1986,7 +1997,8 @@
           "path": "archives/BattleCraft-v668-Scarab-candidate-validation.png",
           "size": 176089,
           "sha256": "2bfe736dc8d977b3dfd7b286548c0a8cdc9e1282cdd9ad0c41e8c703104a9111",
-          "status": "pending"
+          "git_blob": "26d82a99e16140a983bba706a0b693e9391d6971",
+          "status": "uploaded"
         }
       ]
     },
@@ -2001,7 +2013,8 @@
           "path": "archives/BattleCraft-v668-Scarab-gate.png",
           "size": 151127,
           "sha256": "d49a0f53e291437b0f263b9df94cf8f043b92878b3d5701ec24953fdb79814bd",
-          "status": "pending"
+          "git_blob": "3623c8185667cd7854dc15c2fbbffe425b716b35",
+          "status": "uploaded"
         }
       ]
     },
@@ -2766,7 +2779,8 @@
           "path": "archives/BattleCraft-worker-followup.png",
           "size": 187234,
           "sha256": "0bb577ef230818f4d5b4b77f9348971c28238983cbee4253f61b6fc48429db64",
-          "status": "pending"
+          "git_blob": "a7254d0a26a5f89468c44355b98727c57c1a0c83",
+          "status": "uploaded"
         }
       ]
     },
@@ -2875,7 +2889,8 @@
           "path": "archives/BattleCraft-自爆延遲對照.png",
           "size": 188894,
           "sha256": "71e1f20950dbb1ed8175fff5126c60fd42406bd9c619787d848b3063ca543837",
-          "status": "pending"
+          "git_blob": "6783af6115bd62e81a833e4027ab61286bbc1aeb",
+          "status": "uploaded"
         }
       ]
     },
@@ -3030,7 +3045,8 @@
           "path": "archives/Scarab-actual-death-same-frame-order-v2.png",
           "size": 164298,
           "sha256": "9c59c26c4a819f7892d2196144239fae85aa13ee299958aa293971b8cc818fe3",
-          "status": "pending"
+          "git_blob": "81752c69f15e02e665215d2e0179666f0d7500a6",
+          "status": "uploaded"
         }
       ]
     },
@@ -3045,7 +3061,8 @@
           "path": "archives/Scarab-actual-death-same-frame-order.png",
           "size": 161724,
           "sha256": "bef5315d3d90e0039079d79e2315abe136c4eae33a37e3eadae674b69046afe4",
-          "status": "pending"
+          "git_blob": "b80d3a908ae2171d09323ba2eb5654aec787c899",
+          "status": "uploaded"
         }
       ]
     },
@@ -3060,7 +3077,8 @@
           "path": "archives/Scarab-distance-vs-route.png",
           "size": 154658,
           "sha256": "21f8b92710e78c043d82e1ecddc18e92cc86bcccbe904d3da8575b33db0c9a2e",
-          "status": "pending"
+          "git_blob": "092abbc14ced453a575baccb4451a2a495f645a8",
+          "status": "uploaded"
         }
       ]
     },
@@ -3075,7 +3093,8 @@
           "path": "archives/Scarab-lost-reference-and-goal-study.png",
           "size": 157400,
           "sha256": "0ee392f6d58c75ec1da2f3b4c96963a9d56b854c3e454f6bb5bfcdd3e12a5052",
-          "status": "pending"
+          "git_blob": "5d189ca9e5ec433c6386df5c4f85c26e1c7d87e5",
+          "status": "uploaded"
         }
       ]
     },
@@ -3090,7 +3109,8 @@
           "path": "archives/Scarab-path-vs-recovery.png",
           "size": 226013,
           "sha256": "57aa09ce9899dd75aeac05be115380b8a57f69509ef5049018a7cff94aac10ac",
-          "status": "pending"
+          "git_blob": "2797394a185a5c8d7ec81e0cc3deb5ac4564c3a0",
+          "status": "uploaded"
         }
       ]
     },
@@ -3136,7 +3156,8 @@
           "path": "archives/Scarab-wall-holdout-v674.png",
           "size": 187301,
           "sha256": "0fa7b7f33b58aa64addef7b551d0a031cd3e529fe75d70681dd97c05e0e4d817",
-          "status": "pending"
+          "git_blob": "ac8cde15d7d5111a27fb0c4e7b7ca6af81748011",
+          "status": "uploaded"
         }
       ]
     },
@@ -3522,7 +3543,8 @@
           "path": "archives/scourge-geometry-and-clock.png",
           "size": 149239,
           "sha256": "70526d64993d0bdc9dd5c7f426f7fd43056a36dba77d8e9a636ec9ff1c766ad5",
-          "status": "pending"
+          "git_blob": "e64e698256c70257aa1a35151ffe16fd98f3df79",
+          "status": "uploaded"
         }
       ]
     },
@@ -3537,7 +3559,8 @@
           "path": "archives/scourge-order-group-cross.png",
           "size": 170028,
           "sha256": "26338273419002a27464d8db332b7594ce136f64bed13c3071a98719872bfabc",
-          "status": "pending"
+          "git_blob": "b8aa94ad5d0a2d21ff38939b39a89eea3354ca64",
+          "status": "uploaded"
         }
       ]
     },
@@ -3552,7 +3575,8 @@
           "path": "archives/warbringer-comparison.png",
           "size": 211903,
           "sha256": "ec0bbd38cb189f10112852f4d8d361c2fc92ba90d7d8373ddee70e24102839d2",
-          "status": "pending"
+          "git_blob": "62f75a14d0ab3b7b21078fb7e595afa7ec8a06c0",
+          "status": "uploaded"
         }
       ]
     },
