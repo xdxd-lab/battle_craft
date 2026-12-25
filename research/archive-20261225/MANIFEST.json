@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T20:14:46.766Z",
+  "as_of": "2026-12-25T22:35:53.300Z",
   "status": "complete",
-  "total_files": 203,
-  "complete_files": 203,
-  "total_parts": 433,
-  "uploaded_parts": 433,
+  "total_files": 204,
+  "complete_files": 204,
+  "total_parts": 435,
+  "uploaded_parts": 435,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -4860,6 +4860,29 @@
           "size": 3216,
           "sha256": "9dedc5e44efdc01a8988a6f21f58983f95a83de53b8b54d7e6c817300b7a4244",
           "git_blob": "9e23c64cd5780f683752458a975b9d754f833232",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-Warbringer-dynamic-holdouts-round4.zip",
+      "size": 2512222,
+      "sha256": "72cfb55ccafac092e9d739924cb71e069fd390d4231a245ba83c73f2a3aa9e38",
+      "original_sha256": "72cfb55ccafac092e9d739924cb71e069fd390d4231a245ba83c73f2a3aa9e38",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F77-Warbringer-dynamic-holdouts-round4.zip/BattleCraft-F77-Warbringer-dynamic-holdouts-round4.zip.part001",
+          "size": 2400000,
+          "sha256": "53feaff7cc55c4b3f993c6f4819c37a6424734012c6f39504ff63dc5220330c5",
+          "git_blob": "9e9e6aacb0e4ce7843cfd41291f9c86e25d25c52",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F77-Warbringer-dynamic-holdouts-round4.zip/BattleCraft-F77-Warbringer-dynamic-holdouts-round4.zip.part002",
+          "size": 112222,
+          "sha256": "5ce01f55cfc9f7c32c8c2f2c13c7efb05fb406d86c78390b1c3c6f954e558681",
+          "git_blob": "e6f4ce3ed2413b98c8a99d79fa9bdf2db4139d3f",
           "status": "uploaded"
         }
       ]
