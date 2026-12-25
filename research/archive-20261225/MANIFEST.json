@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T16:21:50.616Z",
+  "as_of": "2026-12-25T16:25:03.278Z",
   "status": "in_progress",
   "total_files": 176,
-  "complete_files": 124,
+  "complete_files": 143,
   "total_parts": 321,
-  "uploaded_parts": 125,
+  "uploaded_parts": 149,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -113,7 +113,8 @@
           "path": "archives/BC-v663-key-research.zip",
           "size": 999127,
           "sha256": "e35cbd8488e4a5459d0453b72b8bce1b167be7964c9eb3719a052bde830488e6",
-          "status": "pending"
+          "git_blob": "06cb5de9842cf6aa198147f8b6f09451fa006d1a",
+          "status": "uploaded"
         }
       ]
     },
@@ -176,7 +177,8 @@
           "path": "archives/BC-v664-range-debt.png",
           "size": 264921,
           "sha256": "dbaed18f5fba312a22252301df3d89bcf3e187a800a36158b16c3404ed199fda",
-          "status": "pending"
+          "git_blob": "c3253f33df6a6128bfb6e04ae0f59ac599b6c7cb",
+          "status": "uploaded"
         }
       ]
     },
@@ -420,7 +422,8 @@
           "path": "archives/BattleCraft-20261221-Grid-Research.zip",
           "size": 1237042,
           "sha256": "730cad42d7b3c5cd1f55423ca058aa47ec433732eafc9a067e85de5f65631ba8",
-          "status": "pending"
+          "git_blob": "3b936c6ee338bf2285b8257a8dbdf3339c8bfe6b",
+          "status": "uploaded"
         }
       ]
     },
@@ -589,7 +592,8 @@
           "path": "archives/BattleCraft-F75-Halo-cap-order-and-scarab-scourge-lifecycle.zip",
           "size": 1249285,
           "sha256": "ac9fa79a9c6205834163b5417cd0387ad94e5aa04be37589b830377edc1e5280",
-          "status": "pending"
+          "git_blob": "e6244f1e4a998227e1c91539c235e5ef372c1a40",
+          "status": "uploaded"
         }
       ]
     },
@@ -610,7 +614,8 @@
           "path": "archives/parts/BattleCraft-F75-Scourge-DAT-box-night.zip/BattleCraft-F75-Scourge-DAT-box-night.zip.part002",
           "size": 313394,
           "sha256": "2078454c3449a7a378443206c93b19ff347ebc8b6c6c0c999ceee082154ab5a2",
-          "status": "pending"
+          "git_blob": "b96a0043368e1e303f6a43abece5f5ddb65f241e",
+          "status": "uploaded"
         }
       ]
     },
@@ -697,7 +702,8 @@
           "path": "archives/parts/BattleCraft-F75-Scourge-order-clock-results.zip/BattleCraft-F75-Scourge-order-clock-results.zip.part002",
           "size": 302111,
           "sha256": "30d0775019a29d7e3ec469cca2294243a9cbf4ca60b343270de68cb375a63cb9",
-          "status": "pending"
+          "git_blob": "78df994c68fdb8b383e10041c8f96195cf00ae9f",
+          "status": "uploaded"
         }
       ]
     },
@@ -712,7 +718,8 @@
           "path": "archives/BattleCraft-F75-distance-cutoff-1224-interim.zip",
           "size": 1261971,
           "sha256": "6d4263504f0d8d0bc46d8dfd1b746a4a2e1fba8ba86a73fbcd6eb687a85da12c",
-          "status": "pending"
+          "git_blob": "ac049bb1243bbd686aa150c97db02c3213815468",
+          "status": "uploaded"
         }
       ]
     },
@@ -908,7 +915,8 @@
           "path": "archives/parts/BattleCraft-F75-special-targets-raw.zip/BattleCraft-F75-special-targets-raw.zip.part025",
           "size": 157159,
           "sha256": "57be184c5b4c78f71cc94ea0520d29a96f68382bea2bc4c1ae01b187f204c6be",
-          "status": "pending"
+          "git_blob": "0beb1fe339d6d437f5c223c0ef987e8394eab26b",
+          "status": "uploaded"
         }
       ]
     },
@@ -1098,7 +1106,8 @@
           "path": "archives/BattleCraft-F76-Scourge-state-results.zip",
           "size": 1605871,
           "sha256": "3e0ab018da86fd80638bd4b17a2079f26a124b2f244ce5b278afc6aad4dbdfd4",
-          "status": "pending"
+          "git_blob": "371482241c7869cc072cf9293ce120e15d5d2d2a",
+          "status": "uploaded"
         }
       ]
     },
@@ -1220,7 +1229,8 @@
           "path": "archives/BattleCraft-Scarab-Path-vs-Recovery-research.zip",
           "size": 1185170,
           "sha256": "b4c864f7402ab581059ce3fab379f04e92b39fd94b9f2920e81a877681d701c8",
-          "status": "pending"
+          "git_blob": "211cf6dc61007ab5bd4b4e269cef9b9fbc2e6a25",
+          "status": "uploaded"
         }
       ]
     },
@@ -1283,7 +1293,8 @@
           "path": "archives/BattleCraft-Scourge-Delay-Sweep.zip",
           "size": 1092930,
           "sha256": "284f101a637c6d1cc3efdcde9829dd87b27cb7d2581a651e056d49466f6bd424",
-          "status": "pending"
+          "git_blob": "54f870562105a6a6b24e2715278a5e125a0a4f13",
+          "status": "uploaded"
         }
       ]
     },
@@ -1367,7 +1378,8 @@
           "path": "archives/BattleCraft-accepted-windup-seven-research.zip",
           "size": 1509621,
           "sha256": "ce9e2dea1e3a999cc98a3dae08e12dc25a67fdba87578cbd3dd5df354c47f211",
-          "status": "pending"
+          "git_blob": "09365461d6fc173d2f9276ac3cb940f47beb8bda",
+          "status": "uploaded"
         }
       ]
     },
@@ -1534,7 +1546,8 @@
           "path": "archives/parts/BattleCraft-routing-timing-addendum.zip/BattleCraft-routing-timing-addendum.zip.part002",
           "size": 223410,
           "sha256": "1524f965036140587ecdc2a64ebacc4d461ac1d51c35f9ca7f2441485cb5ad5e",
-          "status": "pending"
+          "git_blob": "2de5ae7a5de582d531e44056d70a1b44d736b6c2",
+          "status": "uploaded"
         }
       ]
     },
@@ -1992,7 +2005,8 @@
           "path": "archives/BattleCraft-v668-Scarab-20261224.zip",
           "size": 502012,
           "sha256": "d8a2f19ea69d214021ae9e52a85fe3d05901ef9f051e02075776997844abb56c",
-          "status": "pending"
+          "git_blob": "c128a4ff90c50d0ef48225167e83f709dec5b707",
+          "status": "uploaded"
         }
       ]
     },
@@ -2247,7 +2261,8 @@
           "path": "archives/BattleCraft-v668-targeting-20261224.zip",
           "size": 996495,
           "sha256": "5f23ebcc9677e8ba5a22c38ccedc273828bb08991676d497f554e96b3c0a2fdd",
-          "status": "pending"
+          "git_blob": "24bf860f6fc24bc646e69ab5b8a0dfa21db879d1",
+          "status": "uploaded"
         }
       ]
     },
@@ -2278,7 +2293,8 @@
           "path": "archives/BattleCraft-v668-weapon-commitment-matrix.zip",
           "size": 997499,
           "sha256": "c33f7be32957e84b527458b414442731dcc43df1d36db7af6c7ee128cba8458c",
-          "status": "pending"
+          "git_blob": "c4ef4be576dd3fa87eaca160989252ba36ef091a",
+          "status": "uploaded"
         }
       ]
     },
@@ -2293,7 +2309,8 @@
           "path": "archives/BattleCraft-v669-old-target-retention-20261224.zip",
           "size": 1417828,
           "sha256": "7eb4d26529ada2a919f513015b5a1ce5f0886ba66a2a6a37beff00fa1b08a037",
-          "status": "pending"
+          "git_blob": "5d7b2fb56824efc9ec4b90bcb92a9e1e1566bf0c",
+          "status": "uploaded"
         }
       ]
     },
@@ -2320,7 +2337,8 @@
           "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part003",
           "size": 168543,
           "sha256": "c36d8cdf410872a1397374b6cf4cda28bd330c868bd2d34f1ddb20ff673386ba",
-          "status": "pending"
+          "git_blob": "88895d2332dfcc04ab2d26f6ebae49b89ccfd31b",
+          "status": "uploaded"
         }
       ]
     },
@@ -2356,7 +2374,8 @@
           "path": "archives/BattleCraft-v674-Scarab-size-contact-route-source-controls.zip",
           "size": 1072951,
           "sha256": "79f64f901c0ac27af1a96f2b8077bd21443333c40035587ae921f9d84cb8436e",
-          "status": "pending"
+          "git_blob": "165ddc4b38d4e96e72cc279102cd79f0414a62aa",
+          "status": "uploaded"
         }
       ]
     },
@@ -2552,7 +2571,8 @@
           "path": "archives/BattleCraft-v674-four-seat-rendered-supplement.zip",
           "size": 2252203,
           "sha256": "7497682174649ac11ea1288adc890cd9ab096f4efaad5a448df640c54e6c85c2",
-          "status": "pending"
+          "git_blob": "0b8bc65e40dda045fe362132ff21937a78806cad",
+          "status": "uploaded"
         }
       ]
     },
@@ -2640,7 +2660,8 @@
           "path": "archives/BattleCraft-v674-ground-recovery.zip",
           "size": 1979630,
           "sha256": "dfaaf2d923a079d93eaaae43618e40c8f954a44edae63f330b918f5113bc810c",
-          "status": "pending"
+          "git_blob": "321d2aa7471a9847143570ca2b6b7aba521af5e2",
+          "status": "uploaded"
         }
       ]
     },
@@ -3351,7 +3372,8 @@
           "path": "archives/bc-attackmove-rephase.zip",
           "size": 1135337,
           "sha256": "60297c7b7c4e040874c4c6db919e9b72bb1cabf7b5633a64ccd701dcab0d5639",
-          "status": "pending"
+          "git_blob": "081d81e8de3cef6c015fcf66eed66fb2f8bfa718",
+          "status": "uploaded"
         }
       ]
     },
@@ -3398,7 +3420,8 @@
           "path": "archives/bc-v644-1440-high-center.png",
           "size": 1428587,
           "sha256": "5cd62f7df497535e9608036ed1d7b845a7b52ee5dfa37786e40e4ccbff571758",
-          "status": "pending"
+          "git_blob": "54efa3ea707091c2e97ea939928bc1192946d131",
+          "status": "uploaded"
         }
       ]
     },
@@ -3477,7 +3500,8 @@
           "path": "archives/scarab-openbw-hitbox-frames.csv",
           "size": 1913537,
           "sha256": "453799cdc26fe851bfd13b12d3651317e2841fc40040b48671610d3a860db19b",
-          "status": "pending"
+          "git_blob": "82a6603b34b31b24d3b48b50153f359c25b188e3",
+          "status": "uploaded"
         }
       ]
     },
