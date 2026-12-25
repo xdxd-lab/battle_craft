@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T17:03:38.872Z",
+  "as_of": "2026-12-25T17:06:44.806Z",
   "status": "in_progress",
   "total_files": 191,
-  "complete_files": 183,
+  "complete_files": 190,
   "total_parts": 412,
-  "uploaded_parts": 392,
+  "uploaded_parts": 411,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -193,7 +193,8 @@
           "path": "archives/parts/BC-v664-range-research.zip/BC-v664-range-research.zip.part001",
           "size": 2400000,
           "sha256": "21d18d09abf0fdd8c9dae855781d8dfdecf1aa878b0a6cb34dd96c48597e5eb5",
-          "status": "pending"
+          "git_blob": "cfba046d4e9b898b7c79135233368c86369fbd2c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BC-v664-range-research.zip/BC-v664-range-research.zip.part002",
@@ -2285,7 +2286,8 @@
           "path": "archives/parts/BattleCraft-v668-air-repulse-grid-phase.zip/BattleCraft-v668-air-repulse-grid-phase.zip.part001",
           "size": 2400000,
           "sha256": "f6be242d6e264201cdd0a57cec6c3aa7a3b75dc2db96337ade75bfd52ae47317",
-          "status": "pending"
+          "git_blob": "b88cece6042e373f5924d8da271b46d22c83357f",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v668-air-repulse-grid-phase.zip/BattleCraft-v668-air-repulse-grid-phase.zip.part002",
@@ -2442,7 +2444,8 @@
           "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part002",
           "size": 2400000,
           "sha256": "cec8d74781951c1781fe00a960bcf61e5445b79bfb344c8863a23c92e4deaaa4",
-          "status": "pending"
+          "git_blob": "4a950cf9dfb9ce40b1609d13938ce54bd520eadc",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-F75-targeting-order-research.zip/BattleCraft-v674-F75-targeting-order-research.zip.part003",
@@ -2464,7 +2467,8 @@
           "path": "archives/parts/BattleCraft-v674-Scarab-path-contact-gates-round2.zip/BattleCraft-v674-Scarab-path-contact-gates-round2.zip.part001",
           "size": 2400000,
           "sha256": "f4c7243af0f02b8073d8e8e8a227ed53353a263eda830bd6e8dc46304ef69526",
-          "status": "pending"
+          "git_blob": "1886c7c3a358f36c710b2331f5693340139c3dfa",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-Scarab-path-contact-gates-round2.zip/BattleCraft-v674-Scarab-path-contact-gates-round2.zip.part002",
@@ -2586,7 +2590,8 @@
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part013",
           "size": 2400000,
           "sha256": "6a5569fdc9ebb17245614c1ac1e55e88833211a1f3883677714de147d5ab852b",
-          "status": "pending"
+          "git_blob": "26d55c8c4e6a1cc1c261126da5fa6c63810249d5",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-air-flight-lifecycle-raw.zip/BattleCraft-v674-air-flight-lifecycle-raw.zip.part014",
@@ -2724,19 +2729,22 @@
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part001",
           "size": 2400000,
           "sha256": "1a25559a73ff2e6cf885096b09556b5747245209c57b33d3103b2649b31443d3",
-          "status": "pending"
+          "git_blob": "e4278ad5fbcf801b0ada50f86f578a3f91020d9f",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part002",
           "size": 2400000,
           "sha256": "db7bff63fe05ac8f0fb1939fa36cb0b92d1059a347050b5ea87b230520337299",
-          "status": "pending"
+          "git_blob": "a86cd78dad64387aa89f00332916c9e5c7a571b7",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part003",
           "size": 2400000,
           "sha256": "90b41f36864e078db6ad27e1365c7597e3634005d4b177c418ce4d7b918948e3",
-          "status": "pending"
+          "git_blob": "34327e861482a30364e490ccd8d6791b26e3925b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part004",
@@ -2748,19 +2756,22 @@
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part005",
           "size": 2400000,
           "sha256": "ba1e322505f482e2649f5c0da2553e6a7c0803135b56a50af9283dce4d8cb3ea",
-          "status": "pending"
+          "git_blob": "2e45b8d8f122b033111b4e009987771fffa5ea37",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part006",
           "size": 2400000,
           "sha256": "4a9ca5b39feeb22b59a5c698e790ce9d85c510af02c54148b7ff21f48b052776",
-          "status": "pending"
+          "git_blob": "4b18cd7d8b87402d87a54d34a0797e46d46717b9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part007",
           "size": 2400000,
           "sha256": "e91213a28e3cc15235240dc3f9670b20172a1bad187fb7f11e544703245f6fcf",
-          "status": "pending"
+          "git_blob": "2363040a5836660decff7bbcecb409e0411d2754",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v674-ground-recovery-round2-raw.zip/BattleCraft-v674-ground-recovery-round2-raw.zip.part008",
@@ -2814,13 +2825,15 @@
           "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part001",
           "size": 2400000,
           "sha256": "2afba369f11f24bc883d6125885090384ca32e55c05c8390e662a0efb5a1e3ea",
-          "status": "pending"
+          "git_blob": "69513c739ba1e8fc6ac45531947ba1929caac8ab",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part002",
           "size": 2400000,
           "sha256": "0d63121038992c5f1016b390424e64f4c91da3d0e4e1d272501b6dbf1079875d",
-          "status": "pending"
+          "git_blob": "f567e79cf38e5b2964bff1b0096dd193c5600085",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-v675-accepted-attack-order-phase-research.zip/BattleCraft-v675-accepted-attack-order-phase-research.zip.part003",
@@ -2922,37 +2935,43 @@
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part001",
           "size": 2400000,
           "sha256": "95241dc912cc26f0daee025ef193cc9941360642ac1a0747faeb35fc3e6ac616",
-          "status": "pending"
+          "git_blob": "5ef7e29c5cb56c3d48fc5ca57c5c98d7c964aca9",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part002",
           "size": 2400000,
           "sha256": "6ac0ff9fd5780286a3de7fa5b4182c5b7678ecce06ebfec6e393e22370f55f4e",
-          "status": "pending"
+          "git_blob": "2fe26b7a919552101bffe39b7d19c52a31fd0eb2",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part003",
           "size": 2400000,
           "sha256": "fb54dbd12b5394fce91f27037cba1a2ecddae39dc4815a768e2bc67865685214",
-          "status": "pending"
+          "git_blob": "5c7a4ae15a9026c1d87e38d34d602576034c08f4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part004",
           "size": 2400000,
           "sha256": "7f3ac96c10eabeab9cc6877b44ad14e2e3f35f87daeaaa490f30a6f9a540fed5",
-          "status": "pending"
+          "git_blob": "ccbd612cdc5d533df8fc23123b65a6498d57a69a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part005",
           "size": 2400000,
           "sha256": "f57a326ad9911a2d6aa8de7a4f2131db95f103abbb0689883754b86216436135",
-          "status": "pending"
+          "git_blob": "48f818a8f6df0384de0a6f3dd21906aa99a6015c",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part006",
           "size": 2400000,
           "sha256": "020c0dcbb969205cd0c30c51c5c7244afa3e7b94d6fd3d6d377a1452615af6d0",
-          "status": "pending"
+          "git_blob": "2ddc7e6b4be8fadd8727a7408725992350623d55",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-worker-crosscheck.zip/BattleCraft-worker-crosscheck.zip.part007",
