@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25T23:58:34.439Z",
+  "as_of": "2026-12-26T00:04:29.722Z",
   "status": "complete",
-  "total_files": 224,
-  "complete_files": 224,
-  "total_parts": 465,
-  "uploaded_parts": 465,
+  "total_files": 225,
+  "complete_files": 225,
+  "total_parts": 466,
+  "uploaded_parts": 466,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5273,6 +5273,22 @@
           "size": 2309,
           "sha256": "c3852c594bfea330881b90bcfbe0df68402fa90a0c4740360823cbeeec39569a",
           "git_blob": "121bc4324dcc0971503f234ad5df7fc960cb74c8",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-MILESTONES-BACKLOG-20261226.md",
+      "size": 53077,
+      "sha256": "bf2cc6d978dfd48e80e8a8c6044f2764a133bce72145c7e2bee4b918cadd0b39",
+      "original_sha256": "bf2cc6d978dfd48e80e8a8c6044f2764a133bce72145c7e2bee4b918cadd0b39",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BC-MILESTONES-BACKLOG-20261226.md",
+          "size": 53077,
+          "sha256": "bf2cc6d978dfd48e80e8a8c6044f2764a133bce72145c7e2bee4b918cadd0b39",
+          "git_blob": "862cba94f158cd2087a6d553c340e8b6e2d4849d",
           "status": "uploaded"
         }
       ]
