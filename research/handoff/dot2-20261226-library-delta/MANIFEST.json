@@ -3,39 +3,20 @@
   "started_from": "e6a7054a4f1c95518070692537e05cb82ddcac86",
   "release_status": "research archive only; main/Pages unchanged",
   "public_data_policy": "Publish original project research and synthetic game UI. Exclude user replay recordings, external assets, personal/account identifiers.",
-  "recorded_at": "2026-12-26T13:54:57.502Z",
+  "recorded_at": "2026-12-26T13:58:06.649Z",
   "state": "intermediate checkpoint",
-  "selected_standalone_files": 42,
-  "archived_standalone_files": 15,
-  "archived_standalone_bytes": 3173284,
+  "selected_standalone_files": 44,
+  "archived_standalone_files": 36,
+  "archived_standalone_bytes": 23119882,
   "pending_uploads": [
     "Halo-F75-control-order-research.zip",
-    "Valkyrie-F73-followup.zip",
-    "Valkyrie-F74-candidate.zip",
     "corsair-f75-route-cadence-study.zip",
-    "corsair-fixed-offset-f74-candidate.zip",
     "corsair-natural-order-f74-study.zip",
     "corsair-v672-offset-cadence.zip",
     "shop-01-before.png",
-    "shop-02-afford.png",
-    "shop-03-buying.png",
     "shop-04-waiting.png",
     "shop-05-cancel.png",
-    "shop-light-02-afford.png",
-    "shop-light-04-waiting.png",
-    "shop-rose-02-afford.png",
-    "shop-rose-03-buying.png",
-    "v6-60-卡頓來源對照.png",
-    "v6-68-worker-research-20261224.zip",
-    "v6-68-worker-ui-lab-smoke.zip",
-    "十字對衝-Worker數量與版本.png",
-    "十字對衝-Worker欠步時間軸.png",
-    "十字對衝-Worker等待與資料同步.png",
-    "十字對衝-v6-60-索敵三案-數據與重跑.zip",
-    "十字對衝－碰撞前探補測.zip",
-    "十字對衝－索敵與碰撞研究.zip",
-    "索敵查表與整隊到達-重跑.zip",
-    "距離包絡研究-重跑資料.zip"
+    "shop-light-04-waiting.png"
   ],
   "files": [
     {
@@ -48,12 +29,84 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "Valkyrie-F73-followup.zip",
+      "path": "files/Valkyrie-F73-followup.zip",
+      "size_bytes": 847693,
+      "sha256": "39d0ccfc156a029c83928e13a93a91f44aa2b38f982361bdea5ad43a6546f9df",
+      "git_blob": "fcf4b34a63604a024f77d9b2a65b4cdc95ed198f",
+      "created_at": "2026-12-24T10:41:17.036807+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "Valkyrie-F74-candidate.zip",
+      "path": "files/Valkyrie-F74-candidate.zip",
+      "size_bytes": 824015,
+      "sha256": "4a07589e3efce0cf38e86c9d851cf344fb9a87f3f24852fcf4a93500fd5d709d",
+      "git_blob": "e5b217def012a9edb3778141eac9701229a4a48b",
+      "created_at": "2026-12-24T11:41:09.853651+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "corsair-fixed-offset-f74-candidate.zip",
+      "path": "files/corsair-fixed-offset-f74-candidate.zip",
+      "size_bytes": 1116540,
+      "sha256": "ce0f70c50c5497288532f9d1649d6a75fd0e0fecf91014c1b671dfa49c1f1163",
+      "git_blob": "3e912c3a7ba2b39d09bd2de1f99d77719e74b3ad",
+      "created_at": "2026-12-24T11:41:10.909654+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "lag-same-match.png",
       "path": "files/lag-same-match.png",
       "size_bytes": 259048,
       "sha256": "9232037a1cf2dff9a22eb1570a7f397c8dbb5b934ae1148aa3f417e2fd50eabc",
       "git_blob": "dfd3cd36d21babdbe45037cca12a933e613755ee",
       "created_at": "2026-12-13T11:44:07.784484+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-02-afford.png",
+      "path": "files/shop-02-afford.png",
+      "size_bytes": 1914695,
+      "sha256": "9b2e9a6a0948fe08c5317d88f92a310ca3667bfec0bee16172caabc3e7255801",
+      "git_blob": "2266bbcec2b804a76a0146763dd008fecc6397e8",
+      "created_at": "2026-12-08T07:15:52.891603+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-03-buying.png",
+      "path": "files/shop-03-buying.png",
+      "size_bytes": 1891086,
+      "sha256": "54098f38a58bc695850ff47b684e5c893a9df0a4a8b525bf4bcf0e6a92bf6593",
+      "git_blob": "649336647e9cb3ea7ac44adea6315ae849f5b051",
+      "created_at": "2026-12-08T07:15:54.506415+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-light-02-afford.png",
+      "path": "files/shop-light-02-afford.png",
+      "size_bytes": 1932932,
+      "sha256": "c21919187ff3e065764d0aeda8cad2352f971e4d8e79380e7dd28221cf1e2f12",
+      "git_blob": "10fdbf190673bcca3ecc801e17011eaa2e1a746b",
+      "created_at": "2026-12-08T07:20:58.368900+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-rose-02-afford.png",
+      "path": "files/shop-rose-02-afford.png",
+      "size_bytes": 1935847,
+      "sha256": "4b316bf6594557f4a71230088049dd4e6e9a6eab2c327f1c033443d44f53f94f",
+      "git_blob": "f09a5964f5c7dbe2c50485e6933f423a8326c94d",
+      "created_at": "2026-12-08T07:24:08.039863+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-rose-03-buying.png",
+      "path": "files/shop-rose-03-buying.png",
+      "size_bytes": 1908599,
+      "sha256": "0ce86646b7069b7cb60b858a88a558199e589a7004809fda6c3c08fb7684e459",
+      "git_blob": "7c2b27ae82656ae490a6d2d4d61d43ae51a553af",
+      "created_at": "2026-12-08T07:24:09.309485+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
@@ -72,6 +125,15 @@
       "sha256": "0e10dddf58afb8c1e0d110fa74fa0292c0a91f7ab6d74428eff71f916e47cefa",
       "git_blob": "82216a4097987f9ea8333e5865ee1969074d10d4",
       "created_at": "2026-12-12T02:33:34.951235+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-卡頓來源對照.png",
+      "path": "files/v6-60-卡頓來源對照.png",
+      "size_bytes": 270036,
+      "sha256": "7b10156bdf1fbcde9f091669fb5e884f16598f8fda33882138ea74aac91d44f1",
+      "git_blob": "866ab46393b23f46173492cdde90a9fb2ee4a856",
+      "created_at": "2026-12-11T13:40:12.027250+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
@@ -102,6 +164,24 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "v6-68-worker-research-20261224.zip",
+      "path": "files/v6-68-worker-research-20261224.zip",
+      "size_bytes": 1387338,
+      "sha256": "ca8d2ef7ff9ced4334b8121d1900ed6eb034cd0893166e21e511b41f222d9887",
+      "git_blob": "95376b98b604f7031e70cb96ec618e12d96f5d08",
+      "created_at": "2026-12-23T17:03:49.649199+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-68-worker-ui-lab-smoke.zip",
+      "path": "files/v6-68-worker-ui-lab-smoke.zip",
+      "size_bytes": 453627,
+      "sha256": "7f4080277c8c789c3559d3f6b825253daa01fe128629a5e7dceb73843367cf54",
+      "git_blob": "23fbad52be1e88f60c5f45e8465ae872874f6462",
+      "created_at": "2026-12-23T17:19:26.552610+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "十字對衝-Worker慢步與峰值.png",
       "path": "files/十字對衝-Worker慢步與峰值.png",
       "size_bytes": 109718,
@@ -111,12 +191,48 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "十字對衝-Worker數量與版本.png",
+      "path": "files/十字對衝-Worker數量與版本.png",
+      "size_bytes": 402142,
+      "sha256": "9fdd328073862108116f2b14eba87e0eb20cf9baa0d8ffba04a01224de76e3a0",
+      "git_blob": "2f0b711ece914c9cd8cd33b312b7c80b120e43a9",
+      "created_at": "2026-12-18T23:22:32.732362+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-Worker欠步時間軸.png",
+      "path": "files/十字對衝-Worker欠步時間軸.png",
+      "size_bytes": 498064,
+      "sha256": "909fb9ed292697ca12bc9cac21d9e4ac1a13cf1b7dabad2c585f60bb5156d0cd",
+      "git_blob": "d053a6c6483b7c24abcdc34e6494e666c88a3afb",
+      "created_at": "2026-12-18T23:22:33.477045+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "十字對衝-Worker瀏覽器欠步.png",
       "path": "files/十字對衝-Worker瀏覽器欠步.png",
       "size_bytes": 356909,
       "sha256": "50d344c49383ee176bfc2fd43b0f299ae53c090de00ad870e167e94c7005eda2",
       "git_blob": "684340ce1375d81c46a54370b62cf6ebe19e6780",
       "created_at": "2026-12-19T21:35:09.847701+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-Worker等待與資料同步.png",
+      "path": "files/十字對衝-Worker等待與資料同步.png",
+      "size_bytes": 442492,
+      "sha256": "6ee190ae3cd2b476fcf87bf10ba6301ed1cceb90ef999a1f44809dcce937bf73",
+      "git_blob": "d9dd0cd70f754ecce27185608547ca95905685cb",
+      "created_at": "2026-12-18T23:22:34.089497+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-v6-60-索敵三案-數據與重跑.zip",
+      "path": "files/十字對衝-v6-60-索敵三案-數據與重跑.zip",
+      "size_bytes": 507679,
+      "sha256": "3f8c3511f1389877b7bd0f947f11460a4a80241972200abca3eb96e0984b9dd0",
+      "git_blob": "b4f579ad3c669eddf79b5cec22de948f1504cfe7",
+      "created_at": "2026-12-12T07:43:55.542023+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
@@ -147,6 +263,24 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "十字對衝－碰撞前探補測.zip",
+      "path": "files/十字對衝－碰撞前探補測.zip",
+      "size_bytes": 244239,
+      "sha256": "e8a71894f7f7f7b912ce8c80929fe4b20d608758acf3187401c25cfd6c536555",
+      "git_blob": "763e9d3395324183af52d3a5b61de0ada20c6a0b",
+      "created_at": "2026-12-12T11:35:18.947947+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝－索敵與碰撞研究.zip",
+      "path": "files/十字對衝－索敵與碰撞研究.zip",
+      "size_bytes": 1408237,
+      "sha256": "0b4c9a82f609876b74912a41c9a525f4a2b689cc8f39f45efeba221a5553bde9",
+      "git_blob": "31924025c5e8c8f29a764812f8dfad8910da1021",
+      "created_at": "2026-12-12T11:10:36.554444+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "巨人一代參考修訂.png",
       "path": "files/巨人一代參考修訂.png",
       "size_bytes": 199115,
@@ -172,6 +306,53 @@
       "git_blob": "e1d3e70b8c32208d683624b7b9c0b674ab2361cc",
       "created_at": "2026-12-06T20:56:20.744473+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "索敵查表與整隊到達-重跑.zip",
+      "path": "files/索敵查表與整隊到達-重跑.zip",
+      "size_bytes": 667574,
+      "sha256": "4961b3674e8a979bcf41a8ab096ccbca2f9e3810bf27d7ea5a6c515f937bb76d",
+      "git_blob": "afeacb9b3493a735a87fc21f7e4c9e28e49c123c",
+      "created_at": "2026-12-12T08:09:43.633502+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "距離包絡研究-重跑資料.zip",
+      "path": "files/距離包絡研究-重跑資料.zip",
+      "size_bytes": 1029910,
+      "sha256": "c277bf108110413b2c06966fb132bc224e68ce143cf69425f693f36e10242aed",
+      "git_blob": "a8874a994457f06fb61422fa7d871b842027f7a3",
+      "created_at": "2026-12-23T16:52:06.190997+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "scourge-attack-timeline.png",
+      "path": "files/scourge-attack-timeline.png",
+      "size_bytes": 117598,
+      "sha256": "9f484e387b8e72be0a02c2836fb6a4d78a69a0bddefbab743b86911d8ef72ab5",
+      "git_blob": "0897902d3f2dfe910982d0e6221b92d675644ec3",
+      "created_at": "2026-12-05T15:41:19.765288+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "scourge-formation-comparison.png",
+      "path": "files/scourge-formation-comparison.png",
+      "size_bytes": 146255,
+      "sha256": "966f475f779de9e325278e08f7e854094a24958dbcfdd220552ab5b73f7ac215",
+      "git_blob": "101932b3837e0fada9941f53049e23c47f65fffc",
+      "created_at": "2026-12-05T15:23:37.371994+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    }
+  ],
+  "source_safe_prior_archive": [
+    {
+      "name": "01-分項決定.csv",
+      "archive": "BattleCraft-決策來源稽核資料.zip",
+      "member": "01-分項決定.csv",
+      "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+      "size_bytes": 72231,
+      "sha256": "1040a4d8a9e4d765d2dbc4d0b1bcab5c4a101f8862dcb803592edcf64de3fa2b",
+      "note": "Deliberately sanitized historical decision worksheet. Raw version contains private conversation references and is not exported. Supersedes interim index classification."
     }
   ],
   "byte_verified_prior_archive": [
@@ -926,18 +1107,6 @@
       ]
     },
     {
-      "name": "01-分項決定.csv",
-      "size_bytes": 73523,
-      "sha256": "3b545a8b91cd5237f7e79c86d1efc7a462402b886fc6383c6a169f0c2c8370f1",
-      "available_in": [
-        {
-          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
-          "archive": "BattleCraft-決策來源稽核資料.zip",
-          "member": "01-分項決定.csv"
-        }
-      ]
-    },
-    {
       "name": "F75-cutoff-surviving-share.png",
       "size_bytes": 172791,
       "sha256": "d1c146ccc9eee049dcbe2036b2cf756148bc7e28e5340d36e0f877f04d904c4e",
@@ -959,7 +1128,7 @@
         {
           "archive": "v6-68-worker-research-20261224.zip",
           "member": "Worker欠步時間軸.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -971,7 +1140,7 @@
         {
           "archive": "v6-68-worker-research-20261224.zip",
           "member": "Worker每步耗時.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -983,7 +1152,7 @@
         {
           "archive": "索敵查表與整隊到達-重跑.zip",
           "member": "openbw-arrival/arrival.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1067,7 +1236,7 @@
         {
           "archive": "索敵查表與整隊到達-重跑.zip",
           "member": "web-table/results/phase.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         },
         {
           "archive": "十字對衝-索敵規則與效能-數據與重跑.zip",
@@ -1096,7 +1265,7 @@
         {
           "archive": "Valkyrie-F73-followup.zip",
           "member": "valkyrie-f73-supplement.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1120,7 +1289,7 @@
         {
           "archive": "距離包絡研究-重跑資料.zip",
           "member": "候選剪枝量.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1132,7 +1301,7 @@
         {
           "archive": "十字對衝-v6-60-索敵三案-數據與重跑.zip",
           "member": "sorted-results/十字對衝-v6-60-索敵三案與欠步.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1144,7 +1313,7 @@
         {
           "archive": "十字對衝－索敵與碰撞研究.zip",
           "member": "對照圖與統計/十秒加壓與補跑時間軸.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1156,7 +1325,7 @@
         {
           "archive": "距離包絡研究-重跑資料.zip",
           "member": "欠步時序.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1168,7 +1337,7 @@
         {
           "archive": "距離包絡研究-重跑資料.zip",
           "member": "每步耗時.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1180,7 +1349,7 @@
         {
           "archive": "十字對衝－索敵與碰撞研究.zip",
           "member": "對照圖與統計/目標鎖定時間軸.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1192,7 +1361,7 @@
         {
           "archive": "十字對衝－索敵與碰撞研究.zip",
           "member": "對照圖與統計/索敵與碰撞分相圖.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     }
