@@ -1,0 +1,7 @@
+F77 verifier rerun 2026-12-26 (Taiwan)
+Node: v24.24.0
+Worker Git blob: f21ada4ec1e7eb82c546d747d64c934c59edb609
+Command: node verify-two-fixtures.mjs /path/to/dev02-four-seats/verify-record-v676.worker.mjs
+{"fixture":"f77-no-bots-54000-accepted.json","ok":true,"version":77,"seed":20261126,"ticks":54000,"expected":"5cbacec3","actual":"5cbacec3","winner":null}
+{"fixture":"f77-no-bots-54001-rejected-ticks.json","ok":false,"code":"ticks","message":"可驗證的步數為 0 至 54000。"}
+Exit: 0

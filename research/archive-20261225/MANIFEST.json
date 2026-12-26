@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T13:46:41.285Z",
+  "as_of": "2026-12-26T13:48:19.613Z",
   "status": "complete",
-  "total_files": 263,
-  "complete_files": 263,
-  "total_parts": 556,
-  "uploaded_parts": 556,
+  "total_files": 265,
+  "complete_files": 265,
+  "total_parts": 558,
+  "uploaded_parts": 558,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -6261,6 +6261,38 @@
           "size": 677,
           "sha256": "611161b5afca1770ce64b244130a34ccd66bdbf8dc8cabe5329db565c62ff2cb",
           "git_blob": "043014b5d0841a1d6b7c4c045cac02f31429d3d7",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "verify-two-fixtures.mjs",
+      "size": 1439,
+      "sha256": "654058bc1790d2f887d18b32ff50bc41932d6c823aa8ac6db50a6117e8737744",
+      "original_sha256": "654058bc1790d2f887d18b32ff50bc41932d6c823aa8ac6db50a6117e8737744",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/verify-two-fixtures.mjs",
+          "size": 1439,
+          "sha256": "654058bc1790d2f887d18b32ff50bc41932d6c823aa8ac6db50a6117e8737744",
+          "git_blob": "af95cc856851511c73e2bf460b63656f97c7af7f",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "verify-two-fixtures-results.txt",
+      "size": 496,
+      "sha256": "7f83921707c4fc477e3c5e543cf812d0e94981a22db07b951a6ca3bb9a530c84",
+      "original_sha256": "7f83921707c4fc477e3c5e543cf812d0e94981a22db07b951a6ca3bb9a530c84",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/verify-two-fixtures-results.txt",
+          "size": 496,
+          "sha256": "7f83921707c4fc477e3c5e543cf812d0e94981a22db07b951a6ca3bb9a530c84",
+          "git_blob": "f13eda4ebae810de25c59800cbc36cab8fecac68",
           "status": "uploaded"
         }
       ]
