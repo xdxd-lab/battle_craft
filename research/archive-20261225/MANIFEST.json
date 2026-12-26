@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T00:20:22.009Z",
+  "as_of": "2026-12-26T00:30:37.726Z",
   "status": "complete",
-  "total_files": 226,
-  "complete_files": 226,
-  "total_parts": 467,
-  "uploaded_parts": 467,
+  "total_files": 230,
+  "complete_files": 230,
+  "total_parts": 472,
+  "uploaded_parts": 472,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5305,6 +5305,77 @@
           "size": 5179,
           "sha256": "b06266aa568d56b7e13932cd31af903c29cb00b8fa86b574f4b21cc98bd63b76",
           "git_blob": "c2a1f686f0f3a699ce7c71997c8babd1f84bed14",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-TowerPhase-Sol-Ultra-20261226.zip",
+      "size": 3687445,
+      "sha256": "83ad7bb4f7c5a44415e444dec895c6b118098769b7e5edf5a147703bca7d019d",
+      "original_sha256": "83ad7bb4f7c5a44415e444dec895c6b118098769b7e5edf5a147703bca7d019d",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/parts/BattleCraft-F77-TowerPhase-Sol-Ultra-20261226.zip/BattleCraft-F77-TowerPhase-Sol-Ultra-20261226.zip.part001",
+          "size": 2400000,
+          "sha256": "b1358b2683948453b54c1b78794ac52957049020de8ca6aa898d7a7ae9015700",
+          "git_blob": "655c4afc8a470e822bb7b1213d21d0ab8fbe120b",
+          "status": "uploaded"
+        },
+        {
+          "path": "archives/parts/BattleCraft-F77-TowerPhase-Sol-Ultra-20261226.zip/BattleCraft-F77-TowerPhase-Sol-Ultra-20261226.zip.part002",
+          "size": 1287445,
+          "sha256": "91d431f25f49ee66536e282f20e4a39191215cbdfe4af15e41df53f792f04340",
+          "git_blob": "565a93de326a3aed444a3c65847a449493ae8ab5",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Tower-phase-Sol-Ultra-20261226.md",
+      "size": 9042,
+      "sha256": "209919d09012ef3e08db705d0aaf6bf2fe26609e64854a3c95c798a9bb62631f",
+      "original_sha256": "209919d09012ef3e08db705d0aaf6bf2fe26609e64854a3c95c798a9bb62631f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/Tower-phase-Sol-Ultra-20261226.md",
+          "size": 9042,
+          "sha256": "209919d09012ef3e08db705d0aaf6bf2fe26609e64854a3c95c798a9bb62631f",
+          "git_blob": "dd762b7be47a66f359705a2ae282f65d66b79868",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Tower-phase-and-delivery-F77-20261226.png",
+      "size": 262739,
+      "sha256": "c5449d68dc65da3eeb9eb40aa184fc2f766527defd15610134ea04a190cc630a",
+      "original_sha256": "c5449d68dc65da3eeb9eb40aa184fc2f766527defd15610134ea04a190cc630a",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/Tower-phase-and-delivery-F77-20261226.png",
+          "size": 262739,
+          "sha256": "c5449d68dc65da3eeb9eb40aa184fc2f766527defd15610134ea04a190cc630a",
+          "git_blob": "b4fde8e348525cc601cf214d41f45a0bdcc4d277",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "Tower-priority-and-shared-RNG-F77-20261226.png",
+      "size": 154972,
+      "sha256": "6f12ff7ade05b3d3fe56e943fec890a75f1d6d70a95d6b5b174bd916449e9567",
+      "original_sha256": "6f12ff7ade05b3d3fe56e943fec890a75f1d6d70a95d6b5b174bd916449e9567",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/Tower-priority-and-shared-RNG-F77-20261226.png",
+          "size": 154972,
+          "sha256": "6f12ff7ade05b3d3fe56e943fec890a75f1d6d70a95d6b5b174bd916449e9567",
+          "git_blob": "b017f5fc826e26e0d846574e3b21db6c4568c393",
           "status": "uploaded"
         }
       ]
