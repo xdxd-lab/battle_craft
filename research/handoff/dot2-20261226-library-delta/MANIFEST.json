@@ -3,22 +3,22 @@
   "started_from": "e6a7054a4f1c95518070692537e05cb82ddcac86",
   "release_status": "research archive only; main/Pages unchanged",
   "public_data_policy": "Publish original project research and synthetic game UI. Exclude user replay recordings, external assets, personal/account identifiers.",
-  "recorded_at": "2026-12-26T13:58:06.649Z",
-  "state": "intermediate checkpoint",
+  "recorded_at": "2026-12-26T14:00:36.035Z",
+  "state": "complete within the described scope",
   "selected_standalone_files": 44,
-  "archived_standalone_files": 36,
-  "archived_standalone_bytes": 23119882,
-  "pending_uploads": [
-    "Halo-F75-control-order-research.zip",
-    "corsair-f75-route-cadence-study.zip",
-    "corsair-natural-order-f74-study.zip",
-    "corsair-v672-offset-cadence.zip",
-    "shop-01-before.png",
-    "shop-04-waiting.png",
-    "shop-05-cancel.png",
-    "shop-light-04-waiting.png"
-  ],
+  "archived_standalone_files": 44,
+  "archived_standalone_bytes": 44384563,
+  "pending_uploads": [],
   "files": [
+    {
+      "name": "Halo-F75-control-order-research.zip",
+      "path": "files/Halo-F75-control-order-research.zip",
+      "size_bytes": 2760438,
+      "sha256": "a7fea2e0949ce5f2e8e4b86b13a09bce2e854c5fcb17c0ad8221311981ec249b",
+      "git_blob": "631e39702305a5ab54d61c7ec4f25da28aa5748e",
+      "created_at": "2026-12-24T12:00:20.181176+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
     {
       "name": "Mixed-front-and-rear.png",
       "path": "files/Mixed-front-and-rear.png",
@@ -47,6 +47,15 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "corsair-f75-route-cadence-study.zip",
+      "path": "files/corsair-f75-route-cadence-study.zip",
+      "size_bytes": 3940846,
+      "sha256": "12db4dd56580ab887224a8a21ebdc9d6aa47203aa376ddd50da8c6fe0970b2e1",
+      "git_blob": "401ec28c755222f82f6b50a8bbf2eba23de5f1c4",
+      "created_at": "2026-12-24T12:07:58.420568+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "corsair-fixed-offset-f74-candidate.zip",
       "path": "files/corsair-fixed-offset-f74-candidate.zip",
       "size_bytes": 1116540,
@@ -56,12 +65,39 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "corsair-natural-order-f74-study.zip",
+      "path": "files/corsair-natural-order-f74-study.zip",
+      "size_bytes": 2891587,
+      "sha256": "f900bd235dccd1994c3f1ac469e01afb8af961e1aa468847f1bd2fe6c78c769f",
+      "git_blob": "d954513d125659f383643cc11c75433dd4b63a7d",
+      "created_at": "2026-12-24T11:41:11.625701+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "corsair-v672-offset-cadence.zip",
+      "path": "files/corsair-v672-offset-cadence.zip",
+      "size_bytes": 3844965,
+      "sha256": "1ab54fbf76c48c3919b1c25f96680f68b3228255d8aebb7393a5162d55e5ac30",
+      "git_blob": "c84a4856a60a155a6f8edf913dc53b7e3a2eeafb",
+      "created_at": "2026-12-24T10:44:38.361814+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "lag-same-match.png",
       "path": "files/lag-same-match.png",
       "size_bytes": 259048,
       "sha256": "9232037a1cf2dff9a22eb1570a7f397c8dbb5b934ae1148aa3f417e2fd50eabc",
       "git_blob": "dfd3cd36d21babdbe45037cca12a933e613755ee",
       "created_at": "2026-12-13T11:44:07.784484+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-01-before.png",
+      "path": "files/shop-01-before.png",
+      "size_bytes": 1955135,
+      "sha256": "188cdeb043df81507b885d965725884cdbcc08b9fb1ddec3172837f6694534e0",
+      "git_blob": "22900137305b70a5ed24a511222587b23eacd4e7",
+      "created_at": "2026-12-08T07:15:51.281355+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
@@ -83,12 +119,39 @@
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
+      "name": "shop-04-waiting.png",
+      "path": "files/shop-04-waiting.png",
+      "size_bytes": 1943485,
+      "sha256": "c2a1dba64933a035bba4b5d561e1ce73d7c0c89c58a4d23b3486fed853089ba9",
+      "git_blob": "ca1edc89675cb4ac5b0d4b30cd19071e51fd38fb",
+      "created_at": "2026-12-08T07:15:56.246951+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-05-cancel.png",
+      "path": "files/shop-05-cancel.png",
+      "size_bytes": 1957622,
+      "sha256": "f90d865428369c711ea7c4d48aa1c717a6f9e782ade3d7f36a6871675e03b70f",
+      "git_blob": "46c0fa3efb9bc2f2377f48fbb67f0cdab11161fd",
+      "created_at": "2026-12-08T07:15:57.543686+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
       "name": "shop-light-02-afford.png",
       "path": "files/shop-light-02-afford.png",
       "size_bytes": 1932932,
       "sha256": "c21919187ff3e065764d0aeda8cad2352f971e4d8e79380e7dd28221cf1e2f12",
       "git_blob": "10fdbf190673bcca3ecc801e17011eaa2e1a746b",
       "created_at": "2026-12-08T07:20:58.368900+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "shop-light-04-waiting.png",
+      "path": "files/shop-light-04-waiting.png",
+      "size_bytes": 1970603,
+      "sha256": "efdcc8cb17298cd0a6621965357cb13d51299e020047e898e1a2899f074eb6ee",
+      "git_blob": "c574f0e8de916661a7ae71b4403623ee4004d25a",
+      "created_at": "2026-12-08T07:20:59.995154+00:00",
       "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
     },
     {
@@ -1164,7 +1227,7 @@
         {
           "archive": "corsair-v672-offset-cadence.zip",
           "member": "corsair-cadence.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1176,7 +1239,7 @@
         {
           "archive": "corsair-f75-route-cadence-study.zip",
           "member": "corsair-independent-clock-f75.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1188,7 +1251,7 @@
         {
           "archive": "corsair-v672-offset-cadence.zip",
           "member": "corsair-offset.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1200,7 +1263,7 @@
         {
           "archive": "corsair-f75-route-cadence-study.zip",
           "member": "corsair-route-and-staging-f75.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1212,7 +1275,7 @@
         {
           "archive": "Halo-F75-control-order-research.zip",
           "member": "halo-order-controls.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1224,7 +1287,7 @@
         {
           "archive": "corsair-natural-order-f74-study.zip",
           "member": "native-order-ledger.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1253,7 +1316,7 @@
         {
           "archive": "十字對衝－索敵與碰撞研究.zip::openbw-timing.zip",
           "member": "openbw-timing/split.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
@@ -1277,7 +1340,7 @@
         {
           "archive": "corsair-natural-order-f74-study.zip",
           "member": "web-natural-cadence.png",
-          "container_is_checkpointed": false
+          "container_is_checkpointed": true
         }
       ]
     },
