@@ -1,0 +1,1244 @@
+{
+  "type": "BattleCraft Dot #2 historical research backfill",
+  "started_from": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+  "release_status": "research archive only; main/Pages unchanged",
+  "public_data_policy": "Publish original project research and synthetic game UI. Exclude user replay recordings, external assets, personal/account identifiers.",
+  "recorded_at": "2026-12-26T13:54:57.502Z",
+  "state": "intermediate checkpoint",
+  "selected_standalone_files": 42,
+  "archived_standalone_files": 15,
+  "archived_standalone_bytes": 3173284,
+  "pending_uploads": [
+    "Halo-F75-control-order-research.zip",
+    "Valkyrie-F73-followup.zip",
+    "Valkyrie-F74-candidate.zip",
+    "corsair-f75-route-cadence-study.zip",
+    "corsair-fixed-offset-f74-candidate.zip",
+    "corsair-natural-order-f74-study.zip",
+    "corsair-v672-offset-cadence.zip",
+    "shop-01-before.png",
+    "shop-02-afford.png",
+    "shop-03-buying.png",
+    "shop-04-waiting.png",
+    "shop-05-cancel.png",
+    "shop-light-02-afford.png",
+    "shop-light-04-waiting.png",
+    "shop-rose-02-afford.png",
+    "shop-rose-03-buying.png",
+    "v6-60-卡頓來源對照.png",
+    "v6-68-worker-research-20261224.zip",
+    "v6-68-worker-ui-lab-smoke.zip",
+    "十字對衝-Worker數量與版本.png",
+    "十字對衝-Worker欠步時間軸.png",
+    "十字對衝-Worker等待與資料同步.png",
+    "十字對衝-v6-60-索敵三案-數據與重跑.zip",
+    "十字對衝－碰撞前探補測.zip",
+    "十字對衝－索敵與碰撞研究.zip",
+    "索敵查表與整隊到達-重跑.zip",
+    "距離包絡研究-重跑資料.zip"
+  ],
+  "files": [
+    {
+      "name": "Mixed-front-and-rear.png",
+      "path": "files/Mixed-front-and-rear.png",
+      "size_bytes": 123569,
+      "sha256": "501f04597860810c855050641a26facad353fa22011ebce6976b202a94c0cd28",
+      "git_blob": "f88d3d7ad7505b58d76f083701c596b695cc979f",
+      "created_at": "2026-12-21T14:05:31.958343+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "lag-same-match.png",
+      "path": "files/lag-same-match.png",
+      "size_bytes": 259048,
+      "sha256": "9232037a1cf2dff9a22eb1570a7f397c8dbb5b934ae1148aa3f417e2fd50eabc",
+      "git_blob": "dfd3cd36d21babdbe45037cca12a933e613755ee",
+      "created_at": "2026-12-13T11:44:07.784484+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-區域索敵對照.png",
+      "path": "files/v6-60-區域索敵對照.png",
+      "size_bytes": 210060,
+      "sha256": "abd843ef27e44c03b071c50d9262bf89e940e497e76e994dfea96b11ed2f2df7",
+      "git_blob": "525762b636ac0d601940171bbfc5201790cc99d6",
+      "created_at": "2026-12-12T02:33:08.031926+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-區域索敵測試與重跑.zip",
+      "path": "files/v6-60-區域索敵測試與重跑.zip",
+      "size_bytes": 190745,
+      "sha256": "0e10dddf58afb8c1e0d110fa74fa0292c0a91f7ab6d74428eff71f916e47cefa",
+      "git_blob": "82216a4097987f9ea8333e5865ee1969074d10d4",
+      "created_at": "2026-12-12T02:33:34.951235+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-呈現拆分.csv",
+      "path": "files/v6-60-呈現拆分.csv",
+      "size_bytes": 551901,
+      "sha256": "42a641f365bef0c7a39cdc849a5c923e848491a93edba373e8162f043548ca2e",
+      "git_blob": "04e9b3aceba1cc7fa93c2f0c114ef7f8d9c283b0",
+      "created_at": "2026-12-11T13:46:33.464869+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-呈現拆分對照.png",
+      "path": "files/v6-60-呈現拆分對照.png",
+      "size_bytes": 227723,
+      "sha256": "3e7a8d3dadbcb7d5f36e95c853051093d1cea5158447dd35fbb96f78d3d35ce2",
+      "git_blob": "2435cf2f8cd6cc0395ca7a652bdfc41fefaf8ab5",
+      "created_at": "2026-12-11T13:46:32.372059+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "v6-60-量測紀錄與重跑.zip",
+      "path": "files/v6-60-量測紀錄與重跑.zip",
+      "size_bytes": 177532,
+      "sha256": "e3825d83301625d6ebb3a12514d453064950cf7c9d9d547a21828e9098e634ef",
+      "git_blob": "3eb99ac6b5259837cee2bd767efc52ba5a2897c0",
+      "created_at": "2026-12-11T13:40:13.304443+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-Worker慢步與峰值.png",
+      "path": "files/十字對衝-Worker慢步與峰值.png",
+      "size_bytes": 109718,
+      "sha256": "f5951eebd4836be855a337dd5429570a92d0375bcb4d7f953cc07145b90c7315",
+      "git_blob": "83ea214120d0bb1b329946acc7d1b12dbbfd7777",
+      "created_at": "2026-12-19T21:35:11.196033+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-Worker瀏覽器欠步.png",
+      "path": "files/十字對衝-Worker瀏覽器欠步.png",
+      "size_bytes": 356909,
+      "sha256": "50d344c49383ee176bfc2fd43b0f299ae53c090de00ad870e167e94c7005eda2",
+      "git_blob": "684340ce1375d81c46a54370b62cf6ebe19e6780",
+      "created_at": "2026-12-19T21:35:09.847701+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-分區與近先索敵對照.png",
+      "path": "files/十字對衝-分區與近先索敵對照.png",
+      "size_bytes": 164681,
+      "sha256": "5cce1226237ce2ef0a89dac925ee8e86abf78dd14f938cef677d043eee22d775",
+      "git_blob": "4d3dab7c87acdaccd7e459573411b080b08a26f3",
+      "created_at": "2026-12-12T08:01:26.894535+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-索敵規則與效能-數據與重跑.zip",
+      "path": "files/十字對衝-索敵規則與效能-數據與重跑.zip",
+      "size_bytes": 286074,
+      "sha256": "2af30c75dbfe2b49eccf1ca469a7189a12522f2e097a6bb983e777ce3c745f98",
+      "git_blob": "783d5586a74e77c901484d9e46571ba08963668b",
+      "created_at": "2026-12-12T08:04:59.515699+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "十字對衝-預排索敵次序對照.png",
+      "path": "files/十字對衝-預排索敵次序對照.png",
+      "size_bytes": 104918,
+      "sha256": "1fd034b0912d6f41dea82c9a7d7d889ed399082faf37d39a7d0f07a4edc65f55",
+      "git_blob": "6f8dad196fc3d33e1e73a8366a96bf7c3fd8e6bf",
+      "created_at": "2026-12-12T08:06:43.333180+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "巨人一代參考修訂.png",
+      "path": "files/巨人一代參考修訂.png",
+      "size_bytes": 199115,
+      "sha256": "96ba91267536ac0285c7067524e3d787fc2cce3d01a91bc7253d09fe0ea6dfc4",
+      "git_blob": "c1cb9f35d1d84fba40ce0d4a52b504ba287223c4",
+      "created_at": "2026-12-06T20:56:46.812312+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "巨人新舊對照.png",
+      "path": "files/巨人新舊對照.png",
+      "size_bytes": 196177,
+      "sha256": "ef627a910b3e5ff7f5fde6027f9cbe3d1f3b1374dcf7a01655f0fca1bd73e513",
+      "git_blob": "94dff4c6692a744175643872cfc687f328fd5448",
+      "created_at": "2026-12-06T20:40:14.259540+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    },
+    {
+      "name": "星海爭霸一代官網三族查核.md",
+      "path": "files/星海爭霸一代官網三族查核.md",
+      "size_bytes": 15114,
+      "sha256": "b6c24b2811957b72c842f494c98d142c1d9aa63b373a647e3b9bc9ab8187a9e2",
+      "git_blob": "e1d3e70b8c32208d683624b7b9c0b674ab2361cc",
+      "created_at": "2026-12-06T20:56:20.744473+00:00",
+      "source": "Project-generated research or UI artifact; original bytes, no account IDs or private chat links in this index."
+    }
+  ],
+  "byte_verified_prior_archive": [
+    {
+      "name": "ground-recovery-v674.png",
+      "size_bytes": 230839,
+      "sha256": "5fe44475abbd29b950fb67e981fc5d305a837f0501e59019d3895323cb4cd352",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-ground-recovery.zip",
+          "member": "ground-recovery-v674.png"
+        }
+      ]
+    },
+    {
+      "name": "air-transfer-attack.png",
+      "size_bytes": 203099,
+      "sha256": "560fdcf395b3e8e70b6cfc97ad0e445f662913d81c548558baf11bb9d0730576",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-air-flight-lifecycle-research.zip",
+          "member": "air-transfer-attack.png"
+        }
+      ]
+    },
+    {
+      "name": "corsair-audit.png",
+      "size_bytes": 156346,
+      "sha256": "c650a60254720b5cbc0fe20faa012d2efd7e8d221d1ec56539050b2983e43773",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F72-air-splash-audit-20261224.zip",
+          "member": "corsair-audit.png"
+        }
+      ]
+    },
+    {
+      "name": "01-原圖固定揭露範圍.png",
+      "size_bytes": 233694,
+      "sha256": "d36d93ac70c77dfcb39a5d049b57de2a9f8ccf71ec653e194ef601ede53607ed",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v669-old-target-retention-20261224.zip",
+          "member": "01-原圖固定揭露範圍.png"
+        }
+      ]
+    },
+    {
+      "name": "phase-comparison-zh.png",
+      "size_bytes": 308618,
+      "sha256": "e49e96f895f4eb43da678053b6f5e72902fdb3f7801b84f807003c847730dfef",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-arrival-phase-night.zip",
+          "member": "phase-comparison-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "air-grid-phase.png",
+      "size_bytes": 244771,
+      "sha256": "64764f02b5f5135975f65384b167173cff9e2491ec4996bd0d9212c13fe0b0de",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v668-air-repulse-grid-phase.zip",
+          "member": "air-grid-phase.png"
+        }
+      ]
+    },
+    {
+      "name": "01-phase-ideal.png",
+      "size_bytes": 407156,
+      "sha256": "40b03d06314f8cb2bcb8868163dbc20c6d5a301907bbd813b058df2744132c2d",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-purchase-phase-continuous-1224.zip",
+          "member": "plots/01-phase-ideal.png"
+        }
+      ]
+    },
+    {
+      "name": "occupancy-key-cross-clear.png",
+      "size_bytes": 252143,
+      "sha256": "d2e09cbe1ecb28d0a636223dfc214b9066953fb27080360d98604555cf237a06",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "bc-v660-cross-clear.zip",
+          "member": "occupancy-key-cross-clear.png"
+        }
+      ]
+    },
+    {
+      "name": "natural-exposure-zh.png",
+      "size_bytes": 340644,
+      "sha256": "e5456bda7927511afdf84b852248e9e507d04003c420c8714d9e3ba6fc5f6078",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-full.zip",
+          "member": "natural-exposure-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-results.zip",
+          "member": "natural-exposure-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "03-狂戰士同一輪雙刀換靶.png",
+      "size_bytes": 131517,
+      "sha256": "1d86256af85b68cf35402451a955ab100b947ec455e89295c1a3e32f958488c4",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v675-accepted-attack-order-phase-research.zip",
+          "member": "03-狂戰士同一輪雙刀換靶.png"
+        }
+      ]
+    },
+    {
+      "name": "halo-last-slot.png",
+      "size_bytes": 242029,
+      "sha256": "422d003441e9aac75eae7c4724c2426592ef34e737ddc6eb181ac3c780c0f963",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Halo-cap-order-and-scarab-scourge-lifecycle.zip",
+          "member": "halo-last-slot.png"
+        }
+      ]
+    },
+    {
+      "name": "03-掠奪者彈艙與巨人換靶.png",
+      "size_bytes": 217453,
+      "sha256": "10f8a14816c425faef1deb4eb01c79d54063aece54cc4b3b0fe79ae498def56e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+          "member": "03-掠奪者彈艙與巨人換靶.png"
+        }
+      ]
+    },
+    {
+      "name": "04-正常補給與空艙實際頻率.png",
+      "size_bytes": 179765,
+      "sha256": "4dc4a2941e5c8f12e10402eadb86ba22fe2ed7d5322623de280cbc0d53fd0fc3",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+          "member": "04-正常補給與空艙實際頻率.png"
+        }
+      ]
+    },
+    {
+      "name": "burst-f34-zh.png",
+      "size_bytes": 86018,
+      "sha256": "42c6f047f389db14cdf044d473259e9e3ef49cb24e84addcf6114d03217caec1",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-arrival-phase-night.zip",
+          "member": "burst-f34-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "ground-pressure-path-v674.png",
+      "size_bytes": 330254,
+      "sha256": "a0f3d6a236f5eabf746f151f139055428b4eb708ccaafa15a4df2ca196a85a02",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-ground-recovery-round2.zip",
+          "member": "ground-pressure-path-v674.png"
+        }
+      ]
+    },
+    {
+      "name": "tower-comparison.png",
+      "size_bytes": 234915,
+      "sha256": "3f7bde566a1906911e1d2be9bd9dba5350412421a6b3633788c3882cfb86af71",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-tower-source-cadence-and-geometry-research.zip",
+          "member": "tower-comparison.png"
+        }
+      ]
+    },
+    {
+      "name": "02-shared-global-wake.png",
+      "size_bytes": 218105,
+      "sha256": "2fccfeed82ac5f604964697c239dce2631174f0499e10fdfd10ac6d50e297e8a",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-trigger-scheduler-1224.zip",
+          "member": "plots/02-shared-global-wake.png"
+        }
+      ]
+    },
+    {
+      "name": "03-all18-affordability.png",
+      "size_bytes": 195923,
+      "sha256": "8b11156ea45d1dbad138466285c55961e4e38ac7c5359e5d1433e104b5f62af8",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-trigger-scheduler-1224.zip",
+          "member": "plots/03-all18-affordability.png"
+        }
+      ]
+    },
+    {
+      "name": "03-full-web-battle.png",
+      "size_bytes": 464418,
+      "sha256": "50458fc70144b70d5239475e5b8bdef2842457e97f4e01e5df086307c7848d12",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-purchase-phase-continuous-1224.zip",
+          "member": "plots/03-full-web-battle.png"
+        }
+      ]
+    },
+    {
+      "name": "purchase-timing.png",
+      "size_bytes": 145790,
+      "sha256": "f6de24359d05b703f1fd5c8479dd4d428e9ede43fa383fda6ad73324e2d3c6ac",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v668-time-economy-audit.zip",
+          "member": "purchase-timing.png"
+        }
+      ]
+    },
+    {
+      "name": "arrival-crossing.png",
+      "size_bytes": 198534,
+      "sha256": "80978de2ae79f9f399f0af8d27e3d5233a5a08def7c73707f92c196cce66ac91",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "battlecraft-ground-arrival-study.zip",
+          "member": "arrival-crossing.png"
+        }
+      ]
+    },
+    {
+      "name": "03-自然對局兵力曲線.png",
+      "size_bytes": 333346,
+      "sha256": "af20ade44f755cffcd51b4c5b10cbf5708e2a9683f39e7dbd3072ec7ff455ae6",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v669-old-target-retention-20261224.zip",
+          "member": "03-自然對局兵力曲線.png"
+        }
+      ]
+    },
+    {
+      "name": "ground-order-recovery-v674.png",
+      "size_bytes": 136751,
+      "sha256": "e55f765f7c0f6eb6f5467ae5c5c600344b903802794f1298f1f24cb5dcf08bb8",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-ground-recovery-round2.zip",
+          "member": "ground-order-recovery-v674.png"
+        }
+      ]
+    },
+    {
+      "name": "網頁版補彈節拍與效能.png",
+      "size_bytes": 141787,
+      "sha256": "727fddfe6ed195865da8c293173a09da844afbf091b9125eeec4a76e514d4ef5",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-掠奪者補彈對照-20261222.zip",
+          "member": "網頁版補彈節拍與效能.png"
+        }
+      ]
+    },
+    {
+      "name": "economy-trigger-comparison.png",
+      "size_bytes": 172781,
+      "sha256": "f8531d7ec3d7f6ff37b7589f527d53b03a568fdad78cf32f4fb03dcf842dada2",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-2009-trigger-economy-phase-addendum.zip",
+          "member": "economy-trigger-comparison.png"
+        }
+      ]
+    },
+    {
+      "name": "03-為什麼會轉向女武神.png",
+      "size_bytes": 164801,
+      "sha256": "c517faca2f58dd39c163d7a33821da09836485143396e8380a6a6cdf1508428c",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-F75-targeting-order-research.zip",
+          "member": "03-為什麼會轉向女武神.png"
+        }
+      ]
+    },
+    {
+      "name": "01-three-clock-comparison.png",
+      "size_bytes": 387055,
+      "sha256": "a2a549071cb4dc303a1c34bbbea692e554eaf3e76ed4ed0c6051a667ff042893",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-trigger-scheduler-1224.zip",
+          "member": "plots/01-three-clock-comparison.png"
+        }
+      ]
+    },
+    {
+      "name": "air-native-mechanisms.png",
+      "size_bytes": 284059,
+      "sha256": "2878c6437a1478bbb8718fefdfc919270e1e823eda54efc1cf971eb7544b21b8",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v668-air-native-model-report.zip",
+          "member": "air-native-mechanisms.png"
+        }
+      ]
+    },
+    {
+      "name": "01-巨人與掠奪者-真實出手.png",
+      "size_bytes": 200185,
+      "sha256": "2fe26f5fd5a6f4db3c0aaa386156da80022e2100f87aaa94655109435a71ff00",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+          "member": "01-巨人與掠奪者-真實出手.png"
+        }
+      ]
+    },
+    {
+      "name": "valkyrie-volley.png",
+      "size_bytes": 121101,
+      "sha256": "fb7e46aa3288b074240cb2cb7a11ab97848b44405cb6e1de92cffe6c0227dca7",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F72-air-splash-audit-20261224.zip",
+          "member": "valkyrie-volley.png"
+        }
+      ]
+    },
+    {
+      "name": "02-索敵規則分離對照.png",
+      "size_bytes": 132321,
+      "sha256": "06814a42f305fc80d21640bf769a771f563fc23ffb34a70090af0787c0a82d2c",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v669-old-target-retention-20261224.zip",
+          "member": "02-索敵規則分離對照.png"
+        }
+      ]
+    },
+    {
+      "name": "shared-clock-zh.png",
+      "size_bytes": 299893,
+      "sha256": "eae9703ac39a5ca699c37286ffc813f961b54e0945c4659d6be22cf8c9a3bcaf",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-full.zip",
+          "member": "shared-clock-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-results.zip",
+          "member": "shared-clock-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "R192-cutoff-geometry.png",
+      "size_bytes": 172708,
+      "sha256": "424143f3d7f2672521dff0be9f6137fbc7f095e9d664851d4eaa91f1b1043d74",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-distance-cutoff-1224-interim.zip",
+          "member": "out/R192-cutoff-geometry.png"
+        }
+      ]
+    },
+    {
+      "name": "air-field-vs-key.png",
+      "size_bytes": 84266,
+      "sha256": "15c36fa1c9ee669b22d20704e6c817d181e7c97ebf1a3ff2ee0d20ba7df3206e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F72-airkeys-and-repulsion.zip",
+          "member": "air-field-vs-key.png"
+        }
+      ]
+    },
+    {
+      "name": "staging-capacity.png",
+      "size_bytes": 169807,
+      "sha256": "0fd06991fc02baaba9258dde20ac3605dd49ab3694fa1c2aa4d7443a4050d1a8",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-SPEED-staging-thresholds-1224.zip",
+          "member": "out/staging-capacity.png"
+        }
+      ]
+    },
+    {
+      "name": "web-alert-zh.png",
+      "size_bytes": 98476,
+      "sha256": "b77ba17406c8384112826f381e547083ca72dd6db353b8a808db6fa928e53781",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-full.zip",
+          "member": "web-alert-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-results.zip",
+          "member": "web-alert-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "transfer-phases.png",
+      "size_bytes": 85096,
+      "sha256": "34bae44d916da244f672122b4a8516f41fa1bfda5f8335bfa389662898252394",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-SPEED-partial-transfer-1224.zip",
+          "member": "out/transfer-phases.png"
+        }
+      ]
+    },
+    {
+      "name": "R192-horizontal-cutoff.csv",
+      "size_bytes": 5414,
+      "sha256": "788c5517a63fb090c177004905eafdbe0cfa90cdfde234f0bbe440657a7e306d",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-distance-cutoff-1224-interim.zip",
+          "member": "out/R192-horizontal-cutoff.csv"
+        }
+      ]
+    },
+    {
+      "name": "air-landing.png",
+      "size_bytes": 153952,
+      "sha256": "494926492a8de1bf5b2e25e70344b10ae17d91b1d8fc8c08c215e7a540e963ca",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-Air-Landing-20261224.zip",
+          "member": "air-landing.png"
+        }
+      ]
+    },
+    {
+      "name": "early-late-clock-zh.png",
+      "size_bytes": 81116,
+      "sha256": "0cf89fb9432b7d2d62d83ae6cc539f592e429e673c4e3a461df42395f32c4849",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-full.zip",
+          "member": "early-late-clock-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-order-clock-results.zip",
+          "member": "early-late-clock-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "air-lifecycle-timeline.png",
+      "size_bytes": 201004,
+      "sha256": "a3701510f642fd1e71b023edd8e6a8f06f503797da4c516a8b16c158a20c47ad",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-air-flight-lifecycle-research.zip",
+          "member": "air-lifecycle-timeline.png"
+        }
+      ]
+    },
+    {
+      "name": "Replay-phase-breakdown.png",
+      "size_bytes": 179283,
+      "sha256": "ff6ac89389084fd10ad008568187afc0a68cbc7f65bd6edda616216f91f1933d",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-20261222-0200-研究對照.zip",
+          "member": "phase/Replay-phase-breakdown.png"
+        }
+      ]
+    },
+    {
+      "name": "route-morning.png",
+      "size_bytes": 134414,
+      "sha256": "e21e0164b9bbbfa442c2a60db3b92bd003f5eeeab85651c930ec4ef1578c94f3",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-routing-20261222.zip",
+          "member": "route-morning.png"
+        }
+      ]
+    },
+    {
+      "name": "release-timeline.png",
+      "size_bytes": 152676,
+      "sha256": "8552434027aac9bf65f1e3db3dfd81d7077b987a42a6ea91727cbba706d7c83f",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v668-weapon-commitment-matrix.zip",
+          "member": "release-timeline.png"
+        }
+      ]
+    },
+    {
+      "name": "02-source-phase-timeline.png",
+      "size_bytes": 222901,
+      "sha256": "2413c66ee135850b642723c43668e5d4ecc79d857bf501f115914ba93f3d1835",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-purchase-phase-continuous-1224.zip",
+          "member": "plots/02-source-phase-timeline.png"
+        }
+      ]
+    },
+    {
+      "name": "state-oracle-zh.png",
+      "size_bytes": 291413,
+      "sha256": "d98eefe03944adeb79b67425559ad4b3a7f3e39520eb39c965cbc6a8b5e7a05a",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-full.zip",
+          "member": "state-oracle-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-results.zip",
+          "member": "state-oracle-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "ablation-zh.png",
+      "size_bytes": 106047,
+      "sha256": "ce9a5bde5324ff49e312e061367cc8d139228d44acfd3879a3b069efd0191784",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Scourge-arrival-phase-night.zip",
+          "member": "ablation-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "destination-timeline.png",
+      "size_bytes": 133299,
+      "sha256": "b320dab74742aa3e539f1e7b0a740c6017c5b46ee915fa329d39ef2c2b37922d",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-SPEED-staging-thresholds-1224.zip",
+          "member": "out/destination-timeline.png"
+        }
+      ]
+    },
+    {
+      "name": "replay-two-engine-compare-TW.png",
+      "size_bytes": 222515,
+      "sha256": "1f4c2c2be612c56bf07c1d4b76fa2a5d1a9cd2a25b431025774dfae248d9300b",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-20261222-0200-研究對照.zip",
+          "member": "replay/replay-two-engine-compare-TW.png"
+        }
+      ]
+    },
+    {
+      "name": "ground-collision-causal.png",
+      "size_bytes": 171926,
+      "sha256": "a6b0761397e25149471f96905769fce03840286bff91dbe3a5f1c5c9491ba51e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-ground-collision-stage-20261224.zip",
+          "member": "ground-collision-causal.png"
+        }
+      ]
+    },
+    {
+      "name": "04-probe-table-comparison.png",
+      "size_bytes": 517829,
+      "sha256": "be36c65df19dc55fd4f27f62bd088f3524ef02cdf4057255a39e9a9937bd651e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-trigger-scheduler-1224.zip",
+          "member": "plots/04-probe-table-comparison.png"
+        }
+      ]
+    },
+    {
+      "name": "02-所有兵種重設相位敏感度.png",
+      "size_bytes": 213729,
+      "sha256": "dec400d03e4aa2de03ec36dbf332933b79d9ce27deb7e69edecb54a187d50e9e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v675-accepted-attack-order-phase-research.zip",
+          "member": "02-所有兵種重設相位敏感度.png"
+        }
+      ]
+    },
+    {
+      "name": "01-起手動畫與重查目標.png",
+      "size_bytes": 297452,
+      "sha256": "404ccb34fdb7fc11d338606596164eef3a1230edea30a03843a53e55632e21c5",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v675-accepted-attack-order-phase-research.zip",
+          "member": "01-起手動畫與重查目標.png"
+        }
+      ]
+    },
+    {
+      "name": "route-live-zh.png",
+      "size_bytes": 231397,
+      "sha256": "c7b6dce61a8feeb41438f2cf7690a8b65db00fa388d19d128669950987a8983e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-full.zip",
+          "member": "route-live-zh.png"
+        },
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-Scourge-state-results.zip",
+          "member": "route-live-zh.png"
+        }
+      ]
+    },
+    {
+      "name": "02-獨立候選與移動驗證.png",
+      "size_bytes": 146808,
+      "sha256": "9f3d49177f1219fc98a347287fe867195203da598966e69deb6d32fdbadf296b",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Goliath-Warbringer-Targeting.zip",
+          "member": "02-獨立候選與移動驗證.png"
+        }
+      ]
+    },
+    {
+      "name": "air-flight-fidelity.png",
+      "size_bytes": 208633,
+      "sha256": "703b06fe7541088d4c73242c1bbacdfae4affbe42c4334e56a43bd717d90b7e0",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-v674-air-flight-lifecycle-research.zip",
+          "member": "air-flight-fidelity.png"
+        }
+      ]
+    },
+    {
+      "name": "worker-real-replay-2x.png",
+      "size_bytes": 206907,
+      "sha256": "4065632f34ecd11fb4726eb67f4fe78d816527b5495b7048d47ebc2606b32158",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-20261222-0200-研究對照.zip",
+          "member": "worker/worker-real-replay-2x.png"
+        }
+      ]
+    },
+    {
+      "name": "halo-shared-lifetime.png",
+      "size_bytes": 125628,
+      "sha256": "f761284e0a7654ac3b70d40f92b086b07f919067272bc4b80bba72b71ca87c5b",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-Halo-cap-order-and-scarab-scourge-lifecycle.zip",
+          "member": "halo-shared-lifetime.png"
+        }
+      ]
+    },
+    {
+      "name": "route-compare.png",
+      "size_bytes": 137743,
+      "sha256": "e7b1f54faefbbbf63fa2124f5ae843429ddb9f31bf43c82ad890ec0ade1593f1",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-20261222-0200-研究對照.zip",
+          "member": "routing/route-compare.png"
+        }
+      ]
+    },
+    {
+      "name": "tower-direction-and-spore.png",
+      "size_bytes": 196777,
+      "sha256": "feb864272e16afa23ff1b2298383dc7a006c460fcb7536c4e98a629e268ea971",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F76-tower-source-cadence-and-geometry-research.zip",
+          "member": "tower-direction-and-spore.png"
+        }
+      ]
+    },
+    {
+      "name": "01-分項決定.csv",
+      "size_bytes": 73523,
+      "sha256": "3b545a8b91cd5237f7e79c86d1efc7a462402b886fc6383c6a169f0c2c8370f1",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-決策來源稽核資料.zip",
+          "member": "01-分項決定.csv"
+        }
+      ]
+    },
+    {
+      "name": "F75-cutoff-surviving-share.png",
+      "size_bytes": 172791,
+      "sha256": "d1c146ccc9eee049dcbe2036b2cf756148bc7e28e5340d36e0f877f04d904c4e",
+      "available_in": [
+        {
+          "baseline_commit": "e6a7054a4f1c95518070692537e05cb82ddcac86",
+          "archive": "BattleCraft-F75-distance-cutoff-1224-interim.zip",
+          "member": "out/F75-cutoff-surviving-share.png"
+        }
+      ]
+    }
+  ],
+  "byte_verified_embedded_in_delta": [
+    {
+      "name": "Worker欠步時間軸.png",
+      "size_bytes": 294775,
+      "sha256": "bd5583bbd70b7cbea808501bbbcd108cb41244dbc38d1ca2e0617150926fa1f1",
+      "available_in": [
+        {
+          "archive": "v6-68-worker-research-20261224.zip",
+          "member": "Worker欠步時間軸.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "Worker每步耗時.png",
+      "size_bytes": 171500,
+      "sha256": "845fb06c8518e44e814e15cdf45c41ad19916e3436049d032d8fd61d09fc1ce8",
+      "available_in": [
+        {
+          "archive": "v6-68-worker-research-20261224.zip",
+          "member": "Worker每步耗時.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "arrival.png",
+      "size_bytes": 249472,
+      "sha256": "6e0ce885dd249dcc096ca419b0f14c1b1dcc321397a99d0c1da996466a239a83",
+      "available_in": [
+        {
+          "archive": "索敵查表與整隊到達-重跑.zip",
+          "member": "openbw-arrival/arrival.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "corsair-cadence.png",
+      "size_bytes": 197756,
+      "sha256": "5183da4af459ddcfe77263a85cae5eb6d2099e92c36acaa6e9e829a53a95636a",
+      "available_in": [
+        {
+          "archive": "corsair-v672-offset-cadence.zip",
+          "member": "corsair-cadence.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "corsair-independent-clock-f75.png",
+      "size_bytes": 150737,
+      "sha256": "5cd8480551e9a5e486655e0f83cbadf12fe21fc18f7cf0412d9dc705055f8671",
+      "available_in": [
+        {
+          "archive": "corsair-f75-route-cadence-study.zip",
+          "member": "corsair-independent-clock-f75.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "corsair-offset.png",
+      "size_bytes": 153709,
+      "sha256": "a9120dcf5b4933709a3b1eb505d684c9a99458cc0525f531eeacf278584ccac3",
+      "available_in": [
+        {
+          "archive": "corsair-v672-offset-cadence.zip",
+          "member": "corsair-offset.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "corsair-route-and-staging-f75.png",
+      "size_bytes": 86986,
+      "sha256": "94ccea97acf5cdf7f09f43a937b3ed7382d8dd969d182bc9a6af3323c2d500e6",
+      "available_in": [
+        {
+          "archive": "corsair-f75-route-cadence-study.zip",
+          "member": "corsair-route-and-staging-f75.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "halo-order-controls.png",
+      "size_bytes": 172337,
+      "sha256": "aaf4a06e3c9bc033ef777af4b6d69ddb7d830a1c15c31bc601b54ad5bb257789",
+      "available_in": [
+        {
+          "archive": "Halo-F75-control-order-research.zip",
+          "member": "halo-order-controls.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "native-order-ledger.png",
+      "size_bytes": 204063,
+      "sha256": "bd871b91f676210305bf449cf46a0ff1bcb8f695a50b08d4a4aab0c70fc93ee9",
+      "available_in": [
+        {
+          "archive": "corsair-natural-order-f74-study.zip",
+          "member": "native-order-ledger.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "phase.png",
+      "size_bytes": 233480,
+      "sha256": "f59562e0fbca83708c8ac960b7bd0eb37a4cd923bbbc57acac9da9af06037baf",
+      "available_in": [
+        {
+          "archive": "索敵查表與整隊到達-重跑.zip",
+          "member": "web-table/results/phase.png",
+          "container_is_checkpointed": false
+        },
+        {
+          "archive": "十字對衝-索敵規則與效能-數據與重跑.zip",
+          "member": "near-first/results/phase.png",
+          "container_is_checkpointed": true
+        }
+      ]
+    },
+    {
+      "name": "split.png",
+      "size_bytes": 261652,
+      "sha256": "72ffa6dd8a69af5e6b9fc06997b4f39d77c975bd0f3815c112b7e7d5785f1413",
+      "available_in": [
+        {
+          "archive": "十字對衝－索敵與碰撞研究.zip::openbw-timing.zip",
+          "member": "openbw-timing/split.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "valkyrie-f73-supplement.png",
+      "size_bytes": 136331,
+      "sha256": "f7c68ba30eeb869db0b2b149f64965d6a51f815cb0c86e61b5095f25a55d4cfc",
+      "available_in": [
+        {
+          "archive": "Valkyrie-F73-followup.zip",
+          "member": "valkyrie-f73-supplement.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "web-natural-cadence.png",
+      "size_bytes": 133881,
+      "sha256": "91b66f218d68f4fec24c8f6d33578bea01de7d6bf6f04e002b7567f36e2cad10",
+      "available_in": [
+        {
+          "archive": "corsair-natural-order-f74-study.zip",
+          "member": "web-natural-cadence.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "候選剪枝量.png",
+      "size_bytes": 99215,
+      "sha256": "4c186a48d175986375783bdd07700a2a8b43171b5aa24f807e09d288f45504db",
+      "available_in": [
+        {
+          "archive": "距離包絡研究-重跑資料.zip",
+          "member": "候選剪枝量.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "十字對衝-v6-60-索敵三案與欠步.png",
+      "size_bytes": 200691,
+      "sha256": "991811feca17bd53614fb6e8bcf3cca6e305fb6146c5f2f7d6f994f7ca279a75",
+      "available_in": [
+        {
+          "archive": "十字對衝-v6-60-索敵三案-數據與重跑.zip",
+          "member": "sorted-results/十字對衝-v6-60-索敵三案與欠步.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "十秒加壓與補跑時間軸.png",
+      "size_bytes": 232274,
+      "sha256": "c02d9544af8dbcb710b4ffb1bce6ba06d0a6d021676e737f8859e352e70664cf",
+      "available_in": [
+        {
+          "archive": "十字對衝－索敵與碰撞研究.zip",
+          "member": "對照圖與統計/十秒加壓與補跑時間軸.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "欠步時序.png",
+      "size_bytes": 170185,
+      "sha256": "d6280151e7a5498bed0070cc4486c3221cd2b7c4d58e8c2bb901fc4828a3f09b",
+      "available_in": [
+        {
+          "archive": "距離包絡研究-重跑資料.zip",
+          "member": "欠步時序.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "每步耗時.png",
+      "size_bytes": 119851,
+      "sha256": "8a6d1825148090f81fea000315c9c83e7b8607f989f21cb60c95871fdbfc7526",
+      "available_in": [
+        {
+          "archive": "距離包絡研究-重跑資料.zip",
+          "member": "每步耗時.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "目標鎖定時間軸.png",
+      "size_bytes": 180394,
+      "sha256": "394d85cd2ed0ed8d3535451f3ec6c156e289a8efb9c32655472d8a31fde5063b",
+      "available_in": [
+        {
+          "archive": "十字對衝－索敵與碰撞研究.zip",
+          "member": "對照圖與統計/目標鎖定時間軸.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    },
+    {
+      "name": "索敵與碰撞分相圖.png",
+      "size_bytes": 154004,
+      "sha256": "dae671d9f87e5c53aaec72fc699cebe16c1d6bc0aa6362492c94ba3a82c79349",
+      "available_in": [
+        {
+          "archive": "十字對衝－索敵與碰撞研究.zip",
+          "member": "對照圖與統計/索敵與碰撞分相圖.png",
+          "container_is_checkpointed": false
+        }
+      ]
+    }
+  ],
+  "already_on_other_handoff_branch": [
+    {
+      "name": "BattleCraft-Blender-1080p.png",
+      "size_bytes": 2422671,
+      "sha256": "872fca7e4ea9210271e3d3d84aa78d00430e20fec1275d2e7762e8f9566a2ef2",
+      "commit": "6fb174cfb4b858876167bfd72d3b141950441475",
+      "existing_path": "handoff/2026-12-17/media/BattleCraft-Blender-1080p.png"
+    },
+    {
+      "name": "BattleCraft-Blender-turntable.mp4",
+      "size_bytes": 972256,
+      "sha256": "0d079659ad2a9224bd6bc49247a3febb571431868b67ea907261be53cc7855d1",
+      "commit": "6fb174cfb4b858876167bfd72d3b141950441475",
+      "existing_path": "handoff/2026-12-17/media/BattleCraft-Blender-turntable.mp4"
+    },
+    {
+      "name": "BattleCraft-場景信標-v001.png",
+      "size_bytes": 132005,
+      "sha256": "b60656234fcb610db1c264bc6f03a4692087e10094df9c86a4215f4178d31335",
+      "commit": "6fb174cfb4b858876167bfd72d3b141950441475",
+      "existing_path": "handoff/2026-12-17/media/BattleCraft-場景信標-v001.png"
+    },
+    {
+      "name": "Beacon-pilot-high.png",
+      "size_bytes": 710224,
+      "sha256": "79a35ab4eb6d0295bfc9b796c9bfdae3a76698ecb1a1e8af6227513f88bb5473",
+      "commit": "6fb174cfb4b858876167bfd72d3b141950441475",
+      "existing_path": "handoff/2026-12-17/art/signal-beacon/high-poly/signal-beacon.png"
+    }
+  ],
+  "already_on_other_branch_by_members": [
+    {
+      "archive": "BattleCraft-Beacon-Pilot-01.zip",
+      "members": 15,
+      "matched": 15,
+      "method": "Git blob SHA for each non-directory member",
+      "commit": "6fb174cfb4b858876167bfd72d3b141950441475",
+      "directory": "handoff/2026-12-17/art/signal-beacon/"
+    }
+  ],
+  "held_back": [
+    "Two attached real-player replay inputs: unique command sequences at a specific seed/time; no original or equivalent fixture is included.",
+    "Two historical sizing sheets include third-party sprite imagery; not redistributed."
+  ]
+}
