@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T00:04:29.722Z",
+  "as_of": "2026-12-26T00:20:22.009Z",
   "status": "complete",
-  "total_files": 225,
-  "complete_files": 225,
-  "total_parts": 466,
-  "uploaded_parts": 466,
+  "total_files": 226,
+  "complete_files": 226,
+  "total_parts": 467,
+  "uploaded_parts": 467,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5289,6 +5289,22 @@
           "size": 53077,
           "sha256": "bf2cc6d978dfd48e80e8a8c6044f2764a133bce72145c7e2bee4b918cadd0b39",
           "git_blob": "862cba94f158cd2087a6d553c340e8b6e2d4849d",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-ASTRA-SOL-GOLIATH-TOWER-PLAN-20261226.md",
+      "size": 5179,
+      "sha256": "b06266aa568d56b7e13932cd31af903c29cb00b8fa86b574f4b21cc98bd63b76",
+      "original_sha256": "b06266aa568d56b7e13932cd31af903c29cb00b8fa86b574f4b21cc98bd63b76",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BC-ASTRA-SOL-GOLIATH-TOWER-PLAN-20261226.md",
+          "size": 5179,
+          "sha256": "b06266aa568d56b7e13932cd31af903c29cb00b8fa86b574f4b21cc98bd63b76",
+          "git_blob": "c2a1f686f0f3a699ce7c71997c8babd1f84bed14",
           "status": "uploaded"
         }
       ]
