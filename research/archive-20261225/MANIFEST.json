@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T02:03:59.689Z",
+  "as_of": "2026-12-26T02:05:35.824Z",
   "status": "in_progress",
   "total_files": 257,
   "complete_files": 256,
   "total_parts": 550,
-  "uploaded_parts": 526,
+  "uploaded_parts": 538,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5996,73 +5996,85 @@
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part024",
           "size": 2400000,
           "sha256": "8e48b022ab03792a86ae5550c62750b4a57c6240b25b850a7c93567436284e58",
-          "status": "pending"
+          "git_blob": "420ff3c46dc19221ea8825752966ba6ae6b1f42b",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part025",
           "size": 2400000,
           "sha256": "630a8df89c4b9ec70c9e4ab9edb69fb61e97641e1ab265a89d3975f4646bd363",
-          "status": "pending"
+          "git_blob": "13ca73796ee6a80f6d5137bebdfb216de9dcb4e4",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part026",
           "size": 2400000,
           "sha256": "9b0b7dc17ccbdc80a8222438710ca9b3e2c3f1a6df82b002e5da7afc4a7cc70b",
-          "status": "pending"
+          "git_blob": "bda6d72984a0a71656a5da00c3d17710056a3048",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part027",
           "size": 2400000,
           "sha256": "c6ca0958fa05d8c30dd4a79f45121ea06fa34936a099ab92e58209d906fdd949",
-          "status": "pending"
+          "git_blob": "cadfe170366df728f68c761354e58e568eb08197",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part028",
           "size": 2400000,
           "sha256": "980616f7b8d5aa0f3ce8f68fc3b092cc08c144f92f335181767782aec05d06d7",
-          "status": "pending"
+          "git_blob": "938b610083f9db0ba4a18de141d34bb0b70ee8e5",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part029",
           "size": 2400000,
           "sha256": "a55532301d3da8dfeeb888bda56bbfeaf397cad6aa1607c5ab2e43adcb03f8c9",
-          "status": "pending"
+          "git_blob": "5237934426f2e387546ea189160b50c9a3cf0163",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part030",
           "size": 2400000,
           "sha256": "aaf5cd580bed96e5dcf28b37e5f24dbce3f7a08aa6c5b9954ae16f339c3afc13",
-          "status": "pending"
+          "git_blob": "b9b983034b10998d8ce2f95794e1623cbde572a8",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part031",
           "size": 2400000,
           "sha256": "a0150a6748e79af1a32ddf9a4cd1eaccb40024fce106ab19eb32595198aaea8c",
-          "status": "pending"
+          "git_blob": "cafd16d5539c582ad3d3486b2f354d8b8848ae91",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part032",
           "size": 2400000,
           "sha256": "3576b79b9678fc67ad08245678a94de68e6a3566b4370a9e9ca9783e49e16f01",
-          "status": "pending"
+          "git_blob": "5e7526bcbf4e51fd9b4580fdee8554a660a9ac51",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part033",
           "size": 2400000,
           "sha256": "2c84f33d69dd5d0d31c5ba3c2761dc988917997f5bea63e99a93eee096ed74e4",
-          "status": "pending"
+          "git_blob": "5a0e5e4e52e521c676fa4f1103172e703fb368e8",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part034",
           "size": 2400000,
           "sha256": "0a05fff31acfde337dcb853b8e204fa94cad9a75b31b27075c13b825e4fe80c3",
-          "status": "pending"
+          "git_blob": "db3f108551c062820f1c2f918c4b1f6a7b97f61a",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part035",
           "size": 2400000,
           "sha256": "52778d5083c429d7872cf61258fc6c7bacd7717b0e9b484fe61046e4d274fcda",
-          "status": "pending"
+          "git_blob": "a14dbef8fb4493d69ff375f810287e79ba66e5dd",
+          "status": "uploaded"
         },
         {
           "path": "archives/parts/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip/BattleCraft-F77-Retaliation-Phase-Astra-RAW-20261226.zip.part036",
