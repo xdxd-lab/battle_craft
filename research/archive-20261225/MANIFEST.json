@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T01:25:35.524Z",
+  "as_of": "2026-12-26T01:27:53.679Z",
   "status": "complete",
-  "total_files": 234,
-  "complete_files": 234,
-  "total_parts": 477,
-  "uploaded_parts": 477,
+  "total_files": 235,
+  "complete_files": 235,
+  "total_parts": 478,
+  "uploaded_parts": 478,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5447,6 +5447,22 @@
           "size": 338995,
           "sha256": "d9d6c90c4dc440cd262a3f2c825c3dc8ba845c6809f896b37f175b59e8442b2f",
           "git_blob": "c20eeb8e82d441be12fe138d9ab20bda173d2e24",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-All18-Structure-Fallback-20261226.zip",
+      "size": 12978,
+      "sha256": "a0eedde34b064d87b05cd2c5790c3e9191a5258017d29302dcc6a1b34ce83c55",
+      "original_sha256": "a0eedde34b064d87b05cd2c5790c3e9191a5258017d29302dcc6a1b34ce83c55",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-All18-Structure-Fallback-20261226.zip",
+          "size": 12978,
+          "sha256": "a0eedde34b064d87b05cd2c5790c3e9191a5258017d29302dcc6a1b34ce83c55",
+          "git_blob": "b90c472c136d6b35bf0fd2a05c8b03422b65a515",
           "status": "uploaded"
         }
       ]
