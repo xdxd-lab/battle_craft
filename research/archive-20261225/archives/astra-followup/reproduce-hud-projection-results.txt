@@ -1,0 +1,17 @@
+# Fixed F77 HUD projection replay results
+Date: 2026-12-26 Taipei
+Node: v24.24.0
+Command: node --no-warnings reproduce-hud-projection.mjs /path/to/pinned/battle_craft
+Exit code: 0
+Actual stdout:
+{"pin":"a409d44f623527cd03daec7b0489be03a986a64f","version":77,"node":"v24.24.0","sourceBlobs":{"dev02-four-seats/main.js":"9d0da7a04cb9909e7fa01de7eb63bde60b91a7ea","dev02-four-seats/arena.mjs":"d71827f7980a9ead761a3c8b129748c645e2469a","dev02-four-seats/sim.mjs":"89709861a9c297fc381c074bf8e55ac80687d9c6","dev05-layout/layout.mjs":"d937ea52e87e3e3ed3a6740a2bc9bbeddfc2fd21","dev05-layout/world.js":"63133080b9fa3467759ac0009708d65c857e9d03","dev02-four-seats/battle_craft-v6-76.html":"223f7ceb8c8ed19398a006e892d1be13ccb5d85a","dev02-four-seats/portrait-overview.js":"eb90b4f5780ad245a51ce7d9da264ceb35d475de"},"mode":"synthetic HUD rectangles and actual source geometry; no browser or physical device","shopH":110,"barLeft":12,"panelRight":12}
+{"fixture":"height-below","mode":"team-full-A","seat":null,"css":[844,403],"dossier":"closed","assumedBarWidth":150,"assumedPanelWidth":222,"safe":{"l":170,"t":7,"w":504,"h":259},"roadCenterCss":[422,126.09],"fitDistance":114.042,"expectedX":422}
+{"fixture":"height-above","mode":"team-full-A","seat":null,"css":[844,404],"dossier":"closed","assumedBarWidth":150,"assumedPanelWidth":222,"safe":{"l":170,"t":7,"w":674,"h":260},"roadCenterCss":[507,126.55],"fitDistance":114.042,"expectedX":507}
+{"fixture":"panel-closed","mode":"team-full-A","seat":null,"css":[1366,768],"dossier":"closed","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":20,"w":1156,"h":624},"roadCenterCss":[788,306.92],"fitDistance":114.042,"expectedX":788}
+{"fixture":"panel-open","mode":"team-full-A","seat":null,"css":[1366,768],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":20,"w":856,"h":624},"roadCenterCss":[638,308.336],"fitDistance":120.866,"expectedX":638}
+{"fixture":"width-below","mode":"team-full-A","seat":null,"css":[1099,700],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":222,"safe":{"l":210,"t":18,"w":889,"h":556},"roadCenterCss":[654.5,273.653],"fitDistance":114.042,"expectedX":654.5}
+{"fixture":"width-above","mode":"team-full-A","seat":null,"css":[1100,700],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":18,"w":590,"h":556},"roadCenterCss":[505,279.286],"fitDistance":152.479,"expectedX":505}
+{"fixture":"seat-west","mode":"team-near-A","seat":"W","css":[1366,768],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":20,"w":856,"h":624},"roadCenterCss":[627.543,282.255],"fitDistance":107.261,"expectedX":627.5}
+{"fixture":"seat-north","mode":"team-near-A","seat":"N","css":[1366,768],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":20,"w":856,"h":624},"roadCenterCss":[643.695,281.024],"fitDistance":107.261,"expectedX":643.7}
+{"fixture":"seat-none","mode":"team-near-A","seat":null,"css":[1366,768],"dossier":"open","assumedBarWidth":190,"assumedPanelWidth":280,"safe":{"l":210,"t":20,"w":856,"h":624},"roadCenterCss":[638,282.255],"fitDistance":107.261,"expectedX":638}
+{"fixture":"compressed-portrait-control","compressed":2.378640776699029,"desktop":0,"mode":"separate scale classifier; no camera or layout changes"}

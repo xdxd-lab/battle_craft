@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T13:48:19.613Z",
+  "as_of": "2026-12-26T13:55:31.626Z",
   "status": "complete",
-  "total_files": 265,
-  "complete_files": 265,
-  "total_parts": 558,
-  "uploaded_parts": 558,
+  "total_files": 267,
+  "complete_files": 267,
+  "total_parts": 560,
+  "uploaded_parts": 560,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -6293,6 +6293,38 @@
           "size": 496,
           "sha256": "7f83921707c4fc477e3c5e543cf812d0e94981a22db07b951a6ca3bb9a530c84",
           "git_blob": "f13eda4ebae810de25c59800cbc36cab8fecac68",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "reproduce-hud-projection.mjs",
+      "size": 6964,
+      "sha256": "a28bc6c25700b4e67dca4cbb005b700b7313b9eb826fc1bf3eec0674d9ffffc7",
+      "original_sha256": "a28bc6c25700b4e67dca4cbb005b700b7313b9eb826fc1bf3eec0674d9ffffc7",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/reproduce-hud-projection.mjs",
+          "size": 6964,
+          "sha256": "a28bc6c25700b4e67dca4cbb005b700b7313b9eb826fc1bf3eec0674d9ffffc7",
+          "git_blob": "9c58e72c0f2924e9b63712a51ca8e705a805a269",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "reproduce-hud-projection-results.txt",
+      "size": 3326,
+      "sha256": "3543f4345a16123b5eb6598e471d5cccc8f790c3de7027b06ac454c59d153c88",
+      "original_sha256": "3543f4345a16123b5eb6598e471d5cccc8f790c3de7027b06ac454c59d153c88",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/reproduce-hud-projection-results.txt",
+          "size": 3326,
+          "sha256": "3543f4345a16123b5eb6598e471d5cccc8f790c3de7027b06ac454c59d153c88",
+          "git_blob": "c4aaa602f45612b0fb052a8b10af72bcb492258d",
           "status": "uploaded"
         }
       ]
