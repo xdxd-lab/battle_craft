@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T02:07:00.049Z",
+  "as_of": "2026-12-26T02:21:30.343Z",
   "status": "complete",
-  "total_files": 257,
-  "complete_files": 257,
-  "total_parts": 550,
-  "uploaded_parts": 550,
+  "total_files": 259,
+  "complete_files": 259,
+  "total_parts": 552,
+  "uploaded_parts": 552,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -6165,6 +6165,38 @@
           "size": 2080264,
           "sha256": "ba07cb4bcc126388145db8de484c05b5891620e1aae5f331f300ab0e90c273e8",
           "git_blob": "4c134e3612bbed6c503bb5755a814ed5be57f6f9",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-FrameOnly-Replay-Gate-20261226.zip",
+      "size": 7225,
+      "sha256": "c35d1bd71153c127bb26c4e5e8e53cf0e16d886dda8d85717ac38a275ae16695",
+      "original_sha256": "c35d1bd71153c127bb26c4e5e8e53cf0e16d886dda8d85717ac38a275ae16695",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-FrameOnly-Replay-Gate-20261226.zip",
+          "size": 7225,
+          "sha256": "c35d1bd71153c127bb26c4e5e8e53cf0e16d886dda8d85717ac38a275ae16695",
+          "git_blob": "428c97a52fb9981ac86ef15020c9a1f41b8b7a5b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-F77-FRAMEONLY-REPLAY-GATE-20261226.md",
+      "size": 3002,
+      "sha256": "47ecc5c40eaf717755d360bba9db74054edc7ba0fcc2f19442a5224d5621a4ca",
+      "original_sha256": "47ecc5c40eaf717755d360bba9db74054edc7ba0fcc2f19442a5224d5621a4ca",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BC-F77-FRAMEONLY-REPLAY-GATE-20261226.md",
+          "size": 3002,
+          "sha256": "47ecc5c40eaf717755d360bba9db74054edc7ba0fcc2f19442a5224d5621a4ca",
+          "git_blob": "0491ac4bebfbc767676315d7b157c7605e23befe",
           "status": "uploaded"
         }
       ]
