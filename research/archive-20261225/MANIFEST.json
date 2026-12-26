@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T01:27:53.679Z",
+  "as_of": "2026-12-26T01:31:48.607Z",
   "status": "complete",
-  "total_files": 235,
-  "complete_files": 235,
-  "total_parts": 478,
-  "uploaded_parts": 478,
+  "total_files": 243,
+  "complete_files": 243,
+  "total_parts": 486,
+  "uploaded_parts": 486,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5463,6 +5463,134 @@
           "size": 12978,
           "sha256": "a0eedde34b064d87b05cd2c5790c3e9191a5258017d29302dcc6a1b34ce83c55",
           "git_blob": "b90c472c136d6b35bf0fd2a05c8b03422b65a515",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-ALL18-ACQUISITION-RESULTS-20261226.md",
+      "size": 9324,
+      "sha256": "32a97ca594d08cf04f48720b446261040947220789e549c0fe7bbaf346e78302",
+      "original_sha256": "32a97ca594d08cf04f48720b446261040947220789e549c0fe7bbaf346e78302",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BC-ALL18-ACQUISITION-RESULTS-20261226.md",
+          "size": 9324,
+          "sha256": "32a97ca594d08cf04f48720b446261040947220789e549c0fe7bbaf346e78302",
+          "git_blob": "0063ae6f1f53bc55379e4b4a10d385ba23ccd30c",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BC-ALL18-TARGETING-ATTRIBUTES-ASTRA-20261226.md",
+      "size": 25762,
+      "sha256": "b55656b70305570e78ee7bb31ed8ad241e2831a16fc6b4cf69836856bad5d992",
+      "original_sha256": "b55656b70305570e78ee7bb31ed8ad241e2831a16fc6b4cf69836856bad5d992",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BC-ALL18-TARGETING-ATTRIBUTES-ASTRA-20261226.md",
+          "size": 25762,
+          "sha256": "b55656b70305570e78ee7bb31ed8ad241e2831a16fc6b4cf69836856bad5d992",
+          "git_blob": "afd862f8607be03c1bb93b9b92853ece1dfdefed",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-All18-Targeting-Attributes-Astra-Ultra-20261226.zip",
+      "size": 120965,
+      "sha256": "2c830bbc551f7522d45d775a4c0aedec4236833acd10b459ab0a43e7bad416a6",
+      "original_sha256": "2c830bbc551f7522d45d775a4c0aedec4236833acd10b459ab0a43e7bad416a6",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-All18-Targeting-Attributes-Astra-Ultra-20261226.zip",
+          "size": 120965,
+          "sha256": "2c830bbc551f7522d45d775a4c0aedec4236833acd10b459ab0a43e7bad416a6",
+          "git_blob": "6decdcbf9045d51d66b3bd08b61ac3e18e9e5a79",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-All18-Targeting-Sol-20261226.zip",
+      "size": 1051943,
+      "sha256": "93c86c173266e2f6824bb75cac9287a8cfbb830e34a38b03aa875e28d48c7fb4",
+      "original_sha256": "93c86c173266e2f6824bb75cac9287a8cfbb830e34a38b03aa875e28d48c7fb4",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-All18-Targeting-Sol-20261226.zip",
+          "size": 1051943,
+          "sha256": "93c86c173266e2f6824bb75cac9287a8cfbb830e34a38b03aa875e28d48c7fb4",
+          "git_blob": "b5608362b156671aa5f630ba22e3f7ba6ae56a96",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "18-unit-acquisition-factors.png",
+      "size": 284059,
+      "sha256": "f45c948c204b60022ae2b1e6e65340002c409b259a4c862f55e911faad6ea25f",
+      "original_sha256": "f45c948c204b60022ae2b1e6e65340002c409b259a4c862f55e911faad6ea25f",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/18-unit-acquisition-factors.png",
+          "size": 284059,
+          "sha256": "f45c948c204b60022ae2b1e6e65340002c409b259a4c862f55e911faad6ea25f",
+          "git_blob": "33d37550424177ae7adc0463dab4038a82a78920",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "18-unit-acquisition-special-clocks.png",
+      "size": 178421,
+      "sha256": "da3f219e0439c564e22d80704aea9877bde31ad21b898bf5d5ba2cb3887a7086",
+      "original_sha256": "da3f219e0439c564e22d80704aea9877bde31ad21b898bf5d5ba2cb3887a7086",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/18-unit-acquisition-special-clocks.png",
+          "size": 178421,
+          "sha256": "da3f219e0439c564e22d80704aea9877bde31ad21b898bf5d5ba2cb3887a7086",
+          "git_blob": "9ff4695c51c9c2906e319fcb95bc2511c4a95a17",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "candidate-context.png",
+      "size": 117503,
+      "sha256": "a1ba426095ceedbeb0a373e5a5d198375573f4b3ab34a853788af5a76cd2e91e",
+      "original_sha256": "a1ba426095ceedbeb0a373e5a5d198375573f4b3ab34a853788af5a76cd2e91e",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/candidate-context.png",
+          "size": 117503,
+          "sha256": "a1ba426095ceedbeb0a373e5a5d198375573f4b3ab34a853788af5a76cd2e91e",
+          "git_blob": "4d97aa436623a311a4c87e245a2a478f2eab557b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "all-field-candidate-context.png",
+      "size": 83543,
+      "sha256": "cbfd5f86211b8d741e27943bd065f20ab59d9423776c601ac771dcdd78957d44",
+      "original_sha256": "cbfd5f86211b8d741e27943bd065f20ab59d9423776c601ac771dcdd78957d44",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/all-field-candidate-context.png",
+          "size": 83543,
+          "sha256": "cbfd5f86211b8d741e27943bd065f20ab59d9423776c601ac771dcdd78957d44",
+          "git_blob": "53c607a0135e2c3581de2ddcf35cbc86e4109d5b",
           "status": "uploaded"
         }
       ]
