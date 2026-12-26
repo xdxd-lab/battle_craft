@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T01:31:48.607Z",
+  "as_of": "2026-12-26T01:50:29.539Z",
   "status": "complete",
-  "total_files": 243,
-  "complete_files": 243,
-  "total_parts": 486,
-  "uploaded_parts": 486,
+  "total_files": 246,
+  "complete_files": 246,
+  "total_parts": 489,
+  "uploaded_parts": 489,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -5591,6 +5591,54 @@
           "size": 83543,
           "sha256": "cbfd5f86211b8d741e27943bd065f20ab59d9423776c601ac771dcdd78957d44",
           "git_blob": "53c607a0135e2c3581de2ddcf35cbc86e4109d5b",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "BattleCraft-F77-Ling-Natural-Clock-Observation-20261226.zip",
+      "size": 134223,
+      "sha256": "789649a322fe142a9b0f7904e51d563ea7ea8eb004fc223d5a1ac0bed32f086b",
+      "original_sha256": "789649a322fe142a9b0f7904e51d563ea7ea8eb004fc223d5a1ac0bed32f086b",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/BattleCraft-F77-Ling-Natural-Clock-Observation-20261226.zip",
+          "size": 134223,
+          "sha256": "789649a322fe142a9b0f7904e51d563ea7ea8eb004fc223d5a1ac0bed32f086b",
+          "git_blob": "d38d2f4d12e4a3caa92a42a2e9f754fddfb7114f",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "clock-context.png",
+      "size": 88742,
+      "sha256": "d48e30e0899ca831b153ae4955496da0d43cfed12938d330ff9b383618675543",
+      "original_sha256": "d48e30e0899ca831b153ae4955496da0d43cfed12938d330ff9b383618675543",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/clock-context.png",
+          "size": 88742,
+          "sha256": "d48e30e0899ca831b153ae4955496da0d43cfed12938d330ff9b383618675543",
+          "git_blob": "c1a01ed7eb0f6dbbcd11a682a1fa7fa3815e4c91",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "ling-intervals.png",
+      "size": 40500,
+      "sha256": "8d97a052473620e38a73e56258266dd23e45630445c7cdfba36066a7a8aa5963",
+      "original_sha256": "8d97a052473620e38a73e56258266dd23e45630445c7cdfba36066a7a8aa5963",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/ling-intervals.png",
+          "size": 40500,
+          "sha256": "8d97a052473620e38a73e56258266dd23e45630445c7cdfba36066a7a8aa5963",
+          "git_blob": "3e51c767b28f05d5f7dd130d6d4bc305ba6d712b",
           "status": "uploaded"
         }
       ]
