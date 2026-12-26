@@ -1,0 +1,10 @@
+fixture,mode,seat,css_width,css_height,dossier,road_center_x_csspx,road_center_y_csspx,fit_distance,notes
+height-below,team-full-A,,844,403,closed,422,126.1,,left_reserve_170_dock_110
+height-above,team-full-A,,844,404,closed,507,126.6,,left_reserve_170_dock_110
+panel-closed,team-full-A,,1366,768,closed,788,,114.0,left_bar_190
+panel-open,team-full-A,,1366,768,open,638,,120.9,panel_280_margin_12
+width-below,team-full-A,,1099,700,forced_open,654.5,,,panel_222
+width-above,team-full-A,,1100,700,forced_open,505,,,panel_280
+seat-west,team-near-A,W,1366,768,open,627.5,,,
+seat-north,team-near-A,N,1366,768,open,643.7,,,
+seat-none,team-near-A,control_no_seat,1366,768,open,638,,,

@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-26T02:21:30.343Z",
+  "as_of": "2026-12-26T13:46:41.285Z",
   "status": "complete",
-  "total_files": 259,
-  "complete_files": 259,
-  "total_parts": 552,
-  "uploaded_parts": 552,
+  "total_files": 263,
+  "complete_files": 263,
+  "total_parts": 556,
+  "uploaded_parts": 556,
   "files": [
     {
       "name": "BC-replay-clock-precision-20261224.zip",
@@ -6197,6 +6197,70 @@
           "size": 3002,
           "sha256": "47ecc5c40eaf717755d360bba9db74054edc7ba0fcc2f19442a5224d5621a4ca",
           "git_blob": "0491ac4bebfbc767676315d7b157c7605e23befe",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "RESEARCH-HANDOFF-2026-12-26.md",
+      "size": 10100,
+      "sha256": "fe4278420b19e914ee54a553c5861cac901ec37e303628ee10d527229ad431d7",
+      "original_sha256": "fe4278420b19e914ee54a553c5861cac901ec37e303628ee10d527229ad431d7",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/RESEARCH-HANDOFF-2026-12-26.md",
+          "size": 10100,
+          "sha256": "fe4278420b19e914ee54a553c5861cac901ec37e303628ee10d527229ad431d7",
+          "git_blob": "0fa9e6c642e93151fadecc94aefd5b3128888dad",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "f77-no-bots-54000-accepted.json",
+      "size": 89,
+      "sha256": "33942622f80866657ac0aa83177f0c6abf5b4b8c5eaf09ce0a577b0abe6eb2a2",
+      "original_sha256": "33942622f80866657ac0aa83177f0c6abf5b4b8c5eaf09ce0a577b0abe6eb2a2",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/f77-no-bots-54000-accepted.json",
+          "size": 89,
+          "sha256": "33942622f80866657ac0aa83177f0c6abf5b4b8c5eaf09ce0a577b0abe6eb2a2",
+          "git_blob": "5a6b35f056256b91c7aa892b440f2abc707c83d2",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "f77-no-bots-54001-rejected-ticks.json",
+      "size": 89,
+      "sha256": "d4327f95ab5762d8f9366a86cb52f25ff9c2f26366d5c8c1e927a5c6f6cbe9ca",
+      "original_sha256": "d4327f95ab5762d8f9366a86cb52f25ff9c2f26366d5c8c1e927a5c6f6cbe9ca",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/f77-no-bots-54001-rejected-ticks.json",
+          "size": 89,
+          "sha256": "d4327f95ab5762d8f9366a86cb52f25ff9c2f26366d5c8c1e927a5c6f6cbe9ca",
+          "git_blob": "d2623dd82976621b5d877c9b38bd79e49bd02c9d",
+          "status": "uploaded"
+        }
+      ]
+    },
+    {
+      "name": "hud-camera-synthetic-comparisons.csv",
+      "size": 677,
+      "sha256": "611161b5afca1770ce64b244130a34ccd66bdbf8dc8cabe5329db565c62ff2cb",
+      "original_sha256": "611161b5afca1770ce64b244130a34ccd66bdbf8dc8cabe5329db565c62ff2cb",
+      "sanitized": false,
+      "parts": [
+        {
+          "path": "archives/astra-followup/hud-camera-synthetic-comparisons.csv",
+          "size": 677,
+          "sha256": "611161b5afca1770ce64b244130a34ccd66bdbf8dc8cabe5329db565c62ff2cb",
+          "git_blob": "043014b5d0841a1d6b7c4c045cac02f31429d3d7",
           "status": "uploaded"
         }
       ]
