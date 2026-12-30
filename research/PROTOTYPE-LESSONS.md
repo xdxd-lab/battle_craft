@@ -13,6 +13,8 @@
 
 原論壇 `BattleCraft-Fastblack-SPEED.rar` 尚未取得。SC1 鏡像的 Trigger 可支持上述樣本結論，論壇附件的身分和實際收入速率仍有待驗證。SC2 Hyper 的資源節奏及單位時間倍率屬另一版本。原作名稱為 `BattleCraft`，Web 顯示名稱為 `BaattleCraft`，儲存庫為 `battle_craft`。來源與版本詳見[原作研究](battle_craft-research.md)及[樣本雜湊](battle_craft-scx-checksums.csv)。
 
+> 2026-12-31（台灣時間）旁註：上段記錄當時的取得狀況。後來已取得 2009 年論壇附件，來源與核對結果見[戰鬥參考](BC-V6-COMBAT-REFERENCE.md)及[原圖筆記](BC-SPEED-2009-SOURCE-NOTES.md)。
+
 ## 早期主線與 3D Garden 試作
 
 - v1 以按鍵買兵，v2 把信標移到場外，站著等收入可成交一次。最初 v3 快照只在踏入時判定，目前入庫 v3 沿用 v2 的等待一次。v4 為傾斜科幻 3D 試作，v5 提高俯角並確立持續購兵，另保留血條、帶對局時間的最新訊息及分色事件紀錄。原型數值可用於重播舊版。[版本紀錄](../README.md#版本紀錄) · [v5 說明](../v5/README.md)
