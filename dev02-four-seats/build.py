@@ -748,3 +748,17 @@ scarab_fidelity_release.write_text(air_followup_release.read_text()
     .replace('verify-record-v675.worker.mjs','verify-record-v676.worker.mjs')
     .replace('?v=675','?v=676'))
 print(f'{scarab_fidelity_release} ({scarab_fidelity_release.stat().st_size:,} bytes)')
+
+# F78: ground units can walk out from under a paid tower.
+tower_escape_worker=ROOT/'verify-record-v677.worker.mjs'
+if not tower_escape_worker.exists():
+    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
+                '--format=esm','--minify',f'--outfile={tower_escape_worker}'],check=True)
+tower_escape_release=ROOT/'battle_craft-v6-77.html'
+tower_escape_release.write_text(scarab_fidelity_release.read_text()
+    .replace('v6-76','v6-77')
+    .replace('聖甲蟲接觸、濺射與沉沒殖體落點','加購砲塔下的部隊脫困')
+    .replace('data-match="77"','data-match="78"',1)
+    .replace('verify-record-v676.worker.mjs','verify-record-v677.worker.mjs')
+    .replace('?v=676','?v=677'))
+print(f'{tower_escape_release} ({tower_escape_release.stat().st_size:,} bytes)')

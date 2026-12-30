@@ -31,6 +31,7 @@ export const HALO_PENDING_TARGET_VERSION = 76; // New matches only: no unlaunche
 // v6-70: only current formats add the live paid building to ordinary ground movement.
 // Older replays keep pre-v71 passage; spawn checks already use the same geometry.
 const PAID_TOWER_GROUND_SOLID_FROM = 71;
+export const TOWER_ESCAPE_VERSION = 78;
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, prepareSourceTargetRows, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
@@ -796,11 +797,16 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
   // Keep units in plan order until every destination has been resolved.
   const units = state.units;
   const groundIntents = [];
+  const escapeGrid=frames && state.version>=TOWER_ESCAPE_VERSION && units.some(u=>u.hp>0&&!KINDS[u.kind].air)
+    ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:true,escapePurchased:true})) : null;
   units.forEach((u, i) => {
     const p = plan[i];
     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
     if (experimental && u.hp <= 0) { p.to = [x,z]; return; }
-    if(p.residual&&!u.residualGoal&&!(u.motion?.speed>0)){
+    // Even a stationary attacker or residual body can be covered. This
+    // temporary movement aim never changes the unit's orders or targets.
+    const escape=escapeGrid?.towerExit(u.id);
+    if(!escape&&p.residual&&!u.residualGoal&&!(u.motion?.speed>0)){
       p.to=[x,z];
       // Keep stationary ground bodies in the same rotation of collision
       // intents; they remain occupied space for allies and enemies.
@@ -808,7 +814,7 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
       return;
     }
     if (state.version >= 8) {
-      const [vx, vz] = motionDisplacement(u,p,frames,state.version);
+      const [vx, vz] = motionDisplacement(u,escape ? escape.exits[0] : p,frames,state.version);
       x += vx; z += vz;
     } else if (n > 0) { const k = Math.min(R.unitSpeed, n) / n; x += p.mx * k; z += p.mz * k; u.dx = p.mx / n; u.dz = p.mz / n; }
     else if (p.hit) { const d = dist(p.hit.x, p.hit.z, u.x, u.z) || 1; u.dx = (p.hit.x - u.x) / d; u.dz = (p.hit.z - u.z) / d; }
@@ -818,7 +824,7 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
     } else if (experimental) {
       p.to = [u.x,u.z];
       if (frames) groundIntents.push({
-        id: u.id, dx: x-u.x, dz: z-u.z, side: u.motion?.sidestep ?? 0,
+        id: u.id, dx: x-u.x, dz: z-u.z, escape, side: u.motion?.sidestep ?? 0,
         allowSidestep: n > .03 && !p.hit && !p.core, lookAhead: Math.min(.62,n),
         ...(dim.sourceLocalCollision ? {goalX:u.x+p.mx,goalZ:u.z+p.mz}:{}),
       });
@@ -832,7 +838,7 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
     // all web ticks, and the historical <=7 branch does not gain motion state.
     if (frames && u.motion && (Math.abs(p.to[0] - x) > 1e-8 || Math.abs(p.to[1] - z) > 1e-8)) u.motion.speed = 0;
   });
-  const ground = groundIntents.length ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM})).resolve(groundIntents,frame) : null;
+  const ground = groundIntents.length ? (escapeGrid ?? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM}))).resolve(groundIntents,frame) : null;
   units.forEach((u, i) => {
     const q = ground?.get(u.id);
     if (!q) { [u.x, u.z] = plan[i].to; }

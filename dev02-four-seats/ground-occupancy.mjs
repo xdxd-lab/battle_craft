@@ -160,13 +160,13 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     if (at(u.x,u.z) !== at(x,z)) { leaveCell(u); insertCell(u,x,z); }
     u.x=x; u.z=z;
   }
-  function blocked(m,x,z,dx,dz,envelope,identify=false) {
+  function blocked(m,x,z,dx,dz,envelope,identify=false,ignore=null) {
     let hit=null;
     const [l,t,r,b] = envelope;
     for (let cx=Math.floor((l-maxExtent)/CELL); cx<=Math.floor((r+maxExtent)/CELL); cx++)
       for (let cz=Math.floor((t-maxExtent)/CELL); cz<=Math.floor((b+maxExtent)/CELL); cz++) {
         const cell = cells.get(key(cx,cz));
-        if (cell) for (const u of cell) if (u !== m && crosses(m,x,z,dx,dz,u)) {
+        if (cell) for (const u of cell) if (u !== m && u !== ignore && crosses(m,x,z,dx,dz,u)) {
           if(!identify || hit)return true; // ambiguous pile-up: keep established steering
           hit=u;
         }
@@ -177,25 +177,90 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
     const [l,t,r,b] = m.shape;
     return [Math.min(x,x+dx)-l,Math.min(z,z+dz)-t,Math.max(x,x+dx)+r,Math.max(z,z+dz)+b];
   }
-  function clear(m,x,z,dx,dz) {
+  function clear(m,x,z,dx,dz,ignore=null) {
     // Conservative envelope: every swept rectangle is inside this box. A diagonal
     // along a terrain corner can be shortened or given a legal axial fallback.
     const box = envelope(m,x,z,dx,dz);
-    return terrain.contains(...box) && !blocked(m,x,z,dx,dz,box);
+    return terrain.contains(...box) && !blocked(m,x,z,dx,dz,box,false,ignore);
   }
-  for (const b of buildings) put(b);
+  const paid = [];
+  for (const b of buildings) {
+    const body=put(b);
+    if(b.escape) paid.push(body);
+  }
+  // F78: choose the nearer face on each axis of the expanded tower.
+  // Even a fully enclosed unit makes progress without deepening overlap.
+  function towerExit(id) {
+    const u=bodies.get(id);
+    if(!u)return null;
+    for(const t of paid) {
+      if(!crosses(u,u.x,u.z,0,0,t))continue;
+      const [l,top,r,b]=toBox(t.shape,t.x,t.z), a=u.shape;
+      const left=u.x+a[2]-l, right=r+a[0]-u.x;
+      const up=u.z+a[3]-top, down=b+a[1]-u.z;
+      const exits=[{mx:left<=right?-left:right,mz:0},{mx:0,mz:up<=down?-up:down}];
+      // A fully covered axis can also leave by its far face without
+      // increasing overlap. Only take that detour with a clear route.
+      const free=e=>clear(u,u.x,u.z,e.mx,e.mz,t);
+      if(Math.min(left,right)>=Math.min(a[0]+a[2],r-l)-EPS) {
+        const far={mx:left<=right?right:-left,mz:0};
+        if(free(far))exits.push(far);
+      }
+      if(Math.min(up,down)>=Math.min(a[1]+a[3],b-top)-EPS) {
+        const far={mx:0,mz:up<=down?down:-up};
+        if(free(far))exits.push(far);
+      }
+      exits.sort((a,b)=>Math.hypot(a.mx,a.mz)-Math.hypot(b.mx,b.mz));
+      const first=exits.findIndex(free);
+      if(first>0)exits.unshift(...exits.splice(first,1));
+      if(first<0) {
+        // A core and a fixed cannon can pinch both near faces. Slide just
+        // to a blocking building's edge, staying on this side of the tower,
+        // only when both legs of the resulting L-shaped path are clear.
+        let slide=null, shortest=Infinity;
+        for(const e of exits)for(const wall of buildings) {
+          if(wall.id===t.id || !crosses(u,u.x,u.z,e.mx,e.mz,wall))continue;
+          const [x0,z0,x1,z1]=toBox(wall.shape,wall.x,wall.z);
+          const offsets=e.mx ? [z0-a[3]-u.z,z1+a[1]-u.z] : [x0-a[2]-u.x,x1+a[0]-u.x];
+          const center=e.mx ? (down-up)/2 : (right-left)/2;
+          for(const offset of offsets) {
+            if(Math.abs(offset)<=EPS || Math.abs(offset)>Math.abs(center)+EPS || offset*center<0)continue;
+            const cost=Math.abs(offset)+Math.hypot(e.mx,e.mz);
+            const mx=e.mx?0:offset, mz=e.mx?offset:0;
+            if(cost<shortest && free({mx,mz}) && clear(u,u.x+mx,u.z+mz,e.mx,e.mz,t)) {
+              slide={mx,mz}; shortest=cost;
+            }
+          }
+        }
+        if(slide)exits.unshift(slide);
+      }
+      return {tower:t,exits};
+    }
+    return null;
+  }
   for (const u of units) if (usedShape(u) && alive(u)) put(u);
 
   function result(u,dx,dz,side,isBlocked,mode) {
     change(u,u.x+dx,u.z+dz);
     return { x:u.x, z:u.z, dx,dz,side, blocked:isBlocked, mode };
   }
-  function resolveOne({id,dx,dz,side=0,allowSidestep=true,lookAhead=.62,goalX,goalZ}) {
+  function resolveOne({id,dx,dz,side=0,allowSidestep=true,lookAhead=.62,goalX,goalZ,escape}) {
     const u = bodies.get(id);
     if (!u) return null; // air/removed unit
     if (!Number.isFinite(dx) || !Number.isFinite(dz)) throw new TypeError(`Invalid ground displacement: ${id}`);
     side = Math.sign(side) || 0;
     if (Math.abs(dx)+Math.abs(dz)<EPS) return result(u,0,0,side,false,'hold');
+    if(escape) {
+      // Use this frame's normal stride, including turn/acceleration delays.
+      // Check the actual step again in resolution order against every other body.
+      const stride=Math.hypot(dx,dz);
+      for(const e of escape.exits) {
+        const k=Math.min(1,stride/Math.hypot(e.mx,e.mz));
+        const sx=e.mx*k, sz=e.mz*k;
+        if(clear(u,u.x,u.z,sx,sz,escape.tower))return result(u,sx,sz,0,false,'exit');
+      }
+      return result(u,0,0,side,true,'blocked');
+    }
     const candidate=local && allowSidestep && u.team!=null && Number.isFinite(goalX) && Number.isFinite(goalZ);
     const stepBox=envelope(u,u.x,u.z,dx,dz);
     const floor=terrain.contains(...stepBox);
@@ -245,7 +310,7 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
   }
 
   return {
-    terrain,
+    terrain, towerExit,
     // All-or-nothing wave placement. The caller should debit and allocate IDs only
     // after success; failed waves stay unpurchased and can retry on later ticks.
     // F75 caller passes a Set to opt into per-draft partial results. Failed
