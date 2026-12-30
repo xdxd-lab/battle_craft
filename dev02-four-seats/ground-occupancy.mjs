@@ -232,7 +232,9 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
             }
           }
         }
-        if(slide)exits.unshift(slide);
+        // Without a clear route, keep normal combat aim and retry next frame.
+        if(!slide)return null;
+        exits.unshift(slide);
       }
       return {tower:t,exits};
     }
@@ -311,6 +313,10 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
 
   return {
     terrain, towerExit,
+    coveredByTower(id) {
+      const u=bodies.get(id);
+      return !!u && paid.some(t=>crosses(u,u.x,u.z,0,0,t));
+    },
     // All-or-nothing wave placement. The caller should debit and allocate IDs only
     // after success; failed waves stay unpurchased and can retry on later ticks.
     // F75 caller passes a Set to opt into per-draft partial results. Failed
@@ -364,7 +370,10 @@ export function createGroundOccupancy(units, dim, rules, buildings=[]) {
       if(local) moving=new Map(sorted.map(d=>[d.id,d]));
       const start = ((Math.trunc(frame)%sorted.length)+sorted.length)%sorted.length;
       for (let i=0;i<sorted.length;i++) {
-        const d=sorted[(start+i)%sorted.length], p=resolveOne(d);
+        const d=sorted[(start+i)%sorted.length];
+        // Earlier movers may have opened or closed the route this frame.
+        if(d.prepareEscape)d.prepareEscape(towerExit(d.id));
+        const p=resolveOne(d);
         // OpenBW FollowPath reduces accumulated contact pressure on actual
         // progress (>2 -> 2, otherwise -1). Do not turn 25 into a timer.
         if(local && p && !p.localWait && d.allowSidestep!==false && (p.dx || p.dz)) {

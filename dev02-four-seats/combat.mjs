@@ -805,8 +805,9 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
     if (experimental && u.hp <= 0) { p.to = [x,z]; return; }
     // Even a stationary attacker or residual body can be covered. This
     // temporary movement aim never changes the unit's orders or targets.
-    const escape=escapeGrid?.towerExit(u.id);
-    if(!escape&&p.residual&&!u.residualGoal&&!(u.motion?.speed>0)){
+    const idleResidual=p.residual&&!u.residualGoal&&!(u.motion?.speed>0);
+    const covered=escapeGrid?.coveredByTower(u.id);
+    if(!covered&&idleResidual){
       p.to=[x,z];
       // Keep stationary ground bodies in the same rotation of collision
       // intents; they remain occupied space for allies and enemies.
@@ -814,7 +815,7 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
       return;
     }
     if (state.version >= 8) {
-      const [vx, vz] = motionDisplacement(u,escape ? escape.exits[0] : p,frames,state.version);
+      const [vx, vz] = covered ? [0,0] : motionDisplacement(u,p,frames,state.version);
       x += vx; z += vz;
     } else if (n > 0) { const k = Math.min(R.unitSpeed, n) / n; x += p.mx * k; z += p.mz * k; u.dx = p.mx / n; u.dz = p.mz / n; }
     else if (p.hit) { const d = dist(p.hit.x, p.hit.z, u.x, u.z) || 1; u.dx = (p.hit.x - u.x) / d; u.dz = (p.hit.z - u.z) / d; }
@@ -823,11 +824,23 @@ function moveUnits(state, plan, dim, { frame, frames, experimental, R, clampWalk
       x += fx; z += fz; p.to = clampAir(x,z,dim);
     } else if (experimental) {
       p.to = [u.x,u.z];
-      if (frames) groundIntents.push({
-        id: u.id, dx: x-u.x, dz: z-u.z, escape, side: u.motion?.sidestep ?? 0,
+      if(!frames)return;
+      const intent={
+        id: u.id, dx: x-u.x, dz: z-u.z, side: u.motion?.sidestep ?? 0,
         allowSidestep: n > .03 && !p.hit && !p.core, lookAhead: Math.min(.62,n),
         ...(dim.sourceLocalCollision ? {goalX:u.x+p.mx,goalZ:u.z+p.mz}:{}),
-      });
+      };
+      groundIntents.push(intent);
+      if(covered){
+        // Wait for our turn in the collision order before changing heading
+        // or walk phase. A clear route can still require time to turn.
+        intent.prepareEscape=escape=>{
+          if(!escape&&idleResidual){intent.allowSidestep=false;intent.side=0;return;}
+          intent.escape=escape;
+          const [vx,vz]=motionDisplacement(u,escape ? escape.exits[0] : p,frames,state.version);
+          intent.dx=(u.x+vx)-u.x; intent.dz=(u.z+vz)-u.z;
+        };
+      }
       return; // an accepted ground centre must not be overwritten by the centre-only clamp
     } else {
       const m = dist(p.sx, p.sz, 0, 0);

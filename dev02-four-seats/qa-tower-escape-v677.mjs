@@ -131,6 +131,80 @@ const out=grid.resolve([{id:1,dx:px,dz:0,escape}]).get(1);
 assert(out.dx>0||out.dz>0);
 assert(area({...covered,...out},tower,dim)<=area(covered,tower,dim)+1e-9);
 
+// In rotation order, the first mover can seal or reopen the last route
+// before the covered marine chooses its heading.
+for(const opening of [false,true]){
+  const trapped={id:2,kind:'marine',x:29*px,z:29*px};
+  const gate={...trapped,id:1,x:(opening?47:51)*px};
+  const wall={...trapped,id:3,z:50*px};
+  const batch=createGroundOccupancy([gate,trapped,wall],dim,RULES,[tower]);
+  assert.equal(!!batch.towerExit(2),!opening);
+  let available;
+  batch.resolve([
+    {id:1,dx:(opening?4:-4)*px,dz:0,allowSidestep:false},
+    {id:2,dx:0,dz:0,prepareEscape(route){available=!!route;}},
+  ]);
+  assert.equal(available,opening);
+  count++;
+}
+
+// Two stationary allies close the +X and +Z exits. Keep the enemy at a
+// fixed range so its own escape cannot change the attacker's firing angle.
+function blockedFire(version,kind,gap){
+  const s=createSim({version,bots:[],seed:30313}), dim=dimFor(version);
+  const north=s.seats.N, [x,z]=towerPosition('N',dim);
+  const ally=SEATS.find(a=>a.id!=='N'&&a.team===north.team).id;
+  const enemy=SEATS.find(a=>a.team!==north.team).id;
+  function spawn(id,kind){
+    const seat=s.seats[id], n=s.units.length;
+    const ticket=padsFor(version).findIndex(p=>p.kind===kind);
+    assert(ticket>=0);
+    seat.gold=50000;
+    [seat.commander.x,seat.commander.z]=padWorld(id,ticket,dim);
+    seat.shopChoice=ticket;
+    for(let i=0;i<400&&s.units.length===n;i++)step(s);
+    seat.shopChoice=-1;
+    assert(s.units[n]);
+    s.units.length=n+1;
+    return s.units[n];
+  }
+  const me=spawn('N',kind), right=spawn(ally,'marine'), below=spawn(ally,'marine');
+  const target=spawn(enemy,'ultralisk');
+  const place=(u,dx,dz)=>{
+    u.x=x+18*px+dx; u.z=z+18*px+dz;
+    delete u.motion; delete u.fight; delete u.residualGoal;
+    u.cd=u.lat=u.foe=0; u.hp=1e9;
+  };
+  const m=movementExtents(kind,dim), b=movementExtents('marine',dim);
+  place(me,0,0);
+  place(right,m[2]+b[0]+gap*px,0);
+  place(below,0,m[3]+b[1]+gap*px);
+  const close=['firebat','zealot','ultralisk'].includes(kind);
+  place(target,close ? -m[0]-movementExtents(target.kind,dim)[2]-.5*px : -118*px,0);
+  s.seats[ally].alive=false; s.seats[ally].hp=0;
+  north.gold=500;
+  assert(buyTower(s,north,dim,()=>{},'spore'));
+  assert(area(me,north.tower,dim)>0);
+  const fixed=[me,right,below], starts=fixed.map(u=>[u.x,u.z]);
+  const at=[target.x,target.z], shots=[];
+  let last=-1;
+  for(let i=0;i<300;i++){
+    step(s);
+    [target.x,target.z]=at;
+    assert.deepEqual(fixed.map(u=>[u.x,u.z]),starts,kind+' moved');
+    const fired=me.fight?.fired;
+    if(fired>=0&&fired!==last){shots.push(i);last=fired;}
+  }
+  assert(shots.length>0,kind+' never attacked');
+  return shots;
+}
+for(const kind of ['marine','zealot','goliath','firebat','ultralisk','dragoon']){
+  for(const gap of [.3,2.5]){
+    assert.deepEqual(blockedFire(current,kind,gap),blockedFire(77,kind,gap),kind+' gap '+gap);
+    count++;
+  }
+}
+
 const record={version:current,seed:30313,bots:[],ticks:900,commands:[
   {tick:600,seat:'N',type:'tower',kind:'photon'},{tick:601,seat:'N',type:'shop',index:0}
 ]};
