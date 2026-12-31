@@ -1,13 +1,13 @@
 // F79: a tower prefers ground-capable enemies; ties, retention and timing stay as in F78.
 import assert from 'node:assert/strict';
 import {createSim,replay,SEAT_IDS,dimFor,TOWER_THREAT_VERSION as current} from './sim.mjs';
-import {fireTowers,towerSpec,towerWeaponBox,towerPosition} from './defense-tower.mjs';
+import {TOWER_THREAT_VERSION as towerVersion,fireTowers,towerSpec,towerWeaponBox,towerPosition} from './defense-tower.mjs';
 import {weaponBoxPx,weaponGapPx} from './combat-reach.mjs';
 import {KINDS,canTarget} from './roster.mjs';
 import {SPEED_WEB_PX as px} from './motion.mjs';
 import {verifyRecord} from './verify-record.mjs';
 
-assert.equal(current,79);
+assert.equal(current,79);assert.equal(towerVersion,current);
 const harmless=['corsair','valkyrie','scourge'], armed=['wraith','mutalisk','scout','guardian','battlecruiser'];
 for(const k of harmless)assert(!canTarget(KINDS[k],false),k);
 for(const k of armed)assert(canTarget(KINDS[k],false),k);
