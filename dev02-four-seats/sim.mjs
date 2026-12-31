@@ -324,6 +324,10 @@ GEOMETRY[SCARAB_FIDELITY_VERSION]=GEOMETRY[AIR_WEAPON_FOLLOWUP_VERSION];
 // F78 / v6-77: walk out of a newly overlapping paid tower.
 export { TOWER_ESCAPE_VERSION };
 GEOMETRY[TOWER_ESCAPE_VERSION]=GEOMETRY[SCARAB_FIDELITY_VERSION];
+// F79 / v6-78: towers engage ground-capable enemies before air-to-air-only ones.
+// Declared here, not imported: a cached v6-77 defense-tower.mjs lacks the name.
+export const TOWER_THREAT_VERSION=79;
+GEOMETRY[TOWER_THREAT_VERSION]=GEOMETRY[TOWER_ESCAPE_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);
@@ -670,9 +674,7 @@ function recruit(state, s, p, emit, dim) {
   if (state.version >= SPEED_AIR_SPAWN_VERSION && KINDS[p.kind].air) {
     const scale=weaponScaleFor(state.version);
     const [ox,oz]=turn([0,-spawn],index);
-    const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
-    const blockers=state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
-      .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
+    const blockers=landingAirBlockers(state,ox,oz,scale);
     const wave=reserveAirWave({count:p.count,extents:DAT_EXTENTS[p.kind],blockers,version:state.version});
     if(!wave)return false; // A full-slot purchase waits without spending or partial births.
     spots=wave.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));

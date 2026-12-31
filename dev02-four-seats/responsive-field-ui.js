@@ -327,9 +327,9 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     button.setAttribute('aria-label',`${label} ${costText(cost)}`);
     button.title=`${detail}。${tower?'有舊塔時，購買即取代。':''}`;
     button.append(name,price);row.append(button);
-    const get=()=>{const c=context(), used=!!(tower&&c.usedTowerKinds?.includes(key));return {c,used,enabled:active(c)&&!used,affordable:c.gold>=cost&&!used};};
+    const get=c=>{const used=!!(tower&&c.usedTowerKinds?.includes(key));return {used,enabled:active(c)&&!used,affordable:c.gold>=cost&&!used};};
     const trigger=()=>{
-      const {c,enabled,affordable}=get();
+      const c=context(), {enabled,affordable}=get(c);
       if(!enabled)return;
       if(!globalPowers)showTap(button);
       if(!affordable){notice(`${label}需要 ${costText(cost)}，還差 ${costText(cost-c.gold)}。`);return;}
@@ -414,7 +414,7 @@ export function createResponsiveFieldUi({shop,costs,towerCosts,context,projectio
     }
     if(!show){lastPose=-1;return;}
     for(const {button,key,get,tower,label,price,normalPrice,normalTitle} of buttons){
-      const {enabled,affordable,used}=get();
+      const {enabled,affordable,used}=get(c);
       if(tower&&c.usedTowerKinds && button.dataset.used!==String(used)){
         button.dataset.used=String(used);
         price.textContent=used?'已購買':normalPrice;

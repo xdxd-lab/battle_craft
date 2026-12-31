@@ -58,7 +58,7 @@ const orbitBackdrop=ORBIT_LAB?createOrbitBackdrop(scene,canvas,{fixed:new URLSea
 const hash = new URLSearchParams(location.hash.slice(1));
 // Select the requested trial while preserving the official and offline entry points.
 const requestedMatch = Number(document.documentElement.dataset.match);
-const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION,S.SOURCE_REGENERATION_VERSION,S.NO_LOCAL_WAIT_VERSION,S.WARBRINGER_FIDELITY_VERSION,S.SCARAB_EARLY_CONTACT_VERSION,S.DEFEAT_RESIDUAL_VERSION,S.SPEED_AIR_PLACEMENT_VERSION,S.ARCHON_STRUCTURE_SPLASH_VERSION,S.HALO_BULLET_CAP_VERSION,S.ONCE_PER_TOWER_KIND_VERSION,S.LOSSLESS_DEPLOYMENT_VERSION,S.AIR_WEAPON_FOLLOWUP_VERSION,S.SCARAB_FIDELITY_VERSION,S.TOWER_ESCAPE_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
+const MATCH_VERSION = [8, DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, S.DRAGOON_TRACK_RANGE_FROM, S.DRAGOON_RANGE_TRIAL_FROM, SPECIAL_POWER_VERSION, S.UNIFIED_ATTACK_RANGE_FROM, S.FIELD_CONTROLS_VERSION,S.EXPANSION_VERSION,S.LONG_SHOP_VERSION,S.SPEED_SHOP_VERSION,S.SPEED_INCOME_VERSION,S.BOT_TACTICS_VERSION,S.BONUS_INCOME_VERSION,S.OCCUPANCY_VERSION,S.ROAD_WEAPON_SCALE_FROM,S.PYLON_CORE_FROM,GLOBAL_SPECIAL_POWER_FROM,S.SPEED_COMBAT_STATS_FROM,S.SPEED_FIXED_DEFENSE_FROM,S.MELEE_TRIO_VERSION,S.RESERVE_SPAWN_VERSION,S.SPEED_PURCHASED_TOWERS_FROM,S.INSET_SHOP_VERSION,S.DEEP_INSET_SHOP_VERSION,S.INSET_CORE_VERSION,S.CLIPPED_PLATFORM_VERSION,S.SPEED_LOCOMOTION_VERSION,S.PORTRAIT_FIELD_VERSION,S.SOURCE_ATTACK_VERSION,S.PROBE_INCOME_VERSION,S.BUILDING_REPAIR_VERSION,S.PROBE_CURVE_VERSION,S.EXTENDED_SOURCE_ATTACK_VERSION,S.PIXEL_COHERENCE_VERSION,S.SCARAB_ROUTING_VERSION,S.SCARAB_PREDICTION_VERSION,S.SCARAB_BUILDING_SPLASH_VERSION,S.SPEED_AIR_SPAWN_VERSION,S.SCOURGE_PURSUIT_VERSION,S.SPEED_PAIRED_INCOME_VERSION,SHOP_TRIO_VERSION,S.SPEED_CENTER_CROSS_VERSION,S.SOURCE_LOCAL_COLLISION_VERSION,S.SOURCE_BASE_LAYOUT_VERSION,S.SHOP_TRIO_CALIBRATION_VERSION,S.SOURCE_REGENERATION_VERSION,S.NO_LOCAL_WAIT_VERSION,S.WARBRINGER_FIDELITY_VERSION,S.SCARAB_EARLY_CONTACT_VERSION,S.DEFEAT_RESIDUAL_VERSION,S.SPEED_AIR_PLACEMENT_VERSION,S.ARCHON_STRUCTURE_SPLASH_VERSION,S.HALO_BULLET_CAP_VERSION,S.ONCE_PER_TOWER_KIND_VERSION,S.LOSSLESS_DEPLOYMENT_VERSION,S.AIR_WEAPON_FOLLOWUP_VERSION,S.SCARAB_FIDELITY_VERSION,S.TOWER_ESCAPE_VERSION,S.TOWER_THREAT_VERSION].includes(requestedMatch) ? requestedMatch : S.VERSION;
 const NEW_FIELD=MATCH_VERSION>=S.PORTRAIT_FIELD_VERSION;
 const coreHudOverview=document.getElementById('cores');
 const roadZoomNav=document.getElementById('road-zoom-nav');
@@ -1117,6 +1117,77 @@ function syncWarbringerBudget(frameMs){
   // high-amplitude pose. Only a transition visits these records.
   for(const u of state?.units??[])if(u.kind==='warbringer')gaitTravel.delete(u.id);
 }
+function drawProjectiles(k) {
+  const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
+  if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
+  if(goliathRocket){PROJ.goliath=[goliathRocket,1.40];flying.goliath=0;}
+  for (const s of mode === 'end' ? [] : state?.shots ?? []) { // 終局後模擬停止，飛行中的投射物不再畫出
+    if(s.effect||s.visible===false)continue;
+    if(!PROJ[s.kind])continue;
+    const [mesh, y] = PROJ[s.kind], i = flying[s.kind]; if (i >= mesh.instanceMatrix.count) continue; flying[s.kind]++;
+    const p = prevShots.get(s.id) ?? [s.x, s.z], x = p[0] + (s.x - p[0]) * k, z = p[1] + (s.z - p[1]) * k;
+    const pct=s.fixedFlight && s.length>0 ? 1-s.remaining/s.length : 0;
+    const targetY=s.tower?TOWER_MUZZLE:s.airTarget ? FLY_HEIGHT+.6 : s.core ? 2.5 : .8;
+    const drop=s.kind==='guardian'?Math.min(1,Math.hypot(s.tx-x,s.tz-z)/2):null;
+    const height=s.kind==='goliath' ? THREE.MathUtils.lerp(y,targetY,Math.max(pct,Math.min(1,(s.age??0)/5))) : s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
+    if (orbGlow && mesh===orbs) {
+      // The hit simulation begins at the centre; visibly present the orb at the
+      // raised muzzle, fading that offset as it leaves the model.
+      const dx=s.tx-x,dz=s.tz-z,n=Math.hypot(dx,dz),offset=Math.min(n*.45,.36)*Math.max(0,1-(s.age??0)/6);
+      dummy.position.set(x+(n?dx/n*offset:0),height+.17,z+(n?dz/n*offset:0));
+    } else dummy.position.set(x,height,z);
+    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab||mesh===goliathRocket;
+    dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,followsDirection?(s.scarabHeading??Math.atan2(s.tx-s.x,s.tz-s.z)):(state.tick+k)*.7);
+    if (s.fixedFlight && s.kind==='wraith' && !s.airTarget) dummy.scale.set(.45,.45,1.35);
+    else dummy.scale.setScalar(s.hop ? 1-s.hop*.22 : 1);
+    dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    mesh.setColorAt(i,color.set(orbGlow&&mesh===orbs ? '#d2f8ff' : s.kind==='guardian'?'#b1ed6e':s.kind==='valkyrie'?'#ffc16b':s.kind==='warbringer'?'#9cfff8':s.kind==='goliath'?'#ffc26e':L.seatById(s.seat).secondary));
+    if(orbGlow&&mesh===orbs)orbGlow.setMatrixAt(i,dummy.matrix);
+  }
+  if(orbGlow)uploadDrawn(orbGlow,flying.dragoon);
+  for (const [kind, [mesh]] of Object.entries(PROJ)) uploadDrawn(mesh,flying[kind]);
+}
+function drawTurretShots(k) {
+  let n=0;
+  for(const s of (mode==='end'?[]:state?.towerShots??[])){
+    if(s.delivery!=='home'||n===64)continue;
+    const [px,pz]=prevTurretShots.get(s.id)??[s.x,s.z];
+    dummy.position.set(px+(s.x-px)*k,s.air?FLY_HEIGHT*.78:TOWER_MUZZLE,pz+(s.z-pz)*k);
+    dummy.quaternion.identity();dummy.scale.setScalar(s.kind==='spore'?1.32:1);dummy.updateMatrix();
+    turretOrbs.setMatrixAt(n,dummy.matrix);turretOrbs.setColorAt(n++,color.set(towerColours[s.kind]));
+  }
+  uploadDrawn(turretOrbs,n);
+}
+function drawTowerMarker() {
+  const marker=$('tower-marker'), t=state?.seats[seat]?.tower;
+  const point=t?.hp>0 && new THREE.Vector3(t.x,2.05,t.z).project(camera);
+  // Fixed CSS pixels keep our tower label legible from a phone's far camera.
+  const show=state?.seats[seat]?.alive&&point&&Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1;
+  marker.hidden=!show;
+  if(show){
+    marker.style.left=`${(point.x+1)*canvas.clientWidth/2}px`;marker.style.top=`${(1-point.y)*canvas.clientHeight/2}px`;
+    if(FIELD_CONTROLS){
+      const label=towerNames[t.kind]??'砲塔';
+      if(marker.textContent!==label)marker.textContent=label;
+    }
+  }
+}
+function drawPadModels(k) {
+  for (const g of padModels.children) {
+    const {seat:id,pad,facing}=g.userData;
+    if (!FIXED_SHOP_MODELS) g.rotation.y = facing + ((state?.tick ?? 0) + k) * .017;
+    const veiled = shopFog?.hidden(id) ?? false;
+    // A hostile shelf remains visible, but never reveals its active beacon via an empty slot.
+    g.visible = veiled || state?.seats[id]?.pad !== pad;
+    if (shopFog && g.userData.veiled !== veiled) {
+      g.userData.veiled = veiled;
+      for (const part of g.children) {
+        part.material = shopFog.shade(part.userData.clearMaterial,veiled);
+        part.castShadow = !veiled && part.userData.clearShadow;
+      }
+    }
+  }
+}
 function draw(dt, k, frameMs) {
   if (ART_PASS) {
     syncArtBattleMeshes();
@@ -1250,45 +1321,8 @@ function draw(dt, k, frameMs) {
   }
   visibleUnitBars=display.bars?troopBars:0; visibleStructureBars=barBack.visible?bars-troopBars:0;
   uploadDrawn(shadows,shade);
-  const PROJ = { dragoon: [orbs, 1.3], mutalisk: [glaives, FLY_HEIGHT + .5], hydralisk: [darts, 1.2], wraith: [missiles, FLY_HEIGHT + .3], scout: [bolts, FLY_HEIGHT + .3], battlecruiser: [cruiserPulse, FLY_HEIGHT + .35] }, flying = { dragoon: 0, mutalisk: 0, hydralisk: 0, wraith: 0, scout: 0, battlecruiser: 0 };
-  if(EXPANSION){Object.assign(PROJ,{guardian:[acid,FLY_HEIGHT+.5],valkyrie:[halo,FLY_HEIGHT+.45],warbringer:[scarab,.22]});Object.assign(flying,{guardian:0,valkyrie:0,warbringer:0});}
-  if(goliathRocket){PROJ.goliath=[goliathRocket,1.40];flying.goliath=0;}
-  for (const s of mode === 'end' ? [] : state?.shots ?? []) { // 終局後模擬停止，飛行中的投射物不再畫出
-    if(s.effect||s.visible===false)continue;
-    if(!PROJ[s.kind])continue;
-    const [mesh, y] = PROJ[s.kind], i = flying[s.kind]; if (i >= mesh.instanceMatrix.count) continue; flying[s.kind]++;
-    const p = prevShots.get(s.id) ?? [s.x, s.z], x = p[0] + (s.x - p[0]) * k, z = p[1] + (s.z - p[1]) * k;
-    const pct=s.fixedFlight && s.length>0 ? 1-s.remaining/s.length : 0;
-    const targetY=s.tower?TOWER_MUZZLE:s.airTarget ? FLY_HEIGHT+.6 : s.core ? 2.5 : .8;
-    const drop=s.kind==='guardian'?Math.min(1,Math.hypot(s.tx-x,s.tz-z)/2):null;
-    const height=s.kind==='goliath' ? THREE.MathUtils.lerp(y,targetY,Math.max(pct,Math.min(1,(s.age??0)/5))) : s.fixedFlight ? THREE.MathUtils.lerp(y,targetY,pct) : drop!==null ? THREE.MathUtils.lerp(targetY,y,drop) : y;
-    if (orbGlow && mesh===orbs) {
-      // The hit simulation begins at the centre; visibly present the orb at the
-      // raised muzzle, fading that offset as it leaves the model.
-      const dx=s.tx-x,dz=s.tz-z,n=Math.hypot(dx,dz),offset=Math.min(n*.45,.36)*Math.max(0,1-(s.age??0)/6);
-      dummy.position.set(x+(n?dx/n*offset:0),height+.17,z+(n?dz/n*offset:0));
-    } else dummy.position.set(x,height,z);
-    const followsDirection=mesh===darts||mesh===missiles||mesh===bolts||mesh===cruiserPulse||mesh===halo||mesh===scarab||mesh===goliathRocket;
-    dummy.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,followsDirection?(s.scarabHeading??Math.atan2(s.tx-s.x,s.tz-s.z)):(state.tick+k)*.7);
-    if (s.fixedFlight && s.kind==='wraith' && !s.airTarget) dummy.scale.set(.45,.45,1.35);
-    else dummy.scale.setScalar(s.hop ? 1-s.hop*.22 : 1);
-    dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
-    mesh.setColorAt(i,color.set(orbGlow&&mesh===orbs ? '#d2f8ff' : s.kind==='guardian'?'#b1ed6e':s.kind==='valkyrie'?'#ffc16b':s.kind==='warbringer'?'#9cfff8':s.kind==='goliath'?'#ffc26e':L.seatById(s.seat).secondary));
-    if(orbGlow&&mesh===orbs)orbGlow.setMatrixAt(i,dummy.matrix);
-  }
-  if(orbGlow)uploadDrawn(orbGlow,flying.dragoon);
-  for (const [kind, [mesh]] of Object.entries(PROJ)) uploadDrawn(mesh,flying[kind]);
-  if(turretOrbs){
-    let n=0;
-    for(const s of (mode==='end'?[]:state?.towerShots??[])){
-      if(s.delivery!=='home'||n===64)continue;
-      const [px,pz]=prevTurretShots.get(s.id)??[s.x,s.z];
-      dummy.position.set(px+(s.x-px)*k,s.air?FLY_HEIGHT*.78:TOWER_MUZZLE,pz+(s.z-pz)*k);
-      dummy.quaternion.identity();dummy.scale.setScalar(s.kind==='spore'?1.32:1);dummy.updateMatrix();
-      turretOrbs.setMatrixAt(n,dummy.matrix);turretOrbs.setColorAt(n++,color.set(towerColours[s.kind]));
-    }
-    uploadDrawn(turretOrbs,n);
-  }
+  drawProjectiles(k);
+  if(turretOrbs)drawTurretShots(k);
   uploadDrawn(barBack,bars); uploadDrawn(barFill,bars);
   const fx = (mesh, place) => {
     if(VISUAL_POLISH)advanceEffectBatch(mesh.live,dt,mesh.instanceMatrix.count);
@@ -1303,36 +1337,8 @@ function draw(dt, k, frameMs) {
   fx(shots,placeTracer);
   fx(puffs, e => { dummy.position.set(e.x, e.y, e.z); dummy.quaternion.identity(); const scale=(.6 + Math.max(0, .4 - e.life) * 5) * e.size; dummy.scale.set(scale,e.flame?scale*.55:scale,scale); });
   for (const o of padGroup.children) if (!o.isSprite) o.scale.setScalar(state?.seats[seat]?.pad === o.userData.pad ? 1.12 : 1);
-  if(!NEW_FIELD) {
-  if (DEFENSE_LAB && MATCH_DIM.visibleTower) {
-    const marker=$('tower-marker'), t=state?.seats[seat]?.tower;
-    const point=t?.hp>0 && new THREE.Vector3(t.x,2.05,t.z).project(camera);
-    // Fixed CSS pixels keep our tower label legible from a phone's far camera.
-    const show=state?.seats[seat]?.alive&&point&&Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1;
-    marker.hidden=!show;
-    if(show){
-      marker.style.left=`${(point.x+1)*canvas.clientWidth/2}px`;marker.style.top=`${(1-point.y)*canvas.clientHeight/2}px`;
-      if(FIELD_CONTROLS){
-        const label=towerNames[t.kind]??'砲塔';
-        if(marker.textContent!==label)marker.textContent=label;
-      }
-    }
-  }
-  }
-  for (const g of padModels.children) {
-    const {seat:id,pad,facing}=g.userData;
-    if (!FIXED_SHOP_MODELS) g.rotation.y = facing + ((state?.tick ?? 0) + k) * .017;
-    const veiled = shopFog?.hidden(id) ?? false;
-    // A hostile shelf remains visible, but never reveals its active beacon via an empty slot.
-    g.visible = veiled || state?.seats[id]?.pad !== pad;
-    if (shopFog && g.userData.veiled !== veiled) {
-      g.userData.veiled = veiled;
-      for (const part of g.children) {
-        part.material = shopFog.shade(part.userData.clearMaterial,veiled);
-        part.castShadow = !veiled && part.userData.clearShadow;
-      }
-    }
-  }
+  if(!NEW_FIELD && DEFENSE_LAB && MATCH_DIM.visibleTower)drawTowerMarker();
+  drawPadModels(k);
   if(DIRECT_SPECIAL||FIELD_CONTROLS)specialPowerUi?.draw({left:safe.l+2,right:safe.l+safe.w-2,top:safe.t+2,bottom:safe.t+safe.h-2},poseRevision);
   renderer.render(scene, camera);
 }

@@ -426,13 +426,13 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
     } else if(u.kind==='valkyrie'){
       const next=u.haloIndex??0;
       if(haloCap){u.haloIndex=next;u.haloVolleySound=false;}
-      const scaled=state.version>=EXTENDED_SOURCE_ATTACK_VERSION, px=scaled?weaponScaleFor(state.version):WORLD_PER_PX;
+      const extendedAttack=state.version>=EXTENDED_SOURCE_ATTACK_VERSION, px=extendedAttack?weaponScaleFor(state.version):WORLD_PER_PX;
       for(let k=0;k<HALO_RELEASE_FRAMES.length;k++){
         const offset=(next+k)%HALO_OFFSETS.length, [dx,dz]=HALO_OFFSETS[offset];
         const releaseFrame=frame+HALO_RELEASE_FRAMES[k], id=++state.shotSerial;
-        const side=(k%2?-1:1)*(scaled&&((u.attackRng>>>17)&1)?-1:1), bearing=u.motion?.heading??p.attackAngle;
+        const side=(k%2?-1:1)*(extendedAttack&&((u.attackRng>>>17)&1)?-1:1), bearing=u.motion?.heading??p.attackAngle;
         const rocket={id,kind:u.kind,seat:u.seat,team:u.team,from:u.id,target:p.hit.id,core:null,hop:0,specialFlight:'halo',offset,
-          visible:releaseFrame===frame,releaseFrame,expires:releaseFrame+255,side,heading:bearing+side*Math.PI/2,...(scaled?{pixelScale:px}:{}),speed:0,
+          visible:releaseFrame===frame,releaseFrame,expires:releaseFrame+255,side,heading:bearing+side*Math.PI/2,...(extendedAttack?{pixelScale:px}:{}),speed:0,
           x:u.x+Math.cos(bearing)*20*px,z:u.z+Math.sin(bearing)*20*px,tx:x+dx*px,tz:z+dz*px,airTarget:true};
         if(haloCap){
           // Reserve the legacy shot IDs/pair schedule; only a successful
@@ -440,7 +440,7 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
           rocket.anchorX=x;rocket.anchorZ=z;
           if(releaseFrame===frame&&!permitHalo(rocket,u))continue;
         }
-        if(scaled&&frames&&releaseFrame===frame&&advanceHalo(rocket,p.hit,frame))arrived.push(rocket);
+        if(extendedAttack&&frames&&releaseFrame===frame&&advanceHalo(rocket,p.hit,frame))arrived.push(rocket);
         else state.shots.push(rocket);
         if(!haloCap&&k===0)emit('launch',u.seat,{from:u.id,shot:id,kind:u.kind},true);
       }
