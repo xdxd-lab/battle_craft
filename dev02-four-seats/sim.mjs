@@ -17,7 +17,7 @@ import { SPEED_LOCOMOTION_VERSION } from './motion.mjs';
 export { SPEED_LOCOMOTION_VERSION };
 import { createGroundOccupancy, movementExtents } from './ground-occupancy.mjs';
 
-import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, ONCE_PER_TOWER_KIND_VERSION, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
+import { DEFENSE_VERSION, VISIBILITY_VERSION, DEFENSE_TUNING_VERSION, TOWER_VARIANTS_VERSION, SPEED_PURCHASED_TOWERS_FROM, ONCE_PER_TOWER_KIND_VERSION, TOWER_THREAT_VERSION, buyTower, openingTowers, fixedGroundBuildings } from './defense-tower.mjs';
 import { chooseBotSpecial, BOT_TACTICS_VERSION, BOT_SPECIAL_REVIEW_TICKS } from './bot-special.mjs';
 export { BOT_TACTICS_VERSION };
 import { chooseDefense, hasDefenseThreat } from './bot-defense.mjs';
@@ -324,6 +324,9 @@ GEOMETRY[SCARAB_FIDELITY_VERSION]=GEOMETRY[AIR_WEAPON_FOLLOWUP_VERSION];
 // F78 / v6-77: walk out of a newly overlapping paid tower.
 export { TOWER_ESCAPE_VERSION };
 GEOMETRY[TOWER_ESCAPE_VERSION]=GEOMETRY[SCARAB_FIDELITY_VERSION];
+// F79 / v6-78: towers engage ground-capable enemies before air-to-air-only ones.
+export { TOWER_THREAT_VERSION };
+GEOMETRY[TOWER_THREAT_VERSION]=GEOMETRY[TOWER_ESCAPE_VERSION];
 export const dimFor = version => GEOMETRY[version].dim;
 export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
 export const SEAT_IDS = L.SEATS.map(s => s.id);

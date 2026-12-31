@@ -1,6 +1,6 @@
 // v11 keeps its prototype turret. v18 adds three independently tuned SPEED-inspired variants.
 import { ccw, corePos, seatById } from '../dev05-layout/layout.mjs';
-import { KINDS, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
+import { KINDS, canTarget, PLATE, plateFor, SHIELD_REGEN, framesAt, applyDamage } from './roster.mjs';
 import { PIXEL_COHERENCE_VERSION } from './pixel-coherence.mjs';
 import { SOURCE_REGENERATION_VERSION, SOURCE_HP_REGEN_256, SOURCE_TOWER_HP_REGEN_KINDS } from './source-regeneration.mjs';
 import { WORLD_PER_PX } from './motion.mjs';
@@ -12,6 +12,9 @@ export const ONCE_PER_TOWER_KIND_VERSION = 74;
 // #53 (Sunken) appears at the inner target box clipped along the source line.
 // The damage target and five-frame delivery remain unchanged.
 export const SUNKEN_SOURCE_POINT_VERSION = 77;
+// Towers prefer enemies that can hit the ground (and thus the base) over
+// air-to-air-only ones. Equal-tier choice, retention and timing are unchanged.
+export const TOWER_THREAT_VERSION = 79;
 
 export const DEFENSE_VERSION = 11;
 export const VISIBILITY_VERSION = 12;
@@ -210,18 +213,23 @@ function fireVariantTowers(state, units, killer, emit, boxes, frame, frames, sca
     impact(shot,t);
     return false;
   });
+  const byThreat=state.version>=TOWER_THREAT_VERSION;
   for(const seat of Object.values(state.seats)) for(const t of seatTowers(seat)){
     if(!seat.alive||!t||t.hp<=0)continue;
     const sameScale=t.id<0 || usesSourceTower(state.version);
     const targetBoxes=sameScale?scaledBoxes:boxes;
     const spec=towerSpec(state.version,t.kind), box=towerWeaponBox(t,sameScale?state.version:undefined);
-    let best=null, bestGap=spec.rangePx;
+    let best=null, bestGap=spec.rangePx, bestTier=Infinity;
     for(const u of units){
       if(u.hp<=0||u.team===seat.team||!(KINDS[u.kind].air?spec.air:spec.ground))continue;
-      const gap=weaponGapPx(box,targetBoxes.get(u.id));
+      let gap=weaponGapPx(box,targetBoxes.get(u.id));
       if(gap>spec.rangePx)continue;
-      if(u.id===t.lock){best=u;break;}
-      if(gap<bestGap||(gap===bestGap&&(!best||u.id<best.id))){best=u;bestGap=gap;}
+      const tier=byThreat&&!canTarget(KINDS[u.kind],false)?1:0;
+      if(u.id===t.lock){
+        if(!tier){best=u;break;}
+        gap=-1; // keep a harmless lock unless a real threat is in range
+      }
+      if(tier<bestTier||(tier===bestTier&&(gap<bestGap||(gap===bestGap&&u.id<best.id)))){best=u;bestGap=gap;bestTier=tier;}
     }
     if(!best){delete t.lock;delete t.aim;continue;}
     if(t.lock!==best.id){t.lock=best.id;t.aim=frame+spec.windup;}
