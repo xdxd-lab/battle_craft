@@ -44,6 +44,38 @@
 
 2009 年附件曾於 2026-11-28 取得並完成分析，但本機沒有留存，論壇於 2026-12-31 回 HTTP 500／503。檔案可能在使用者的 ChatGPT 對話或雲端空間，指紋見[原附件筆記](BC-SPEED-2009-SOURCE-NOTES.md)。沒有它仍可開發，只是無法重跑原圖。
 
+## 遠端分支
+
+2026-12-31 已刪除 87 個 PR 已合併的分支，需要時可從各自的 PR 頁面還原。目前除了 `main`，還有 27 個未合併的分支。
+
+**請保留**
+
+- `research/handoff-dot2-20261226-library-delta`、`research/20261225-complete-archive`、`research/multiplayer-free-host-20261229`：研究封存與規劃。
+
+其餘 24 個都沒有開過 PR，**是否刪除由 Dot 決定**。下面只比對「分支新增的檔案，`main` 是否有同名檔案」，沒有逐一比對內容，也不含只改既有檔案的差異。
+
+**仍有 `main` 沒有的檔案，刪除前請先看（12 個）**
+
+| 分支 | 最後提交 | `main` 沒有的內容 |
+|---|---|---|
+| `handoff/local-review-20261217` | 12-16 | 234 個檔案：`handoff/2026-12-17/` 的信標模型原檔與兩份 Safari 試玩包等 |
+| `dot/v6-18-source-attack-lab` | 12-01 | 21 個檔案：原圖攻擊時序與三個未販售兵種。`BC-V6-43-THREE-UNITS.md` 有引用，建議保留 |
+| `dot/speed-road-range-lab` | 11-29 | 16 個檔案：2009 尋路與射程探針。`BC-V6-10-WEAPON-SCALE.md` 有引用，建議保留 |
+| `dot/v6-45a-no-local-wait` | 12-08 | 6 個檔案：路口不等待的對照報告與腳本 |
+| `dot/v6-29-income-comparison` | 12-04 | 5 個檔案：2009 發礦節奏的對照 |
+| `docs/2009-speed-extra-income` | 11-29 | `BC-SPEED-EXTRA-INCOME.md` 與採礦追蹤腳本 |
+| `docs/speed-hero-id-audit` | 11-28 | `BC-SPEED-GOLIATH-ZERGLING-IDS.md` |
+| `docs/v6-5-cross-playtest` | 11-29 | `BC-V6-5-CROSS-PLAYTEST.md` |
+| `docs/v6-7-review` | 11-29 | `BC-V6-7-REVIEW-AGENDA.md` |
+| `dot/v6-4-expansion-lab` | 11-28 | 一個 OpenBW 彈道探針 |
+| `dot/v6-4-shop-fix` | 11-28 | `qa-v64-shop-fix.mjs` |
+| `dot/v6-33-scarab-prediction` | 12-05 | 一個預覽頁 |
+
+**新增的檔案 `main` 都有同名檔，可能已被後續版本取代（12 個）**
+
+- `docs/v6-4-unit-names`、`dot/v6-13-speed-stats`、`dot/v6-14-opening-defense`、`dot/v6-combat-candidate`、`dot/v6-special-lab`
+- `dot/v6-defense-13`、`dot/v6-defense-15`、`dot/v6-defense-16`、`dot/v6-defense-17`、`dot/v6-defense-lab`、`dot/v6-defense-quick-confirm`、`dot/v6-defense-visibility`
+
 ## 接手時容易踩到的地方
 
 - **快取混用**：Pages 快取 10 分鐘。不要讓既有模組從另一個既有模組新增具名匯入，否則發布後短時間內上一版可能無法啟動。新格式常數可由 `sim.mjs` 自行宣告，參照 `SCARAB_FIDELITY_VERSION` 與 `TOWER_THREAT_VERSION`。
