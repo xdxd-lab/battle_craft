@@ -594,22 +594,63 @@ print(f'{crawler_release} ({crawler_release.stat().st_size:,} bytes)')
 # Workers. Bundle the verification dependency graph into a separately named
 # file so a browser with cached v6-68 modules never mixes rules for format 70.
 # Historical entry HTML and their replay formats stay intact.
-worker_release=ROOT / 'verify-record-v669.worker.mjs'
-# Preserve the existing published format 70 verifier artifact in later builds.
-if not worker_release.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                    '--format=esm','--minify',f'--outfile={worker_release}'],check=True)
-page=crawler_release.read_text().replace('v6-68','v6-69').replace('掠奪者行軍姿態','失守席殘兵')
-page=page.replace('data-match="69"', 'data-match="70" data-record-worker="./verify-record-v669.worker.mjs"',1)
-page=page.replace('src="./main.js?v=668"','src="./main.js?v=669"')
-page=page.replace('src="./record-ui.mjs"','src="./record-ui.mjs?v=669"')
+# (v6 suffix, match format, subtitle, number of versioned URLs)
+PUBLISHED = (
+    (69, 70, '失守席殘兵', 104),
+    (70, 71, '原圖判定校準', 104),
+    (71, 72, '破壞能震波與建築', 104),
+    (72, 73, '女武神彈體門檻', 105),
+    (73, 74, '三種砲塔各限購一次', 105),
+    (74, 75, '已付款部隊保留待發', 105),
+    (75, 76, '女武神與海盜攻擊機校準', 106),
+    (76, 77, '聖甲蟲接觸、濺射與沉沒殖體落點', 106),
+    (77, 78, '加購砲塔下的部隊脫困', 106),
+)
+DRAFT = None  # Only an explicit new row here may create a missing worker.
+
+
+def replace_checked(page, version, target, replacement, expected=1):
+    count = page.count(target)
+    if count != expected:
+        raise SystemExit(f'v6-{version}: expected {expected} occurrence(s) of {target!r}, found {count}')
+    return page.replace(target, replacement)
+
+
+def worker_path(version):
+    return ROOT / f'verify-record-v6{version}.worker.mjs'
+
+
+def write_release(page, version, urls):
+    if page.count(f'?v=6{version}') != urls:
+        raise SystemExit(f'v6-{version}: expected {urls} URLs with ?v=6{version}')
+    worker = worker_path(version)
+    if not worker.is_file():
+        if version <= PUBLISHED[-1][0]:
+            raise SystemExit(f'v6-{version}: missing published worker {worker.name}; restore it from Git')
+        subprocess.run([str(ESBUILD), str(ROOT/'verify-record-worker.mjs'), '--bundle',
+                        '--format=esm', '--minify', f'--outfile={worker}'], check=True)
+    output = ROOT / f'battle_craft-v6-{version}.html'
+    output.write_text(page)
+    print(f'{output} ({output.stat().st_size:,} bytes)')
+
+
+version, match, title, urls = PUBLISHED[0]
+page = replace_checked(crawler_release.read_text(), version, 'v6-68', 'v6-69', 2)
+page = replace_checked(page, version, '掠奪者行軍姿態', title)
+page = replace_checked(page, version, 'data-match="69"',
+                       f'data-match="{match}" data-record-worker="./{worker_path(version).name}"')
+page = replace_checked(page, version, 'src="./main.js?v=668"', 'src="./main.js?v=669"')
+page = replace_checked(page, version, 'src="./record-ui.mjs"', 'src="./record-ui.mjs?v=669"')
 # Existing import aliases resolve assets / vendor modules. Keep them; version
 # only project-local sources. Discover transitively rather than hard-code a
 # partial list that silently ages as imports change. Query-bearing imports
 # resolve to the same fresh URL as their query-free equivalents.
 import os
 prefix=r'<script type="importmap">\s*(\{.*?\})\s*</script>'
-m=re.search(prefix,page,re.S)
+maps = list(re.finditer(prefix, page, re.S))
+if len(maps) != 1:
+    raise SystemExit(f'v6-69: expected one <script type="importmap">, found {len(maps)}')
+m = maps[0]
 imports=json.loads(m.group(1))['imports']
 todo=[ROOT/'main.js',ROOT/'record-ui.mjs']
 seen=set()
@@ -640,125 +681,31 @@ while todo:
         todo.append(target)
 imports.pop('./halo-cap.mjs',None) # introduced in F73; old import-map bytes stay pinned
 imports.pop('./halo-air-finder.mjs',None) # introduced in F76; insert only in its entry
-page=page[:m.start(1)]+json.dumps({'imports':imports},indent=2)+page[m.end(1):]
-residual_release=ROOT/'battle_craft-v6-69.html'
-residual_release.write_text(page)
-print(f'{residual_release} ({residual_release.stat().st_size:,} bytes; {len(imports)} import mappings)')
+page = replace_checked(page, version, m.group(1), json.dumps({'imports': imports}, indent=2))
+write_release(page, version, urls)
 
-# v6-70: separately gated source calibrations. Keep original match formats,
-# complete purchase transactions and the prior versioned verifier artifact.
-placement_worker_release=ROOT/'verify-record-v670.worker.mjs'
-# Already-published F71 verifier is immutable on subsequent builds.
-if not placement_worker_release.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                    '--format=esm','--minify',f'--outfile={placement_worker_release}'],check=True)
-placement_release=ROOT/'battle_craft-v6-70.html'
-placement_release.write_text(residual_release.read_text()
-    .replace('v6-69','v6-70')
-    .replace('失守席殘兵','原圖判定校準')
-    .replace('data-match="70"','data-match="71"',1)
-    .replace('verify-record-v669.worker.mjs','verify-record-v670.worker.mjs')
-    .replace('?v=669','?v=670'))
-print(f'{placement_release} ({placement_release.stat().st_size:,} bytes)')
 
-# F72 changes one game's shockwave semantics. Previous two workers are pinned.
-archon_worker=ROOT/'verify-record-v671.worker.mjs'
-if not archon_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                    '--format=esm','--minify',f'--outfile={archon_worker}'],check=True)
-archon_release=ROOT/'battle_craft-v6-71.html'
-archon_release.write_text(placement_release.read_text()
-    .replace('v6-70','v6-71')
-    .replace('原圖判定校準','破壞能震波與建築')
-    .replace('data-match="71"','data-match="72"',1)
-    .replace('verify-record-v670.worker.mjs','verify-record-v671.worker.mjs')
-    .replace('?v=670','?v=671'))
-print(f'{archon_release} ({archon_release.stat().st_size:,} bytes)')
+def next_page(page, previous, release):
+    old, old_match, old_title, old_urls = previous
+    version, match, title, _ = release
+    if version <= old:
+        raise SystemExit(f'v6-{version}: expected a newer release than v6-{old}')
+    page = replace_checked(page, version, f'v6-{old}', f'v6-{version}', 2)
+    page = replace_checked(page, version, old_title, title)
+    page = replace_checked(page, version, f'data-match="{old_match}"', f'data-match="{match}"')
+    page = replace_checked(page, version, worker_path(old).name, worker_path(version).name)
+    page = replace_checked(page, version, f'?v=6{old}', f'?v=6{version}', old_urls)
+    # Insert each new module only from its first release, preserving map order.
+    if version == 72:
+        page = replace_checked(page, version, '    "./air-reroute.mjs":',
+            '    "./halo-cap.mjs": "./halo-cap.mjs?v=672",\n    "./air-reroute.mjs":')
+    if version == 75:
+        page = replace_checked(page, version, '    "./halo-cap.mjs":',
+            '    "./halo-air-finder.mjs": "./halo-air-finder.mjs?v=675",\n    "./halo-cap.mjs":')
+    return page
 
-# F73: Halo-only allocation gate. Keep F72 verifier and historical entries.
-halo_worker=ROOT/'verify-record-v672.worker.mjs'
-if not halo_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={halo_worker}'],check=True)
-halo_release=ROOT/'battle_craft-v6-72.html'
-halo_release.write_text(archon_release.read_text()
-    .replace('v6-71','v6-72')
-    .replace('破壞能震波與建築','女武神彈體門檻')
-    .replace('data-match="72"','data-match="73"',1)
-    .replace('verify-record-v671.worker.mjs','verify-record-v672.worker.mjs')
-    .replace('?v=671','?v=672')
-    .replace('    "./air-reroute.mjs":','    "./halo-cap.mjs": "./halo-cap.mjs?v=672",\n    "./air-reroute.mjs":',1))
-print(f'{halo_release} ({halo_release.stat().st_size:,} bytes)')
 
-# F74: the original non-preserved purchased-tower triggers. Older verifiers stay pinned.
-tower_once_worker=ROOT/'verify-record-v673.worker.mjs'
-if not tower_once_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                    '--format=esm','--minify',f'--outfile={tower_once_worker}'],check=True)
-tower_once_release=ROOT/'battle_craft-v6-73.html'
-tower_once_release.write_text(halo_release.read_text()
-    .replace('v6-72','v6-73')
-    .replace('女武神彈體門檻','三種砲塔各限購一次')
-    .replace('data-match="73"','data-match="74"',1)
-    .replace('verify-record-v672.worker.mjs','verify-record-v673.worker.mjs')
-    .replace('?v=672','?v=673'))
-print(f'{tower_once_release} ({tower_once_release.stat().st_size:,} bytes)')
-
-# F75: paid units cannot be lost to deployment congestion. Preserve F74 worker and pages.
-lossless_worker=ROOT/'verify-record-v674.worker.mjs'
-if not lossless_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                    '--format=esm','--minify',f'--outfile={lossless_worker}'],check=True)
-lossless_release=ROOT/'battle_craft-v6-74.html'
-lossless_release.write_text(tower_once_release.read_text()
-    .replace('v6-73','v6-74')
-    .replace('三種砲塔各限購一次','已付款部隊保留待發')
-    .replace('data-match="74"','data-match="75"',1)
-    .replace('verify-record-v673.worker.mjs','verify-record-v674.worker.mjs')
-    .replace('?v=673','?v=674'))
-print(f'{lossless_release} ({lossless_release.stat().st_size:,} bytes)')
-
-# F76: source-supported Halo pending/area and Corsair rare-point fixes.
-# Keep F75 and all historical workers byte-identical when already present.
-air_followup_worker=ROOT/'verify-record-v675.worker.mjs'
-if not air_followup_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={air_followup_worker}'],check=True)
-air_followup_release=ROOT/'battle_craft-v6-75.html'
-air_followup_release.write_text(lossless_release.read_text()
-    .replace('v6-74','v6-75')
-    .replace('已付款部隊保留待發','女武神與海盜攻擊機校準')
-    .replace('data-match="75"','data-match="76"',1)
-    .replace('verify-record-v674.worker.mjs','verify-record-v675.worker.mjs')
-    .replace('?v=674','?v=675')
-    .replace('    "./halo-cap.mjs":','    "./halo-air-finder.mjs": "./halo-air-finder.mjs?v=675",\n    "./halo-cap.mjs":',1))
-print(f'{air_followup_release} ({air_followup_release.stat().st_size:,} bytes)')
-
-# F77: source Scarab live target contact and splash finder, only in new games.
-# The historical F76 page and verifier remain independent.
-scarab_fidelity_worker=ROOT/'verify-record-v676.worker.mjs'
-if not scarab_fidelity_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={scarab_fidelity_worker}'],check=True)
-scarab_fidelity_release=ROOT/'battle_craft-v6-76.html'
-scarab_fidelity_release.write_text(air_followup_release.read_text()
-    .replace('v6-75','v6-76')
-    .replace('女武神與海盜攻擊機校準','聖甲蟲接觸、濺射與沉沒殖體落點')
-    .replace('data-match="76"','data-match="77"',1)
-    .replace('verify-record-v675.worker.mjs','verify-record-v676.worker.mjs')
-    .replace('?v=675','?v=676'))
-print(f'{scarab_fidelity_release} ({scarab_fidelity_release.stat().st_size:,} bytes)')
-
-# F78: ground units can walk out from under a paid tower.
-tower_escape_worker=ROOT/'verify-record-v677.worker.mjs'
-if not tower_escape_worker.exists():
-    subprocess.run([str(ESBUILD),str(ROOT/'verify-record-worker.mjs'),'--bundle',
-                '--format=esm','--minify',f'--outfile={tower_escape_worker}'],check=True)
-tower_escape_release=ROOT/'battle_craft-v6-77.html'
-tower_escape_release.write_text(scarab_fidelity_release.read_text()
-    .replace('v6-76','v6-77')
-    .replace('聖甲蟲接觸、濺射與沉沒殖體落點','加購砲塔下的部隊脫困')
-    .replace('data-match="77"','data-match="78"',1)
-    .replace('verify-record-v676.worker.mjs','verify-record-v677.worker.mjs')
-    .replace('?v=676','?v=677'))
-print(f'{tower_escape_release} ({tower_escape_release.stat().st_size:,} bytes)')
+releases = PUBLISHED if DRAFT is None else (*PUBLISHED, DRAFT)
+for previous, release in zip(releases, releases[1:]):
+    page = next_page(page, previous, release)
+    write_release(page, release[0], release[3])
