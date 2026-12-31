@@ -673,9 +673,7 @@ function recruit(state, s, p, emit, dim) {
   if (state.version >= SPEED_AIR_SPAWN_VERSION && KINDS[p.kind].air) {
     const scale=weaponScaleFor(state.version);
     const [ox,oz]=turn([0,-spawn],index);
-    const localPix=(n,anchor)=>Math.round((n-anchor)/scale);
-    const blockers=state.units.filter(u=>KINDS[u.kind]?.air&&u.hp>0&&DAT_EXTENTS[u.kind])
-      .map(u=>({x:localPix(u.x,ox),z:localPix(u.z,oz),extents:DAT_EXTENTS[u.kind]}));
+    const blockers=landingAirBlockers(state,ox,oz,scale);
     const wave=reserveAirWave({count:p.count,extents:DAT_EXTENTS[p.kind],blockers,version:state.version});
     if(!wave)return false; // A full-slot purchase waits without spending or partial births.
     spots=wave.map(([x,z])=>({x:ox+x*scale,z:oz+z*scale}));
