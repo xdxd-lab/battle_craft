@@ -1,0 +1,39 @@
+diff --git a/dev02-four-seats/sim.mjs b/dev02-four-seats/sim.mjs
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -328,6 +328,7 @@
+ // Declared here, not imported: a cached v6-77 defense-tower.mjs lacks the name.
+ export const TOWER_THREAT_VERSION=79;
+ GEOMETRY[TOWER_THREAT_VERSION]=GEOMETRY[TOWER_ESCAPE_VERSION];
++GEOMETRY[80]=GEOMETRY[TOWER_THREAT_VERSION]; // private experiment only
+ export const dimFor = version => GEOMETRY[version].dim;
+ export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
+ export const SEAT_IDS = L.SEATS.map(s => s.id);
+diff --git a/dev02-four-seats/defense-tower.mjs b/dev02-four-seats/defense-tower.mjs
+--- a/dev02-four-seats/defense-tower.mjs
++++ b/dev02-four-seats/defense-tower.mjs
+@@ -231,10 +231,24 @@
+       }
+       if(tier<bestTier||(tier===bestTier&&(gap<bestGap||(gap===bestGap&&u.id<best.id)))){best=u;bestGap=gap;bestTier=tier;}
+     }
++    if(state.version!==80||t.kind!=='photon'){
+     if(!best){delete t.lock;delete t.aim;continue;}
+     if(t.lock!==best.id){t.lock=best.id;t.aim=frame+spec.windup;}
+     if(frame<t.next||frame<t.aim)continue;
+     t.next=frame+spec.period;
++    }else{
++    if(best)t.lock=best.id;else {delete t.lock;delete t.aim;}
++    // An acceptance starts the nominal (not source-randomized) cooldown and may queue one launch.
++    // Carry no fictitious range slack. No new acceptance before cooldown. No alternate fire on invalidation.
++    if(t.labPendingId===undefined&&best&&frame>=t.next){
++      t.labPendingId=best.id;t.labDue=frame+(t.labLastLaunch===best.id?0:spec.windup);
++      t.next=frame+spec.period;t.aim=t.labDue;
++    }
++    if(t.labPendingId===undefined||frame<t.labDue)continue;
++    const pending=byId.get(t.labPendingId);delete t.labPendingId;delete t.labDue;
++    if(!pending||pending.hp<=0||pending.team===seat.team||weaponGapPx(box,targetBoxes.get(pending.id))>spec.rangePx)continue;
++    t.labLastLaunch=pending.id;best=pending;
++    }
+     const delivery=spec.delivery, shot={
+       id:++state.shotSerial,seat:seat.id,kind:t.kind,towerId:t.id,target:best.id,air:KINDS[best.kind].air,delivery:delivery.mode,
+     };

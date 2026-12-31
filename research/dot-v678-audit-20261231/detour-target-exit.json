@@ -1,0 +1,958 @@
+[
+  {
+    "version": 79,
+    "walls": true,
+    "ax": -72,
+    "az": -24,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": -72,
+    "az": -24,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": 0,
+    "az": -70,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "targetFires": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "count": 8,
+    "first": 8
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": 0,
+    "az": -70,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      11,
+      29,
+      47,
+      64,
+      84,
+      106,
+      126,
+      146
+    ],
+    "targetFires": [
+      11,
+      29,
+      47,
+      64,
+      84,
+      106,
+      126,
+      146
+    ],
+    "count": 8,
+    "first": 11
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": 60,
+    "az": -60,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "targetFires": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "count": 8,
+    "first": 8
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": 60,
+    "az": -60,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "targetFires": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "count": 8,
+    "first": 10
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": 85,
+    "az": 0,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": 85,
+    "az": 0,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      9,
+      26,
+      44,
+      62,
+      82,
+      103,
+      123,
+      144
+    ],
+    "targetFires": [
+      9,
+      26,
+      44,
+      62,
+      82,
+      103,
+      123,
+      144
+    ],
+    "count": 8,
+    "first": 9
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": 55,
+    "az": 55,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "targetFires": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "count": 8,
+    "first": 5
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": 55,
+    "az": 55,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "targetFires": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "count": 8,
+    "first": 10
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": 0,
+    "az": 80,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      4,
+      21,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "targetFires": [
+      4,
+      21,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "count": 8,
+    "first": 4
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": 0,
+    "az": 80,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      24,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "targetFires": [
+      24,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "count": 7,
+    "first": 24
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": -55,
+    "az": 55,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "targetFires": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "count": 8,
+    "first": 5
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": -55,
+    "az": 55,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  },
+  {
+    "version": 79,
+    "walls": true,
+    "ax": -80,
+    "az": 0,
+    "firstMove": null,
+    "firstExit": null,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 79,
+    "walls": false,
+    "ax": -80,
+    "az": 0,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": -72,
+    "az": -24,
+    "firstMove": 152,
+    "firstExit": 159,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": -72,
+    "az": -24,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": 0,
+    "az": -70,
+    "firstMove": 154,
+    "firstExit": 160,
+    "shots": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "targetFires": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "count": 8,
+    "first": 8
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": 0,
+    "az": -70,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      11,
+      29,
+      47,
+      64,
+      84,
+      106,
+      126,
+      146
+    ],
+    "targetFires": [
+      11,
+      29,
+      47,
+      64,
+      84,
+      106,
+      126,
+      146
+    ],
+    "count": 8,
+    "first": 11
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": 60,
+    "az": -60,
+    "firstMove": 152,
+    "firstExit": 159,
+    "shots": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "targetFires": [
+      8,
+      25,
+      43,
+      60,
+      81,
+      102,
+      122,
+      142
+    ],
+    "count": 8,
+    "first": 8
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": 60,
+    "az": -60,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "targetFires": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "count": 8,
+    "first": 10
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": 85,
+    "az": 0,
+    "firstMove": 152,
+    "firstExit": 159,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": 85,
+    "az": 0,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      9,
+      26,
+      44,
+      62,
+      82,
+      103,
+      123,
+      144
+    ],
+    "targetFires": [
+      9,
+      26,
+      44,
+      62,
+      82,
+      103,
+      123,
+      144
+    ],
+    "count": 8,
+    "first": 9
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": 55,
+    "az": 55,
+    "firstMove": 151,
+    "firstExit": 158,
+    "shots": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "targetFires": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "count": 8,
+    "first": 5
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": 55,
+    "az": 55,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "targetFires": [
+      10,
+      28,
+      45,
+      63,
+      83,
+      105,
+      125,
+      145
+    ],
+    "count": 8,
+    "first": 10
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": 0,
+    "az": 80,
+    "firstMove": 151,
+    "firstExit": 158,
+    "shots": [
+      4,
+      21,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "targetFires": [
+      4,
+      21,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "count": 8,
+    "first": 4
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": 0,
+    "az": 80,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      24,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "targetFires": [
+      24,
+      39,
+      57,
+      77,
+      98,
+      118,
+      139
+    ],
+    "count": 7,
+    "first": 24
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": -55,
+    "az": 55,
+    "firstMove": 151,
+    "firstExit": 158,
+    "shots": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "targetFires": [
+      5,
+      23,
+      40,
+      58,
+      78,
+      100,
+      120,
+      140
+    ],
+    "count": 8,
+    "first": 5
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": -55,
+    "az": 55,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  },
+  {
+    "version": 80,
+    "walls": true,
+    "ax": -80,
+    "az": 0,
+    "firstMove": 151,
+    "firstExit": 158,
+    "shots": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "targetFires": [
+      6,
+      24,
+      42,
+      59,
+      79,
+      101,
+      121,
+      141
+    ],
+    "count": 8,
+    "first": 6
+  },
+  {
+    "version": 80,
+    "walls": false,
+    "ax": -80,
+    "az": 0,
+    "firstMove": 1,
+    "firstExit": 5,
+    "shots": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "targetFires": [
+      13,
+      30,
+      48,
+      66,
+      86,
+      107,
+      127,
+      147
+    ],
+    "count": 8,
+    "first": 13
+  }
+]

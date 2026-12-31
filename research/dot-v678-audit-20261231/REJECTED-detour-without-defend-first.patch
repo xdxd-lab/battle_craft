@@ -1,0 +1,65 @@
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -328,6 +328,7 @@
+ // Declared here, not imported: a cached v6-77 defense-tower.mjs lacks the name.
+ export const TOWER_THREAT_VERSION=79;
+ GEOMETRY[TOWER_THREAT_VERSION]=GEOMETRY[TOWER_ESCAPE_VERSION];
++GEOMETRY[80]={...GEOMETRY[79],dim:{...GEOMETRY[79].dim,researchTowerUnitDetours:true}};
+ export const dimFor = version => GEOMETRY[version].dim;
+ export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
+ export const SEAT_IDS = L.SEATS.map(s => s.id);
+--- a/dev02-four-seats/ground-occupancy.mjs
++++ b/dev02-four-seats/ground-occupancy.mjs
+@@ -233,6 +233,52 @@
+           }
+         }
+         // Without a clear route, keep normal combat aim and retry next frame.
++        if(!slide && dim.researchTowerUnitDetours) {
++          // Research format 80 only. Existing clear face and fixed-building
++          // routes above get first refusal. Inspect at most 8 direct blockers
++          // on each axis. When crowded, prefer the old wait/attack behavior
++          // to a partial or expensive guess.
++          const sizeX=a[0]+a[2],sizeZ=a[1]+a[3];
++          const notDeeper=(v,d,lo,hi,back,front)=>{
++            const overlap=q=>Math.max(0,Math.min(q+front,hi)-Math.max(q-back,lo));
++            const mid=(lo+hi+back-front)/2;
++            return overlap(clamp(mid,Math.min(v,v+d),Math.max(v,v+d)))<=overlap(v)+EPS;
++          };
++          const faces=[{mx:-left,mz:0},{mx:right,mz:0},{mx:0,mz:-up},{mx:0,mz:down}];
++          let budget=96; // cap window lookups; no fallback on an incomplete scan
++          for(const e of faces){
++            const xway=e.mx!==0;
++            if(!(xway?notDeeper(u.x,e.mx,l,r,a[0],a[2]):notDeeper(u.z,e.mz,top,b,a[1],a[3])))continue;
++            const box=envelope(u,u.x,u.z,e.mx,e.mz);
++            const hits=[];let crowded=false;
++            for(let cx=Math.floor((box[0]-maxExtent)/CELL);cx<=Math.floor((box[2]+maxExtent)/CELL)&&!crowded;cx++)
++              for(let cz=Math.floor((box[1]-maxExtent)/CELL);cz<=Math.floor((box[3]+maxExtent)/CELL)&&!crowded;cz++){
++                const cell=cells.get(key(cx,cz));if(!cell)continue;
++                for(const h of cell){
++                  if(--budget<0)return null;
++                  if(h!==u&&h!==t&&crosses(u,u.x,u.z,e.mx,e.mz,h)){
++                    hits.push(h);if(hits.length>8){crowded=true;break;}
++                  }
++                }
++              }
++            if(crowded)continue;
++            for(const h of hits){
++              const [x0,z0,x1,z1]=toBox(h.shape,h.x,h.z);
++              const steps=xway?[z0-a[3]-u.z,z1+a[1]-u.z]:[x0-a[2]-u.x,x1+a[0]-u.x];
++              for(const amount of steps){
++                if(Math.abs(amount)<=EPS||Math.abs(amount)>(xway?Math.min(up,down)+sizeZ:Math.min(left,right)+sizeX)+EPS)continue;
++                if(!(xway?notDeeper(u.z,amount,top,b,a[1],a[3]):notDeeper(u.x,amount,l,r,a[0],a[2])))continue;
++                const mx=xway?0:amount,mz=xway?amount:0;
++                const cost=Math.abs(amount)+Math.abs(xway?e.mx:e.mz);
++                if(cost>=shortest-EPS)continue;
++                if(clear(u,u.x,u.z,mx,mz,t)&&clear(u,u.x+mx,u.z+mz,e.mx,e.mz,t)){
++                  slide={mx,mz};shortest=cost;
++                }
++              }
++            }
++          }
++          if(slide)return {tower:t,exits:[slide]};
++        }
+         if(!slide)return null;
+         exits.unshift(slide);
+       }

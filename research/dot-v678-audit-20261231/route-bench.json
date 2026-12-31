@@ -1,0 +1,967 @@
+{
+  "N": 3000,
+  "sink": 72900,
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "case": "outside-paid",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 1.4823333333333333,
+      "usWall": 3.0666650000000004
+    },
+    {
+      "case": "outside-paid",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.127,
+      "usWall": 0.1311476666666825
+    },
+    {
+      "case": "outside-paid",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.09466666666666666,
+      "usWall": 0.09546033333333526
+    },
+    {
+      "case": "outside-paid",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.06333333333333334,
+      "usWall": 0.06349566666665396
+    },
+    {
+      "case": "outside-paid",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.094,
+      "usWall": 0.09609466666667761
+    },
+    {
+      "case": "outside-paid",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.07733333333333334,
+      "usWall": 0.07797766666665969
+    },
+    {
+      "case": "outside-paid",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.07566666666666666,
+      "usWall": 0.07598133333334545
+    },
+    {
+      "case": "outside-paid",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.073,
+      "usWall": 0.07313366666666828
+    },
+    {
+      "case": "outside-paid",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.05733333333333333,
+      "usWall": 0.057540333333330786
+    },
+    {
+      "case": "outside-paid",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.08,
+      "usWall": 0.08032099999998839
+    },
+    {
+      "case": "outside-paid",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.07366666666666667,
+      "usWall": 0.07398466666666081
+    },
+    {
+      "case": "outside-paid",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.06833333333333333,
+      "usWall": 4.432264333333326
+    },
+    {
+      "case": "outside-paid",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.060333333333333336,
+      "usWall": 0.06310866666668365
+    },
+    {
+      "case": "outside-paid",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.085,
+      "usWall": 0.085472333333333
+    },
+    {
+      "case": "outside-paid",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.129,
+      "usWall": 0.1294553333333397
+    },
+    {
+      "case": "outside-paid",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.058333333333333334,
+      "usWall": 0.058387999999998406
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 5.2603333333333335,
+      "usWall": 9.281658333333345
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 6.553,
+      "usWall": 18.83808399999998
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.785,
+      "usWall": 6.180724666666682
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.6753333333333333,
+      "usWall": 7.138228666666654
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 4.427666666666667,
+      "usWall": 6.93084300000002
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 4.838333333333333,
+      "usWall": 8.832126666666682
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 2.8726666666666665,
+      "usWall": 10.664203333333338
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.5753333333333333,
+      "usWall": 3.2168950000000223
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.5633333333333332,
+      "usWall": 5.619104666666658
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.6743333333333332,
+      "usWall": 5.575595333333354
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.5863333333333334,
+      "usWall": 4.25985799999997
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.716,
+      "usWall": 4.694015999999995
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.6083333333333334,
+      "usWall": 5.705768333333329
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.586,
+      "usWall": 4.156101666666662
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.5826666666666667,
+      "usWall": 4.739961999999991
+    },
+    {
+      "case": "ordinary-direct-exit",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 1.618,
+      "usWall": 7.09669633333336
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.602333333333333,
+      "usWall": 11.975981666666673
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 7.723333333333334,
+      "usWall": 19.46653166666666
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 7.369,
+      "usWall": 24.722074666666686
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.1273333333333335,
+      "usWall": 12.02773966666666
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.0023333333333335,
+      "usWall": 11.839161999999988
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 6.968333333333334,
+      "usWall": 20.241059666666615
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 7.234333333333334,
+      "usWall": 22.054975333333385
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.113666666666667,
+      "usWall": 12.115529
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.028333333333333,
+      "usWall": 10.048958333333303
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 7.042,
+      "usWall": 24.44874933333328
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 10.104666666666667,
+      "usWall": 27.404680333333317
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.015666666666666,
+      "usWall": 15.24026433333332
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.068333333333333,
+      "usWall": 12.079037333333341
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 7.378666666666667,
+      "usWall": 19.832303333333357
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 3000,
+      "usCPU": 9.229,
+      "usWall": 21.81727700000003
+    },
+    {
+      "case": "two-blockers-new-exit",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9516666666666667,
+      "usWall": 11.392181000000011
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.919,
+      "usWall": 14.821356333333293
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.065333333333333,
+      "usWall": 18.621234000000037
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.272666666666667,
+      "usWall": 18.280370000000026
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.034666666666666,
+      "usWall": 12.406163666666618
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.070666666666667,
+      "usWall": 10.094941333333358
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.6353333333333335,
+      "usWall": 20.759538666666685
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.398,
+      "usWall": 20.00058100000001
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.8636666666666666,
+      "usWall": 11.780109666666627
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.1033333333333335,
+      "usWall": 11.48729800000001
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.216666666666667,
+      "usWall": 21.84714566666677
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.669666666666667,
+      "usWall": 17.75759133333334
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.024333333333334,
+      "usWall": 9.991605666666752
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.8766666666666665,
+      "usWall": 14.912149666666664
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.113,
+      "usWall": 17.513717000000117
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 6.076333333333333,
+      "usWall": 18.536966666666707
+    },
+    {
+      "case": "two-blockers-no-exit",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.8136666666666668,
+      "usWall": 10.035395000000031
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9393333333333334,
+      "usWall": 11.930402999999993
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.118333333333333,
+      "usWall": 13.980117666666652
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9616666666666664,
+      "usWall": 12.001266333333207
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.093333333333334,
+      "usWall": 11.99474666666674
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.263,
+      "usWall": 12.611977666666615
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.017333333333333,
+      "usWall": 11.486727333333421
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.933666666666667,
+      "usWall": 12.763900000000072
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.065,
+      "usWall": 11.313582666666662
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.091333333333333,
+      "usWall": 12.218697666666683
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9716666666666667,
+      "usWall": 9.790362000000036
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9463333333333335,
+      "usWall": 12.718053999999938
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.116,
+      "usWall": 14.421553333333426
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.9766666666666666,
+      "usWall": 11.999437000000094
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 3.946,
+      "usWall": 10.276929333333252
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.020666666666667,
+      "usWall": 12.386694333333406
+    },
+    {
+      "case": "engaged-skip-new-search",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 4.125666666666667,
+      "usWall": 13.33408300000004
+    },
+    {
+      "case": "no-tower",
+      "r": 0,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.010333333333333333,
+      "usWall": 0.012675666666685478
+    },
+    {
+      "case": "no-tower",
+      "r": 0,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.009333333333333334,
+      "usWall": 0.009724666666594809
+    },
+    {
+      "case": "no-tower",
+      "r": 1,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.027,
+      "usWall": 0.027474666666724563
+    },
+    {
+      "case": "no-tower",
+      "r": 1,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.009666666666666667,
+      "usWall": 0.009614666666645158
+    },
+    {
+      "case": "no-tower",
+      "r": 2,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008773333333313834
+    },
+    {
+      "case": "no-tower",
+      "r": 2,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008940000000014455
+    },
+    {
+      "case": "no-tower",
+      "r": 3,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.009,
+      "usWall": 0.009090666666603889
+    },
+    {
+      "case": "no-tower",
+      "r": 3,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008756333333318858
+    },
+    {
+      "case": "no-tower",
+      "r": 4,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.00883333333331393
+    },
+    {
+      "case": "no-tower",
+      "r": 4,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.015666666666666666,
+      "usWall": 0.01577399999996487
+    },
+    {
+      "case": "no-tower",
+      "r": 5,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.037,
+      "usWall": 0.036925666666775214
+    },
+    {
+      "case": "no-tower",
+      "r": 5,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008763333333414872
+    },
+    {
+      "case": "no-tower",
+      "r": 6,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008639666666719373
+    },
+    {
+      "case": "no-tower",
+      "r": 6,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.009,
+      "usWall": 0.008973666666709809
+    },
+    {
+      "case": "no-tower",
+      "r": 7,
+      "j": 1,
+      "version": 80,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.009,
+      "usWall": 0.008903333333364571
+    },
+    {
+      "case": "no-tower",
+      "r": 7,
+      "j": 0,
+      "version": 79,
+      "N": 3000,
+      "count": 0,
+      "usCPU": 0.008666666666666666,
+      "usWall": 0.008683000000019092
+    }
+  ]
+}

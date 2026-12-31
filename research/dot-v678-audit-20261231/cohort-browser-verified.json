@@ -1,0 +1,447 @@
+{
+  "runtime": "159.0.8154.112",
+  "rows": [
+    {
+      "label": "old76-versus-new77-mutable",
+      "entry": 676,
+      "back": 677,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 77,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 97,
+        "digest": "b2d41e61"
+      },
+      "referenceDigest": "b2d41e61",
+      "workerText": "驗證通過 · 對局進行中\n模擬 77 · 種子 17 · 97 步 · 摘要 b2d41e61",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-76-cohort.a390e00fe14efcf3380c06cc428d9c019f648a991734bc39b6fee770fbc19d07.html",
+          "route": "immutable",
+          "size": 20619
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.27adc3ce76f9c19e1762fd5c10a9726b3a3dca5f9eba25574f8b1d62714db986.mjs",
+          "route": "immutable",
+          "size": 127920
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.658b100cdef0bff4f9a08b42ccbc58fc0403c315ccf19f94298bd60fc6b9f736.mjs",
+          "route": "immutable",
+          "size": 1263220
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "old77-versus-new78-mutable",
+      "entry": 677,
+      "back": 678,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 78,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 87,
+        "digest": "50bb596a"
+      },
+      "referenceDigest": "50bb596a",
+      "workerText": "驗證通過 · 對局進行中\n模擬 78 · 種子 17 · 87 步 · 摘要 50bb596a",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-77-cohort.0c694b12d56ce6458f1d4f562fbd799685d577a9a54af788096a7cf0451a5e18.html",
+          "route": "immutable",
+          "size": 20604
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.dc175522528a7f282ac1d0c981ee70bd05ab21152e7daa066248b4e7ad85d95f.mjs",
+          "route": "immutable",
+          "size": 129920
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.7163ae4facd00fb442458eb6e7155179fd5727c345e7d786d3701a6de8f96489.mjs",
+          "route": "immutable",
+          "size": 1265276
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "new77-versus-old76-mutable",
+      "entry": 677,
+      "back": 676,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 78,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 120,
+        "digest": "9c4ef6b1"
+      },
+      "referenceDigest": "9c4ef6b1",
+      "workerText": "驗證通過 · 對局進行中\n模擬 78 · 種子 17 · 120 步 · 摘要 9c4ef6b1",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-77-cohort.0c694b12d56ce6458f1d4f562fbd799685d577a9a54af788096a7cf0451a5e18.html",
+          "route": "immutable",
+          "size": 20604
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.dc175522528a7f282ac1d0c981ee70bd05ab21152e7daa066248b4e7ad85d95f.mjs",
+          "route": "immutable",
+          "size": 129920
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.7163ae4facd00fb442458eb6e7155179fd5727c345e7d786d3701a6de8f96489.mjs",
+          "route": "immutable",
+          "size": 1265276
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "new78-versus-old77-mutable",
+      "entry": 678,
+      "back": 677,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 79,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 131,
+        "digest": "2bf5345a"
+      },
+      "referenceDigest": "2bf5345a",
+      "workerText": "驗證通過 · 對局進行中\n模擬 79 · 種子 17 · 131 步 · 摘要 2bf5345a",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "immutable",
+          "size": 20613
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+          "route": "immutable",
+          "size": 129905
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs",
+          "route": "immutable",
+          "size": 1265335
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "new78-current",
+      "entry": 678,
+      "back": 678,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 79,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 120,
+        "digest": "3e673fd8"
+      },
+      "referenceDigest": "3e673fd8",
+      "workerText": "驗證通過 · 對局進行中\n模擬 79 · 種子 17 · 120 步 · 摘要 3e673fd8",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "immutable",
+          "size": 20613
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+          "route": "immutable",
+          "size": 129905
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs",
+          "route": "immutable",
+          "size": 1265335
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "old76-versus-new78-mutable",
+      "entry": 676,
+      "back": 678,
+      "control": "ok",
+      "ok": true,
+      "rec": {
+        "version": 77,
+        "seed": 17,
+        "bots": [
+          "N",
+          "W",
+          "E"
+        ],
+        "commands": [
+          {
+            "tick": 1,
+            "seat": "S",
+            "type": "shop",
+            "index": 17
+          }
+        ],
+        "ticks": 91,
+        "digest": "195658d7"
+      },
+      "referenceDigest": "195658d7",
+      "workerText": "驗證通過 · 對局進行中\n模擬 77 · 種子 17 · 91 步 · 摘要 195658d7",
+      "status": "loaded",
+      "mutableCodeRequests": [],
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-76-cohort.a390e00fe14efcf3380c06cc428d9c019f648a991734bc39b6fee770fbc19d07.html",
+          "route": "immutable",
+          "size": 20619
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.27adc3ce76f9c19e1762fd5c10a9726b3a3dca5f9eba25574f8b1d62714db986.mjs",
+          "route": "immutable",
+          "size": 127920
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.658b100cdef0bff4f9a08b42ccbc58fc0403c315ccf19f94298bd60fc6b9f736.mjs",
+          "route": "immutable",
+          "size": 1263220
+        }
+      ],
+      "oracleCount": 38
+    },
+    {
+      "label": "corrupt77-runtime76",
+      "entry": 677,
+      "back": 676,
+      "control": "runtime",
+      "ok": true,
+      "blocked": {
+        "visible": true,
+        "boot": false,
+        "seats": 0
+      },
+      "errors": [
+        "console: Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:43775/dev02-four-seats/bc-runtime.7163ae4facd00fb442458eb6e7155179fd5727c345e7d786d3701a6de8f96489.mjs' with computed SHA-256 integrity 'ZYsQDN7wv/T5oItCzLxY/AQDwxXM8Z+UKYvWD8a59zY='. The resource has been blocked."
+      ],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-77-cohort.0c694b12d56ce6458f1d4f562fbd799685d577a9a54af788096a7cf0451a5e18.html",
+          "route": "immutable",
+          "size": 20604
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.dc175522528a7f282ac1d0c981ee70bd05ab21152e7daa066248b4e7ad85d95f.mjs",
+          "route": "immutable",
+          "size": 129920
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.7163ae4facd00fb442458eb6e7155179fd5727c345e7d786d3701a6de8f96489.mjs",
+          "route": "forced-old-runtime",
+          "size": 1263220
+        }
+      ],
+      "oracleCount": 0
+    },
+    {
+      "label": "corrupt78-runtime77",
+      "entry": 678,
+      "back": 677,
+      "control": "runtime",
+      "ok": true,
+      "blocked": {
+        "visible": true,
+        "boot": false,
+        "seats": 0
+      },
+      "errors": [
+        "console: Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:43579/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs' with computed SHA-256 integrity 'cWOuT6zQD7RCRY625xVRef1XJ8NF59eG03Aabej5ZIk='. The resource has been blocked."
+      ],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "immutable",
+          "size": 20613
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+          "route": "immutable",
+          "size": 129905
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs",
+          "route": "forced-old-runtime",
+          "size": 1265276
+        }
+      ],
+      "oracleCount": 0
+    },
+    {
+      "label": "corrupt78-worker77",
+      "entry": 678,
+      "back": 677,
+      "control": "worker",
+      "ok": true,
+      "blocked": {
+        "visible": true,
+        "boot": false,
+        "seats": 0
+      },
+      "errors": [
+        "console: Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:36943/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs' with computed SHA-256 integrity '3BdVIlKKfygqwdDJge5wvQWrIRUufaoGYki0562F2V8='. The resource has been blocked.",
+        "console: Fetch API cannot load http://127.0.0.1:36943/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs. SRI's integrity checks failed."
+      ],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "immutable",
+          "size": 20613
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+          "route": "forced-old-worker",
+          "size": 129920
+        }
+      ],
+      "oracleCount": 0
+    },
+    {
+      "label": "missing-runtime",
+      "entry": 678,
+      "back": 678,
+      "control": "missing",
+      "ok": true,
+      "blocked": {
+        "visible": true,
+        "boot": false,
+        "seats": 0
+      },
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "immutable",
+          "size": 20613
+        },
+        {
+          "key": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+          "route": "immutable",
+          "size": 129905
+        },
+        {
+          "key": "/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs",
+          "route": "intentional-404"
+        }
+      ],
+      "oracleCount": 0
+    },
+    {
+      "label": "mismatched-html-format",
+      "entry": 678,
+      "back": 678,
+      "control": "format",
+      "ok": true,
+      "blocked": {
+        "visible": true,
+        "boot": false,
+        "seats": 0
+      },
+      "errors": [],
+      "codeRequests": [
+        {
+          "key": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+          "route": "forced-header-format",
+          "size": 20613
+        }
+      ],
+      "oracleCount": 0
+    }
+  ]
+}

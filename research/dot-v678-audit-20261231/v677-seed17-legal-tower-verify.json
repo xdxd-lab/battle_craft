@@ -1,0 +1,20 @@
+{
+  "verified": {
+    "ok": true,
+    "version": 78,
+    "seed": 17,
+    "ticks": 11877,
+    "expected": "3a230c5f",
+    "actual": "3a230c5f",
+    "winner": "A"
+  },
+  "early": {
+    "ok": true,
+    "version": 78,
+    "seed": 17,
+    "ticks": 6970,
+    "expected": "1975ac82",
+    "actual": "1975ac82",
+    "winner": null
+  }
+}

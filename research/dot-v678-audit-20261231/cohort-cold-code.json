@@ -1,0 +1,543 @@
+[
+  {
+    "mode": "original",
+    "scriptHtmlWasmRequestsThroughMenu": 102,
+    "raw": 3115960,
+    "estimatedPerResourceGzip6": 776712,
+    "entries": [
+      {
+        "url": "/dev02-four-seats/battle_craft-v6-78.html",
+        "raw": 24746,
+        "gzip": 7393
+      },
+      {
+        "url": "/dev02-four-seats/main.js?v=678",
+        "raw": 115440,
+        "gzip": 43746
+      },
+      {
+        "url": "/dev02-four-seats/record-ui.mjs?v=678",
+        "raw": 1940,
+        "gzip": 1084
+      },
+      {
+        "url": "/vendor/three.module.js",
+        "raw": 662772,
+        "gzip": 131524
+      },
+      {
+        "url": "/dev05-layout/layout.mjs?v=678",
+        "raw": 9907,
+        "gzip": 4335
+      },
+      {
+        "url": "/dev05-layout/world.js?v=678",
+        "raw": 30086,
+        "gzip": 11311
+      },
+      {
+        "url": "/dev02-four-seats/sim.mjs?v=678",
+        "raw": 59567,
+        "gzip": 20860
+      },
+      {
+        "url": "/dev02-four-seats/match-clock.mjs?v=678",
+        "raw": 814,
+        "gzip": 423
+      },
+      {
+        "url": "/dev02-four-seats/reinforcement-ui.mjs?v=678",
+        "raw": 4103,
+        "gzip": 1779
+      },
+      {
+        "url": "/dev02-four-seats/building-repair.mjs?v=678",
+        "raw": 1447,
+        "gzip": 668
+      },
+      {
+        "url": "/dev02-four-seats/arena.mjs?v=678",
+        "raw": 3159,
+        "gzip": 1632
+      },
+      {
+        "url": "/dev02-four-seats/road-zoom.mjs?v=678",
+        "raw": 1687,
+        "gzip": 837
+      },
+      {
+        "url": "/dev02-four-seats/surfaces.js?v=678",
+        "raw": 9291,
+        "gzip": 4050
+      },
+      {
+        "url": "/dev02-four-seats/orbital-background.js?v=678",
+        "raw": 642,
+        "gzip": 387
+      },
+      {
+        "url": "/dev02-four-seats/commercial-art.js?v=678",
+        "raw": 4973,
+        "gzip": 2026
+      },
+      {
+        "url": "/dev02-four-seats/warbringer-art-budget.mjs?v=678",
+        "raw": 661,
+        "gzip": 393
+      },
+      {
+        "url": "/dev02-four-seats/ground-motion-art.js?v=678",
+        "raw": 5839,
+        "gzip": 2215
+      },
+      {
+        "url": "/dev02-four-seats/flight-bank-art.js?v=678",
+        "raw": 1257,
+        "gzip": 730
+      },
+      {
+        "url": "/dev02-four-seats/field-unit-size.mjs?v=678",
+        "raw": 3484,
+        "gzip": 1456
+      },
+      {
+        "url": "/dev02-four-seats/shop-fog.js?v=678",
+        "raw": 2669,
+        "gzip": 1314
+      },
+      {
+        "url": "/dev02-four-seats/art-shop-order.mjs?v=678",
+        "raw": 668,
+        "gzip": 389
+      },
+      {
+        "url": "/dev02-four-seats/shop-trio-layout.mjs?v=678",
+        "raw": 2026,
+        "gzip": 883
+      },
+      {
+        "url": "/dev02-four-seats/visual-polish.mjs?v=678",
+        "raw": 2424,
+        "gzip": 1229
+      },
+      {
+        "url": "/dev02-four-seats/dossier.js?v=678",
+        "raw": 21032,
+        "gzip": 8876
+      },
+      {
+        "url": "/dev02-four-seats/detail-models.js?v=678",
+        "raw": 2657,
+        "gzip": 1444
+      },
+      {
+        "url": "/dev02-four-seats/compact-dragoon.js?v=678",
+        "raw": 2280,
+        "gzip": 1169
+      },
+      {
+        "url": "/dev02-four-seats/unit-art-refresh.js?v=678",
+        "raw": 12074,
+        "gzip": 4874
+      },
+      {
+        "url": "/dev02-four-seats/unit-models.js?v=678",
+        "raw": 15494,
+        "gzip": 4872
+      },
+      {
+        "url": "/dev02-four-seats/audio.js?v=678",
+        "raw": 10583,
+        "gzip": 4683
+      },
+      {
+        "url": "/dev02-four-seats/combat-audio.mjs?v=678",
+        "raw": 6131,
+        "gzip": 2342
+      },
+      {
+        "url": "/dev02-four-seats/web-music.mjs?v=678",
+        "raw": 143,
+        "gzip": 146
+      },
+      {
+        "url": "/dev02-four-seats/music-tracks.mjs?v=678",
+        "raw": 2667,
+        "gzip": 1467
+      },
+      {
+        "url": "/dev02-four-seats/roster.mjs?v=678",
+        "raw": 11413,
+        "gzip": 4755
+      },
+      {
+        "url": "/dev02-four-seats/high-scene.js?v=678",
+        "raw": 10372,
+        "gzip": 4583
+      },
+      {
+        "url": "/dev02-four-seats/core-status.js?v=678",
+        "raw": 14181,
+        "gzip": 6109
+      },
+      {
+        "url": "/dev02-four-seats/combat-phases.mjs?v=678",
+        "raw": 4056,
+        "gzip": 1656
+      },
+      {
+        "url": "/dev02-four-seats/defense-tower.mjs?v=678",
+        "raw": 13727,
+        "gzip": 4946
+      },
+      {
+        "url": "/dev02-four-seats/defense-tower-view.js?v=678",
+        "raw": 4640,
+        "gzip": 1741
+      },
+      {
+        "url": "/dev02-four-seats/special-zone.js?v=678",
+        "raw": 4515,
+        "gzip": 2025
+      },
+      {
+        "url": "/dev02-four-seats/special-zone-layout.mjs?v=678",
+        "raw": 3556,
+        "gzip": 1676
+      },
+      {
+        "url": "/dev02-four-seats/special-powers.mjs?v=678",
+        "raw": 4433,
+        "gzip": 1833
+      },
+      {
+        "url": "/dev02-four-seats/special-power-ui.js?v=678",
+        "raw": 11025,
+        "gzip": 4331
+      },
+      {
+        "url": "/dev02-four-seats/compact-special-power-ui.js?v=678",
+        "raw": 13734,
+        "gzip": 4277
+      },
+      {
+        "url": "/dev02-four-seats/direct-special-beacons.js?v=678",
+        "raw": 10858,
+        "gzip": 4288
+      },
+      {
+        "url": "/dev02-four-seats/responsive-field-ui.js?v=678",
+        "raw": 25073,
+        "gzip": 7388
+      },
+      {
+        "url": "/dev02-four-seats/portrait-overview.js?v=678",
+        "raw": 6454,
+        "gzip": 2552
+      },
+      {
+        "url": "/dev05-layout/clip-platform.mjs?v=678",
+        "raw": 1870,
+        "gzip": 900
+      },
+      {
+        "url": "/dev05-layout/core-edge-trim.mjs?v=678",
+        "raw": 1243,
+        "gzip": 646
+      },
+      {
+        "url": "/dev05-layout/junction-trim.mjs?v=678",
+        "raw": 874,
+        "gzip": 498
+      },
+      {
+        "url": "/dev05-layout/junction-cross.mjs?v=678",
+        "raw": 510,
+        "gzip": 327
+      },
+      {
+        "url": "/vendor/addons/utils/BufferGeometryUtils.js",
+        "raw": 37728,
+        "gzip": 8708
+      },
+      {
+        "url": "/dev05-layout/pylon-field-art.js?v=678",
+        "raw": 3190,
+        "gzip": 1569
+      },
+      {
+        "url": "/vendor/three.core.js",
+        "raw": 1458113,
+        "gzip": 287967
+      },
+      {
+        "url": "/dev02-four-seats/speed-offers.mjs?v=678",
+        "raw": 1635,
+        "gzip": 604
+      },
+      {
+        "url": "/dev02-four-seats/speed-base-layout.mjs?v=678",
+        "raw": 1334,
+        "gzip": 739
+      },
+      {
+        "url": "/dev02-four-seats/combat.mjs?v=678",
+        "raw": 54190,
+        "gzip": 17892
+      },
+      {
+        "url": "/dev02-four-seats/combat-reach.mjs?v=678",
+        "raw": 10382,
+        "gzip": 4156
+      },
+      {
+        "url": "/dev02-four-seats/air-spawn.mjs?v=678",
+        "raw": 5872,
+        "gzip": 2363
+      },
+      {
+        "url": "/dev02-four-seats/source-attack-cadence.mjs?v=678",
+        "raw": 1909,
+        "gzip": 970
+      },
+      {
+        "url": "/dev02-four-seats/motion.mjs?v=678",
+        "raw": 5160,
+        "gzip": 2215
+      },
+      {
+        "url": "/dev02-four-seats/ground-occupancy.mjs?v=678",
+        "raw": 20401,
+        "gzip": 7884
+      },
+      {
+        "url": "/dev02-four-seats/bot-special.mjs?v=678",
+        "raw": 2230,
+        "gzip": 1034
+      },
+      {
+        "url": "/dev02-four-seats/bot-defense.mjs?v=678",
+        "raw": 11087,
+        "gzip": 4201
+      },
+      {
+        "url": "/dev02-four-seats/shop-retreat.mjs?v=678",
+        "raw": 2526,
+        "gzip": 1279
+      },
+      {
+        "url": "/dev02-four-seats/expansion-weapons.mjs?v=678",
+        "raw": 4610,
+        "gzip": 2048
+      },
+      {
+        "url": "/dev02-four-seats/speed-scarab-refill.mjs?v=678",
+        "raw": 1268,
+        "gzip": 698
+      },
+      {
+        "url": "/dev02-four-seats/speed-fixed-defense.mjs?v=678",
+        "raw": 683,
+        "gzip": 457
+      },
+      {
+        "url": "/dev02-four-seats/probe-income-curve.mjs?v=678",
+        "raw": 11270,
+        "gzip": 2150
+      },
+      {
+        "url": "/dev02-four-seats/scourge-pursuit.mjs?v=678",
+        "raw": 4477,
+        "gzip": 1773
+      },
+      {
+        "url": "/dev02-four-seats/scarab-routing.mjs?v=678",
+        "raw": 5137,
+        "gzip": 2219
+      },
+      {
+        "url": "/dev02-four-seats/scarab-contact.mjs?v=678",
+        "raw": 1469,
+        "gzip": 749
+      },
+      {
+        "url": "/dev02-four-seats/scarab-prediction.mjs?v=678",
+        "raw": 3091,
+        "gzip": 1468
+      },
+      {
+        "url": "/dev02-four-seats/pixel-coherence.mjs?v=678",
+        "raw": 126,
+        "gzip": 134
+      },
+      {
+        "url": "/dev02-four-seats/new-shop-trio-stats.mjs?v=678",
+        "raw": 2140,
+        "gzip": 1066
+      },
+      {
+        "url": "/dev02-four-seats/source-regeneration.mjs?v=678",
+        "raw": 645,
+        "gzip": 388
+      },
+      {
+        "url": "/dev02-four-seats/web-surfaces.mjs?v=678",
+        "raw": 802,
+        "gzip": 296
+      },
+      {
+        "url": "/dev02-four-seats/orbital-background.mjs?v=678",
+        "raw": 5768,
+        "gzip": 2513
+      },
+      {
+        "url": "/dev02-four-seats/terran-polish.js?v=678",
+        "raw": 16285,
+        "gzip": 6685
+      },
+      {
+        "url": "/dev02-four-seats/protoss-polish.js?v=678",
+        "raw": 10517,
+        "gzip": 4676
+      },
+      {
+        "url": "/dev02-four-seats/zerg-polish.js?v=678",
+        "raw": 16439,
+        "gzip": 6763
+      },
+      {
+        "url": "/dev02-four-seats/v643-unit-art.js?v=678",
+        "raw": 5970,
+        "gzip": 2568
+      },
+      {
+        "url": "/dev02-four-seats/goliath-classic-art.js?v=678",
+        "raw": 6030,
+        "gzip": 2645
+      },
+      {
+        "url": "/dev02-four-seats/shop-fog.mjs?v=678",
+        "raw": 392,
+        "gzip": 237
+      },
+      {
+        "url": "/dev02-four-seats/dossier-tech.mjs?v=678",
+        "raw": 1286,
+        "gzip": 696
+      },
+      {
+        "url": "/dev02-four-seats/dossier-shared.js?v=678",
+        "raw": 17776,
+        "gzip": 6150
+      },
+      {
+        "url": "/dev02-four-seats/speed-combat-stats.mjs?v=678",
+        "raw": 4314,
+        "gzip": 1951
+      },
+      {
+        "url": "/dev02-four-seats/v615-unit-models.js?v=678",
+        "raw": 9856,
+        "gzip": 4153
+      },
+      {
+        "url": "/dev02-four-seats/v64-unit-models.js?v=678",
+        "raw": 8637,
+        "gzip": 3527
+      },
+      {
+        "url": "/dev02-four-seats/audio-synth.mjs?v=678",
+        "raw": 8237,
+        "gzip": 3311
+      },
+      {
+        "url": "/vendor/addons/loaders/GLTFLoader.js",
+        "raw": 117586,
+        "gzip": 26005
+      },
+      {
+        "url": "/vendor/addons/loaders/DRACOLoader.js",
+        "raw": 19046,
+        "gzip": 5873
+      },
+      {
+        "url": "/dev02-four-seats/web-props.mjs?v=678",
+        "raw": 247,
+        "gzip": 159
+      },
+      {
+        "url": "/dev02-four-seats/orbital-annex.mjs?v=678",
+        "raw": 1633,
+        "gzip": 797
+      },
+      {
+        "url": "/dev02-four-seats/core-hud-placement.mjs?v=678",
+        "raw": 1979,
+        "gzip": 919
+      },
+      {
+        "url": "/dev02-four-seats/weapon-delivery.mjs?v=678",
+        "raw": 13379,
+        "gzip": 4806
+      },
+      {
+        "url": "/dev05-layout/pylon-mesh.generated.js?v=678",
+        "raw": 11029,
+        "gzip": 3335
+      },
+      {
+        "url": "/dev02-four-seats/air-spacing.mjs?v=678",
+        "raw": 3987,
+        "gzip": 1847
+      },
+      {
+        "url": "/dev02-four-seats/air-reroute.mjs?v=678",
+        "raw": 1493,
+        "gzip": 827
+      },
+      {
+        "url": "/dev02-four-seats/halo-cap.mjs?v=678",
+        "raw": 2363,
+        "gzip": 1208
+      },
+      {
+        "url": "/dev02-four-seats/halo-air-finder.mjs?v=678",
+        "raw": 537,
+        "gzip": 384
+      },
+      {
+        "url": "/dev02-four-seats/source-rocket-motion.mjs?v=678",
+        "raw": 2951,
+        "gzip": 1374
+      },
+      {
+        "url": "/vendor/addons/utils/SkeletonUtils.js",
+        "raw": 11551,
+        "gzip": 3208
+      }
+    ]
+  },
+  {
+    "mode": "cohort",
+    "scriptHtmlWasmRequestsThroughMenu": 3,
+    "raw": 1415853,
+    "estimatedPerResourceGzip6": 447903,
+    "entries": [
+      {
+        "url": "/dev02-four-seats/battle_craft-v6-78-cohort.24ac7a9021770a2c02ce90efc42b2660e28fb80b4314e700aeb37a1e6cd26053.html",
+        "raw": 20613,
+        "gzip": 7326
+      },
+      {
+        "url": "/dev02-four-seats/bc-replay.1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b.mjs",
+        "raw": 129905,
+        "gzip": 48922
+      },
+      {
+        "url": "/dev02-four-seats/bc-runtime.3cf20f0eda1595c8882f7cfec24dafac3ae4e8d43801174d7010336405e2363b.mjs",
+        "raw": 1265335,
+        "gzip": 391655
+      }
+    ]
+  }
+]

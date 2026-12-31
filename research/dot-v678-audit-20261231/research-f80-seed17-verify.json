@@ -1,0 +1,56 @@
+{
+  "label": "defendFirst",
+  "v": 80,
+  "seed": 17,
+  "steps": 12982,
+  "mode": "end",
+  "winner": "A",
+  "persist": 6987,
+  "eventsDigest": "00928a66",
+  "allNormalizedStateSHA": "3d389b10a953fd66e1892ea4849fae28153b5260ec5ad300b261c3e5132da685",
+  "allEventSHA": "41dfcc2f57588ec4248376dd3bda54f095513e78de352aae37570ee855db5252",
+  "late": 0,
+  "hit": {
+    "preGold": 527,
+    "units": [
+      {
+        "id": 2716,
+        "kind": "zergling",
+        "owner": "S",
+        "startArea": 252.90793113390944,
+        "startX": 0.1424902740313748,
+        "startZ": 35.500512762846114,
+        "clear": 6899,
+        "moved": 6881,
+        "removed": 7878
+      }
+    ],
+    "gold": 27,
+    "buys": [
+      {
+        "tick": 6880,
+        "type": "tower-build",
+        "seat": "S",
+        "team": "B",
+        "x": 0,
+        "z": 36.099999999999994,
+        "hp": 6000,
+        "sh": 0,
+        "cost": 500,
+        "kind": "spore",
+        "towerId": 1,
+        "replaced": null
+      }
+    ]
+  },
+  "recordDigest": "8603511d",
+  "verifier": {
+    "ok": true,
+    "version": 80,
+    "seed": 17,
+    "ticks": 12982,
+    "expected": "8603511d",
+    "actual": "8603511d",
+    "winner": "A"
+  }
+}

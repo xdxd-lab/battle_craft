@@ -1,0 +1,35 @@
+diff --git a/dev02-four-seats/sim.mjs b/dev02-four-seats/sim.mjs
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -328,6 +328,7 @@
+ // Declared here, not imported: a cached v6-77 defense-tower.mjs lacks the name.
+ export const TOWER_THREAT_VERSION=79;
+ GEOMETRY[TOWER_THREAT_VERSION]=GEOMETRY[TOWER_ESCAPE_VERSION];
++GEOMETRY[80]=GEOMETRY[TOWER_THREAT_VERSION]; // private experiment only
+ export const dimFor = version => GEOMETRY[version].dim;
+ export const DIM = dimFor(VERSION); // 新對局的場地（呈現層用）
+ export const SEAT_IDS = L.SEATS.map(s => s.id);
+diff --git a/dev02-four-seats/defense-tower.mjs b/dev02-four-seats/defense-tower.mjs
+--- a/dev02-four-seats/defense-tower.mjs
++++ b/dev02-four-seats/defense-tower.mjs
+@@ -231,10 +231,20 @@
+       }
+       if(tier<bestTier||(tier===bestTier&&(gap<bestGap||(gap===bestGap&&u.id<best.id)))){best=u;bestGap=gap;bestTier=tier;}
+     }
++    if(state.version!==80||t.kind!=='photon'){
+     if(!best){delete t.lock;delete t.aim;continue;}
+     if(t.lock!==best.id){t.lock=best.id;t.aim=frame+spec.windup;}
+     if(frame<t.next||frame<t.aim)continue;
+     t.next=frame+spec.period;
++    }else{
++    if(!best){delete t.lock;delete t.aim;continue;}
++    if(t.lock!==best.id){
++      const previous=byId.get(t.lock), continuous=previous&&previous.hp>0&&previous.team!==seat.team&&!!KINDS[previous.kind].air===!!KINDS[best.kind].air&&t.aim>=frame;
++      t.lock=best.id;if(!continuous)t.aim=frame+spec.windup;
++    }
++    if(frame<t.next||frame<t.aim)continue;
++    t.next=frame+spec.period;
++    }
+     const delivery=spec.delivery, shot={
+       id:++state.shotSerial,seat:seat.id,kind:t.kind,towerId:t.id,target:best.id,air:KINDS[best.kind].air,delivery:delivery.mode,
+     };
