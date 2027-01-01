@@ -1,0 +1,211 @@
+{
+  "node": {
+    "1201": [
+      {
+        "protocol": "StageA Node20 Williams 4x4",
+        "reps": 4,
+        "gain": 8.6131,
+        "AA": 10.1617,
+        "wins": 2,
+        "min": -5.45,
+        "max": 29.074
+      }
+    ],
+    "1500": [
+      {
+        "protocol": "StageA Node20 Williams 4x4",
+        "reps": 4,
+        "gain": 10.9681,
+        "AA": 6.6584,
+        "wins": 4,
+        "min": 4.64,
+        "max": 23.66
+      },
+      {
+        "protocol": "StageA Node switchback 15-step process chunks rep 0",
+        "reps": 1,
+        "gain": 1.8214217932481347,
+        "AA": 4.94539581584072,
+        "wins": 1,
+        "min": 1.8214217932481347,
+        "max": 1.8214217932481347
+      },
+      {
+        "protocol": "StageA Node switchback 15-step process chunks rep 1",
+        "reps": 1,
+        "gain": 16.285739361927842,
+        "AA": 7.918036576155059,
+        "wins": 1,
+        "min": 16.285739361927842,
+        "max": 16.285739361927842
+      }
+    ],
+    "325": [
+      {
+        "protocol": "StageA Node20 Williams 4x4",
+        "reps": 4,
+        "gain": -10.855,
+        "AA": 25.5719,
+        "wins": 2,
+        "min": -60.23,
+        "max": 31.004
+      }
+    ],
+    "929": [
+      {
+        "protocol": "StageA Node20 Williams 4x4",
+        "reps": 4,
+        "gain": 14.7426,
+        "AA": 16.5023,
+        "wins": 3,
+        "min": -5.013,
+        "max": 26.702
+      }
+    ],
+    "800": [
+      {
+        "protocol": "StageB Node20 six permutation A/W/D",
+        "reps": 6,
+        "gain": 11.239971225558442,
+        "AA": 1.0086724801538396,
+        "wins": 4,
+        "min": -0.3310836036030329,
+        "max": 25.17727236512286
+      }
+    ],
+    "912": [
+      {
+        "protocol": "StageB Node20 six permutation A/W/D",
+        "reps": 6,
+        "gain": 15.428500685353892,
+        "AA": 2.802491525247274,
+        "wins": 6,
+        "min": 11.742811681858212,
+        "max": 16.865742905517354
+      }
+    ],
+    "1169": [
+      {
+        "protocol": "StageA Node switchback 15-step process chunks rep 0",
+        "reps": 1,
+        "gain": 2.444290402177496,
+        "AA": 2.50879084538873,
+        "wins": 1,
+        "min": 2.444290402177496,
+        "max": 2.444290402177496
+      },
+      {
+        "protocol": "StageA Node switchback 15-step process chunks rep 1",
+        "reps": 1,
+        "gain": 35.80350218626299,
+        "AA": 19.547044602635342,
+        "wins": 1,
+        "min": 35.80350218626299,
+        "max": 35.80350218626299
+      }
+    ]
+  },
+  "chrome": {
+    "1500": {
+      "protocol": "Chrome159 diagnostic HTML three rounds, StageA",
+      "reps": 3,
+      "gain": 25.78097503977128,
+      "AA": 2.948264900247814,
+      "wins": 3
+    },
+    "800": {
+      "protocol": "Chrome159 diagnostic HTML three rounds, StageB",
+      "reps": 3,
+      "gain": 17.428826505277694,
+      "AA": 2.7738465890738833,
+      "wins": 3
+    },
+    "912": {
+      "protocol": "Chrome159 diagnostic HTML three rounds, StageB",
+      "reps": 3,
+      "gain": 17.788349965160265,
+      "AA": 1.5780923647481304,
+      "wins": 3
+    },
+    "325": {
+      "protocol": "Chrome159 fresh process per arm, low guard",
+      "reps": 3,
+      "gain": -14.647577092500065,
+      "AA": 20.89394340110118,
+      "wins": 1,
+      "guard": false
+    }
+  },
+  "work": {
+    "325": {
+      "calls": 61991,
+      "baseCells": 1193060,
+      "baseShapes": 176155,
+      "WCells": 964446,
+      "WShapes": 155558,
+      "verified": 19545,
+      "tests": 32455,
+      "source": "StageA full-scan witness oracle"
+    },
+    "929": {
+      "calls": 390739,
+      "baseCells": 5508028,
+      "baseShapes": 2146127,
+      "WCells": 4067120,
+      "WShapes": 1604120,
+      "verified": 148340,
+      "tests": 252690,
+      "source": "StageA full-scan witness oracle"
+    },
+    "1201": {
+      "calls": 613281,
+      "baseCells": 7592541,
+      "baseShapes": 3451042,
+      "WCells": 4885257,
+      "WShapes": 2496551,
+      "verified": 281830,
+      "tests": 483642,
+      "source": "StageA full-scan witness oracle"
+    },
+    "1500": {
+      "calls": 1624352,
+      "baseCells": 16582624,
+      "baseShapes": 6804425,
+      "WCells": 8015456,
+      "WShapes": 4692369,
+      "verified": 929750,
+      "tests": 1486805,
+      "source": "StageA full-scan witness oracle"
+    },
+    "1169": {
+      "calls": 1312585,
+      "baseCells": 15227694,
+      "baseShapes": 6228693,
+      "WCells": 6897580,
+      "WShapes": 3924830,
+      "verified": 810700,
+      "tests": 1219678,
+      "source": "StageA full-scan witness oracle"
+    },
+    "800": {
+      "calls": 670506,
+      "baseCells": 7298303,
+      "baseShapes": 3094551,
+      "WCells": 3797375,
+      "WShapes": 2011707,
+      "verified": 380924,
+      "tests": 587025,
+      "source": "StageB full-scan witness oracle"
+    },
+    "912": {
+      "calls": 797536,
+      "baseCells": 8263917,
+      "baseShapes": 5596566,
+      "WCells": 4597911,
+      "WShapes": 3500336,
+      "verified": 424852,
+      "tests": 689815,
+      "source": "StageB full-scan witness oracle"
+    }
+  }
+}

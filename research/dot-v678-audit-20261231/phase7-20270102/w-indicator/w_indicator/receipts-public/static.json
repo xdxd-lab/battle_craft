@@ -1,0 +1,135 @@
+[
+ {
+  "label": "325",
+  "inputSHA": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+  "pop": 325,
+  "ground": 268,
+  "air": 57,
+  "teams": {
+   "A": 155,
+   "B": 170
+  },
+  "minorityPct": 47.69230769230769,
+  "occupiedGroundCells": 268,
+  "meanGroundPerOccupiedCell": 1,
+  "maxGroundPerCell": 1,
+  "near3x3Mean": 0.8432835820895522,
+  "near3x3P50": 0,
+  "near3x3P95": 4,
+  "near3x3Max": 5
+ },
+ {
+  "label": "800",
+  "inputSHA": "22400fbc58f781ba5a04ae8e9b1476f8fdb0135ec85f6728405f301bb3b3d138",
+  "pop": 800,
+  "ground": 800,
+  "air": 0,
+  "teams": {
+   "A": 394,
+   "B": 406
+  },
+  "minorityPct": 49.25,
+  "occupiedGroundCells": 800,
+  "meanGroundPerOccupiedCell": 1,
+  "maxGroundPerCell": 1,
+  "near3x3Mean": 2.6475,
+  "near3x3P50": 3,
+  "near3x3P95": 5,
+  "near3x3Max": 8
+ },
+ {
+  "label": "912",
+  "inputSHA": "3830e8a8c00bb021d586d464626bfcb6413cee868287adb671229bec86430a2a",
+  "pop": 912,
+  "ground": 912,
+  "air": 0,
+  "teams": {
+   "A": 471,
+   "B": 441
+  },
+  "minorityPct": 48.35526315789474,
+  "occupiedGroundCells": 898,
+  "meanGroundPerOccupiedCell": 1.0155902004454342,
+  "maxGroundPerCell": 2,
+  "near3x3Mean": 4.660087719298246,
+  "near3x3P50": 6,
+  "near3x3P95": 8,
+  "near3x3Max": 10
+ },
+ {
+  "label": "929",
+  "inputSHA": "fa6fab7a857b475318b25ffb7c99d412869c3e95cce82dd54c8dab602cf9677b",
+  "pop": 929,
+  "ground": 929,
+  "air": 0,
+  "teams": {
+   "A": 464,
+   "B": 465
+  },
+  "minorityPct": 49.94617868675996,
+  "occupiedGroundCells": 929,
+  "meanGroundPerOccupiedCell": 1,
+  "maxGroundPerCell": 1,
+  "near3x3Mean": 1.4467168998923574,
+  "near3x3P50": 1,
+  "near3x3P95": 4,
+  "near3x3Max": 6
+ },
+ {
+  "label": "1169",
+  "inputSHA": "fee2945830b7990082baca99f6bf83220ed96a91a3d526cb54b17894e668ae24",
+  "pop": 1169,
+  "ground": 981,
+  "air": 188,
+  "teams": {
+   "A": 1158,
+   "B": 11
+  },
+  "minorityPct": 0.9409751924721984,
+  "occupiedGroundCells": 980,
+  "meanGroundPerOccupiedCell": 1.0010204081632652,
+  "maxGroundPerCell": 2,
+  "near3x3Mean": 2.72986748216106,
+  "near3x3P50": 3,
+  "near3x3P95": 6,
+  "near3x3Max": 8
+ },
+ {
+  "label": "1201",
+  "inputSHA": "d79059825048da26a6146fcc03cf19b24d5cbac42226938facea8ee065402c8e",
+  "pop": 1201,
+  "ground": 1053,
+  "air": 148,
+  "teams": {
+   "A": 635,
+   "B": 566
+  },
+  "minorityPct": 47.127393838467945,
+  "occupiedGroundCells": 1051,
+  "meanGroundPerOccupiedCell": 1.0019029495718363,
+  "maxGroundPerCell": 2,
+  "near3x3Mean": 2.4786324786324787,
+  "near3x3P50": 2,
+  "near3x3P95": 6,
+  "near3x3Max": 8
+ },
+ {
+  "label": "1500",
+  "inputSHA": "8e11c3e9bd2594dee03c9d5ddb28e0c746d7355fe7d81bde5ea19937d9f36959",
+  "pop": 1500,
+  "ground": 1256,
+  "air": 244,
+  "teams": {
+   "A": 25,
+   "B": 1475
+  },
+  "minorityPct": 1.6666666666666667,
+  "occupiedGroundCells": 1254,
+  "meanGroundPerOccupiedCell": 1.0015948963317385,
+  "maxGroundPerCell": 2,
+  "near3x3Mean": 2.662420382165605,
+  "near3x3P50": 3,
+  "near3x3P95": 6,
+  "near3x3Max": 8
+ }
+]
