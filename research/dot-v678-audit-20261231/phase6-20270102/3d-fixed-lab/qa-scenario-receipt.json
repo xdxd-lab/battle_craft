@@ -1,0 +1,30 @@
+{
+ "mock": {
+  "steps": 30,
+  "events": 3,
+  "sealCases": 9,
+  "negativeCases": 4
+ },
+ "actual": [
+  {
+   "fixtureId": "325",
+   "steps": 120,
+   "events": 824,
+   "start": "a0cbb9af",
+   "final": "ece34a56",
+   "perStateSHA": 121,
+   "perEventSHA": 120,
+   "finalSeal": "ba119678d07ec3bbf3a8c73b9063fe1aa2ac942999f78f594638f4ef91ddb720"
+  },
+  {
+   "fixtureId": "929",
+   "steps": 120,
+   "events": 766,
+   "start": "57c65f7a",
+   "final": "7a90c9f4",
+   "perStateSHA": 121,
+   "perEventSHA": 120,
+   "finalSeal": "fb08b2b6edd90da9dc6895f3f7c702a568673f9686d4154a83ba1bc417640f87"
+  }
+ ]
+}

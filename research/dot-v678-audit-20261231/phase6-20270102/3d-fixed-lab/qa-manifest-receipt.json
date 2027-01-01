@@ -1,0 +1,57 @@
+{
+ "actualBytes": {
+  "manifestSample": {
+   "schema": "BC-3D-nonmusic-assets-manifest-v1",
+   "sha256": "3d2059769d4f8c36b61cb00e3c48d9eebe32c6ad6c4cb07557a984502450bb1f",
+   "files": [
+    {
+     "path": "dev02-four-seats/high-scene.js",
+     "bytes": 10372,
+     "sha256": "3445d199dad2332a80b1ea75ad7add5d296add174570ba656735f18bc60d1374"
+    },
+    {
+     "path": "dev02-four-seats/main.js",
+     "bytes": 115440,
+     "sha256": "b9fe2b1493654d3db941239e803d9333b6589036b22df55ca697b787a1601acf"
+    },
+    {
+     "path": "dev02-four-seats/match-clock.mjs",
+     "bytes": 814,
+     "sha256": "5be5f33ae9e70c001f5cd8bb86d984ee172fa0cb68192459e088ccd7b84e1a73"
+    },
+    {
+     "path": "dev02-four-seats/orbital-background.mjs",
+     "bytes": 5768,
+     "sha256": "3ba9f3fb687409663f5ebe664989d58dccdbcb7f4d35004f79dcdd643f2facd0"
+    }
+   ],
+   "coverage": "manifest only covers listed bytes; compare browser resources before a real run"
+  },
+  "simPins": {
+   "ok": true,
+   "rows": [
+    {
+     "path": "dev02-four-seats/combat.mjs",
+     "old": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c",
+     "new": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac"
+    },
+    {
+     "path": "dev02-four-seats/combat-reach.mjs",
+     "old": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39",
+     "new": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+    },
+    {
+     "path": "dev02-four-seats/ground-occupancy.mjs",
+     "old": "256fec3697decf34fe08d62d2bae53ecd0f763df67657eb966376fd58489439c",
+     "new": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b"
+    }
+   ]
+  }
+ },
+ "syntheticReadyGate": {
+  "pass": true,
+  "negativeCases": 9,
+  "proofSteps": 2,
+  "resources": 7
+ }
+}

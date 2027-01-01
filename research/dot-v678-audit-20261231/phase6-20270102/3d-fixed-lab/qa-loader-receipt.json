@@ -1,0 +1,99 @@
+{
+ "mock": true,
+ "ready": {
+  "steps": 120,
+  "initialRender": {
+   "calls": 4,
+   "triangles": 100,
+   "drawnUnits": 1
+  },
+  "visual": {
+   "quality": "std",
+   "bars": true,
+   "log": false,
+   "engineering": false,
+   "view": "seat:W",
+   "overview": false,
+   "geometryTier": "std",
+   "portraitAtlas": 0,
+   "warbringerStatic": false,
+   "viewport": [
+    390,
+    844
+   ],
+   "canvas": [
+    780,
+    1688
+   ],
+   "pixelRatio": 2,
+   "camera": {
+    "position": [
+     1,
+     2,
+     3
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "projection": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "surface": "std",
+   "surfaceBusy": false,
+   "props": {
+    "status": "ready",
+    "count": 8
+   },
+   "sceneHigh": false,
+   "orbit": {
+    "id": "earth",
+    "wanted": "earth",
+    "tier": "std",
+    "width": 1024,
+    "busy": false,
+    "failed": false
+   }
+  }
+ },
+ "combined": {
+  "steps": 4,
+  "events": 3,
+  "reason": "time-limit",
+  "valid": true,
+  "proof": {
+   "ok": true,
+   "steps": 4,
+   "expectedDigest": "448f325b",
+   "actualDigest": "448f325b",
+   "expectedEvents": 3,
+   "actualEvents": 3
+  }
+ },
+ "renderOnly": {
+  "steps": 0,
+  "valid": true,
+  "reason": "time-limit"
+ },
+ "negative": [
+  "partial draw",
+  "wrong rate",
+  "postwarm canvas changed",
+  "hidden",
+  "missing asset manifest",
+  "asset fail",
+  "music request"
+ ],
+ "counts": {
+  "compileCount": 7,
+  "warmRafCount": 210,
+  "started": 8,
+  "hudCount": 18
+ }
+}
