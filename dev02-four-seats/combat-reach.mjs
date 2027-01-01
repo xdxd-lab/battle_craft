@@ -129,7 +129,19 @@ export function prepareSourceTargetRows(units, boxes) {
       air:KINDS[unit.kind].air, tiers:threatTiers[unit.kind]};
   });
 }
-const sourceEligible=(spec,team,t)=>!!t&&t.hp>0&&t.team!==team&&canTarget(spec,KINDS[t.kind].air);
+// Research-only exact row-group rejection. Preserve all live checks, roster order,
+ // the original integer distance, and every acquired target.
+ export function prepareSourceTargetBlocks(rows) {
+   const blocks=[];
+   for(let i=0;i<rows.length;i+=32) {
+     const end=Math.min(rows.length,i+32);
+     let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
+     for(let j=i;j<end;j++){const x=rows[j].box;l=Math.min(l,x.l);t=Math.min(t,x.t);r=Math.max(r,x.r);b=Math.max(b,x.b);}
+     blocks.push({rows:rows.slice(i,end),box:{l,t,r,b}});
+   }
+   return blocks;
+ }
+ const sourceEligible=(spec,team,t)=>!!t&&t.hp>0&&t.team!==team&&canTarget(spec,KINDS[t.kind].air);
 export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
   const spec=KINDS[u.kind], team=u.team, here=boxes.get(u.id), max=acquirePx[u.kind], reach=sourceMobileReach[u.kind];
   const domain=+spec.air;
@@ -147,7 +159,16 @@ export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
   const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
   const hitsAir=canTarget(spec,true), hitsGround=canTarget(spec,false);
   // Standalone probes may call without a shared per-step provider.
-  for(const row of (stepRows ? stepRows() : prepareSourceTargetRows(units,boxes))){
+  const supply=stepRows ? stepRows(team) : prepareSourceTargetRows(units,boxes);
+  // The baseline provider returns rows. The candidate provider returns ordered
+  // contiguous groups. Bounding the union is conservative even at inclusive
+  // contact and even with strongly different extents.
+  const groups=supply.length && supply[0].rows ? supply : [{rows:supply,box:null}];
+  for(const group of groups) {
+    const b=group.box;
+    if(b && Math.max(0,here.l-b.r,b.l-here.r)>max)continue;
+    if(b && Math.max(0,here.t-b.b,b.t-here.b)>max)continue;
+    for(const row of group.rows){
     const o=row.unit;
     if(!(o.hp>0) || o.team===team || !(row.air?hitsAir:hitsGround))continue;
     const tier=row.tiers[domain];
@@ -158,6 +179,7 @@ export function scanSourceTargets(u, units, boxes, locked, previous, stepRows) {
     if(tier<bestRank || center<bestDist || (center===bestDist&&o.id<best.id)){
       best=o;bestRank=tier;bestDist=center;bestBox=row.box;
     }
+  }
   }
   return best ? {foe:best,inReach:weaponGapPx(here,bestBox)<=reach[+KINDS[best.kind].air]} : {foe:keep?previous:null,inReach:prevInRange};
 }

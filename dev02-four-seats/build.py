@@ -606,6 +606,7 @@ PUBLISHED = (
     (76, 77, '聖甲蟲接觸、濺射與沉沒殖體落點', 106),
     (77, 78, '加購砲塔下的部隊脫困', 106),
     (78, 79, '砲塔優先攻擊能打基地的敵人', 106),
+    (79, 79, '高兵量等價效能改善', 106),
 )
 DRAFT = None  # Only an explicit new row here may create a missing worker.
 

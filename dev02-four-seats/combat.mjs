@@ -34,6 +34,7 @@ const PAID_TOWER_GROUND_SOLID_FROM = 71;
 export const TOWER_ESCAPE_VERSION = 78;
 const dist = (ax, az, bx, bz) => Math.sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
 import { UNIFIED_ATTACK_RANGE_FROM, ROAD_WEAPON_SCALE_FROM, effectiveWeaponRange, weaponBoxPx, weaponBoxFromExtents, weaponScaleFor, weaponGapPx, pointWeaponGapPx, rangeInPixels, scanWeaponTargets, scanSourceTargets, prepareSourceTargetRows, SOURCE_TARGET_PRIORITY_VERSION } from './combat-reach.mjs';
+import * as reachCompat from './combat-reach.mjs';
 export { DRAGOON_RANGE_TRIAL_FROM, DRAGOON_TRIAL_RANGE, effectiveWeaponRange } from './combat-reach.mjs';
 const DRAGOON_EDGE_RANGE_FROM = 13;
 export const HALO_INVINCIBLE_FILTER_VERSION = 76; // Ineligible for BOTH rounds of Halo splash.
@@ -123,7 +124,16 @@ export function stepRoster(state, emit, dim, { RULES: R, waypoint, clampWalk }) 
   // Do not build candidate rows when everyone retains their lock; build once
   // on the first full modern scan, then discard them before the next step.
   let sourceRows;
-  const stepRows=()=>sourceRows??=prepareSourceTargetRows(units,boxes);
+  let byTeam;
+  const stepRows=state.version!==79 ? ()=>sourceRows??=prepareSourceTargetRows(units,boxes) : team=>{
+    if(team===undefined || !reachCompat.prepareSourceTargetBlocks)return sourceRows??=prepareSourceTargetRows(units,boxes);
+    const cached=byTeam?.get(team);
+    if(cached)return cached;
+    const rows=(sourceRows??=prepareSourceTargetRows(units,boxes)).filter(r=>r.unit.team!==team);
+    const result=reachCompat.prepareSourceTargetBlocks(rows);
+    (byTeam??=new Map()).set(team,result);
+    return result;
+  };
   const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
   // Count actual live projectiles, not OpenBW's known stale hero outside_count.
   // Most shooters have stock. Only construct the outbound index when a dry

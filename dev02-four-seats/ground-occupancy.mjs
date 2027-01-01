@@ -96,10 +96,19 @@ const along = (value, delta, lo, hi) => {
 };
 // Segment sweeps a translated rectangle; hitting only an edge/corner is legal.
 function crosses(m, x, z, dx, dz, other) {
-  const a = m.shape, b = other.shape;
-  const [ex,lx] = along(x, dx, other.x-b[0]-a[2]+EPS, other.x+b[2]+a[0]-EPS);
-  const [ez,lz] = along(z, dz, other.z-b[1]-a[3]+EPS, other.z+b[3]+a[1]-EPS);
-  return Math.max(ex,ez,0) < Math.min(lx,lz,1);
+  const a=m.shape,b=other.shape;
+  const xlo=other.x-b[0]-a[2]+EPS,xhi=other.x+b[2]+a[0]-EPS;
+  let ex,lx;
+  if(Math.abs(dx)<EPS){
+    if(x>xlo&&x<xhi){ex=-Infinity;lx=Infinity;}else{ex=Infinity;lx=-Infinity;}
+  }else{const p=(xlo-x)/dx,q=(xhi-x)/dx;ex=Math.min(p,q);lx=Math.max(p,q);}
+  if(!(Math.max(ex,0)<Math.min(lx,1)))return false;
+  const zlo=other.z-b[1]-a[3]+EPS,zhi=other.z+b[3]+a[1]-EPS;
+  let ez,lz;
+  if(Math.abs(dz)<EPS){
+    if(z>zlo&&z<zhi){ez=-Infinity;lz=Infinity;}else{ez=Infinity;lz=-Infinity;}
+  }else{const p=(zlo-z)/dz,q=(zhi-z)/dz;ez=Math.min(p,q);lz=Math.max(p,q);}
+  return Math.max(ex,ez,0)<Math.min(lx,lz,1);
 }
 
 // OpenBW 4b046d5, bwgame.h:10951-10968 / 11741-11878. Use separated
