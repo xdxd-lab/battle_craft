@@ -1,0 +1,8 @@
+{
+  "cases": 1000000,
+  "comparisons": 3000000,
+  "edge": 250000,
+  "zero": 262935,
+  "hit": 421708,
+  "mismatch": 0
+}

@@ -1,0 +1,12 @@
+import fs from 'node:fs';import path from 'node:path';import v8 from 'node:v8';import zlib from 'node:zlib';import assert from 'node:assert/strict';import {register} from 'node:module';import {pathToFileURL as href} from 'node:url';
+const root=path.resolve('.'),go=href(path.resolve('pins/v678/dev02-four-seats/ground-occupancy.mjs')).href;
+const original='return Math.max(ex,ez,0) < Math.min(lx,lz,1);';
+const counted='const xr=!(Math.max(ex,0)<Math.min(lx,1)), zr=!(Math.max(ez,0)<Math.min(lz,1)), h=Math.max(ex,ez,0)<Math.min(lx,lz,1); stat[0]++;stat[1]+=+xr;stat[2]+=+zr;stat[3]+=+h;stat[4]+=+(Math.abs(dx)<EPS);stat[5]+=+(Math.abs(dz)<EPS);stat[6]+=+(Math.abs(dx)<EPS&&Math.abs(dz)<EPS);stat[7]+=+(!xr&&!zr&&!h);return h;';
+const loader='export async function load(url,context,next){const r=await next(url,context);if(url!=='+JSON.stringify(go)+')return r;const s=String(r.source),w='+JSON.stringify(original)+';if(s.split(w).length!==2)throw Error("expected exactly 1 anchor");return {...r,source:"export const stat=new Float64Array(8);\\n"+s.replace(w,'+JSON.stringify(counted)+')};}';
+register('data:text/javascript,'+encodeURIComponent(loader),import.meta.url);
+const {stat}=await import(go), S=await import(href(path.resolve('pins/v678/dev02-four-seats/sim.mjs')));
+const e=fs.readdirSync('extracted'),ed=path.resolve('extracted',e.find(n=>n.startsWith('BattleCraft_F79_E05_'))),xd=path.resolve('extracted',e.find(n=>n.startsWith('BattleCraft_自然超高兵量_')));
+const expected={natural250:'6f882bc0',legal900:'7a90c9f4',mixedLegal1200:'2da650fe',natural97late25000:'107fc75d'};
+for(const k of ['natural250','legal900','mixedLegal1200','natural97late25000','extreme1500']){const f=k==='extreme1500'?path.join(xd,'fixtures/F79_seed193_natural_26146_live1500.v8.gz'):path.join(ed,'inputs/fixtures/v678_'+k+'.v8.gz'),u=v8.deserialize(zlib.gunzipSync(fs.readFileSync(f))),s=u.state??u;const c=Object.values(s.seats).filter(q=>Number.isInteger(q.shopChoice)&&q.shopChoice>=0&&(k.startsWith('legal')||k.startsWith('mixedLegal'))).map(q=>({seat:q.id,type:'shop',index:q.shopChoice}));
+ stat.fill(0);const initial=s.units.length;let events=0;for(let i=0;i<120;i++)events+=S.step(s,i===0?c:[]).length;
+ if(expected[k])assert.equal(S.digest(s),expected[k]);const [calls,xReject,zReject,hit,dxNear0,dzNear0,bothNear0,disjointAfterAxes]=stat;console.log(JSON.stringify({k,initial,ending:s.units.length,steps:120,events,digest:S.digest(s),calls,xReject,zReject,hit,dxNear0,dzNear0,bothNear0,disjointAfterAxes,xRejectPct:calls?+(100*xReject/calls).toFixed(3):0}));}

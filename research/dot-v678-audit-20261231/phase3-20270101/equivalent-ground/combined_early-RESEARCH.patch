@@ -1,0 +1,10 @@
+--- a/dev02-four-seats/ground-occupancy.mjs
++++ b/dev02-four-seats/ground-occupancy.mjs
+@@ -98,6 +98,7 @@
+ function crosses(m, x, z, dx, dz, other) {
+   const a = m.shape, b = other.shape;
+   const [ex,lx] = along(x, dx, other.x-b[0]-a[2]+EPS, other.x+b[2]+a[0]-EPS);
++  if(!(Math.max(ex,0)<Math.min(lx,1)))return false;
+   const [ez,lz] = along(z, dz, other.z-b[1]-a[3]+EPS, other.z+b[3]+a[1]-EPS);
+   return Math.max(ex,ez,0) < Math.min(lx,lz,1);
+ }

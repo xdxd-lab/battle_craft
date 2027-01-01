@@ -1,0 +1,13 @@
+{"fixture":"natural250","steps":120,"initial":36,"ending":72,"events":20,"transient":10,"digest":"6f882bc0","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"legal300","steps":120,"initial":336,"ending":336,"events":6,"transient":2,"digest":"357c1265","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"legal600","steps":120,"initial":624,"ending":583,"events":416,"transient":371,"digest":"6ddfa048","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"legal900","steps":120,"initial":929,"ending":837,"events":766,"transient":670,"digest":"7a90c9f4","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"mixedLegal300","steps":120,"initial":312,"ending":312,"events":4,"transient":0,"digest":"25f11d8a","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"mixedLegal600","steps":120,"initial":600,"ending":569,"events":318,"transient":283,"digest":"3078b0bb","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"mixedLegal900","steps":120,"initial":916,"ending":808,"events":888,"transient":776,"digest":"7c6694a7","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"mixedLegal1200","steps":120,"initial":1201,"ending":1050,"events":1203,"transient":1048,"digest":"2da650fe","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"natural1200","steps":120,"initial":223,"ending":206,"events":648,"transient":575,"digest":"6e9a630b","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"natural4000","steps":120,"initial":269,"ending":277,"events":649,"transient":595,"digest":"77ea7a86","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"natural6100","steps":120,"initial":430,"ending":402,"events":1061,"transient":979,"digest":"0e2f1fa3","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"natural97late25000","steps":120,"initial":1169,"ending":1165,"events":345,"transient":307,"digest":"107fc75d","candidates":["block32","scalar","early","scalarEarly"]}
+{"fixture":"extreme1500","steps":300,"initial":1500,"ending":1533,"events":1075,"transient":947,"digest":"d3d77f07","candidates":["block32","scalar","early","scalarEarly"]}

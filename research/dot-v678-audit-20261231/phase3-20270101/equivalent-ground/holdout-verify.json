@@ -1,0 +1,55 @@
+{
+  "seed": 20270101,
+  "tickRequested": 6000,
+  "tickObserved": 6000,
+  "mode": "play",
+  "bots": [
+    "N",
+    "W",
+    "S",
+    "E"
+  ],
+  "initial": 325,
+  "teams": {
+    "A": 155,
+    "B": 170
+  },
+  "initialDigest": "a0cbb9af",
+  "node": "v20.18.0",
+  "eligible": true,
+  "warm": 100,
+  "steps": 120,
+  "events": 824,
+  "transient": 755,
+  "ending": 322,
+  "finalDigest": "ece34a56",
+  "stateSha256": "936cb6e8d30d5a3ba28a8b2595c190db258eccf1466b8c8a8cd2749307ebb107",
+  "orderedEventsSha256": "fb1463650dce537cd343329f92b9921e08986815c4d03f2a8a9cfa9d6fb28e13",
+  "fixtureSha256": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+  "orders": [
+    [
+      "stock",
+      "blockA",
+      "combo",
+      "blockB"
+    ],
+    [
+      "blockA",
+      "blockB",
+      "stock",
+      "combo"
+    ],
+    [
+      "blockB",
+      "combo",
+      "blockA",
+      "stock"
+    ],
+    [
+      "combo",
+      "stock",
+      "blockB",
+      "blockA"
+    ]
+  ]
+}
