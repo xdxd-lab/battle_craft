@@ -1,0 +1,22 @@
+{
+  "heuristicOnlyNotStatisticalNonInferiority": true,
+  "checks": {
+    "medianWallNonSlower": false,
+    "eachSlowWithinMaxSameArmAA_or5pct": false,
+    "medianP95NonSlower": false
+  },
+  "support": false,
+  "scope": "fixed 325 generated fixture, pure local Chrome159 simulation",
+  "gainMedian": -14.647577092500065,
+  "aaMedian": 20.89394340110118,
+  "wins": 1,
+  "p95GainMedian": -18.367346941102845,
+  "stockSlow": [
+    0,
+    720
+  ],
+  "WSlow": [
+    0,
+    360
+  ]
+}
