@@ -1,0 +1,16 @@
+import fs from'node:fs';import path from'node:path';import {pathToFileURL}from'node:url';import {createHash}from'node:crypto';import v8 from'node:v8';import {gunzipSync}from'node:zlib';import {performance,PerformanceObserver}from'node:perf_hooks';import assert from'node:assert/strict';
+const home='w_holdout/receipts/',cfg=JSON.parse(fs.readFileSync(home+'selected.json')), [name,k,rep,pos]=process.argv.slice(2),c=cfg.chosen.find(c=>c.name===name),arm=k==='W'?'w_holdout/W-source':'current',S=await import(pathToFileURL(path.resolve(arm,'dev02-four-seats/sim.mjs')));
+const compressed=fs.readFileSync(c.file);assert.equal(createHash('sha256').update(compressed).digest('hex'),c.gzipSHA);
+const raw=gunzipSync(compressed),read=()=>v8.deserialize(raw),initial=read(),strict=JSON.parse(fs.readFileSync(home+'strict-'+c.name+'.json')),limit=Math.min(120,strict.steps);assert(limit>0);
+let warm=read(),warmStep=0;for(let i=0;i<100&&warm.mode==='play';i++){S.step(warm);warmStep++;}warm=null;
+const state=read(),paused=[];
+const gc=new PerformanceObserver(list=>{for(const e of list.getEntries())paused.push([e.startTime,e.duration,e.detail.kind]);});gc.observe({entryTypes:['gc']});
+const sched=()=>{const a=fs.readFileSync('/proc/stat','utf8').split('\n').find(l=>l.startsWith('cpu5 '));return a.trim().split(/\s+/).slice(1,9).map(Number);};
+await new Promise(r=>setImmediate(r));const sch0=sched(),ru0=process.resourceUsage(),t0=performance.now(),cp0=process.cpuUsage(),step=[],ns=[];let events=0;
+for(let i=0;i<limit;i++){const t=performance.now();const ev=S.step(state);step.push(performance.now()-t);ns.push(state.units.length);events+=ev.length;}
+const t1=performance.now(),cpu=process.cpuUsage(cp0),ru1=process.resourceUsage(),sch=sched().map((x,i)=>x-sch0[i]);await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));gc.disconnect();
+const last=strict.rows[limit-1],digest=S.digest(state),expected=last.stateSHA,actual=createHash('sha256').update(JSON.stringify(state)).digest('hex');
+assert.equal(actual,expected);assert.equal(events,strict.rows.slice(0,limit).reduce((a,b)=>a+b.events,0));
+const t=step.slice().sort((a,b)=>a-b),pct=p=>t[Math.ceil(p*t.length)-1],g=paused.filter(x=>x[0]>=t0&&x[0]<t1);
+const out={name,scope:c.scope,arm:k,rep:+rep,position:+pos,version:process.version,seed:state.seed,start:initial.tick,end:state.tick,steps:limit,events,stateSHA:actual,digest,warmSteps:warmStep,startLive:initial.units.length,endLive:state.units.length,minLive:Math.min(initial.units.length,...ns),maxLive:Math.max(initial.units.length,...ns),cpuMsPer:(cpu.user+cpu.system)/1000/limit,wallMsPer:(t1-t0)/limit,p50Ms:pct(.5),p95Ms:pct(.95),over33:step.filter(t=>t>1000/30).length,perStepWallMs:step,live:ns,gc:g,gcCount:g.length,gcPauseMs:g.reduce((a,x)=>a+x[1],0),cpu5Jiffies:sch,cpu5StealPct:100*sch[7]/Math.max(1,sch.reduce((s,x)=>s+x,0)),involuntaryContextSwitches:ru1.involuntaryContextSwitches-ru0.involuntaryContextSwitches,voluntaryContextSwitches:ru1.voluntaryContextSwitches-ru0.voluntaryContextSwitches};
+fs.writeFileSync(home+'bench-'+name+'-'+rep+'-'+k+'.json',JSON.stringify(out)+'\n');console.log(JSON.stringify({name,arm:k,rep:+rep,position:+pos,cpu:out.cpuMsPer,wall:out.wallMsPer,p95:out.p95Ms,steal:out.cpu5StealPct,digest,events}));

@@ -1,0 +1,181 @@
+{
+ "frozenUTC": "2027-01-01T18:00:44.096Z",
+ "protocolSHA": "cdf0cd9ed67a207cef6278dfe6e25e4ba6abdb4349c764c549efc4fa4dcae6f2",
+ "extensionSHA": "7cdfe3461088f35d296f09633b15c35345c4c79827f8bcaee61bcd843727e20c",
+ "discovery": [
+  {
+   "kind": "natural",
+   "seed": 20270102,
+   "complete": true,
+   "stop": "step cap",
+   "progressed": 22000,
+   "peak": 697,
+   "found": [],
+   "receiptSHA": "13f8ec959b38b9d716fa0065adff540359b2bfe8403024d1af14cb7048448d0a",
+   "original22k": true
+  },
+  {
+   "kind": "natural",
+   "seed": 20270102,
+   "complete": true,
+   "stop": "step cap",
+   "progressed": 35000,
+   "peak": 791,
+   "found": [],
+   "receiptSHA": "b075b9c604248fdbd9b545f2588b0c3981bdd0db5711e4bbdbae039b8ecdc07e"
+  },
+  {
+   "kind": "natural",
+   "seed": 20270103,
+   "complete": true,
+   "stop": "step cap",
+   "progressed": 22000,
+   "peak": 600,
+   "found": [],
+   "receiptSHA": "ac35a78b7847f352ec7e9eb45348779923fe3eddca400215548b4fe0551154af",
+   "original22k": true
+  },
+  {
+   "kind": "natural",
+   "seed": 20270103,
+   "complete": true,
+   "stop": "step cap",
+   "progressed": 35000,
+   "peak": 600,
+   "found": [],
+   "receiptSHA": "b3da9dc09cf61f3bd69535f881085cd476bc9cb2d8b58e8286740249ea84fb2d"
+  },
+  {
+   "kind": "natural",
+   "seed": 20270104,
+   "complete": true,
+   "stop": "ended naturally",
+   "progressed": 21898,
+   "peak": 752,
+   "found": [],
+   "receiptSHA": "df6cf5abd116545b63b23c695cc4c9f97008e80d8cf66a7d261ebeac457df13b"
+  },
+  {
+   "kind": "legal",
+   "seed": 20270105,
+   "complete": true,
+   "stop": "first-condition candidates obtained",
+   "progressed": 1994,
+   "peak": 800,
+   "found": [
+    "balanced"
+   ],
+   "receiptSHA": "cb1086c9a48e1620cb378c9206a257de99b910b48558dcc8e8979160bed5064d"
+  }
+ ],
+ "eligible": [
+  {
+   "name": "legal-20270105-balanced",
+   "seed": 20270105,
+   "key": "balanced",
+   "tick": 1994,
+   "live": 800,
+   "teams": {
+    "A": 394,
+    "B": 406
+   },
+   "ground": 800
+  }
+ ],
+ "chosen": [
+  {
+   "name": "legal-20270105-balanced",
+   "tick": 1994,
+   "live": 800,
+   "teams": {
+    "A": 394,
+    "B": 406
+   },
+   "smaller": 0.4925,
+   "ground": 800,
+   "groundRatio": 1,
+   "types": {
+    "hydralisk": 516,
+    "zergling": 200,
+    "marine": 84
+   },
+   "seats": {
+    "W": 302,
+    "E": 298,
+    "N": 92,
+    "S": 108
+   },
+   "stateSHA": "c00d1b30bd5d2d6f41f007dbbc3325d9a71857bdfd64330d9d50b6bdc6878295",
+   "v8SHA": "02152fae7efcb875d17f63079f034c7b9253261eb2bdf5f4c30347a7fbb46d55",
+   "gzipSHA": "22400fbc58f781ba5a04ae8e9b1476f8fdb0135ec85f6728405f301bb3b3d138",
+   "digest": "c0a22985",
+   "bytes": 47940,
+   "eventsPrefix": 8203,
+   "priorChain": "5d2d12d8e647c30e2be04033811c96ad100bce733408683f707e61e49249bb72",
+   "partialEventSHA": "46c74961bb2ed5b279c55dd77807ddb6e2c740d8f76f2c62ec72b48de0b7f39e",
+   "commands": [
+    {
+     "tick": 1,
+     "seat": "N",
+     "type": "shop",
+     "index": 17
+    },
+    {
+     "tick": 1,
+     "seat": "S",
+     "type": "shop",
+     "index": 17
+    },
+    {
+     "tick": 1,
+     "seat": "W",
+     "type": "shop",
+     "index": 3
+    },
+    {
+     "tick": 1,
+     "seat": "E",
+     "type": "shop",
+     "index": 3
+    },
+    {
+     "tick": 1801,
+     "seat": "W",
+     "type": "shop",
+     "index": 0
+    },
+    {
+     "tick": 1801,
+     "seat": "E",
+     "type": "shop",
+     "index": 0
+    }
+   ],
+   "scope": "fresh legal controlled shop commands",
+   "file": "w_holdout/inputs/legal-20270105-balanced.v8.gz",
+   "key": "balanced",
+   "seed": 20270105
+  },
+  {
+   "name": "v678_priorLegal900",
+   "scope": "pre-existing controlled legal, not fresh; W timing holdout",
+   "file": "fixtures/v678_priorLegal900.v8.gz",
+   "key": "balanced fallback",
+   "seed": 1077,
+   "tick": 2446,
+   "live": 912,
+   "teams": {
+    "A": 471,
+    "B": 441
+   },
+   "ground": 912,
+   "smaller": 0.48355263157894735,
+   "v8SHA": "64cddd82310372f06753af44c0ec78e8bbc9abb0bae4866050587be2b8720ded",
+   "gzipSHA": "3830e8a8c00bb021d586d464626bfcb6413cee868287adb671229bec86430a2a",
+   "stateSHA": "1198c30c16f7111652ae9d605d3b787d9b6ddde44bc6770c07d759e044fb7657",
+   "digest": "6b72d1d3",
+   "bytes": 51499
+  }
+ ],
+ "notes": "First fixed seed natural balanced and different-seed skewed. If insufficient, independent legal and prior legal fallback in predefined order. No candidate timers used."
+}

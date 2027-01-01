@@ -1,0 +1,9 @@
+import fs from'node:fs';import assert from'node:assert/strict';import {createHash}from'node:crypto';import * as A from'../current/dev02-four-seats/sim.mjs';import * as W from'./W-source/dev02-four-seats/sim.mjs';import {verifyRecord}from'../current/dev02-four-seats/verify-record.mjs';
+const d=JSON.parse(fs.readFileSync('w_holdout/receipts/discover-legal-20270105.json')).found.balanced,record={version:79,seed:20270105,bots:[],commands:d.commands,ticks:d.tick,digest:d.digest};
+const result=verifyRecord(JSON.stringify(record));assert(result.ok,JSON.stringify(result));
+const a=A.createSim(record),w=W.createSim(record),hex=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+let n=0,tr=0,chain='0'.repeat(64),total=0,group=[];
+while(a.tick<record.ticks&&a.mode==='play'){const cmd=record.commands.filter(c=>c.tick===a.tick+1).map(({tick,...v})=>v),ea=A.step(a,cmd),ew=W.step(w,cmd);assert.deepStrictEqual(ea,ew);assert.deepStrictEqual(a,w);assert.equal(JSON.stringify(a),JSON.stringify(w));assert.equal(JSON.stringify(ea),JSON.stringify(ew));n++;total+=ea.length;tr+=ea.filter(e=>e.transient).length;chain=hex([chain,hex(ea),hex(a)]);
+ if(n%300===0||a.tick===d.tick)group.push({tick:a.tick,digest:A.digest(a),orderedSHA:hex(a),fullEventStateChain:chain});}
+assert.equal(n,d.tick);assert.equal(total,d.eventsPrefix);assert.equal(hex(a),d.stateSHA);assert.equal(A.digest(a),d.digest);assert.equal(W.digest(w),d.digest);
+const res={scope:'fresh legal controlled prefix, entire game t0→frozen input',record,stockVerifyRecord:result,fullStateEventExact:true,steps:n,events:total,transient:tr,chain,group,digest:d.digest,stateSHA:d.stateSHA};fs.writeFileSync('w_holdout/receipts/legal-prefix-parity.json',JSON.stringify(res,null,1)+'\n');console.log('legal full prefix exact',JSON.stringify({...res,group:null}));

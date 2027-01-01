@@ -1,0 +1,108 @@
+{
+ "scope": "fresh legal controlled prefix, entire game t0→frozen input",
+ "record": {
+  "version": 79,
+  "seed": 20270105,
+  "bots": [],
+  "commands": [
+   {
+    "tick": 1,
+    "seat": "N",
+    "type": "shop",
+    "index": 17
+   },
+   {
+    "tick": 1,
+    "seat": "S",
+    "type": "shop",
+    "index": 17
+   },
+   {
+    "tick": 1,
+    "seat": "W",
+    "type": "shop",
+    "index": 3
+   },
+   {
+    "tick": 1,
+    "seat": "E",
+    "type": "shop",
+    "index": 3
+   },
+   {
+    "tick": 1801,
+    "seat": "W",
+    "type": "shop",
+    "index": 0
+   },
+   {
+    "tick": 1801,
+    "seat": "E",
+    "type": "shop",
+    "index": 0
+   }
+  ],
+  "ticks": 1994,
+  "digest": "c0a22985"
+ },
+ "stockVerifyRecord": {
+  "ok": true,
+  "version": 79,
+  "seed": 20270105,
+  "ticks": 1994,
+  "expected": "c0a22985",
+  "actual": "c0a22985",
+  "winner": null
+ },
+ "fullStateEventExact": true,
+ "steps": 1994,
+ "events": 8203,
+ "transient": 7004,
+ "chain": "4ac8c48998504826f81b7dd9c008bed2c65d8479209ae2f5384e9379637c6614",
+ "group": [
+  {
+   "tick": 300,
+   "digest": "f8953d19",
+   "orderedSHA": "c6cb6a6ba6c77ee10f31ad076460a294ef15c16fd529200f7b050a94c6cb4561",
+   "fullEventStateChain": "e3253a8d4f0693d9cbb51541d85a43157dc62a1f2c1f4d2d427dddf4fd91985e"
+  },
+  {
+   "tick": 600,
+   "digest": "cf4042d4",
+   "orderedSHA": "6bea1a03af8b384ee0422a8fc42a5b9f8f4772a210af50ecc9b81f49e4fb35a9",
+   "fullEventStateChain": "fb9845be6fe2f32a10643c342e65e0722015f542c68ad54ca082bde585351763"
+  },
+  {
+   "tick": 900,
+   "digest": "2480fff5",
+   "orderedSHA": "ca6b45d2b6586068c52160e018131a0a638ea5854d4b083f80e31ec69b0983bc",
+   "fullEventStateChain": "a6a76019df61b994d26bc4ba1d1675a023073874a3a55eac6244fe2e102b2d95"
+  },
+  {
+   "tick": 1200,
+   "digest": "0eaeb111",
+   "orderedSHA": "218e58aea3aa709849e6476f4fbba7fa7333e204952134c367229cd10e70bfcb",
+   "fullEventStateChain": "b84287a060e89b70e35aff8be11550c38e74212c3e843b52143ae5ed725f95be"
+  },
+  {
+   "tick": 1500,
+   "digest": "b0e01ebf",
+   "orderedSHA": "e788ad00f8dc48d9531c48986fcd7a77ae36ff6745b26bc04e02d3edf4dce922",
+   "fullEventStateChain": "75deb723ce44448fa8cafacbaa61eb1fc97ebdb47e70aab38dfa9c823daf303d"
+  },
+  {
+   "tick": 1800,
+   "digest": "a8ef5042",
+   "orderedSHA": "80bdd505a183615f7d636731c561d21f7da193048cdcd8cbb8c220a81d223028",
+   "fullEventStateChain": "18949efcae89fb536a0aa039c4cf98588c0b856f95e21c71260d9813b99297c3"
+  },
+  {
+   "tick": 1994,
+   "digest": "c0a22985",
+   "orderedSHA": "c00d1b30bd5d2d6f41f007dbbc3325d9a71857bdfd64330d9d50b6bdc6878295",
+   "fullEventStateChain": "4ac8c48998504826f81b7dd9c008bed2c65d8479209ae2f5384e9379637c6614"
+  }
+ ],
+ "digest": "c0a22985",
+ "stateSHA": "c00d1b30bd5d2d6f41f007dbbc3325d9a71857bdfd64330d9d50b6bdc6878295"
+}

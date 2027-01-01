@@ -1,0 +1,110 @@
+[
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 0,
+  "order": [
+   "A",
+   "W",
+   "D"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 0,
+  "order": [
+   "A",
+   "D",
+   "W"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 1,
+  "order": [
+   "W",
+   "A",
+   "D"
+  ]
+ },
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 1,
+  "order": [
+   "A",
+   "D",
+   "W"
+  ]
+ },
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 2,
+  "order": [
+   "W",
+   "A",
+   "D"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 2,
+  "order": [
+   "W",
+   "D",
+   "A"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 3,
+  "order": [
+   "D",
+   "A",
+   "W"
+  ]
+ },
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 3,
+  "order": [
+   "W",
+   "D",
+   "A"
+  ]
+ },
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 4,
+  "order": [
+   "D",
+   "A",
+   "W"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 4,
+  "order": [
+   "D",
+   "W",
+   "A"
+  ]
+ },
+ {
+  "name": "v678_priorLegal900",
+  "rep": 5,
+  "order": [
+   "A",
+   "W",
+   "D"
+  ]
+ },
+ {
+  "name": "legal-20270105-balanced",
+  "rep": 5,
+  "order": [
+   "D",
+   "W",
+   "A"
+  ]
+ }
+]

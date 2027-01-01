@@ -1,0 +1,52 @@
+[
+ {
+  "name": "legal-20270105-balanced",
+  "team": {
+   "A": 394,
+   "B": 406
+  },
+  "pop": 800,
+  "ground": 800,
+  "air": 0,
+  "groundGridCellWidth": 0.5,
+  "groundOccupiedCells": 800,
+  "meanBodiesPerOccupiedCell": 1,
+  "maxBodiesInCell": 1,
+  "neighbors3x3ExcludingSelf": {
+   "mean": 2.6475,
+   "p50": 3,
+   "p95": 5,
+   "max": 8
+  },
+  "kinds": {
+   "hydralisk": 516,
+   "zergling": 200,
+   "marine": 84
+  },
+  "note": "Initial center-cell roster only; not shape checks nor performance selection"
+ },
+ {
+  "name": "v678_priorLegal900",
+  "team": {
+   "A": 471,
+   "B": 441
+  },
+  "pop": 912,
+  "ground": 912,
+  "air": 0,
+  "groundGridCellWidth": 0.5,
+  "groundOccupiedCells": 898,
+  "meanBodiesPerOccupiedCell": 1.0155902004454342,
+  "maxBodiesInCell": 2,
+  "neighbors3x3ExcludingSelf": {
+   "mean": 4.660087719298246,
+   "p50": 6,
+   "p95": 8,
+   "max": 10
+  },
+  "kinds": {
+   "zergling": 912
+  },
+  "note": "Initial center-cell roster only; not shape checks nor performance selection"
+ }
+]
