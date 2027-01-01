@@ -1,0 +1,13 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import crypto from 'node:crypto';import zlib from 'node:zlib';import v8 from 'node:v8';import path from 'node:path';
+const root=process.cwd();const file=path.join(root,'ab-q/BattleCraft_679_vs_Q_研究診斷.html');
+const bytes=fs.readFileSync(file), sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+assert.equal(sha(bytes),'fcbdd1a7517bc52e8d173116fcff9981216bc417b3047f8a92a9c1dcb4de7b29');
+const txt=bytes.toString('utf8'),P=JSON.parse(txt.match(/<script id="payload" type="application\/json">([\s\S]+?)<\/script>/)[1]);
+assert.equal(P.pins.baseline,'9e79e3a779573577c837c25bc279733fe95959f6');
+assert.equal(P.engines.stock.sha256,'12d0d65de396bdd313452f101e386bc6d91bbb83606236ff456dd04c94bea716');
+assert.equal(P.engines.candidate.sha256,'9b03d2ae6d304ff0356adc48e18a74f1d8f15d2b54bfd48d8c1762b56cc7ce94');
+function engine(data){const bytes=Buffer.from(data.sourceBase64,'base64');assert.equal(sha(bytes),data.sha256);const s=data.symbols;return vm.runInThisContext('(function(){"use strict";const self={};'+bytes.toString()+';return {create:'+s.create+',step:'+s.step+',digest:'+s.digest+'}})()')}
+const A=engine(P.engines.stock),B=engine(P.engines.candidate);
+let out={toolSHA256:sha(bytes),engine:process.version,pins:P.pins,results:[]};console.error('verified pins',JSON.stringify(P.pins));
+for(let f of P.fixtures){const raw=fs.readFileSync(path.join(root,'fixtures',f.sourceFile));assert.equal(sha(raw),f.sourceSHA);const original=v8.deserialize(zlib.gunzipSync(raw));assert.deepEqual(original.state??original,f.state);assert.equal(sha(JSON.stringify(f.state)),f.portableSHA);
+const x=structuredClone(f.state),y=structuredClone(f.state);assert.equal(A.digest(x),f.initialDigest);assert.equal(B.digest(y),f.initialDigest);let events=0;const start=performance.now();for(let i=0;i<120;i++){const a=A.step(x,i===0?structuredClone(f.commands):[]),b=B.step(y,i===0?structuredClone(f.commands):[]);assert.deepStrictEqual(a,b,'ordered events '+f.id+' step '+(i+1));assert.deepStrictEqual(x,y,'complete state '+f.id+' step '+(i+1));assert.equal(JSON.stringify(a),JSON.stringify(b));assert.equal(JSON.stringify(x),JSON.stringify(y));assert.equal(A.digest(x),B.digest(y));events+=a.length}const row={id:f.id,ticks:120,events,start:f.state.tick,end:x.tick,final:A.digest(x),units:x.units.length,stateSHA:sha(JSON.stringify(x)),wall:performance.now()-start};out.results.push(row);console.error(JSON.stringify(row))}console.log(JSON.stringify(out));

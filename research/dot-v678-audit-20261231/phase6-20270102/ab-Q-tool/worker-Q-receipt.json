@@ -1,0 +1,107 @@
+{
+  "node": "v20.18.0",
+  "htmlSHA256": "777b55693157a1949b4e8ecf7c6cf8ae05136163a3a46068288a72f3ab59257d",
+  "workerSHA256": [
+    "12d0d65de396bdd313452f101e386bc6d91bbb83606236ff456dd04c94bea716",
+    "9b03d2ae6d304ff0356adc48e18a74f1d8f15d2b54bfd48d8c1762b56cc7ce94"
+  ],
+  "receipts": [
+    {
+      "v": 18,
+      "digest": "fec3bf70",
+      "old": {
+        "ok": true,
+        "version": 18,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "fec3bf70",
+        "actual": "fec3bf70",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 18,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "fec3bf70",
+        "actual": "fec3bf70",
+        "winner": null
+      }
+    },
+    {
+      "v": 67,
+      "digest": "2d300b60",
+      "old": {
+        "ok": true,
+        "version": 67,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "2d300b60",
+        "actual": "2d300b60",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 67,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "2d300b60",
+        "actual": "2d300b60",
+        "winner": null
+      }
+    },
+    {
+      "v": 78,
+      "digest": "42d6d2ec",
+      "old": {
+        "ok": true,
+        "version": 78,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "42d6d2ec",
+        "actual": "42d6d2ec",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 78,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "42d6d2ec",
+        "actual": "42d6d2ec",
+        "winner": null
+      }
+    },
+    {
+      "v": 79,
+      "digest": "4b0fdb31",
+      "old": {
+        "ok": true,
+        "version": 79,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "4b0fdb31",
+        "actual": "4b0fdb31",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 79,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "4b0fdb31",
+        "actual": "4b0fdb31",
+        "winner": null
+      }
+    },
+    {
+      "reject": "json"
+    },
+    {
+      "reject": "version"
+    },
+    {
+      "reject": "ticks"
+    }
+  ]
+}

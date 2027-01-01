@@ -1,0 +1,1 @@
+在新目錄還原 current/ 至 inputs.json 正式 pin 及五份相同 fixtures/。只需 Node20.18、Python3；不用瀏覽器或遊戲素材。依序執行 python3 phaseWGate/prepare.py、Node20 --experimental-detect-module phaseWGate/run.mjs、python3 phaseWGate/summary.py。五份原始 Node 每步 SHA 收據在 phaseQ/receipts；三組舊統計控制節錄已在 phase4/receipts。完整原 fixture 來源及 SHA 沿用 Q 與 StageA 研究包。儀器總會掃完，故勿拿其執行時間與正式遊戲對比。

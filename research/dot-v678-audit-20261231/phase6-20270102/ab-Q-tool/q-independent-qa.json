@@ -1,0 +1,186 @@
+{
+  "tool": "BC-pinned-AB-Q-1.0",
+  "scope": "Unreleased Q research comparison, independent offline diagnostic, not phone/game performance or deployment",
+  "finalHTML": {
+    "name": "BattleCraft_679_vs_Q_研究診斷.html",
+    "bytes": 1720691,
+    "sha256": "fcbdd1a7517bc52e8d173116fcff9981216bc417b3047f8a92a9c1dcb4de7b29",
+    "identicalPayloadSha256": "a405800dd683f46b85665b67c63b759bc8baaf4cee5477e473bf3f61b05be9be"
+  },
+  "sourceAudit": {
+    "unchangedFiles": 100,
+    "changedOnly": {
+      "ground-occupancy.mjs": "6154575b8741d019bca82fa3527dcf5698d8b35702273ec2410e8675200b835c",
+      "sim.mjs": "239af79d70320fc9171fd9a9c30ab052b079fd47cecc4ad8a314acfb08bd9163",
+      "combat.mjs": "dc59ac6841a998107afd113cfff79761c6bb317956dd59d7a8d95dca5b2965a8"
+    },
+    "stockWorkerSha256": "12d0d65de396bdd313452f101e386bc6d91bbb83606236ff456dd04c94bea716",
+    "qWorkerSha256": "9b03d2ae6d304ff0356adc48e18a74f1d8f15d2b54bfd48d8c1762b56cc7ce94",
+    "originalPin": "9e79e3a779573577c837c25bc279733fe95959f6"
+  },
+  "node20": {
+    "toolSHA256": "777b55693157a1949b4e8ecf7c6cf8ae05136163a3a46068288a72f3ab59257d",
+    "engine": "v20.18.0",
+    "pins": {
+      "baseline": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "candidate": "Q research (not deployed)",
+      "candidateBase": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "candidatePatchSHA256": "d5d687efe622d8ebca711006a32142c08a62f840c751a5026e7eb40ec3139076",
+      "format": 79,
+      "buildNode": "v20.18.0"
+    },
+    "results": [
+      {
+        "id": "929",
+        "ticks": 120,
+        "events": 766,
+        "start": 5696,
+        "end": 5816,
+        "final": "7a90c9f4",
+        "units": 837,
+        "stateSHA": "3a6bb6eb6bc9dec551020ad123d7cd5d11797599eeda35d13000f71328921a26",
+        "wall": 12902.638492
+      },
+      {
+        "id": "1201",
+        "ticks": 120,
+        "events": 1203,
+        "start": 2908,
+        "end": 3028,
+        "final": "2da650fe",
+        "units": 1050,
+        "stateSHA": "a612996068c26524c145e906d98b960db7251ffc868a31f65b51817c95387af8",
+        "wall": 14169.849084999998
+      },
+      {
+        "id": "1500",
+        "ticks": 120,
+        "events": 330,
+        "start": 26146,
+        "end": 26266,
+        "final": "af30b71b",
+        "units": 1506,
+        "stateSHA": "962f9784629f97982572d9919005da2a2681832f58dd52b3a340e836fdeefecd",
+        "wall": 28140.534875000005
+      },
+      {
+        "id": "325",
+        "ticks": 120,
+        "events": 824,
+        "start": 6000,
+        "end": 6120,
+        "final": "ece34a56",
+        "units": 322,
+        "stateSHA": "936cb6e8d30d5a3ba28a8b2595c190db258eccf1466b8c8a8cd2749307ebb107",
+        "wall": 10033.410394999999
+      }
+    ],
+    "verified480Steps3123OrderedEvents": true,
+    "checks": [
+      "fixture SHA and precise deep equality with original v8 snapshot",
+      "worker SHA and initial digest",
+      "all 480 step complete deep state equality, ordered events, identical JSON and digest"
+    ],
+    "note": "Node test ran on prior HTML whose embedded payload is byte-identical to final."
+  },
+  "chrome159": {
+    "version": "159.0.8154.112",
+    "environment": "Linux headless; file://; viewport emulation only; not phone",
+    "viewport": [
+      390,
+      844
+    ],
+    "documentScrollWidth": 390,
+    "resources": [],
+    "errors": [],
+    "fixtureParity": [
+      {
+        "id": "325",
+        "n": 120,
+        "events": 824,
+        "final": "50048480",
+        "eventStreamFNV": "f9c47073"
+      },
+      {
+        "id": "929",
+        "n": 120,
+        "events": 766,
+        "final": "56a9a583",
+        "eventStreamFNV": "46c8a6f0"
+      },
+      {
+        "id": "1201",
+        "n": 120,
+        "events": 1203,
+        "final": "e4076408",
+        "eventStreamFNV": "035ac131"
+      },
+      {
+        "id": "1500",
+        "n": 120,
+        "events": 330,
+        "final": "c88b38d9",
+        "eventStreamFNV": "91b3104a"
+      }
+    ],
+    "checks": "Complete deep equality, JSON and ordered events each step; 480 steps, 3123 events. Both ui runs passed embedded SHA verification.",
+    "micro325": {
+      "rounds": 1,
+      "trials": 3,
+      "stepGainPct": 8.341831531745614,
+      "sameCodeNoisePct": 47.222788768671194,
+      "clear": false
+    },
+    "frames929": {
+      "rounds": 1,
+      "targetSteps": 120,
+      "completedSteps": [
+        120,
+        120,
+        120
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "frameFPS": [
+        33.82939908122318,
+        14.133049019364762,
+        8.963027511515001
+      ],
+      "stepGainPct": -10.03689706169284,
+      "sameCodeStepNoisePct": 19.936363772174655,
+      "fpsGainPct": -33.94602669359665,
+      "sameCodeFPSNoisePct": 116.21856272075944,
+      "clear": false,
+      "note": "A1/B/A2 completed the same verified prefixes. No reliable performance conclusion, the cloud A/A noise dwarfs the apparent one-round effect."
+    },
+    "jsonExport": {
+      "schema": "BC-pinned-AB-Q-1.0",
+      "trials": 3,
+      "complete": true
+    },
+    "copyHeader": "BattleCraft v6-79 vs Q（未發布）本機診斷結果（非正式 3D FPS）",
+    "localSyntheticF79": {
+      "seed": 17,
+      "ticks": 960,
+      "digest": "50a39d19",
+      "selectedPeak": 174,
+      "selectedTick": 594,
+      "originalRecordVerified": true,
+      "localABComplete": true,
+      "filenameAbsentFromReceipt": true
+    },
+    "cancel": {
+      "complete": false,
+      "error": "使用者取消"
+    }
+  },
+  "knownLimits": [
+    "Same-engine parity only; #76 across engines remains unresolved. Distinct Node and Chrome digest expected, events count same here.",
+    "No private user record in bundle. Synthetic local file only used for QA.",
+    "Real rAF is from Canvas2D diagnostics, not production renderer or actual handset.",
+    "Q has allocated-byte reduction but 1,201 mixed units CPU slowdown 7.8%, P95 68.4→96.2 ms; reported 1,500 CPU gain smaller than A/A noise. No release recommendation."
+  ]
+}
