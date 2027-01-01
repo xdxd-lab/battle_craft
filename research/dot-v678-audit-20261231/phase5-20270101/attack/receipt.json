@@ -1,0 +1,418 @@
+{
+  "animationFlagPairs": {
+    "immediateAttackMove": {
+      "pairs": 128,
+      "preComparable": 0,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "immediateAttackOther": {
+      "pairs": 128,
+      "preComparable": 0,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "immediateAttackSame": {
+      "pairs": 128,
+      "preComparable": 128,
+      "sameObservedPreDifferentDamage": 128
+    },
+    "immediateMove": {
+      "pairs": 128,
+      "preComparable": 0,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "immediateStop": {
+      "pairs": 128,
+      "preComparable": 0,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "noNewOrder": {
+      "pairs": 128,
+      "preComparable": 128,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "queueAttackOther": {
+      "pairs": 128,
+      "preComparable": 128,
+      "sameObservedPreDifferentDamage": 0
+    },
+    "queueMove": {
+      "pairs": 128,
+      "preComparable": 128,
+      "sameObservedPreDifferentDamage": 0
+    }
+  },
+  "command": {
+    "immediateAttackMove|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 56,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 128,
+      "F2RngSameAsNoOrder": 0,
+      "F2SameHitAndTarget": 0,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 0,
+      "all7SameAttackTrace": 0,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 0,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 0,
+      "pairs": 128
+    },
+    "immediateAttackMove|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 64,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 128,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "immediateAttackOther|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 8,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 128,
+      "F2RngSameAsNoOrder": 0,
+      "F2SameHitAndTarget": 0,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 0,
+      "all7SameAttackTrace": 0,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 0,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 0,
+      "pairs": 128
+    },
+    "immediateAttackOther|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 68,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 128,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "immediateAttackSame|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 120,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 128,
+      "F2RngSameAsNoOrder": 0,
+      "F2SameHitAndTarget": 0,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 0,
+      "all7SameAttackTrace": 0,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 0,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 0,
+      "pairs": 128
+    },
+    "immediateAttackSame|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 124,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 128,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "immediateMove|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 0,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 128,
+      "F2RngSameAsNoOrder": 0,
+      "F2SameHitAndTarget": 0,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 0,
+      "all7SameAttackTrace": 0,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 0,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 0,
+      "pairs": 128
+    },
+    "immediateMove|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 64,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 128,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "immediateStop|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 0,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 128,
+      "F2RngSameAsNoOrder": 0,
+      "F2SameHitAndTarget": 0,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 0,
+      "all7SameAttackTrace": 0,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 0,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 0,
+      "pairs": 128
+    },
+    "immediateStop|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 64,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 128,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 0,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "noNewOrder|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "noNewOrder|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "queueAttackOther|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "queueAttackOther|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "queueMove|nobrk0": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    },
+    "queueMove|nobrk1": {
+      "F2ActiveTargetSameAsNoOrder": 128,
+      "F2CDSameAsNoOrder": 128,
+      "F2NoHit": 0,
+      "F2RngSameAsNoOrder": 128,
+      "F2SameHitAndTarget": 128,
+      "F2SameHitButF3to7DamageDiff": 0,
+      "F7DamageSumSame": 128,
+      "all7SameAttackTrace": 128,
+      "all7SameDamageDifferentObservedState": 0,
+      "all7SameDamageTrace": 128,
+      "all7SameObservedState": 128,
+      "all7SameRngTrace": 128,
+      "pairs": 128
+    }
+  },
+  "fixtures": 256,
+  "inputs": {
+    "interruptGzip": "17f710eaf12feef1cf8680bc3cd579e1f0066f0ad04937ccb36725fd9af8fa78",
+    "stockGzip": "b09dcd8b6d297edcf967f574bef0d5ad47f2e09ac75020ef5086f0502cbad01d",
+    "worldCSV": "d83689e57cf9f60db5e1251c63defc98bbfe32fc6feef03f03182b5be1dace73"
+  },
+  "protocol": "archived native full update_units controls, paired on all 14 fixture parameters; 7-frame window; RNG value observed only; no assumption about future queue",
+  "remote": {
+    "all": {
+      "framesFromFirstLocalMatchedDifferentCDToDamage": {
+        "5": 197,
+        "6": 159,
+        "7": 92,
+        "22": 21,
+        "23": 11,
+        "24": 8,
+        "25": 3,
+        "26": 8,
+        "27": 3,
+        "28": 2,
+        "29": 3,
+        "30": 3,
+        "33": 2
+      },
+      "hitCountDelta": {
+        "-2": 5,
+        "-1": 105,
+        "0": 279,
+        "1": 114,
+        "2": 9
+      },
+      "n": 512
+    },
+    "shift": {
+      "framesFromFirstLocalMatchedDifferentCDToDamage": {
+        "5": 85,
+        "6": 72,
+        "7": 35,
+        "22": 21,
+        "23": 11,
+        "24": 8,
+        "25": 3,
+        "26": 8,
+        "27": 3,
+        "28": 2,
+        "29": 3,
+        "30": 3,
+        "33": 2
+      },
+      "hitCountDelta": {
+        "-1": 52,
+        "0": 141,
+        "1": 55,
+        "2": 8
+      },
+      "n": 256
+    },
+    "static": {
+      "framesFromFirstLocalMatchedDifferentCDToDamage": {
+        "5": 112,
+        "6": 87,
+        "7": 57
+      },
+      "hitCountDelta": {
+        "-2": 5,
+        "-1": 53,
+        "0": 138,
+        "1": 59,
+        "2": 1
+      },
+      "n": 256
+    }
+  },
+  "rows": 14336,
+  "witness": {
+    "immediateAttackSame": {
+      "f1": {
+        "cd": 7,
+        "order": 10,
+        "permit": 1,
+        "permitT": 1700,
+        "rng": 385823110,
+        "t": 1,
+        "target": 1700
+      },
+      "f2free": {
+        "cd": 6,
+        "dmgA": 0,
+        "dmgB": 0,
+        "opcode": 0,
+        "order": 10,
+        "rng": 385823110,
+        "target": 1700
+      },
+      "f2locked": {
+        "cd": 6,
+        "dmgA": 50,
+        "dmgB": 0,
+        "opcode": 1,
+        "order": 10,
+        "rng": 1929909439,
+        "target": 1700
+      },
+      "f2pre": {
+        "cd0": 7,
+        "gapPre": 13,
+        "preX": 0,
+        "preY": 0,
+        "targetPre": 1700
+      },
+      "ids": [
+        1024,
+        1032
+      ],
+      "setup": {
+        "actorSlot": 0,
+        "altDir": 1,
+        "altGap": 7,
+        "axis": 0,
+        "disp": 13,
+        "initialGap": 13,
+        "initialHP": 10000,
+        "lag": 1,
+        "nobrk": 0,
+        "preRoll": 0,
+        "rephase": 2,
+        "seed": 17,
+        "tail": 1,
+        "targetSlot": 2
+      }
+    }
+  }
+}
