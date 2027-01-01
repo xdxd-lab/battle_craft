@@ -1,0 +1,5 @@
+# 最小 W-M（只移動）隔離候選，預先鎖定
+來源 A=正式9e79e3a、W=已封存原 witness，M=原W移動/escape不變，唯 sim 的 reserveGroundRecruit import 改為一份原正式 ground-occupancy 完整相同 bytes，純招募/放置呼叫走 stock，無 witness 分支；研究為驗機理而複用一份 vendor-neutral 原檔，不表示要維護兩份生產程式。沒有依兵數/隊伍/密度的門檻，不調原 W，不碰正式 main。
+先凍結：同3個已保存研究窗口 325（低）、912 priorLegal（高、全地面）、1500自然（含待部署）。原V8快照轉JSON需精確roundtrip，全部續原初態，不新增／取消任何shop命令。Node20 A/W/M 三臂每案300步逐步deepStrictEqual、鍵序、全部有序事件（含暫態）、付費守恆、待部署與ID唯一；57舊golden M再核。另一次分離插樁 W（非計時）量 movement 與 pure reserve 每案前120步的 blocked calls、witnessTests、成功捷徑、寫入、實際 nonzero mover及reserve，逐步對 A 的oracle。pure reserve若出現成功witness即停止M效能結論。只此3案，不追加測例。
+Chrome159 測325、912兩案，各先120步 A/W/M 同引擎全狀態/有序事件。計時四臂 A/W/M/D（A與D同正式），每案完整4×4 Williams（每臂各位置一次、每種相鄰一次，共32個 fresh Chrome process）；100步暖機後重設相同輸入、120計時步。錄每步牆鐘、p95、超33.33ms，A/A與整試驗CPU0–3 steal。無新命令。所有臂末態SHA及有序事件數對前驗收oracle。
+判讀提前固定：低325，M對(A+D)/2配對中位牆鐘不慢，任一輪慢幅不得超過max(5%,同組A/A)，配對p95中位不慢，皆要過才初步支持；不稱統計非劣。高912，M相對官方牆鐘配對中位省幅須高於A/A且4/4勝，另M相對W牆鐘配對中位不可慢逾5%、p95配對中位不慢逾5%。若高/低至少一門失敗，或兩組純步時明顯受噪音干擾，保留研究不發版；無論結果均不加跑或調門檻。超33.33ms另列分子分母而非顯示慢幀。即使兩門過也僅這兩個已見窗口，未建立新獨立holdout或真機保真。03:05前停新運算。

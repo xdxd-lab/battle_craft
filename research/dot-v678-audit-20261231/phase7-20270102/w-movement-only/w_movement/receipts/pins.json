@@ -1,0 +1,243 @@
+{
+ "sourcePin": "9e79e3a779573577c837c25bc279733fe95959f6",
+ "W_patchSHA": "f7863a8f41c39fe3b194f3f135d32c387cfdb96f9af1c250585a4bd3b2bb61b2",
+ "method": "Only recruitment sim import / argument restored to byte-exact formal ground solver; movement W unchanged",
+ "modules": [
+  {
+   "path": "dev02-four-seats/air-reroute.mjs",
+   "stock": "c0ca7e4f75cbbde7b3ae767c4ac454714202e8bdd5a1aeb429ef0fbfe8b576c4",
+   "W": "c0ca7e4f75cbbde7b3ae767c4ac454714202e8bdd5a1aeb429ef0fbfe8b576c4",
+   "M": "c0ca7e4f75cbbde7b3ae767c4ac454714202e8bdd5a1aeb429ef0fbfe8b576c4"
+  },
+  {
+   "path": "dev02-four-seats/air-spacing.mjs",
+   "stock": "d9c203f059ea198a7bf0f243a442db8b94bc27fe93d6ba18eb8af6eacd4a6370",
+   "W": "d9c203f059ea198a7bf0f243a442db8b94bc27fe93d6ba18eb8af6eacd4a6370",
+   "M": "d9c203f059ea198a7bf0f243a442db8b94bc27fe93d6ba18eb8af6eacd4a6370"
+  },
+  {
+   "path": "dev02-four-seats/air-spawn.mjs",
+   "stock": "8bdaf791d4127d99870e5fefb94c82b2a50998163435eb9b2c4d9c41f5048d54",
+   "W": "8bdaf791d4127d99870e5fefb94c82b2a50998163435eb9b2c4d9c41f5048d54",
+   "M": "8bdaf791d4127d99870e5fefb94c82b2a50998163435eb9b2c4d9c41f5048d54"
+  },
+  {
+   "path": "dev02-four-seats/arena.mjs",
+   "stock": "c9e03729c5e2b8fed21a690662503faef5d60d565716265324863fb66b1cd3d9",
+   "W": "c9e03729c5e2b8fed21a690662503faef5d60d565716265324863fb66b1cd3d9",
+   "M": "c9e03729c5e2b8fed21a690662503faef5d60d565716265324863fb66b1cd3d9"
+  },
+  {
+   "path": "dev02-four-seats/bot-defense.mjs",
+   "stock": "0a337f7de5e5a739652bd738884085ccfef250950d88b97f421ca6aeace0e289",
+   "W": "0a337f7de5e5a739652bd738884085ccfef250950d88b97f421ca6aeace0e289",
+   "M": "0a337f7de5e5a739652bd738884085ccfef250950d88b97f421ca6aeace0e289"
+  },
+  {
+   "path": "dev02-four-seats/bot-special.mjs",
+   "stock": "4e65f185f2f795fa6ac8f8f23584072944ee7a568f4fceb3b95973e842dce8bd",
+   "W": "4e65f185f2f795fa6ac8f8f23584072944ee7a568f4fceb3b95973e842dce8bd",
+   "M": "4e65f185f2f795fa6ac8f8f23584072944ee7a568f4fceb3b95973e842dce8bd"
+  },
+  {
+   "path": "dev02-four-seats/building-repair.mjs",
+   "stock": "af7fb80508a7ac29b01cc77127251f0a75a97f8673d8a6d8dca229fd3c63d843",
+   "W": "af7fb80508a7ac29b01cc77127251f0a75a97f8673d8a6d8dca229fd3c63d843",
+   "M": "af7fb80508a7ac29b01cc77127251f0a75a97f8673d8a6d8dca229fd3c63d843"
+  },
+  {
+   "path": "dev02-four-seats/combat-phases.mjs",
+   "stock": "8314cafe532dd8bf97ee7baa126bb26c7e1fa42cf20f003b69c2acb72061eae5",
+   "W": "8314cafe532dd8bf97ee7baa126bb26c7e1fa42cf20f003b69c2acb72061eae5",
+   "M": "8314cafe532dd8bf97ee7baa126bb26c7e1fa42cf20f003b69c2acb72061eae5"
+  },
+  {
+   "path": "dev02-four-seats/combat-reach.mjs",
+   "stock": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f",
+   "W": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f",
+   "M": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+  },
+  {
+   "path": "dev02-four-seats/combat.mjs",
+   "stock": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac",
+   "W": "dc59ac6841a998107afd113cfff79761c6bb317956dd59d7a8d95dca5b2965a8",
+   "M": "dc59ac6841a998107afd113cfff79761c6bb317956dd59d7a8d95dca5b2965a8"
+  },
+  {
+   "path": "dev02-four-seats/defense-tower.mjs",
+   "stock": "be8d6afac7089886e545f693fcd860dea8adf4542cb7da7ea9a143d6a61aeef6",
+   "W": "be8d6afac7089886e545f693fcd860dea8adf4542cb7da7ea9a143d6a61aeef6",
+   "M": "be8d6afac7089886e545f693fcd860dea8adf4542cb7da7ea9a143d6a61aeef6"
+  },
+  {
+   "path": "dev02-four-seats/expansion-weapons.mjs",
+   "stock": "80c7a22b858b6ce6ed527cb2612a607fdcc6f7e15009fb361084456c992cbde4",
+   "W": "80c7a22b858b6ce6ed527cb2612a607fdcc6f7e15009fb361084456c992cbde4",
+   "M": "80c7a22b858b6ce6ed527cb2612a607fdcc6f7e15009fb361084456c992cbde4"
+  },
+  {
+   "path": "dev02-four-seats/ground-occupancy.mjs",
+   "stock": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b",
+   "W": "d0439f5114d0f8f605ae1d1226946701d2568b18295bf38f1afdde7ba159fd44",
+   "M": "d0439f5114d0f8f605ae1d1226946701d2568b18295bf38f1afdde7ba159fd44"
+  },
+  {
+   "path": "dev02-four-seats/halo-air-finder.mjs",
+   "stock": "fba1b99d139b382895457ed12692a0dc18589736225523822114e449f8e41347",
+   "W": "fba1b99d139b382895457ed12692a0dc18589736225523822114e449f8e41347",
+   "M": "fba1b99d139b382895457ed12692a0dc18589736225523822114e449f8e41347"
+  },
+  {
+   "path": "dev02-four-seats/halo-cap.mjs",
+   "stock": "fa32a771f0f31acc19a5961fb31ec17e2020acafb079e7acf681dd2986e22401",
+   "W": "fa32a771f0f31acc19a5961fb31ec17e2020acafb079e7acf681dd2986e22401",
+   "M": "fa32a771f0f31acc19a5961fb31ec17e2020acafb079e7acf681dd2986e22401"
+  },
+  {
+   "path": "dev02-four-seats/motion.mjs",
+   "stock": "4ec30376486f083397992ab0928da3129efb042a64a8c6819bd3bfd87becc446",
+   "W": "4ec30376486f083397992ab0928da3129efb042a64a8c6819bd3bfd87becc446",
+   "M": "4ec30376486f083397992ab0928da3129efb042a64a8c6819bd3bfd87becc446"
+  },
+  {
+   "path": "dev02-four-seats/new-shop-trio-stats.mjs",
+   "stock": "6401388f41cc3d4905e5b56e70c7908437cbe6ed612a84df52564115999fcdbf",
+   "W": "6401388f41cc3d4905e5b56e70c7908437cbe6ed612a84df52564115999fcdbf",
+   "M": "6401388f41cc3d4905e5b56e70c7908437cbe6ed612a84df52564115999fcdbf"
+  },
+  {
+   "path": "dev02-four-seats/pixel-coherence.mjs",
+   "stock": "110cd3ae66c1f3cc7eb0defe5a9adcf11abafe973e3d31e151dcc5cab10c4088",
+   "W": "110cd3ae66c1f3cc7eb0defe5a9adcf11abafe973e3d31e151dcc5cab10c4088",
+   "M": "110cd3ae66c1f3cc7eb0defe5a9adcf11abafe973e3d31e151dcc5cab10c4088"
+  },
+  {
+   "path": "dev02-four-seats/probe-income-curve.mjs",
+   "stock": "07cd797f59d10e92a9db41ca2f770e1234d6dee10ec216408c979ed311e26251",
+   "W": "07cd797f59d10e92a9db41ca2f770e1234d6dee10ec216408c979ed311e26251",
+   "M": "07cd797f59d10e92a9db41ca2f770e1234d6dee10ec216408c979ed311e26251"
+  },
+  {
+   "path": "dev02-four-seats/roster.mjs",
+   "stock": "fcf16b3fff26613470f4ea411828a81bf91ce4bb8d1723653c538407ab8fbb59",
+   "W": "fcf16b3fff26613470f4ea411828a81bf91ce4bb8d1723653c538407ab8fbb59",
+   "M": "fcf16b3fff26613470f4ea411828a81bf91ce4bb8d1723653c538407ab8fbb59"
+  },
+  {
+   "path": "dev02-four-seats/scarab-contact.mjs",
+   "stock": "3f12ab100e53b1fed9c62c07eab418522936e9da6518e5915905889aec2f8eee",
+   "W": "3f12ab100e53b1fed9c62c07eab418522936e9da6518e5915905889aec2f8eee",
+   "M": "3f12ab100e53b1fed9c62c07eab418522936e9da6518e5915905889aec2f8eee"
+  },
+  {
+   "path": "dev02-four-seats/scarab-prediction.mjs",
+   "stock": "35fa7b4be2570ea99b0bd4b2d1cffac0e3fd588066c640e046ae89904d472b09",
+   "W": "35fa7b4be2570ea99b0bd4b2d1cffac0e3fd588066c640e046ae89904d472b09",
+   "M": "35fa7b4be2570ea99b0bd4b2d1cffac0e3fd588066c640e046ae89904d472b09"
+  },
+  {
+   "path": "dev02-four-seats/scarab-routing.mjs",
+   "stock": "02c41f45d8a242a978e95a1174e104dfdfc44aed18ed34112024743208602e1b",
+   "W": "02c41f45d8a242a978e95a1174e104dfdfc44aed18ed34112024743208602e1b",
+   "M": "02c41f45d8a242a978e95a1174e104dfdfc44aed18ed34112024743208602e1b"
+  },
+  {
+   "path": "dev02-four-seats/scourge-pursuit.mjs",
+   "stock": "3a519d78e431016369a7bc99412c0c2ebc682a84bb47bc6302360fe968d11be7",
+   "W": "3a519d78e431016369a7bc99412c0c2ebc682a84bb47bc6302360fe968d11be7",
+   "M": "3a519d78e431016369a7bc99412c0c2ebc682a84bb47bc6302360fe968d11be7"
+  },
+  {
+   "path": "dev02-four-seats/shop-retreat.mjs",
+   "stock": "5c7159d597f3c987bbd5b48075e60740cdac3234209e6a673c9f874f6fb0b63c",
+   "W": "5c7159d597f3c987bbd5b48075e60740cdac3234209e6a673c9f874f6fb0b63c",
+   "M": "5c7159d597f3c987bbd5b48075e60740cdac3234209e6a673c9f874f6fb0b63c"
+  },
+  {
+   "path": "dev02-four-seats/shop-trio-layout.mjs",
+   "stock": "f315e7caee2b772d54dac13551d1cc0b3ced059b991467a3c5a1aa42caa2e496",
+   "W": "f315e7caee2b772d54dac13551d1cc0b3ced059b991467a3c5a1aa42caa2e496",
+   "M": "f315e7caee2b772d54dac13551d1cc0b3ced059b991467a3c5a1aa42caa2e496"
+  },
+  {
+   "path": "dev02-four-seats/sim.mjs",
+   "stock": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+   "W": "239af79d70320fc9171fd9a9c30ab052b079fd47cecc4ad8a314acfb08bd9163",
+   "M": "b52aab2f4bc3ec14c95e90b7fc73fd0902156c82bcfd2612a598b6badf501274"
+  },
+  {
+   "path": "dev02-four-seats/source-attack-cadence.mjs",
+   "stock": "297275a4746cbb7b698b5c0aa5c652a1829df9f74a9856b3add419d62e20d392",
+   "W": "297275a4746cbb7b698b5c0aa5c652a1829df9f74a9856b3add419d62e20d392",
+   "M": "297275a4746cbb7b698b5c0aa5c652a1829df9f74a9856b3add419d62e20d392"
+  },
+  {
+   "path": "dev02-four-seats/source-regeneration.mjs",
+   "stock": "28937f4b2b9e53300de181c364e7c8e198d9072277211169d4e65300a5ed6a64",
+   "W": "28937f4b2b9e53300de181c364e7c8e198d9072277211169d4e65300a5ed6a64",
+   "M": "28937f4b2b9e53300de181c364e7c8e198d9072277211169d4e65300a5ed6a64"
+  },
+  {
+   "path": "dev02-four-seats/source-rocket-motion.mjs",
+   "stock": "328c4e329484a1ac827d14d20a5618c58379a4b276d2b8e765f97eb81fd57986",
+   "W": "328c4e329484a1ac827d14d20a5618c58379a4b276d2b8e765f97eb81fd57986",
+   "M": "328c4e329484a1ac827d14d20a5618c58379a4b276d2b8e765f97eb81fd57986"
+  },
+  {
+   "path": "dev02-four-seats/special-powers.mjs",
+   "stock": "61f2ce3f906b04acf740b973a9f1c08a4a7c7a7fc6b979a9b07849a4046c9cbb",
+   "W": "61f2ce3f906b04acf740b973a9f1c08a4a7c7a7fc6b979a9b07849a4046c9cbb",
+   "M": "61f2ce3f906b04acf740b973a9f1c08a4a7c7a7fc6b979a9b07849a4046c9cbb"
+  },
+  {
+   "path": "dev02-four-seats/speed-base-layout.mjs",
+   "stock": "213abfec1410904017f6ebe5806e2829931c868725dc94761079dfec9ca83591",
+   "W": "213abfec1410904017f6ebe5806e2829931c868725dc94761079dfec9ca83591",
+   "M": "213abfec1410904017f6ebe5806e2829931c868725dc94761079dfec9ca83591"
+  },
+  {
+   "path": "dev02-four-seats/speed-combat-stats.mjs",
+   "stock": "adecea92126858f4fa4617fd6aa8eed44090656269c15fa4ce785912598355c6",
+   "W": "adecea92126858f4fa4617fd6aa8eed44090656269c15fa4ce785912598355c6",
+   "M": "adecea92126858f4fa4617fd6aa8eed44090656269c15fa4ce785912598355c6"
+  },
+  {
+   "path": "dev02-four-seats/speed-fixed-defense.mjs",
+   "stock": "40363e823660475fe80272e2ab17606a1c95b2a624e24734ad84ca4abd68e7ff",
+   "W": "40363e823660475fe80272e2ab17606a1c95b2a624e24734ad84ca4abd68e7ff",
+   "M": "40363e823660475fe80272e2ab17606a1c95b2a624e24734ad84ca4abd68e7ff"
+  },
+  {
+   "path": "dev02-four-seats/speed-offers.mjs",
+   "stock": "1cc66e8feecdac93a8a7d7a77d2dd02c26532f9d27c17d21dd2672284dfd4d13",
+   "W": "1cc66e8feecdac93a8a7d7a77d2dd02c26532f9d27c17d21dd2672284dfd4d13",
+   "M": "1cc66e8feecdac93a8a7d7a77d2dd02c26532f9d27c17d21dd2672284dfd4d13"
+  },
+  {
+   "path": "dev02-four-seats/speed-scarab-refill.mjs",
+   "stock": "271aaa76649d66fd32350b99697212242e46810a9f51a02276bc928d8e21de70",
+   "W": "271aaa76649d66fd32350b99697212242e46810a9f51a02276bc928d8e21de70",
+   "M": "271aaa76649d66fd32350b99697212242e46810a9f51a02276bc928d8e21de70"
+  },
+  {
+   "path": "dev02-four-seats/weapon-delivery.mjs",
+   "stock": "a2164519b97f52cfd40ed3aa3d60799b895a336791e46295337deffd4b0989a1",
+   "W": "a2164519b97f52cfd40ed3aa3d60799b895a336791e46295337deffd4b0989a1",
+   "M": "a2164519b97f52cfd40ed3aa3d60799b895a336791e46295337deffd4b0989a1"
+  },
+  {
+   "path": "dev05-layout/layout.mjs",
+   "stock": "502071f5e3a5a78b72f702336c401cd16f6f6846a74b1cce123ae75be0afc9e0",
+   "W": "502071f5e3a5a78b72f702336c401cd16f6f6846a74b1cce123ae75be0afc9e0",
+   "M": "502071f5e3a5a78b72f702336c401cd16f6f6846a74b1cce123ae75be0afc9e0"
+  },
+  {
+   "path": "dev02-four-seats/placement-stock-occupancy.mjs",
+   "stock": null,
+   "W": null,
+   "M": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b",
+   "sameAsStock": "dev02-four-seats/ground-occupancy.mjs"
+  }
+ ],
+ "M_additionalFileBytes": 20796
+}

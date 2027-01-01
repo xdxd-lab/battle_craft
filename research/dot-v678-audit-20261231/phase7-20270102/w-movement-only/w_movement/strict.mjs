@@ -1,0 +1,11 @@
+import fs from'node:fs';import assert from'node:assert/strict';import{createHash}from'node:crypto';import*as A from'../current/dev02-four-seats/sim.mjs';import*as W from'../w_holdout/W-source/dev02-four-seats/sim.mjs';import*as M from'./M-source/dev02-four-seats/sim.mjs';
+const dir='w_movement/',R=dir+'receipts/',cases=JSON.parse(fs.readFileSync(R+'fixtures.json')),H=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+function ledger(s){const pending={},ids=new Set();for(const u of s.units){assert(!ids.has(u.id));ids.add(u.id);}for(const wave of s.paidDeployments){assert(s.seats[wave.seat].alive);for(const u of wave.units){assert.equal(u.seat,wave.seat);assert(!ids.has(u.id));ids.add(u.id);pending[u.seat]=(pending[u.seat]||0)+1;}}
+ const r={};for(const [k,t]of Object.entries(s.seats)){assert.equal(t.paidUnits,t.deployed+t.pendingDeployment+t.forfeitedDeployment);assert.equal(t.pendingDeployment,pending[k]||0);r[k]={paid:t.paidUnits,deployed:t.deployed,pending:t.pendingDeployment,forfeit:t.forfeitedDeployment,gold:t.gold,spent:t.spent};}return r;}
+for(const c of cases){
+ const text=fs.readFileSync(dir+'inputs/'+c.label+'.json','utf8'),x=JSON.parse(text),states=[x,structuredClone(x),structuredClone(x)],eng=[A,W,M];assert.equal(H(x),c.stateSHA);const startLedger=ledger(x);states.slice(1).forEach(ledger);let steps=0,events=0,transient=0,peak=x.units.length,rows=[];
+ while(x.mode==='play'&&steps<300){
+  const e=eng.map((a,i)=>a.step(states[i]));for(let k=1;k<3;k++){assert.deepStrictEqual(states[k],x,c.label+' state '+x.tick);assert.equal(JSON.stringify(states[k]),JSON.stringify(x));assert.deepStrictEqual(e[k],e[0],c.label+' event '+x.tick);assert.equal(JSON.stringify(e[k]),JSON.stringify(e[0]));}
+  states.forEach(ledger);steps++;events+=e[0].length;transient+=e[0].filter(t=>t.transient).length;peak=Math.max(peak,x.units.length);rows.push({tick:x.tick,stateSHA:H(x),eventSHA:H(e[0]),events:e[0].length,live:x.units.length});
+ }const receipt={label:c.label,steps,events,transient,fullStateOrderedEventsExact:true,peak,start:c.live,final:x.units.length,digest:A.digest(x),startLedger,endLedger:ledger(x),paidSeatArmChecks:(steps+1)*12,rows};fs.writeFileSync(R+'strict-'+c.label+'.json',JSON.stringify(receipt)+'\n');console.log(c.label,steps,events,receipt.digest,receipt.paidSeatArmChecks);
+}

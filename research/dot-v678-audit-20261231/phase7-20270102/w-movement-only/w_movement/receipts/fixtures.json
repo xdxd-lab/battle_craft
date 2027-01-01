@@ -1,0 +1,32 @@
+[
+ {
+  "label": "325",
+  "file": "holdout-seed20270101.v8.gz",
+  "sourceGzipSHA": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+  "stateSHA": "6fcb7e941661922c7c1448df750fdb4cfe19e23efd0b587047b6f3bbedc1d33a",
+  "stateFNV": "a0cbb9af",
+  "tick": 6000,
+  "live": 325,
+  "commands": []
+ },
+ {
+  "label": "912",
+  "file": "v678_priorLegal900.v8.gz",
+  "sourceGzipSHA": "3830e8a8c00bb021d586d464626bfcb6413cee868287adb671229bec86430a2a",
+  "stateSHA": "1198c30c16f7111652ae9d605d3b787d9b6ddde44bc6770c07d759e044fb7657",
+  "stateFNV": "6b72d1d3",
+  "tick": 2446,
+  "live": 912,
+  "commands": []
+ },
+ {
+  "label": "1500",
+  "file": "F79_seed193_natural_26146_live1500.v8.gz",
+  "sourceGzipSHA": "8e11c3e9bd2594dee03c9d5ddb28e0c746d7355fe7d81bde5ea19937d9f36959",
+  "stateSHA": "ea31ff23717a67120df0c9580d34f7bc1651b54c9e48ccde371a53c16096b179",
+  "stateFNV": "82ce1060",
+  "tick": 26146,
+  "live": 1500,
+  "commands": []
+ }
+]

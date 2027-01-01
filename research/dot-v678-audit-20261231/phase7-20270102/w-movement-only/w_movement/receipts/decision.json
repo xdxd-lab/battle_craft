@@ -1,0 +1,19 @@
+{
+ "325": {
+  "checks": {
+   "medianWallNonSlower": false,
+   "eachSlowWithinMaxAAor5pct": false,
+   "medianP95NonSlower": false
+  },
+  "preliminarySupport": false
+ },
+ "912": {
+  "checks": {
+   "MStockGainAboveAA": true,
+   "MStockWins4of4": true,
+   "MvsWMedianNoMoreThan5pctSlow": true,
+   "MvsWP95NoMoreThan5pctSlow": false
+  },
+  "preliminarySupport": false
+ }
+}

@@ -1,0 +1,4 @@
+label,reserveCalls,moveCalls,reserveCallPct,reserveGridPct,reserveCrossPct,reserveWasteStores,reserveWitnessTests,reserveWitnessHits,movementWitnessHits,nonzeroMoveIntents,allResolveIntents,movementCallsPerNonzeroIntent,movementCallsPerIntent,scope
+325,122,61869,0.19680276169121325,0.19150890770452675,0.17546282381420436,74,0,0,19545,16147,26306,3.831609586920171,2.351896905648901,"instrumented W; counts only, not timing"
+912,96,797440,0.012037074188500582,0.039496197294814975,0.003415736797554617,0,0,0,424852,82243,86244,9.696144352710869,9.246324381985993,"instrumented W; counts only, not timing"
+1500,19861,1604491,1.2227029609345759,2.1434338857327644,1.9746915051454283,19836,0,0,929750,115085,120182,13.941790850241127,13.350510059742724,"instrumented W; counts only, not timing"
