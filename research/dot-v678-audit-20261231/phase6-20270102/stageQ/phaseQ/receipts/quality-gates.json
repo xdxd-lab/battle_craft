@@ -1,0 +1,31 @@
+{
+  "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+  "candidate": "Q per-ground-solver scratch envelope; not combined with W/C",
+  "node20Strict": {
+    "cases": 11,
+    "steps": 1960,
+    "orderedEvents": 10708,
+    "transientEvents": 9514
+  },
+  "chrome159WithinEngine": {
+    "cases": 5,
+    "steps": 600,
+    "orderedEvents": 3468
+  },
+  "history": {
+    "fullFinalStateEventsMarks": 43,
+    "terminalDigest": 14
+  },
+  "groundAPIDirect": {
+    "cases": 72,
+    "failed": 0
+  },
+  "purchasedConservation": {
+    "seatChecks": 1936,
+    "fixtures": 4,
+    "everLostInThisWindow": false,
+    "note": "pending is counted, not forced delivered; see paid-fairness.json"
+  },
+  "crossEngine": "Stock v679 Node and Chrome already produce infinitesimal state differences after step 1 in all 5 fixtures. Q preserves each engine individually. No cross-engine lockstep promise.",
+  "decision": "allocation success; timing and device findings have independent bars; no main release"
+}

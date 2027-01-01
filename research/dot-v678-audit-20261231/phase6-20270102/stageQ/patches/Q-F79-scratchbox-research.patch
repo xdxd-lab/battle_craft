@@ -1,0 +1,59 @@
+--- a/dev02-four-seats/combat.mjs
++++ b/dev02-four-seats/combat.mjs
+@@ -808,7 +808,7 @@
+   const units = state.units;
+   const groundIntents = [];
+   const escapeGrid=frames && state.version>=TOWER_ESCAPE_VERSION && units.some(u=>u.hp>0&&!KINDS[u.kind].air)
+-    ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:true,escapePurchased:true})) : null;
++    ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:true,escapePurchased:true}),state.version===79) : null;
+   units.forEach((u, i) => {
+     const p = plan[i];
+     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
+@@ -861,7 +861,7 @@
+     // all web ticks, and the historical <=7 branch does not gain motion state.
+     if (frames && u.motion && (Math.abs(p.to[0] - x) > 1e-8 || Math.abs(p.to[1] - z) > 1e-8)) u.motion.speed = 0;
+   });
+-  const ground = groundIntents.length ? (escapeGrid ?? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM}))).resolve(groundIntents,frame) : null;
++  const ground = groundIntents.length ? (escapeGrid ?? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM}),state.version===79)).resolve(groundIntents,frame) : null;
+   units.forEach((u, i) => {
+     const q = ground?.get(u.id);
+     if (!q) { [u.x, u.z] = plan[i].to; }
+--- a/dev02-four-seats/ground-occupancy.mjs
++++ b/dev02-four-seats/ground-occupancy.mjs
+@@ -133,7 +133,7 @@
+ ];
+ // New positions are private. Callers choose which actually apply; for simultaneous
+ // resolution they must apply the whole returned batch, not just winners.
+-export function createGroundOccupancy(units, dim, rules, buildings=[]) {
++export function createGroundOccupancy(units, dim, rules, buildings=[], localRectangle=false) {
+   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
+   const local=!!dim.sourceLocalCollision;
+   let moving=null;
+@@ -182,7 +182,16 @@
+       }
+     return hit;
+   }
++  // Numeric-only per-solver scratch: all three private call sites consume it
++  // completely before their next envelope call. No rectangle enters sim state.
++  const scratchBox=localRectangle ? [0,0,0,0] : null;
+   function envelope(m,x,z,dx,dz) {
++    if(scratchBox){
++      const a=m.shape;
++      scratchBox[0]=Math.min(x,x+dx)-a[0]; scratchBox[1]=Math.min(z,z+dz)-a[1];
++      scratchBox[2]=Math.max(x,x+dx)+a[2]; scratchBox[3]=Math.max(z,z+dz)+a[3];
++      return scratchBox;
++    }
+     const [l,t,r,b] = m.shape;
+     return [Math.min(x,x+dx)-l,Math.min(z,z+dz)-t,Math.max(x,x+dx)+r,Math.max(z,z+dz)+b];
+   }
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -506,7 +506,7 @@
+     return drafts.map(()=>null);
+   // In legacy formats do not spend, increment serials or start the cooldown when the whole wave
+   // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
+-  const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
++  const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}),state.version===79);
+   let spots = partial ? null : occupancy.reserveWave(drafts);
+   if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
+     // Only after normal placement fails: try a short strip toward this

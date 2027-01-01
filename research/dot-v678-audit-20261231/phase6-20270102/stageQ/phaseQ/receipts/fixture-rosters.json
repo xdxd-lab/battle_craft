@@ -1,0 +1,62 @@
+{
+ "1500": {
+  "fixture": "F79_seed193_natural_26146_live1500.v8.gz",
+  "seed": 193,
+  "tick": 26146,
+  "units": 1500,
+  "ground": 1256,
+  "air": 244,
+  "teams": {
+   "B": 1475,
+   "A": 25
+  }
+ },
+ "325": {
+  "fixture": "holdout-seed20270101.v8.gz",
+  "seed": 20270101,
+  "tick": 6000,
+  "units": 325,
+  "ground": 268,
+  "air": 57,
+  "teams": {
+   "A": 155,
+   "B": 170
+  }
+ },
+ "929": {
+  "fixture": "v678_legal900.v8.gz",
+  "seed": 510077,
+  "tick": 5696,
+  "units": 929,
+  "ground": 929,
+  "air": 0,
+  "teams": {
+   "A": 464,
+   "B": 465
+  }
+ },
+ "1201": {
+  "fixture": "v678_mixedLegal1200.v8.gz",
+  "seed": 193617,
+  "tick": 2908,
+  "units": 1201,
+  "ground": 1053,
+  "air": 148,
+  "teams": {
+   "A": 635,
+   "B": 566
+  }
+ },
+ "1169": {
+  "fixture": "v678_natural97late25000.v8.gz",
+  "seed": 97,
+  "tick": 25000,
+  "units": 1169,
+  "ground": 981,
+  "air": 188,
+  "teams": {
+   "A": 1158,
+   "B": 11
+  }
+ }
+}

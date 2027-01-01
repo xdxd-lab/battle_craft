@@ -1,0 +1,22 @@
+{
+  "sourcePin": "9e79e3a779573577c837c25bc279733fe95959f6",
+  "verifiedStockModuleCount": 38,
+  "changed": [
+    {
+      "path": "dev02-four-seats/combat.mjs",
+      "stockSHA256": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac",
+      "candidateSHA256": "dc59ac6841a998107afd113cfff79761c6bb317956dd59d7a8d95dca5b2965a8"
+    },
+    {
+      "path": "dev02-four-seats/ground-occupancy.mjs",
+      "stockSHA256": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b",
+      "candidateSHA256": "6154575b8741d019bca82fa3527dcf5698d8b35702273ec2410e8675200b835c"
+    },
+    {
+      "path": "dev02-four-seats/sim.mjs",
+      "stockSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "candidateSHA256": "239af79d70320fc9171fd9a9c30ab052b079fd47cecc4ad8a314acfb08bd9163"
+    }
+  ],
+  "patchSHA256": "d5d687efe622d8ebca711006a32142c08a62f840c751a5026e7eb40ec3139076"
+}

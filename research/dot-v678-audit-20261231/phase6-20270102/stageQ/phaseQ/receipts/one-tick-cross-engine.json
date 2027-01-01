@@ -1,0 +1,1360 @@
+{
+  "scope": "first tick only; exact pinned current simulation in Node20 & Chrome; common lossless JSON initial state verified against original V8 object. Compares ordered JSON, numeric leaves & finite ULP; only summaries, no full states.",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "HeadlessChrome/159.0.8154.112",
+    "revision": "@320e043c27115e490236803d38a3bac84239eff5",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "errors": [],
+  "reports": [
+    {
+      "label": "325",
+      "tick": 6001,
+      "node": "v20.18.0",
+      "initialSHA": "6fcb7e941661922c7c1448df750fdb4cfe19e23efd0b587047b6f3bbedc1d33a",
+      "stateSHA": {
+        "node": "702a7f538bbfe5670f7e33a8224d18987c8b59dcc1b781dadcdc92f32d32e0ba",
+        "chrome": "fe1620c7ca6fd56c5a3816f54b9c9eac2cdb0216a5adb420347088b334ffea8b"
+      },
+      "eventsSHA": {
+        "node": "0f876d5968adaa62531ae6d8bf1826648b9e0f0039cdfae32cd78e924eeefc4a",
+        "chrome": "0f876d5968adaa62531ae6d8bf1826648b9e0f0039cdfae32cd78e924eeefc4a"
+      },
+      "events": {
+        "node": 1,
+        "chrome": 1
+      },
+      "stateDiff": {
+        "differentLeaves": 33,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 33,
+        "maxAbsolute": 1.7763568394002505e-15,
+        "groups": {
+          "units.*.dx": 10,
+          "units.*.dz": 9,
+          "units.*.x": 3,
+          "units.*.motion.heading": 5,
+          "units.*.motion.direction": 5,
+          "shots.*.turns": 1
+        },
+        "first": [
+          {
+            "path": "$.units[0].dx",
+            "node": 0.2494851578540154,
+            "chrome": 0.24948515785401626,
+            "unitNode": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "absolute": 8.604228440844963e-16,
+            "ulp": "31"
+          },
+          {
+            "path": "$.units[0].dz",
+            "node": 0.9683786222395437,
+            "chrome": 0.9683786222395435,
+            "unitNode": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "absolute": 2.220446049250313e-16,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[0].x",
+            "node": -2.424158717213066,
+            "chrome": -2.4241587172130656,
+            "unitNode": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "absolute": 4.440892098500626e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[0].motion.heading",
+            "node": 1.3186477618641224,
+            "chrome": 1.3186477618641215,
+            "unitNode": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[0].motion.direction",
+            "node": 1.3186477618641224,
+            "chrome": 1.3186477618641215,
+            "unitNode": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 1592,
+              "kind": "ultralisk"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[1].dz",
+            "node": 0.7878277503259714,
+            "chrome": 0.7878277503259713,
+            "unitNode": {
+              "id": 1626,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 1626,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[24].dx",
+            "node": 0.7288317272093018,
+            "chrome": 0.7288317272093019,
+            "unitNode": {
+              "id": 1781,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 1781,
+              "kind": "dragoon"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[56].dx",
+            "node": 0.7762924644104512,
+            "chrome": 0.7762924644104513,
+            "unitNode": {
+              "id": 1924,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 1924,
+              "kind": "dragoon"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[80].dx",
+            "node": -0.9084621113175626,
+            "chrome": -0.9084621113175627,
+            "unitNode": {
+              "id": 2058,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 2058,
+              "kind": "dragoon"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[89].dz",
+            "node": -0.7453423465168776,
+            "chrome": -0.7453423465168777,
+            "unitNode": {
+              "id": 2139,
+              "kind": "battlecruiser"
+            },
+            "unitChrome": {
+              "id": 2139,
+              "kind": "battlecruiser"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[131].dx",
+            "node": -0.8554313153668907,
+            "chrome": -0.8554313153668915,
+            "unitNode": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "unitChrome": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "8"
+          },
+          {
+            "path": "$.units[131].dz",
+            "node": -0.5179162718911922,
+            "chrome": -0.5179162718911906,
+            "unitNode": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "unitChrome": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "absolute": 1.5543122344752192e-15,
+            "ulp": "14"
+          },
+          {
+            "path": "$.units[131].motion.heading",
+            "node": 3.6860059229193265,
+            "chrome": 3.6860059229193247,
+            "unitNode": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "unitChrome": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[131].motion.direction",
+            "node": 3.6860059229193265,
+            "chrome": 3.6860059229193247,
+            "unitNode": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "unitChrome": {
+              "id": 2284,
+              "kind": "goliath"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[134].dx",
+            "node": -0.7198047774407759,
+            "chrome": -0.719804777440776,
+            "unitNode": {
+              "id": 2288,
+              "kind": "goliath"
+            },
+            "unitChrome": {
+              "id": 2288,
+              "kind": "goliath"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          }
+        ]
+      },
+      "eventDiff": {
+        "differentLeaves": 0,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 0,
+        "maxAbsolute": 0,
+        "groups": {},
+        "first": []
+      }
+    },
+    {
+      "label": "929",
+      "tick": 5697,
+      "node": "v20.18.0",
+      "initialSHA": "c7af44022c876e6d7e00b78b29e690d600c33e325b013156c01b6d6de240c9f2",
+      "stateSHA": {
+        "node": "1840f51fd0536449667f956436f45e8bbc14f4ed3d9c7eba30d4fc05504bcac4",
+        "chrome": "49ce9f79df1cabc514b07351d21217cc88228a2a6c66994102803c6dcb785382"
+      },
+      "eventsSHA": {
+        "node": "4ddb7a2d853b20a9f7b0d3c74843f1ed54514139bf25bb7694bba0833012923e",
+        "chrome": "4ddb7a2d853b20a9f7b0d3c74843f1ed54514139bf25bb7694bba0833012923e"
+      },
+      "events": {
+        "node": 10,
+        "chrome": 10
+      },
+      "stateDiff": {
+        "differentLeaves": 156,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 156,
+        "maxAbsolute": 1.7763568394002505e-15,
+        "groups": {
+          "units.*.dx": 42,
+          "units.*.dz": 28,
+          "units.*.motion.heading": 30,
+          "units.*.motion.direction": 30,
+          "units.*.x": 18,
+          "units.*.z": 8
+        },
+        "first": [
+          {
+            "path": "$.units[9].dx",
+            "node": 0.743680241824288,
+            "chrome": 0.7436802418242882,
+            "unitNode": {
+              "id": 16,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 16,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[31].dz",
+            "node": 0.7388535007059129,
+            "chrome": 0.738853500705913,
+            "unitNode": {
+              "id": 52,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 52,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[41].dz",
+            "node": 0.7002236125335495,
+            "chrome": 0.7002236125335494,
+            "unitNode": {
+              "id": 64,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 64,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[43].dz",
+            "node": 0.7795083300622916,
+            "chrome": 0.7795083300622915,
+            "unitNode": {
+              "id": 67,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 67,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[46].dx",
+            "node": 0.6382871303910194,
+            "chrome": 0.6382871303910193,
+            "unitNode": {
+              "id": 70,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 70,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[51].dz",
+            "node": -0.7590496212929048,
+            "chrome": -0.7590496212929047,
+            "unitNode": {
+              "id": 75,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 75,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[59].dx",
+            "node": -0.727168797799463,
+            "chrome": -0.7271687977994631,
+            "unitNode": {
+              "id": 85,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 85,
+              "kind": "zergling"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[63].dx",
+            "node": -0.5524713085635888,
+            "chrome": -0.5524713085635903,
+            "unitNode": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "absolute": 1.4432899320127035e-15,
+            "ulp": "13"
+          },
+          {
+            "path": "$.units[63].dz",
+            "node": -0.8335319149342968,
+            "chrome": -0.8335319149342958,
+            "unitNode": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "absolute": 9.992007221626409e-16,
+            "ulp": "9"
+          },
+          {
+            "path": "$.units[63].motion.heading",
+            "node": 4.127062781902865,
+            "chrome": 4.127062781902863,
+            "unitNode": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[63].motion.direction",
+            "node": 4.127062781902865,
+            "chrome": 4.127062781902863,
+            "unitNode": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 89,
+              "kind": "zergling"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[65].dx",
+            "node": -0.7318542979931941,
+            "chrome": -0.7318542979931953,
+            "unitNode": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "absolute": 1.2212453270876722e-15,
+            "ulp": "11"
+          },
+          {
+            "path": "$.units[65].dz",
+            "node": -0.6814611408648984,
+            "chrome": -0.6814611408648972,
+            "unitNode": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "absolute": 1.2212453270876722e-15,
+            "ulp": "11"
+          },
+          {
+            "path": "$.units[65].motion.heading",
+            "node": 3.8913499287264823,
+            "chrome": 3.8913499287264806,
+            "unitNode": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[65].motion.direction",
+            "node": 3.8913499287264823,
+            "chrome": 3.8913499287264806,
+            "unitNode": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "unitChrome": {
+              "id": 91,
+              "kind": "zergling"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          }
+        ]
+      },
+      "eventDiff": {
+        "differentLeaves": 0,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 0,
+        "maxAbsolute": 0,
+        "groups": {},
+        "first": []
+      }
+    },
+    {
+      "label": "1169",
+      "tick": 25001,
+      "node": "v20.18.0",
+      "initialSHA": "34490f7fb81976a6d4a83534618f6dc29ea1252966bcc28c9dd1b99d017d3d1c",
+      "stateSHA": {
+        "node": "61d028c098f041a91b2682e3cf196e2c248699061135f406205bbb04536ab4ce",
+        "chrome": "32a31f3b433e73cdd898b133404736582c441bda73ab796584dd38d5ccf03c4e"
+      },
+      "eventsSHA": {
+        "node": "46d2f4af512812ddfb2b3685b330c89d259ccee32506ea25fcdbd35343832971",
+        "chrome": "46d2f4af512812ddfb2b3685b330c89d259ccee32506ea25fcdbd35343832971"
+      },
+      "events": {
+        "node": 3,
+        "chrome": 3
+      },
+      "stateDiff": {
+        "differentLeaves": 181,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 181,
+        "maxAbsolute": 1.7763568394002505e-15,
+        "groups": {
+          "units.*.dx": 56,
+          "units.*.dz": 39,
+          "units.*.motion.heading": 38,
+          "units.*.motion.direction": 35,
+          "units.*.x": 6,
+          "units.*.z": 1,
+          "shots.*.turns": 4,
+          "shots.*.x": 2
+        },
+        "first": [
+          {
+            "path": "$.units[0].dx",
+            "node": -0.05489833984551586,
+            "chrome": -0.054898339845515856,
+            "unitNode": {
+              "id": 3513,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 3513,
+              "kind": "warbringer"
+            },
+            "absolute": 6.938893903907228e-18,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[3].dx",
+            "node": -0.19192267920314626,
+            "chrome": -0.19192267920314451,
+            "unitNode": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "absolute": 1.7486012637846216e-15,
+            "ulp": "63"
+          },
+          {
+            "path": "$.units[3].dz",
+            "node": 0.9814100494734533,
+            "chrome": 0.9814100494734537,
+            "unitNode": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "absolute": 3.3306690738754696e-16,
+            "ulp": "3"
+          },
+          {
+            "path": "$.units[3].motion.heading",
+            "node": 1.7639171981911783,
+            "chrome": 1.7639171981911765,
+            "unitNode": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 3518,
+              "kind": "warbringer"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "8"
+          },
+          {
+            "path": "$.units[22].dx",
+            "node": -0.10732469285898137,
+            "chrome": -0.10732469285898136,
+            "unitNode": {
+              "id": 5908,
+              "kind": "hydralisk"
+            },
+            "unitChrome": {
+              "id": 5908,
+              "kind": "hydralisk"
+            },
+            "absolute": 1.3877787807814457e-17,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[36].dx",
+            "node": 0.5297503811977161,
+            "chrome": 0.5297503811977153,
+            "unitNode": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "absolute": 7.771561172376096e-16,
+            "ulp": "7"
+          },
+          {
+            "path": "$.units[36].dz",
+            "node": 0.8481536026103258,
+            "chrome": 0.8481536026103262,
+            "unitNode": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "absolute": 4.440892098500626e-16,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[36].motion.heading",
+            "node": 1.012490096997169,
+            "chrome": 1.01249009699717,
+            "unitNode": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6159,
+              "kind": "warbringer"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[37].dz",
+            "node": 0.9791744685051842,
+            "chrome": 0.9791744685051843,
+            "unitNode": {
+              "id": 6160,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6160,
+              "kind": "warbringer"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[49].dx",
+            "node": -0.468794981295987,
+            "chrome": -0.46879498129598546,
+            "unitNode": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "absolute": 1.5543122344752192e-15,
+            "ulp": "28"
+          },
+          {
+            "path": "$.units[49].dz",
+            "node": 0.8833070052431913,
+            "chrome": 0.8833070052431922,
+            "unitNode": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "8"
+          },
+          {
+            "path": "$.units[49].motion.heading",
+            "node": 2.058722397386756,
+            "chrome": 2.058722397386754,
+            "unitNode": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 6245,
+              "kind": "warbringer"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[67].dz",
+            "node": 0.9829792999145488,
+            "chrome": 0.9829792999145487,
+            "unitNode": {
+              "id": 6383,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6383,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[70].dx",
+            "node": 0.1661829815409872,
+            "chrome": 0.16618298154098807,
+            "unitNode": {
+              "id": 6390,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6390,
+              "kind": "marine"
+            },
+            "absolute": 8.604228440844963e-16,
+            "ulp": "31"
+          },
+          {
+            "path": "$.units[70].dz",
+            "node": 0.9860949328772296,
+            "chrome": 0.9860949328772294,
+            "unitNode": {
+              "id": 6390,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6390,
+              "kind": "marine"
+            },
+            "absolute": 2.220446049250313e-16,
+            "ulp": "2"
+          }
+        ]
+      },
+      "eventDiff": {
+        "differentLeaves": 0,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 0,
+        "maxAbsolute": 0,
+        "groups": {},
+        "first": []
+      }
+    },
+    {
+      "label": "1201",
+      "tick": 2909,
+      "node": "v20.18.0",
+      "initialSHA": "f37d318bb0df62c3d2efb8e14307f3bbb0eaa03ef76e9ecda8386aecc6eeccb2",
+      "stateSHA": {
+        "node": "af0fe7f4cd3aedb297481edbe8576f53da6136432d7c11ad4538411c997f3f59",
+        "chrome": "fc2d5041f61dec1b5ae58cec59998966b5bb1bf8dc8baa38078022521693c543"
+      },
+      "eventsSHA": {
+        "node": "c20d40bf93b2f440c56f49c7ee94c675e0478df9c0c8d237c33c27f4022d28dd",
+        "chrome": "c20d40bf93b2f440c56f49c7ee94c675e0478df9c0c8d237c33c27f4022d28dd"
+      },
+      "events": {
+        "node": 16,
+        "chrome": 16
+      },
+      "stateDiff": {
+        "differentLeaves": 149,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 149,
+        "maxAbsolute": 1.7763568394002505e-15,
+        "groups": {
+          "units.*.dx": 44,
+          "units.*.dz": 33,
+          "units.*.motion.heading": 30,
+          "units.*.motion.direction": 26,
+          "units.*.x": 15,
+          "units.*.z": 1
+        },
+        "first": [
+          {
+            "path": "$.units[6].dx",
+            "node": 0.808392655990626,
+            "chrome": 0.8083926559906256,
+            "unitNode": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "absolute": 4.440892098500626e-16,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[6].dz",
+            "node": 0.5886436220162597,
+            "chrome": 0.5886436220162605,
+            "unitNode": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "absolute": 7.771561172376096e-16,
+            "ulp": "7"
+          },
+          {
+            "path": "$.units[6].motion.heading",
+            "node": 0.6293799435060006,
+            "chrome": 0.6293799435060015,
+            "unitNode": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 31,
+              "kind": "marine"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "8"
+          },
+          {
+            "path": "$.units[11].dx",
+            "node": 0.7074323078086221,
+            "chrome": 0.7074323078086222,
+            "unitNode": {
+              "id": 36,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 36,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[36].dx",
+            "node": 0.647879139904899,
+            "chrome": 0.6478791399048982,
+            "unitNode": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "absolute": 7.771561172376096e-16,
+            "ulp": "7"
+          },
+          {
+            "path": "$.units[36].dz",
+            "node": 0.7617431457362045,
+            "chrome": 0.761743145736205,
+            "unitNode": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "absolute": 5.551115123125783e-16,
+            "ulp": "5"
+          },
+          {
+            "path": "$.units[36].motion.heading",
+            "node": 0.8659994175529855,
+            "chrome": 0.8659994175529864,
+            "unitNode": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 84,
+              "kind": "marine"
+            },
+            "absolute": 8.881784197001252e-16,
+            "ulp": "8"
+          },
+          {
+            "path": "$.units[76].dz",
+            "node": -0.10266792116553154,
+            "chrome": -0.10266792116553153,
+            "unitNode": {
+              "id": 171,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 171,
+              "kind": "marine"
+            },
+            "absolute": 1.3877787807814457e-17,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[84].dz",
+            "node": 0.8520217157944087,
+            "chrome": 0.8520217157944086,
+            "unitNode": {
+              "id": 179,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 179,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[97].dx",
+            "node": -0.7098204297627829,
+            "chrome": -0.7098204297627841,
+            "unitNode": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "absolute": 1.2212453270876722e-15,
+            "ulp": "11"
+          },
+          {
+            "path": "$.units[97].dz",
+            "node": -0.7043826783016305,
+            "chrome": -0.7043826783016293,
+            "unitNode": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "absolute": 1.2212453270876722e-15,
+            "ulp": "11"
+          },
+          {
+            "path": "$.units[97].motion.heading",
+            "node": 3.9231457365799702,
+            "chrome": 3.9231457365799685,
+            "unitNode": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 192,
+              "kind": "marine"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "4"
+          },
+          {
+            "path": "$.units[105].dz",
+            "node": -0.05835322273754154,
+            "chrome": -0.05835322273754153,
+            "unitNode": {
+              "id": 222,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 222,
+              "kind": "marine"
+            },
+            "absolute": 6.938893903907228e-18,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[130].dx",
+            "node": 0.9957001402521368,
+            "chrome": 0.9957001402521369,
+            "unitNode": {
+              "id": 266,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 266,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[138].dz",
+            "node": 0.9097920795972485,
+            "chrome": 0.9097920795972486,
+            "unitNode": {
+              "id": 274,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 274,
+              "kind": "marine"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          }
+        ]
+      },
+      "eventDiff": {
+        "differentLeaves": 0,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 0,
+        "maxAbsolute": 0,
+        "groups": {},
+        "first": []
+      }
+    },
+    {
+      "label": "1500",
+      "tick": 26147,
+      "node": "v20.18.0",
+      "initialSHA": "ea31ff23717a67120df0c9580d34f7bc1651b54c9e48ccde371a53c16096b179",
+      "stateSHA": {
+        "node": "6e5ac0c00228022e0a0f78db6891d02cc8dc44670b8105373c83e086913fb94d",
+        "chrome": "c60363c82375f454de6b4f99d3ed5d756c00fcad3eaa8cfb8ca3ca1aae943531"
+      },
+      "eventsSHA": {
+        "node": "66c4ae7f9cb4339499bf75437aa17bb3859e7ffbdc2d4b0ebca366f181037c58",
+        "chrome": "66c4ae7f9cb4339499bf75437aa17bb3859e7ffbdc2d4b0ebca366f181037c58"
+      },
+      "events": {
+        "node": 5,
+        "chrome": 5
+      },
+      "stateDiff": {
+        "differentLeaves": 122,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 122,
+        "maxAbsolute": 1.7763568394002505e-15,
+        "groups": {
+          "units.*.dx": 30,
+          "units.*.dz": 36,
+          "units.*.motion.heading": 27,
+          "units.*.motion.direction": 26,
+          "units.*.x": 2,
+          "units.*.z": 1
+        },
+        "first": [
+          {
+            "path": "$.units[5].dx",
+            "node": -0.5888382837081119,
+            "chrome": -0.588838283708112,
+            "unitNode": {
+              "id": 3868,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 3868,
+              "kind": "warbringer"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[17].dz",
+            "node": -0.9742399896014371,
+            "chrome": -0.9742399896014372,
+            "unitNode": {
+              "id": 4145,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 4145,
+              "kind": "warbringer"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[34].dx",
+            "node": -0.11431417766641734,
+            "chrome": -0.11431417766641558,
+            "unitNode": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "absolute": 1.762479051592436e-15,
+            "ulp": "127"
+          },
+          {
+            "path": "$.units[34].dz",
+            "node": -0.9934446480727805,
+            "chrome": -0.9934446480727808,
+            "unitNode": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "absolute": 2.220446049250313e-16,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[34].motion.heading",
+            "node": 4.597824356000217,
+            "chrome": 4.597824356000219,
+            "unitNode": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "unitChrome": {
+              "id": 4234,
+              "kind": "warbringer"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[45].dx",
+            "node": -0.10655358428834276,
+            "chrome": -0.10655358428834098,
+            "unitNode": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "128"
+          },
+          {
+            "path": "$.units[45].dz",
+            "node": -0.9943069614939377,
+            "chrome": -0.9943069614939379,
+            "unitNode": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "absolute": 2.220446049250313e-16,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[45].motion.heading",
+            "node": 4.605632729953932,
+            "chrome": 4.605632729953934,
+            "unitNode": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[45].motion.direction",
+            "node": 4.605632729953932,
+            "chrome": 4.605632729953934,
+            "unitNode": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 4984,
+              "kind": "dragoon"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[56].dz",
+            "node": -0.8418745009387598,
+            "chrome": -0.8418745009387597,
+            "unitNode": {
+              "id": 5327,
+              "kind": "scourge"
+            },
+            "unitChrome": {
+              "id": 5327,
+              "kind": "scourge"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[64].dx",
+            "node": 0.1526262878602255,
+            "chrome": 0.15262628786022547,
+            "unitNode": {
+              "id": 5379,
+              "kind": "dragoon"
+            },
+            "unitChrome": {
+              "id": 5379,
+              "kind": "dragoon"
+            },
+            "absolute": 2.7755575615628914e-17,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[95].dz",
+            "node": -0.9466794347403054,
+            "chrome": -0.9466794347403055,
+            "unitNode": {
+              "id": 6334,
+              "kind": "ultralisk"
+            },
+            "unitChrome": {
+              "id": 6334,
+              "kind": "ultralisk"
+            },
+            "absolute": 1.1102230246251565e-16,
+            "ulp": "1"
+          },
+          {
+            "path": "$.units[111].dx",
+            "node": -0.15859264671947612,
+            "chrome": -0.15859264671947434,
+            "unitNode": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "64"
+          },
+          {
+            "path": "$.units[111].dz",
+            "node": -0.9873441003047071,
+            "chrome": -0.9873441003047073,
+            "unitNode": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "absolute": 2.220446049250313e-16,
+            "ulp": "2"
+          },
+          {
+            "path": "$.units[111].motion.heading",
+            "node": 4.553123884038325,
+            "chrome": 4.553123884038326,
+            "unitNode": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "unitChrome": {
+              "id": 6374,
+              "kind": "marine"
+            },
+            "absolute": 1.7763568394002505e-15,
+            "ulp": "2"
+          }
+        ]
+      },
+      "eventDiff": {
+        "differentLeaves": 0,
+        "shapeMismatches": 0,
+        "keyOrderMismatches": 0,
+        "numericLeaves": 0,
+        "maxAbsolute": 0,
+        "groups": {},
+        "first": []
+      }
+    }
+  ]
+}
