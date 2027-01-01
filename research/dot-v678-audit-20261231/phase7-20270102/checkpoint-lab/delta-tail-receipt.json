@@ -1,0 +1,618 @@
+{
+  "identity": {
+    "source": {
+      "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "modules": 38,
+      "manifestSha": "d12c95559232008667c85c2363d06c1f42aac8e5c023f507015117fa6b0f116b"
+    },
+    "engine": {
+      "kind": "node",
+      "node": "20.18.0",
+      "v8": "11.3.244.8-node.23",
+      "platform": "linux",
+      "arch": "x64",
+      "math": "d9dce3f422045ddfb1a616956fc9ff5409f7e7de19525aa6711b4add57cc6df6",
+      "execSha": "869bfab097a116f4f7b185365a75076ca27513267bf643de2957123681889e1d"
+    }
+  },
+  "scope": "local same-runtime checkpoint bytes only, no deployment/network/auth/fog; 1/3 Mbit/s line rate ideal lower bound; full world only trusted authority",
+  "samples": [
+    {
+      "name": "v678_natural250.v8.gz",
+      "sourceSha": "778e89c6398a45713c4ba9dd2ed086e4e3b1da01cfee3c4a82bb6828fc479e6a",
+      "initialTick": 250,
+      "units": 36,
+      "baseGzip": 4274,
+      "rows": [
+        {
+          "from": 250,
+          "to": 251,
+          "units": 36,
+          "rawCheckpoint": 17105,
+          "fullGzip": 4290,
+          "keyedRaw": 7008,
+          "keyedGzip": 2178,
+          "dictB64Bytes": 2590,
+          "dictBinaryBytes": 1776,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 34.32,
+            "at3Mbit_ms": 11.44
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 17.424,
+            "at3Mbit_ms": 5.808
+          },
+          "buildMs": 1.93828400000001,
+          "applyMs": 1.1918979999999806
+        },
+        {
+          "from": 250,
+          "to": 280,
+          "units": 60,
+          "rawCheckpoint": 25037,
+          "fullGzip": 6050,
+          "keyedRaw": 17435,
+          "keyedGzip": 4754,
+          "dictB64Bytes": 5534,
+          "dictBinaryBytes": 3984,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 48.4,
+            "at3Mbit_ms": 16.133333333333333
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 38.032,
+            "at3Mbit_ms": 12.677333333333333
+          },
+          "buildMs": 2.122261999999978,
+          "applyMs": 1.089653999999996
+        },
+        {
+          "from": 250,
+          "to": 310,
+          "units": 60,
+          "rawCheckpoint": 24898,
+          "fullGzip": 6031,
+          "keyedRaw": 17617,
+          "keyedGzip": 4798,
+          "dictB64Bytes": 5662,
+          "dictBinaryBytes": 4078,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 48.248,
+            "at3Mbit_ms": 16.082666666666668
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 38.384,
+            "at3Mbit_ms": 12.794666666666666
+          },
+          "buildMs": 2.6229270000000042,
+          "applyMs": 0.9402580000000285
+        }
+      ]
+    },
+    {
+      "name": "v678_natural1200.v8.gz",
+      "sourceSha": "c8cb8ee48d87adbe9b68128af6423375c8adb27bd955fa805a93f07f57dafe27",
+      "initialTick": 1200,
+      "units": 223,
+      "baseGzip": 22948,
+      "rows": [
+        {
+          "from": 1200,
+          "to": 1201,
+          "units": 223,
+          "rawCheckpoint": 98512,
+          "fullGzip": 23105,
+          "keyedRaw": 51714,
+          "keyedGzip": 13669,
+          "dictB64Bytes": 30594,
+          "dictBinaryBytes": 22779,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 184.84,
+            "at3Mbit_ms": 61.61333333333334
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 109.352,
+            "at3Mbit_ms": 36.45066666666666
+          },
+          "buildMs": 9.013127000000054,
+          "applyMs": 5.160465000000045
+        },
+        {
+          "from": 1200,
+          "to": 1230,
+          "units": 204,
+          "rawCheckpoint": 89788,
+          "fullGzip": 20979,
+          "keyedRaw": 72819,
+          "keyedGzip": 17698,
+          "dictB64Bytes": 27886,
+          "dictBinaryBytes": 20746,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 167.832,
+            "at3Mbit_ms": 55.944
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 141.584,
+            "at3Mbit_ms": 47.19466666666667
+          },
+          "buildMs": 9.894686999999976,
+          "applyMs": 3.441451000000029
+        },
+        {
+          "from": 1200,
+          "to": 1260,
+          "units": 199,
+          "rawCheckpoint": 87084,
+          "fullGzip": 20123,
+          "keyedRaw": 76412,
+          "keyedGzip": 18633,
+          "dictB64Bytes": 26706,
+          "dictBinaryBytes": 19861,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 160.984,
+            "at3Mbit_ms": 53.66133333333333
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 149.064,
+            "at3Mbit_ms": 49.688
+          },
+          "buildMs": 9.422925999999961,
+          "applyMs": 3.920603999999912
+        }
+      ]
+    },
+    {
+      "name": "holdout-seed20270101.v8.gz",
+      "sourceSha": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+      "initialTick": 6000,
+      "units": 325,
+      "baseGzip": 28605,
+      "rows": [
+        {
+          "from": 6000,
+          "to": 6001,
+          "units": 325,
+          "rawCheckpoint": 130838,
+          "fullGzip": 29123,
+          "keyedRaw": 70312,
+          "keyedGzip": 17713,
+          "dictB64Bytes": 38639,
+          "dictBinaryBytes": 28812,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 232.984,
+            "at3Mbit_ms": 77.66133333333333
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 141.704,
+            "at3Mbit_ms": 47.23466666666667
+          },
+          "buildMs": 13.27824099999998,
+          "applyMs": 6.230939999999919
+        },
+        {
+          "from": 6000,
+          "to": 6030,
+          "units": 313,
+          "rawCheckpoint": 130460,
+          "fullGzip": 29411,
+          "keyedRaw": 103030,
+          "keyedGzip": 24624,
+          "dictB64Bytes": 39027,
+          "dictBinaryBytes": 29103,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 235.288,
+            "at3Mbit_ms": 78.42933333333333
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 196.992,
+            "at3Mbit_ms": 65.664
+          },
+          "buildMs": 22.748076999999967,
+          "applyMs": 3.4104150000000573
+        },
+        {
+          "from": 6000,
+          "to": 6060,
+          "units": 329,
+          "rawCheckpoint": 132777,
+          "fullGzip": 29914,
+          "keyedRaw": 110092,
+          "keyedGzip": 25907,
+          "dictB64Bytes": 39739,
+          "dictBinaryBytes": 29635,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 239.312,
+            "at3Mbit_ms": 79.77066666666667
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 207.256,
+            "at3Mbit_ms": 69.08533333333334
+          },
+          "buildMs": 13.24109499999986,
+          "applyMs": 3.6464809999999943
+        }
+      ]
+    },
+    {
+      "name": "v678_mixedLegal600.v8.gz",
+      "sourceSha": "526c88ea63e079df0faf92bbb824d012b00964f1054f52a5c09b8069e585c0be",
+      "initialTick": 2611,
+      "units": 600,
+      "baseGzip": 39191,
+      "rows": [
+        {
+          "from": 2611,
+          "to": 2612,
+          "units": 600,
+          "rawCheckpoint": 188399,
+          "fullGzip": 39199,
+          "keyedRaw": 95283,
+          "keyedGzip": 22848,
+          "dictB64Bytes": 52095,
+          "dictBinaryBytes": 38904,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 313.592,
+            "at3Mbit_ms": 104.53066666666666
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 182.784,
+            "at3Mbit_ms": 60.928
+          },
+          "buildMs": 17.82035300000007,
+          "applyMs": 5.888543999999911
+        },
+        {
+          "from": 2611,
+          "to": 2641,
+          "units": 696,
+          "rawCheckpoint": 219644,
+          "fullGzip": 45529,
+          "keyedRaw": 170808,
+          "keyedGzip": 41111,
+          "dictB64Bytes": 60519,
+          "dictBinaryBytes": 45220,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 364.232,
+            "at3Mbit_ms": 121.41066666666667
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 328.888,
+            "at3Mbit_ms": 109.62933333333334
+          },
+          "buildMs": 44.16063299999996,
+          "applyMs": 7.066631000000143
+        },
+        {
+          "from": 2611,
+          "to": 2671,
+          "units": 792,
+          "rawCheckpoint": 248161,
+          "fullGzip": 51168,
+          "keyedRaw": 212936,
+          "keyedGzip": 50346,
+          "dictB64Bytes": 68339,
+          "dictBinaryBytes": 51087,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 409.344,
+            "at3Mbit_ms": 136.448
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 402.768,
+            "at3Mbit_ms": 134.256
+          },
+          "buildMs": 22.10832400000004,
+          "applyMs": 6.014033000000154
+        }
+      ]
+    },
+    {
+      "name": "v678_natural97late25000.v8.gz",
+      "sourceSha": "fee2945830b7990082baca99f6bf83220ed96a91a3d526cb54b17894e668ae24",
+      "initialTick": 25000,
+      "units": 1169,
+      "baseGzip": 84715,
+      "rows": [
+        {
+          "from": 25000,
+          "to": 25001,
+          "units": 1169,
+          "rawCheckpoint": 397091,
+          "fullGzip": 84647,
+          "keyedRaw": 166231,
+          "keyedGzip": 39205,
+          "dictB64Bytes": 112715,
+          "dictBinaryBytes": 84368,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 677.176,
+            "at3Mbit_ms": 225.72533333333334
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 313.64,
+            "at3Mbit_ms": 104.54666666666667
+          },
+          "buildMs": 28.131669999999986,
+          "applyMs": 7.684062999999924
+        },
+        {
+          "from": 25000,
+          "to": 25030,
+          "units": 1163,
+          "rawCheckpoint": 399376,
+          "fullGzip": 84955,
+          "keyedRaw": 259955,
+          "keyedGzip": 62538,
+          "dictB64Bytes": 113115,
+          "dictBinaryBytes": 84669,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 679.64,
+            "at3Mbit_ms": 226.54666666666665
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 500.304,
+            "at3Mbit_ms": 166.768
+          },
+          "buildMs": 39.89079099999981,
+          "applyMs": 9.025356999999985
+        },
+        {
+          "from": 25000,
+          "to": 25060,
+          "units": 1156,
+          "rawCheckpoint": 386781,
+          "fullGzip": 82917,
+          "keyedRaw": 261748,
+          "keyedGzip": 64007,
+          "dictB64Bytes": 110359,
+          "dictBinaryBytes": 82600,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 663.336,
+            "at3Mbit_ms": 221.112
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 512.056,
+            "at3Mbit_ms": 170.68533333333335
+          },
+          "buildMs": 33.05696100000023,
+          "applyMs": 8.977953999999954
+        }
+      ]
+    },
+    {
+      "name": "F79_seed193_natural_26146_live1500.v8.gz",
+      "sourceSha": "8e11c3e9bd2594dee03c9d5ddb28e0c746d7355fe7d81bde5ea19937d9f36959",
+      "initialTick": 26146,
+      "units": 1500,
+      "baseGzip": 112179,
+      "rows": [
+        {
+          "from": 26146,
+          "to": 26147,
+          "units": 1500,
+          "rawCheckpoint": 541466,
+          "fullGzip": 113194,
+          "keyedRaw": 206508,
+          "keyedGzip": 47952,
+          "dictB64Bytes": 150735,
+          "dictBinaryBytes": 112884,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 905.552,
+            "at3Mbit_ms": 301.85066666666665
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 383.616,
+            "at3Mbit_ms": 127.872
+          },
+          "buildMs": 38.72142699999995,
+          "applyMs": 12.59094499999992
+        },
+        {
+          "from": 26146,
+          "to": 26176,
+          "units": 1492,
+          "rawCheckpoint": 547877,
+          "fullGzip": 114260,
+          "keyedRaw": 297941,
+          "keyedGzip": 71697,
+          "dictB64Bytes": 152167,
+          "dictBinaryBytes": 113956,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 914.08,
+            "at3Mbit_ms": 304.6933333333333
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 573.576,
+            "at3Mbit_ms": 191.192
+          },
+          "buildMs": 53.73238399999991,
+          "applyMs": 13.968253000000004
+        },
+        {
+          "from": 26146,
+          "to": 26206,
+          "units": 1488,
+          "rawCheckpoint": 535508,
+          "fullGzip": 111982,
+          "keyedRaw": 314041,
+          "keyedGzip": 76660,
+          "dictB64Bytes": 149159,
+          "dictBinaryBytes": 111701,
+          "exact": true,
+          "chosen": "keyed-delta",
+          "fullTransfer": {
+            "at1Mbit_ms": 895.856,
+            "at3Mbit_ms": 298.6186666666667
+          },
+          "keyedTransfer": {
+            "at1Mbit_ms": 613.28,
+            "at3Mbit_ms": 204.42666666666668
+          },
+          "buildMs": 68.38207999999986,
+          "applyMs": 14.882022000000234
+        }
+      ]
+    }
+  ],
+  "tails": [
+    {
+      "from": 600,
+      "to": 1800,
+      "steps": 1200,
+      "nEvents": 4695,
+      "nTransient": 4168,
+      "commandsTail": 9,
+      "baseQueued": 2,
+      "endQueued": 1,
+      "negativeZeroTail": 1,
+      "baseGzip": 14332,
+      "tailGzip": 398,
+      "fullGzip": 28032,
+      "idealTailOnly": {
+        "at1Mbit_ms": 3.184,
+        "at3Mbit_ms": 1.0613333333333332
+      },
+      "idealBasePlusTail": {
+        "at1Mbit_ms": 117.84,
+        "at3Mbit_ms": 39.28
+      },
+      "idealFull": {
+        "at1Mbit_ms": 224.256,
+        "at3Mbit_ms": 74.752
+      },
+      "localCatchupWithStrictTests_ms": 4473.707907,
+      "exact": true
+    },
+    {
+      "from": 1200,
+      "to": 1800,
+      "steps": 600,
+      "nEvents": 3055,
+      "nTransient": 2753,
+      "commandsTail": 4,
+      "baseQueued": 1,
+      "endQueued": 1,
+      "negativeZeroTail": 0,
+      "baseGzip": 26400,
+      "tailGzip": 319,
+      "fullGzip": 28032,
+      "idealTailOnly": {
+        "at1Mbit_ms": 2.552,
+        "at3Mbit_ms": 0.8506666666666667
+      },
+      "idealBasePlusTail": {
+        "at1Mbit_ms": 213.752,
+        "at3Mbit_ms": 71.25066666666666
+      },
+      "idealFull": {
+        "at1Mbit_ms": 224.256,
+        "at3Mbit_ms": 74.752
+      },
+      "localCatchupWithStrictTests_ms": 2621.5328690000024,
+      "exact": true
+    },
+    {
+      "from": 1500,
+      "to": 1800,
+      "steps": 300,
+      "nEvents": 2015,
+      "nTransient": 1810,
+      "commandsTail": 2,
+      "baseQueued": 1,
+      "endQueued": 1,
+      "negativeZeroTail": 0,
+      "baseGzip": 33346,
+      "tailGzip": 287,
+      "fullGzip": 28032,
+      "idealTailOnly": {
+        "at1Mbit_ms": 2.296,
+        "at3Mbit_ms": 0.7653333333333333
+      },
+      "idealBasePlusTail": {
+        "at1Mbit_ms": 269.064,
+        "at3Mbit_ms": 89.688
+      },
+      "idealFull": {
+        "at1Mbit_ms": 224.256,
+        "at3Mbit_ms": 74.752
+      },
+      "localCatchupWithStrictTests_ms": 1398.5155410000007,
+      "exact": true
+    }
+  ],
+  "negative": {
+    "deltaWrongBase": "delta-envelope",
+    "deltaBitFlip": "trusted-delta",
+    "deltaWrongTarget": "delta-envelope",
+    "deltaRehashedWrongContent": "delta-target",
+    "tailWrongBase": "tail-envelope",
+    "tailWrongExpectedTarget": "tail-envelope",
+    "tailReorder": "tail-sequence",
+    "tailOmitLastCommandEvenWithRehash": "tail-target"
+  },
+  "fresh": {
+    "seed": 7829,
+    "target": 1800,
+    "totalEvents": 5164,
+    "official": {
+      "ok": true,
+      "version": 79,
+      "seed": 7829,
+      "ticks": 1800,
+      "expected": "1f460a8f",
+      "actual": "1f460a8f",
+      "winner": null
+    },
+    "sameIdRetransmit": 3,
+    "finalStateDigest": "1f460a8f",
+    "finalSeal": "68c313cd101babdd45364b7f67e24bb28c199ae49edc426ceae2f31b5252e4e0",
+    "endQueue": [
+      [
+        12,
+        "z11",
+        1810
+      ]
+    ],
+    "ledger": {
+      "paid": 673,
+      "arrived": 673,
+      "forfeited": 0,
+      "buyEvents": 51,
+      "spend": 14375,
+      "pending": 0,
+      "knownIds": 673
+    }
+  }
+}

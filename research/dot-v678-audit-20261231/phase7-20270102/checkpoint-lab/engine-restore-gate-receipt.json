@@ -1,0 +1,43 @@
+{
+  "snapshotSeal": "417910f24d9ccd659259e4d309a7ec2e4a68a4b9c04d09cbd54ba13fc80df486",
+  "sameEngine": {
+    "source": {
+      "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "modules": 38,
+      "manifestSha": "d12c95559232008667c85c2363d06c1f42aac8e5c023f507015117fa6b0f116b"
+    },
+    "engine": {
+      "kind": "node",
+      "node": "20.18.0",
+      "v8": "11.3.244.8-node.23",
+      "platform": "linux",
+      "arch": "x64",
+      "math": "d9dce3f422045ddfb1a616956fc9ff5409f7e7de19525aa6711b4add57cc6df6",
+      "execSha": "869bfab097a116f4f7b185365a75076ca27513267bf643de2957123681889e1d"
+    },
+    "actualRestore": {
+      "ok": true,
+      "stateDigest": "e96601d0"
+    }
+  },
+  "otherEngine": {
+    "source": {
+      "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "modules": 38,
+      "manifestSha": "d12c95559232008667c85c2363d06c1f42aac8e5c023f507015117fa6b0f116b"
+    },
+    "engine": {
+      "kind": "node",
+      "node": "24.24.0",
+      "v8": "13.6.233.17-node.66",
+      "platform": "linux",
+      "arch": "x64",
+      "math": "d9dce3f422045ddfb1a616956fc9ff5409f7e7de19525aa6711b4add57cc6df6",
+      "execSha": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+    },
+    "actualRestore": {
+      "ok": false,
+      "code": "wrong-engine"
+    }
+  }
+}
