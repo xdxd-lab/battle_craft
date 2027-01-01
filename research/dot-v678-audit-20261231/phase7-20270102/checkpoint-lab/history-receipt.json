@@ -1,0 +1,175 @@
+{
+  "identity": {
+    "source": {
+      "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "modules": 38,
+      "manifestSha": "d12c95559232008667c85c2363d06c1f42aac8e5c023f507015117fa6b0f116b"
+    },
+    "engine": {
+      "kind": "node",
+      "node": "20.18.0",
+      "v8": "11.3.244.8-node.23",
+      "platform": "linux",
+      "arch": "x64",
+      "math": "d9dce3f422045ddfb1a616956fc9ff5409f7e7de19525aa6711b4add57cc6df6",
+      "execSha": "869bfab097a116f4f7b185365a75076ca27513267bf643de2957123681889e1d"
+    }
+  },
+  "studySha": "51ad5f51d79709a2bfa8d070029a0953404c830e70a398ec1cebd43cd0645d7c",
+  "sourceFixtureArchiveSha": "05ed6596c038174e2569cd8056dbccec549da656818e796946ff189315c5d635",
+  "evidence": [
+    {
+      "kind": "same-seat-source-observations",
+      "sha": "d62947b719fd69f9f43bf3ef772347026db67a7935c5a21f71d7feae21bf8ef6",
+      "scope": "observations-only-not-restorable"
+    },
+    {
+      "kind": "animation-command-rng-paired-observations",
+      "sha": "f929bfc42ede79a67ef1b35b81f3b4bfc42e49e7b346cb06d1b1f0654d1b4966",
+      "scope": "observations-only-not-restorable"
+    }
+  ],
+  "scope": "F79 history research adapter only; combined native memory/animation/RNG observations are not an executable native checkpoint.",
+  "rows": [
+    {
+      "seed": 2099,
+      "tick": 1059,
+      "steps": 90,
+      "events": 454,
+      "size": {
+        "fullIndex": 1373,
+        "delta": 878,
+        "checkpoint": {
+          "raw": 95129,
+          "gzip": 22676
+        }
+      },
+      "reconnects": 2,
+      "missingHistoryRefusal": 2,
+      "coldFirstState": null,
+      "coldFirstEvent": null,
+      "endDigest": "9bfe85ae",
+      "endStateSha": "3a7e56095ae1d175cd2c2fcab941b67de9310a3fb099e8ed563d9b1e57c6af51",
+      "ledger": {
+        "paid": 12,
+        "arrived": 12,
+        "forfeited": 0,
+        "buyEvents": 1,
+        "spend": 150,
+        "pending": 0,
+        "knownIds": 12
+      },
+      "coldEndJSONEqual": true,
+      "savedHistoryIndexSha": "6a09ccb8e6e1349ec87050956e35c2121f43836d057a974142d613b09112a433",
+      "lastCheckpoint": {
+        "raw": 69420,
+        "gzip": 16696
+      }
+    },
+    {
+      "seed": 9719,
+      "tick": 2353,
+      "steps": 90,
+      "events": 332,
+      "size": {
+        "fullIndex": 1392,
+        "delta": 833,
+        "checkpoint": {
+          "raw": 90706,
+          "gzip": 21156
+        }
+      },
+      "reconnects": 2,
+      "missingHistoryRefusal": 2,
+      "coldFirstState": 2354,
+      "coldFirstEvent": 2363,
+      "endDigest": "a15767c7",
+      "endStateSha": "b06fc9e6acc977b7216b239348c004ae1eabb9dfa3f0d4b521ac99c8a9079a9a",
+      "ledger": {
+        "paid": 24,
+        "arrived": 24,
+        "forfeited": 0,
+        "buyEvents": 2,
+        "spend": 500,
+        "pending": 0,
+        "knownIds": 24
+      },
+      "coldEndJSONEqual": false,
+      "savedHistoryIndexSha": "b0f46f8756e01b546a06f49c1e95a80e3aacf8473467b1bc2ef18f6068d1c374",
+      "lastCheckpoint": {
+        "raw": 72432,
+        "gzip": 17523
+      }
+    },
+    {
+      "seed": 18041,
+      "tick": 1898,
+      "steps": 90,
+      "events": 401,
+      "size": {
+        "fullIndex": 1254,
+        "delta": 734,
+        "checkpoint": {
+          "raw": 94799,
+          "gzip": 21489
+        }
+      },
+      "reconnects": 2,
+      "missingHistoryRefusal": 2,
+      "coldFirstState": 1899,
+      "coldFirstEvent": 1903,
+      "endDigest": "43cfb319",
+      "endStateSha": "96c2e82baa94c08791d82477ac35b758689d31efc86417d1ff57144a6755570b",
+      "ledger": {
+        "paid": 59,
+        "arrived": 59,
+        "forfeited": 0,
+        "buyEvents": 3,
+        "spend": 1300,
+        "pending": 0,
+        "knownIds": 59
+      },
+      "coldEndJSONEqual": true,
+      "savedHistoryIndexSha": "5750bb281fa539c497d27504b4c7fb391a344770f26a5418e9fde82b0266a0a9",
+      "lastCheckpoint": {
+        "raw": 99779,
+        "gzip": 22693
+      }
+    },
+    {
+      "seed": 39989,
+      "tick": 607,
+      "steps": 90,
+      "events": 262,
+      "size": {
+        "fullIndex": 1146,
+        "delta": 698,
+        "checkpoint": {
+          "raw": 38074,
+          "gzip": 9621
+        }
+      },
+      "reconnects": 2,
+      "missingHistoryRefusal": 2,
+      "coldFirstState": null,
+      "coldFirstEvent": null,
+      "endDigest": "728392a9",
+      "endStateSha": "35f543ef7e0a6ba86b84b66f710f3b81c6b6b1aae4b702bca84d5f7a69fb14ab",
+      "ledger": {
+        "paid": 20,
+        "arrived": 20,
+        "forfeited": 0,
+        "buyEvents": 2,
+        "spend": 1500,
+        "pending": 0,
+        "knownIds": 20
+      },
+      "coldEndJSONEqual": true,
+      "savedHistoryIndexSha": "befa28fc50a80fefff97aa28400089ca9b0e9007050524898578f5bc4d7dc1ed",
+      "lastCheckpoint": {
+        "raw": 26352,
+        "gzip": 6487
+      }
+    }
+  ]
+}
