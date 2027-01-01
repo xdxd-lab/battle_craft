@@ -1,0 +1,185 @@
+{
+  "matchedModuleSHAs": 27,
+  "receipts": [
+    {
+      "candidate": "stock",
+      "module": "combat.mjs",
+      "expectedSHA256": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c",
+      "actualSHA256": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c"
+    },
+    {
+      "candidate": "stock",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39",
+      "actualSHA256": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39"
+    },
+    {
+      "candidate": "stock",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "block8",
+      "module": "combat.mjs",
+      "expectedSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8",
+      "actualSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8"
+    },
+    {
+      "candidate": "block8",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "b6cf68ca7127ebeda9b754e2022b3503ff3a496aa3cef6dfcc97079c94932fa9",
+      "actualSHA256": "b6cf68ca7127ebeda9b754e2022b3503ff3a496aa3cef6dfcc97079c94932fa9"
+    },
+    {
+      "candidate": "block8",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "block32",
+      "module": "combat.mjs",
+      "expectedSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8",
+      "actualSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8"
+    },
+    {
+      "candidate": "block32",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "e047d3e56940877646dd2a92217e70b63a681634ab6743e14d19a609c7390e8d",
+      "actualSHA256": "e047d3e56940877646dd2a92217e70b63a681634ab6743e14d19a609c7390e8d"
+    },
+    {
+      "candidate": "block32",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "block64",
+      "module": "combat.mjs",
+      "expectedSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8",
+      "actualSHA256": "0138939ec560bf95b431b7af1e5ff207cbef0b440aa0c8f053c9e864c59884d8"
+    },
+    {
+      "candidate": "block64",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "cee6b41a2527ece5525534199a5e70155ae3be5291ba692a7d2dd2c8aaa2f4e8",
+      "actualSHA256": "cee6b41a2527ece5525534199a5e70155ae3be5291ba692a7d2dd2c8aaa2f4e8"
+    },
+    {
+      "candidate": "block64",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "enemyblock8",
+      "module": "combat.mjs",
+      "expectedSHA256": "78dc184d49b83742d91d343ede4de3d208ad9be07534887258469ae3386dfd7a",
+      "actualSHA256": "78dc184d49b83742d91d343ede4de3d208ad9be07534887258469ae3386dfd7a"
+    },
+    {
+      "candidate": "enemyblock8",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "a91168a06f7397ec6a6107e8f5cdf79d7e3cbaa03b1f110d93ea3fcab5e29fd7",
+      "actualSHA256": "a91168a06f7397ec6a6107e8f5cdf79d7e3cbaa03b1f110d93ea3fcab5e29fd7"
+    },
+    {
+      "candidate": "enemyblock8",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "enemyblock32",
+      "module": "combat.mjs",
+      "expectedSHA256": "78dc184d49b83742d91d343ede4de3d208ad9be07534887258469ae3386dfd7a",
+      "actualSHA256": "78dc184d49b83742d91d343ede4de3d208ad9be07534887258469ae3386dfd7a"
+    },
+    {
+      "candidate": "enemyblock32",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f",
+      "actualSHA256": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+    },
+    {
+      "candidate": "enemyblock32",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "enemyblock8_gated",
+      "module": "combat.mjs",
+      "expectedSHA256": "c8c7dbd609ce7dcff79698f14550d1079263eebcc118b1a47aabf807726a4eb5",
+      "actualSHA256": "c8c7dbd609ce7dcff79698f14550d1079263eebcc118b1a47aabf807726a4eb5"
+    },
+    {
+      "candidate": "enemyblock8_gated",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "a91168a06f7397ec6a6107e8f5cdf79d7e3cbaa03b1f110d93ea3fcab5e29fd7",
+      "actualSHA256": "a91168a06f7397ec6a6107e8f5cdf79d7e3cbaa03b1f110d93ea3fcab5e29fd7"
+    },
+    {
+      "candidate": "enemyblock8_gated",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "enemyblock32_gated",
+      "module": "combat.mjs",
+      "expectedSHA256": "c8c7dbd609ce7dcff79698f14550d1079263eebcc118b1a47aabf807726a4eb5",
+      "actualSHA256": "c8c7dbd609ce7dcff79698f14550d1079263eebcc118b1a47aabf807726a4eb5"
+    },
+    {
+      "candidate": "enemyblock32_gated",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f",
+      "actualSHA256": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+    },
+    {
+      "candidate": "enemyblock32_gated",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    },
+    {
+      "candidate": "team",
+      "module": "combat.mjs",
+      "expectedSHA256": "f13dd63ccba4e4e37129e1c70341ae4f6c9689e3ee47eee0f77fc4cfdb89f999",
+      "actualSHA256": "f13dd63ccba4e4e37129e1c70341ae4f6c9689e3ee47eee0f77fc4cfdb89f999"
+    },
+    {
+      "candidate": "team",
+      "module": "combat-reach.mjs",
+      "expectedSHA256": "463085e9809f5495a3df2281728bad8f45c5c000e85edccc4c77f887ba6caa3a",
+      "actualSHA256": "463085e9809f5495a3df2281728bad8f45c5c000e85edccc4c77f887ba6caa3a"
+    },
+    {
+      "candidate": "team",
+      "module": "sim.mjs",
+      "expectedSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+      "actualSHA256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+    }
+  ],
+  "reproducedNaturalFixture": {
+    "fixture": "natural250",
+    "version": 79,
+    "initial": 36,
+    "ending": 72,
+    "steps": 120,
+    "events": 20,
+    "transient": 10,
+    "candidates": [
+      "enemyblock8",
+      "enemyblock32",
+      "enemyblock8_gated",
+      "enemyblock32_gated"
+    ],
+    "digest": "6f882bc0",
+    "wallSeconds": 6.024333122
+  },
+  "stagingOnly": true
+}

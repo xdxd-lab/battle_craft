@@ -1,0 +1,16 @@
+{
+  "candidate": "enemyblock8",
+  "seed": 31415,
+  "cap": 6000,
+  "steps": 6000,
+  "mode": "play",
+  "winner": null,
+  "peak": 396,
+  "total": 26194,
+  "transient": 22970,
+  "chain": "f9653bd9bdb7405fb34bf85759a59ee2cef073ebe37f21cb742141be5a5cf0d2",
+  "digest": "8ac7f87b",
+  "stateSHA": "b1f74b497b8ef127765c1ec325a2736dbde2c8e7c83f2e57380add0702453528",
+  "lastRunSeconds": 41.007,
+  "executedStepsThisRun": 6000
+}

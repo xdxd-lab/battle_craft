@@ -1,0 +1,16 @@
+{
+  "candidate": "enemyblock32",
+  "seed": 97,
+  "cap": 54000,
+  "steps": 27010,
+  "mode": "end",
+  "winner": "A",
+  "peak": 1424,
+  "total": 118463,
+  "transient": 105327,
+  "chain": "bbfb7e004c355f2d9be388cd181232c97346594640b2b05d49637063f2c199fb",
+  "digest": "e256bf4d",
+  "stateSHA": "eeeda90acd2e62ebe37b78f1ec1b6b649367c16fcd6c7b513e79e73e28f28a78",
+  "lastRunSeconds": 541.408,
+  "executedStepsThisRun": 27010
+}

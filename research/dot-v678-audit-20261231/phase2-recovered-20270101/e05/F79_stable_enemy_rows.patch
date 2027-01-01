@@ -1,0 +1,29 @@
+--- a/dev02-four-seats/combat.mjs
++++ b/dev02-four-seats/combat.mjs
+@@ -123,7 +123,14 @@
+   // Do not build candidate rows when everyone retains their lock; build once
+   // on the first full modern scan, then discard them before the next step.
+   let sourceRows;
+-  const stepRows=()=>sourceRows??=prepareSourceTargetRows(units,boxes);
++  let byTeam;
++  const stepRows=team=>{
++    const cached=byTeam?.get(team);
++    if(cached)return cached;
++    const rows=(sourceRows??=prepareSourceTargetRows(units,boxes)).filter(r=>r.unit.team!==team);
++    (byTeam??=new Map()).set(team,rows);
++    return rows;
++  };
+   const aggroPx = unified ? rangeInPixels(R.aggro,reachVersion) : 0;
+   // Count actual live projectiles, not OpenBW's known stale hero outside_count.
+   // Most shooters have stock. Only construct the outbound index when a dry
+--- a/dev02-four-seats/combat-reach.mjs
++++ b/dev02-four-seats/combat-reach.mjs
+@@ -147,7 +147,7 @@
+   const [ul,ut]=DAT_EXTENTS[u.kind], cx=here.l+ul, cz=here.t+ut;
+   const hitsAir=canTarget(spec,true), hitsGround=canTarget(spec,false);
+   // Standalone probes may call without a shared per-step provider.
+-  for(const row of (stepRows ? stepRows() : prepareSourceTargetRows(units,boxes))){
++  for(const row of (stepRows ? stepRows(team) : prepareSourceTargetRows(units,boxes))){
+     const o=row.unit;
+     if(!(o.hp>0) || o.team===team || !(row.air?hitsAir:hitsGround))continue;
+     const tier=row.tiers[domain];
