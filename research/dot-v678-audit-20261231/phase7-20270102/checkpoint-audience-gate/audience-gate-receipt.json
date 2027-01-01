@@ -1,0 +1,557 @@
+{
+  "scope": "trusted execution binding only, no identity provider, no new fog or multiplayer; provider returns synthetic marker for recovery, authoritative existing shop events for verified player seat",
+  "pin": "9e79e3a779573577c837c25bc279733fe95959f6",
+  "source": {
+    "dev02-four-seats/visibility.mjs": "543118d7e3a9b70df3a9d3cda526166c6713e2ad8e1bf508c8eef55150be3507",
+    "dev02-four-seats/shop-fog.mjs": "d08165d36c943f61a503fce40129ba635dd8d746ec6089ca4f773ff0b8b88a91"
+  },
+  "official": {
+    "ok": true,
+    "version": 79,
+    "seed": 901,
+    "ticks": 1800,
+    "expected": "4dbac4d0",
+    "actual": "4dbac4d0",
+    "winner": null
+  },
+  "generated": {
+    "seed": 901,
+    "ticks": 1800,
+    "totalEvents": 5297,
+    "eventCounts": {
+      "start": 1,
+      "enter": 46,
+      "wait": 53,
+      "buy": 53,
+      "leave": 43,
+      "deploy": 6,
+      "launch": 1372,
+      "shot": 1273,
+      "impact": 1616,
+      "fizzle": 389,
+      "death": 445
+    }
+  },
+  "negative": {
+    "count": 93,
+    "byRoute": {
+      "recover": 65,
+      "existingShop": 24,
+      "trusted-registration": 4
+    },
+    "untrustedRouteDenialsUniform": true,
+    "internalRegistrationRejected": 4,
+    "providerCallsOnDenial": 0,
+    "cases": [
+      {
+        "name": "capability-not-granted",
+        "route": "recover"
+      },
+      {
+        "name": "tail-not-granted",
+        "route": "recover"
+      },
+      {
+        "name": "no-base-delta",
+        "route": "recover"
+      },
+      {
+        "name": "no-base-tail",
+        "route": "recover"
+      },
+      {
+        "name": "N-player-full",
+        "route": "recover"
+      },
+      {
+        "name": "N-spoof-role-seat-full",
+        "route": "recover"
+      },
+      {
+        "name": "N-player-delta",
+        "route": "recover"
+      },
+      {
+        "name": "N-spoof-role-seat-delta",
+        "route": "recover"
+      },
+      {
+        "name": "N-player-tail",
+        "route": "recover"
+      },
+      {
+        "name": "N-spoof-role-seat-tail",
+        "route": "recover"
+      },
+      {
+        "name": "N-spoof-viewer-seat",
+        "route": "existingShop"
+      },
+      {
+        "name": "N-spoof-team",
+        "route": "existingShop"
+      },
+      {
+        "name": "N-stale-shop-generation",
+        "route": "existingShop"
+      },
+      {
+        "name": "N-cross-match-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "W-player-full",
+        "route": "recover"
+      },
+      {
+        "name": "W-spoof-role-seat-full",
+        "route": "recover"
+      },
+      {
+        "name": "W-player-delta",
+        "route": "recover"
+      },
+      {
+        "name": "W-spoof-role-seat-delta",
+        "route": "recover"
+      },
+      {
+        "name": "W-player-tail",
+        "route": "recover"
+      },
+      {
+        "name": "W-spoof-role-seat-tail",
+        "route": "recover"
+      },
+      {
+        "name": "W-spoof-viewer-seat",
+        "route": "existingShop"
+      },
+      {
+        "name": "W-spoof-team",
+        "route": "existingShop"
+      },
+      {
+        "name": "W-stale-shop-generation",
+        "route": "existingShop"
+      },
+      {
+        "name": "W-cross-match-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "S-player-full",
+        "route": "recover"
+      },
+      {
+        "name": "S-spoof-role-seat-full",
+        "route": "recover"
+      },
+      {
+        "name": "S-player-delta",
+        "route": "recover"
+      },
+      {
+        "name": "S-spoof-role-seat-delta",
+        "route": "recover"
+      },
+      {
+        "name": "S-player-tail",
+        "route": "recover"
+      },
+      {
+        "name": "S-spoof-role-seat-tail",
+        "route": "recover"
+      },
+      {
+        "name": "S-spoof-viewer-seat",
+        "route": "existingShop"
+      },
+      {
+        "name": "S-spoof-team",
+        "route": "existingShop"
+      },
+      {
+        "name": "S-stale-shop-generation",
+        "route": "existingShop"
+      },
+      {
+        "name": "S-cross-match-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "E-player-full",
+        "route": "recover"
+      },
+      {
+        "name": "E-spoof-role-seat-full",
+        "route": "recover"
+      },
+      {
+        "name": "E-player-delta",
+        "route": "recover"
+      },
+      {
+        "name": "E-spoof-role-seat-delta",
+        "route": "recover"
+      },
+      {
+        "name": "E-player-tail",
+        "route": "recover"
+      },
+      {
+        "name": "E-spoof-role-seat-tail",
+        "route": "recover"
+      },
+      {
+        "name": "E-spoof-viewer-seat",
+        "route": "existingShop"
+      },
+      {
+        "name": "E-spoof-team",
+        "route": "existingShop"
+      },
+      {
+        "name": "E-stale-shop-generation",
+        "route": "existingShop"
+      },
+      {
+        "name": "E-cross-match-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "spectator-full",
+        "route": "recover"
+      },
+      {
+        "name": "spectator-delta",
+        "route": "recover"
+      },
+      {
+        "name": "spectator-tail",
+        "route": "recover"
+      },
+      {
+        "name": "spectator-no-new-projection",
+        "route": "existingShop"
+      },
+      {
+        "name": "unknown-full",
+        "route": "recover"
+      },
+      {
+        "name": "unknown-delta",
+        "route": "recover"
+      },
+      {
+        "name": "unknown-tail",
+        "route": "recover"
+      },
+      {
+        "name": "unknown-no-new-projection",
+        "route": "existingShop"
+      },
+      {
+        "name": "forged-object",
+        "route": "recover"
+      },
+      {
+        "name": "forged-object-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "copied-handle",
+        "route": "recover"
+      },
+      {
+        "name": "copied-handle-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "null",
+        "route": "recover"
+      },
+      {
+        "name": "null-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "string",
+        "route": "recover"
+      },
+      {
+        "name": "string-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "json-handle",
+        "route": "recover"
+      },
+      {
+        "name": "json-handle-shop",
+        "route": "existingShop"
+      },
+      {
+        "name": "unexpected-role",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-seat",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-audience",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-capabilities",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-engine",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-identity",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-context",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-source",
+        "route": "recover"
+      },
+      {
+        "name": "unexpected-viewerSeat",
+        "route": "recover"
+      },
+      {
+        "name": "cross-match",
+        "route": "recover"
+      },
+      {
+        "name": "wrong-target-seal",
+        "route": "recover"
+      },
+      {
+        "name": "wrong-target-tick",
+        "route": "recover"
+      },
+      {
+        "name": "stale-generation",
+        "route": "recover"
+      },
+      {
+        "name": "future-generation",
+        "route": "recover"
+      },
+      {
+        "name": "wrong-base",
+        "route": "recover"
+      },
+      {
+        "name": "full-nonnull-base",
+        "route": "recover"
+      },
+      {
+        "name": "unsupported-kind",
+        "route": "recover"
+      },
+      {
+        "name": "missing-field",
+        "route": "recover"
+      },
+      {
+        "name": "array",
+        "route": "recover"
+      },
+      {
+        "name": "custom-prototype",
+        "route": "recover"
+      },
+      {
+        "name": "symbol-extra",
+        "route": "recover"
+      },
+      {
+        "name": "request-getter",
+        "route": "recover"
+      },
+      {
+        "name": "player-before-request-parse",
+        "route": "recover"
+      },
+      {
+        "route": "trusted-registration",
+        "name": "wrong-proof-generation"
+      },
+      {
+        "route": "trusted-registration",
+        "name": "wrong-proof-identity"
+      },
+      {
+        "route": "trusted-registration",
+        "name": "future-base-tick"
+      },
+      {
+        "route": "trusted-registration",
+        "name": "stale-registry-replace"
+      },
+      {
+        "name": "old-handle-after-generation-replace",
+        "route": "recover"
+      },
+      {
+        "name": "new-handle-old-generation",
+        "route": "recover"
+      },
+      {
+        "name": "revoked-handle",
+        "route": "recover"
+      },
+      {
+        "name": "authority-not-player",
+        "route": "existingShop"
+      }
+    ]
+  },
+  "authorized": {
+    "recoveryCases": [
+      {
+        "name": "authorized-full",
+        "kind": "full"
+      },
+      {
+        "name": "authorized-delta",
+        "kind": "delta"
+      },
+      {
+        "name": "authorized-tail",
+        "kind": "tail"
+      },
+      {
+        "name": "full-only-trusted",
+        "kind": "full"
+      },
+      {
+        "name": "no-base-full",
+        "kind": "full"
+      },
+      {
+        "name": "new-bound-generation",
+        "kind": "full"
+      }
+    ],
+    "providerAudit": [
+      {
+        "kind": "full",
+        "generation": 1,
+        "seat": null,
+        "match": "lab"
+      },
+      {
+        "kind": "delta",
+        "generation": 1,
+        "seat": null,
+        "match": "lab"
+      },
+      {
+        "kind": "tail",
+        "generation": 1,
+        "seat": null,
+        "match": "lab"
+      },
+      {
+        "kind": "full",
+        "generation": 1,
+        "seat": null,
+        "match": "lab"
+      },
+      {
+        "kind": "full",
+        "generation": 1,
+        "seat": null,
+        "match": "lab"
+      },
+      {
+        "kind": "full",
+        "generation": 2,
+        "seat": null,
+        "match": "lab"
+      }
+    ],
+    "actualRecoveryProviderLoads": 6,
+    "actualShopProviderLoads": 4
+  },
+  "visible": {
+    "viewerResults": [
+      {
+        "viewer": "N",
+        "team": "A",
+        "alliedShopRows": 95,
+        "hostileShopRows": 100,
+        "hostileWaitSuppressed": 25,
+        "hostileEnterLeaveSuppressed": 49,
+        "hostileBuyProjected": 26,
+        "hostileBuysOriginallyPending": 2,
+        "hostileForbiddenFieldsExposed": 0,
+        "syntheticPrivateExtraStripped": true,
+        "publicPaidIdsIncludingPendingPreserved": true
+      },
+      {
+        "viewer": "W",
+        "team": "A",
+        "alliedShopRows": 95,
+        "hostileShopRows": 100,
+        "hostileWaitSuppressed": 25,
+        "hostileEnterLeaveSuppressed": 49,
+        "hostileBuyProjected": 26,
+        "hostileBuysOriginallyPending": 2,
+        "hostileForbiddenFieldsExposed": 0,
+        "syntheticPrivateExtraStripped": true,
+        "publicPaidIdsIncludingPendingPreserved": true
+      },
+      {
+        "viewer": "S",
+        "team": "B",
+        "alliedShopRows": 100,
+        "hostileShopRows": 95,
+        "hostileWaitSuppressed": 28,
+        "hostileEnterLeaveSuppressed": 40,
+        "hostileBuyProjected": 27,
+        "hostileBuysOriginallyPending": 5,
+        "hostileForbiddenFieldsExposed": 0,
+        "syntheticPrivateExtraStripped": true,
+        "publicPaidIdsIncludingPendingPreserved": true
+      },
+      {
+        "viewer": "E",
+        "team": "B",
+        "alliedShopRows": 100,
+        "hostileShopRows": 95,
+        "hostileWaitSuppressed": 28,
+        "hostileEnterLeaveSuppressed": 40,
+        "hostileBuyProjected": 27,
+        "hostileBuysOriginallyPending": 5,
+        "hostileForbiddenFieldsExposed": 0,
+        "syntheticPrivateExtraStripped": true,
+        "publicPaidIdsIncludingPendingPreserved": true
+      }
+    ],
+    "existingHostileBuyFields": [
+      "tick",
+      "type",
+      "seat",
+      "team",
+      "label",
+      "kind",
+      "count",
+      "units"
+    ],
+    "existingDeployRowsNotReturned": 6,
+    "unknownViewerReturnsEmpty": true,
+    "limitations": "Existing units field contains paid IDs and count, may include not-yet-deployed IDs; does not expose pending/arrived distinction or shop economy. Only existing shop projection, no claim about full battlefield visibility or logs."
+  }
+}

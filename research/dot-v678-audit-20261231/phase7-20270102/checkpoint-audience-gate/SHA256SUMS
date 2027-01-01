@@ -1,0 +1,4 @@
+30873ffaa888f88490d0bfd78510bb7ba6e34a036b0b8fb44d25f7a7e00d51db  README-audience-gate.md
+40d84b1e1576e68e9c4c53ec62d65a96ff3635faeeff69b04539cba1d1f1e0ce  audience-gate-receipt.json
+deffda96296ca635ce787e7491745806ab7aba911e613c8b4af02b8ad39a22ec  audience-gate-test.mjs
+fd65e3e5eb4ab2bb0e54ad65b94e7bb77ca67d3fd63f3112817a403e211608d1  audience-gate.mjs
