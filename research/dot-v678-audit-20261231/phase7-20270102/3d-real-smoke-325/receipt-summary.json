@@ -1,0 +1,1517 @@
+{
+ "schema": "BC-3D-real-swiftshader-smoke-v1",
+ "scope": "actual isolated production Three.js renderer, software SwiftShader; not phone/FPS comparison, only functional QA",
+ "fixture": {
+  "id": "325",
+  "tick": 6000,
+  "units": 325,
+  "seed": 20270101,
+  "sourceSHA": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec"
+ },
+ "pins": {
+  "ok": true,
+  "rows": [
+   {
+    "path": "dev02-four-seats/combat.mjs",
+    "old": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c",
+    "new": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac"
+   },
+   {
+    "path": "dev02-four-seats/combat-reach.mjs",
+    "old": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39",
+    "new": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+   },
+   {
+    "path": "dev02-four-seats/ground-occupancy.mjs",
+    "old": "256fec3697decf34fe08d62d2bae53ecd0f763df67657eb966376fd58489439c",
+    "new": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b"
+   }
+  ]
+ },
+ "manifest": {
+  "sha256": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e",
+  "files": [
+   {
+    "path": "assets/polyhaven/aerial_asphalt_01_diff_1k.jpg",
+    "bytes": 635143,
+    "sha256": "28bfd71288b364f825e0feb750e487410422d80bf3c31d32da01cae3bf085b58"
+   },
+   {
+    "path": "assets/polyhaven/painted_concrete_02_diff_512.jpg",
+    "bytes": 37178,
+    "sha256": "6f57abb7541a58ddaa01c10a5f6113619663f602c97a9af9318b64a5a2485231"
+   },
+   {
+    "path": "assets/polyhaven/painted_concrete_02_rough_512.jpg",
+    "bytes": 81421,
+    "sha256": "34d1be223ef35104c93a7098d4110cce64eceacc9a5491df189bd60c81457e6b"
+   },
+   {
+    "path": "dev02-four-seats/air-reroute.mjs",
+    "bytes": 1493,
+    "sha256": "c0ca7e4f75cbbde7b3ae767c4ac454714202e8bdd5a1aeb429ef0fbfe8b576c4"
+   },
+   {
+    "path": "dev02-four-seats/air-spacing.mjs",
+    "bytes": 3987,
+    "sha256": "d9c203f059ea198a7bf0f243a442db8b94bc27fe93d6ba18eb8af6eacd4a6370"
+   },
+   {
+    "path": "dev02-four-seats/air-spawn.mjs",
+    "bytes": 5872,
+    "sha256": "8bdaf791d4127d99870e5fefb94c82b2a50998163435eb9b2c4d9c41f5048d54"
+   },
+   {
+    "path": "dev02-four-seats/arena.mjs",
+    "bytes": 3159,
+    "sha256": "c9e03729c5e2b8fed21a690662503faef5d60d565716265324863fb66b1cd3d9"
+   },
+   {
+    "path": "dev02-four-seats/art-shop-order.mjs",
+    "bytes": 668,
+    "sha256": "73bc233b012eb1c3a09497cf37aa152c0764e71ab646b730004dee2a7fd23523"
+   },
+   {
+    "path": "dev02-four-seats/audio-synth.mjs",
+    "bytes": 8237,
+    "sha256": "58ccc5cc33a27f256878fc128ffdc47a9dbb462ea291190f3c19c269feee57a0"
+   },
+   {
+    "path": "dev02-four-seats/audio.js",
+    "bytes": 10583,
+    "sha256": "b0ed32dcfde09668a8f9a516a285068241ab9a93e4772dca20cf3ec4f14382be"
+   },
+   {
+    "path": "dev02-four-seats/bot-defense.mjs",
+    "bytes": 11087,
+    "sha256": "0a337f7de5e5a739652bd738884085ccfef250950d88b97f421ca6aeace0e289"
+   },
+   {
+    "path": "dev02-four-seats/bot-special.mjs",
+    "bytes": 2230,
+    "sha256": "4e65f185f2f795fa6ac8f8f23584072944ee7a568f4fceb3b95973e842dce8bd"
+   },
+   {
+    "path": "dev02-four-seats/building-repair.mjs",
+    "bytes": 1447,
+    "sha256": "af7fb80508a7ac29b01cc77127251f0a75a97f8673d8a6d8dca229fd3c63d843"
+   },
+   {
+    "path": "dev02-four-seats/combat-audio.mjs",
+    "bytes": 6131,
+    "sha256": "3a7115312caa0651de8bba1b7e2610b065c0238dd91381c538c2e47c44a9ea81"
+   },
+   {
+    "path": "dev02-four-seats/combat-phases.mjs",
+    "bytes": 4056,
+    "sha256": "8314cafe532dd8bf97ee7baa126bb26c7e1fa42cf20f003b69c2acb72061eae5"
+   },
+   {
+    "path": "dev02-four-seats/commercial-art.js",
+    "bytes": 4973,
+    "sha256": "dbd4cdb5027fadf0d7b3fd4b9b11a5f140a17cec8c2b895adea464f5537e58be"
+   },
+   {
+    "path": "dev02-four-seats/compact-dragoon.js",
+    "bytes": 2280,
+    "sha256": "2a701ef01829c9fd86ae430def71df240309995e6545082dd533a658dff714ed"
+   },
+   {
+    "path": "dev02-four-seats/compact-special-power-ui.js",
+    "bytes": 13734,
+    "sha256": "c25675cc819cd6f20ea3a6bcd38983114d378cee628db092b29ecb6b09b2c192"
+   },
+   {
+    "path": "dev02-four-seats/core-hud-placement.mjs",
+    "bytes": 1979,
+    "sha256": "0ad7725e20e4f280eff92b2f180bba66ebc4250636023bee06207f20b0b3496b"
+   },
+   {
+    "path": "dev02-four-seats/core-status.js",
+    "bytes": 14181,
+    "sha256": "4b428a91cea427002db66f3a83ee46a3e70a6c998c3d9c4635c525d8b21a2f68"
+   },
+   {
+    "path": "dev02-four-seats/defense-tower-view.js",
+    "bytes": 4640,
+    "sha256": "657c3b6f6ce6cd964799b8bdda64dd5da1c0be039a9edb7fda60ff70c7ae84fa"
+   },
+   {
+    "path": "dev02-four-seats/defense-tower.mjs",
+    "bytes": 13727,
+    "sha256": "be8d6afac7089886e545f693fcd860dea8adf4542cb7da7ea9a143d6a61aeef6"
+   },
+   {
+    "path": "dev02-four-seats/detail-models.js",
+    "bytes": 2657,
+    "sha256": "177735a6e58181896144d76fc48ad85530eba4fb46cf1e45b8ddebe2c56c4f29"
+   },
+   {
+    "path": "dev02-four-seats/direct-special-beacons.js",
+    "bytes": 10858,
+    "sha256": "c74bbad3103ecb4743aa08dd3076a2ec4323a7fbb853393dbe0fd1001ad749f2"
+   },
+   {
+    "path": "dev02-four-seats/dossier-model-finish.js",
+    "bytes": 27600,
+    "sha256": "11e2b3eb850ef9ea5e02e511a22cd6dc199f1fec830ff1c63ccef3660042a4ed"
+   },
+   {
+    "path": "dev02-four-seats/dossier-model-ultra.js",
+    "bytes": 18161,
+    "sha256": "069999a4e927cc4e28fd67cb77e5100071d1dd75e38e4e4d753b36cd58407858"
+   },
+   {
+    "path": "dev02-four-seats/dossier-shared.css",
+    "bytes": 2356,
+    "sha256": "95f6389f62afe1013fbe9b7bb1837a3534d85734b27551f92ed65ddfef3336b0"
+   },
+   {
+    "path": "dev02-four-seats/dossier-shared.js",
+    "bytes": 17776,
+    "sha256": "595439c74dcd0e7e4929257fb3653a3c80e0d8cf0613357f44a690dae59c2347"
+   },
+   {
+    "path": "dev02-four-seats/dossier-tech.mjs",
+    "bytes": 1286,
+    "sha256": "b29b032c6ff5ef9b20fb4efb672a53e6602e86a6f4c4f31d238b4c4045551fc7"
+   },
+   {
+    "path": "dev02-four-seats/dossier.js",
+    "bytes": 21032,
+    "sha256": "393b8d23153a92217f317f9bf2eeb566513e13789daab1c233dd8464f394522e"
+   },
+   {
+    "path": "dev02-four-seats/expansion-weapons.mjs",
+    "bytes": 4610,
+    "sha256": "80c7a22b858b6ce6ed527cb2612a607fdcc6f7e15009fb361084456c992cbde4"
+   },
+   {
+    "path": "dev02-four-seats/field-unit-size.mjs",
+    "bytes": 3484,
+    "sha256": "00729ca06ef6b5aed01767b448a77eba865829a4a6c050b37fa15ab733cd70b5"
+   },
+   {
+    "path": "dev02-four-seats/flight-bank-art.js",
+    "bytes": 1257,
+    "sha256": "90ccf36a7485c43debb62561f5b62d5af779775a176ebfd0ecf1fd2a540903ce"
+   },
+   {
+    "path": "dev02-four-seats/goliath-classic-art.js",
+    "bytes": 6030,
+    "sha256": "817e1b40452b24a70a29a0a3ddfa26415787f8e87ba2c31bd5f0020ec72e5ac2"
+   },
+   {
+    "path": "dev02-four-seats/ground-motion-art.js",
+    "bytes": 5839,
+    "sha256": "7df17ff0feb2e1bb15379fe58fd3e7fdd25f36dcb2a20fb93d196f249d05fb3d"
+   },
+   {
+    "path": "dev02-four-seats/halo-air-finder.mjs",
+    "bytes": 537,
+    "sha256": "fba1b99d139b382895457ed12692a0dc18589736225523822114e449f8e41347"
+   },
+   {
+    "path": "dev02-four-seats/halo-cap.mjs",
+    "bytes": 2363,
+    "sha256": "fa32a771f0f31acc19a5961fb31ec17e2020acafb079e7acf681dd2986e22401"
+   },
+   {
+    "path": "dev02-four-seats/high-scene.js",
+    "bytes": 10372,
+    "sha256": "3445d199dad2332a80b1ea75ad7add5d296add174570ba656735f18bc60d1374"
+   },
+   {
+    "path": "dev02-four-seats/main.perf-lab.mjs",
+    "bytes": 132474,
+    "sha256": "39f14f80dcb5ae9c38aaa242d87189ba838c5e51866fcee1aa7c5c3786eb1885"
+   },
+   {
+    "path": "dev02-four-seats/match-clock.mjs",
+    "bytes": 814,
+    "sha256": "5be5f33ae9e70c001f5cd8bb86d984ee172fa0cb68192459e088ccd7b84e1a73"
+   },
+   {
+    "path": "dev02-four-seats/motion.mjs",
+    "bytes": 5160,
+    "sha256": "4ec30376486f083397992ab0928da3129efb042a64a8c6819bd3bfd87becc446"
+   },
+   {
+    "path": "dev02-four-seats/new-shop-trio-stats.mjs",
+    "bytes": 2140,
+    "sha256": "6401388f41cc3d4905e5b56e70c7908437cbe6ed612a84df52564115999fcdbf"
+   },
+   {
+    "path": "dev02-four-seats/orbit-art/earth-loop-std.webp",
+    "bytes": 82802,
+    "sha256": "0d9dcc333f90ee1f9330c2e200be7937323967f976d06d3c2bcf48765ca3925e"
+   },
+   {
+    "path": "dev02-four-seats/orbit-art/earth-std.webp",
+    "bytes": 15636,
+    "sha256": "0ef991336a9fc8850dc572726c2fe9b667b7d73988b29e66bf4e1b54ccc5ea76"
+   },
+   {
+    "path": "dev02-four-seats/orbital-annex.mjs",
+    "bytes": 1633,
+    "sha256": "dcdf5072dd8e7cb05fa8d2c1aa97a99519532f6bf070d6e60cb2b98526b309dc"
+   },
+   {
+    "path": "dev02-four-seats/orbital-background.js",
+    "bytes": 642,
+    "sha256": "27e9b8cbdce37ffe2f885112b1b20eed53f57a3e3417c13f972bc9da16482846"
+   },
+   {
+    "path": "dev02-four-seats/orbital-background.mjs",
+    "bytes": 5768,
+    "sha256": "3ba9f3fb687409663f5ebe664989d58dccdbcb7f4d35004f79dcdd643f2facd0"
+   },
+   {
+    "path": "dev02-four-seats/perf-fixed-scenario-lab.mjs",
+    "bytes": 4744,
+    "sha256": "2e67c637ff9810f053f7966ae2e7c4886795dcbaf38e17b7477d5be3ce304c9b"
+   },
+   {
+    "path": "dev02-four-seats/perf-telemetry-lab.mjs",
+    "bytes": 8414,
+    "sha256": "5ade785a3b178ec9ce66a5776d4f961c6fc45e2602befcd4e0878615c41cfd5f"
+   },
+   {
+    "path": "dev02-four-seats/pixel-coherence.mjs",
+    "bytes": 126,
+    "sha256": "110cd3ae66c1f3cc7eb0defe5a9adcf11abafe973e3d31e151dcc5cab10c4088"
+   },
+   {
+    "path": "dev02-four-seats/portrait-overview.js",
+    "bytes": 6454,
+    "sha256": "0d440a1671cd802210c072ad20d11c9a5fd8e904097758b5d4800b3cee79ece4"
+   },
+   {
+    "path": "dev02-four-seats/probe-income-curve.mjs",
+    "bytes": 11270,
+    "sha256": "07cd797f59d10e92a9db41ca2f770e1234d6dee10ec216408c979ed311e26251"
+   },
+   {
+    "path": "dev02-four-seats/protoss-polish.js",
+    "bytes": 10517,
+    "sha256": "8a2a8077746cb2df3fecb8dabdacf958630d0616d564ea500a4c488ebc6a38d6"
+   },
+   {
+    "path": "dev02-four-seats/reinforcement-ui.mjs",
+    "bytes": 4103,
+    "sha256": "b7e75636d5bdd81a43dacb5ab35d250a9ecf25cefc20b92436a81949f25592e3"
+   },
+   {
+    "path": "dev02-four-seats/responsive-field-ui.js",
+    "bytes": 25073,
+    "sha256": "fe42601adbd22c269c74f0a01fe6ffb9a8c05cf2437369233eff4ef1d43caf44"
+   },
+   {
+    "path": "dev02-four-seats/road-zoom.mjs",
+    "bytes": 1687,
+    "sha256": "f5977a4284b5131f730a8dda341f3eb756920f73a546ad0e5deab22d44a72092"
+   },
+   {
+    "path": "dev02-four-seats/roster.mjs",
+    "bytes": 11413,
+    "sha256": "fcf16b3fff26613470f4ea411828a81bf91ce4bb8d1723653c538407ab8fbb59"
+   },
+   {
+    "path": "dev02-four-seats/scarab-contact.mjs",
+    "bytes": 1469,
+    "sha256": "3f12ab100e53b1fed9c62c07eab418522936e9da6518e5915905889aec2f8eee"
+   },
+   {
+    "path": "dev02-four-seats/scarab-prediction.mjs",
+    "bytes": 3091,
+    "sha256": "35fa7b4be2570ea99b0bd4b2d1cffac0e3fd588066c640e046ae89904d472b09"
+   },
+   {
+    "path": "dev02-four-seats/scarab-routing.mjs",
+    "bytes": 5137,
+    "sha256": "02c41f45d8a242a978e95a1174e104dfdfc44aed18ed34112024743208602e1b"
+   },
+   {
+    "path": "dev02-four-seats/scourge-pursuit.mjs",
+    "bytes": 4477,
+    "sha256": "3a519d78e431016369a7bc99412c0c2ebc682a84bb47bc6302360fe968d11be7"
+   },
+   {
+    "path": "dev02-four-seats/shop-fog.js",
+    "bytes": 2669,
+    "sha256": "e3027b178208fe592d37d891da0f50d7cb7be6fe89b48a8b15c0e2b9c24744dd"
+   },
+   {
+    "path": "dev02-four-seats/shop-fog.mjs",
+    "bytes": 392,
+    "sha256": "d08165d36c943f61a503fce40129ba635dd8d746ec6089ca4f773ff0b8b88a91"
+   },
+   {
+    "path": "dev02-four-seats/shop-retreat.mjs",
+    "bytes": 2526,
+    "sha256": "5c7159d597f3c987bbd5b48075e60740cdac3234209e6a673c9f874f6fb0b63c"
+   },
+   {
+    "path": "dev02-four-seats/shop-trio-layout.mjs",
+    "bytes": 2026,
+    "sha256": "f315e7caee2b772d54dac13551d1cc0b3ced059b991467a3c5a1aa42caa2e496"
+   },
+   {
+    "path": "dev02-four-seats/sim.mjs",
+    "bytes": 59567,
+    "sha256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7"
+   },
+   {
+    "path": "dev02-four-seats/source-attack-cadence.mjs",
+    "bytes": 1909,
+    "sha256": "297275a4746cbb7b698b5c0aa5c652a1829df9f74a9856b3add419d62e20d392"
+   },
+   {
+    "path": "dev02-four-seats/source-regeneration.mjs",
+    "bytes": 645,
+    "sha256": "28937f4b2b9e53300de181c364e7c8e198d9072277211169d4e65300a5ed6a64"
+   },
+   {
+    "path": "dev02-four-seats/source-rocket-motion.mjs",
+    "bytes": 2951,
+    "sha256": "328c4e329484a1ac827d14d20a5618c58379a4b276d2b8e765f97eb81fd57986"
+   },
+   {
+    "path": "dev02-four-seats/special-power-ui.js",
+    "bytes": 11025,
+    "sha256": "bb9f5d5c20ee88764a5fa6b2f3638bac37e5833929d5b16bac1dd0cb78934165"
+   },
+   {
+    "path": "dev02-four-seats/special-powers.mjs",
+    "bytes": 4433,
+    "sha256": "61f2ce3f906b04acf740b973a9f1c08a4a7c7a7fc6b979a9b07849a4046c9cbb"
+   },
+   {
+    "path": "dev02-four-seats/special-zone-layout.mjs",
+    "bytes": 3556,
+    "sha256": "f61d9f53459f920de1626ba6cfa56ad11d728fa416d12f265c5645856ef748ea"
+   },
+   {
+    "path": "dev02-four-seats/special-zone.js",
+    "bytes": 4515,
+    "sha256": "5e772aa5545b80167f7b60375102e828cf8be727411964a41a9ee72e8ed8316f"
+   },
+   {
+    "path": "dev02-four-seats/speed-base-layout.mjs",
+    "bytes": 1334,
+    "sha256": "213abfec1410904017f6ebe5806e2829931c868725dc94761079dfec9ca83591"
+   },
+   {
+    "path": "dev02-four-seats/speed-combat-stats.mjs",
+    "bytes": 4314,
+    "sha256": "adecea92126858f4fa4617fd6aa8eed44090656269c15fa4ce785912598355c6"
+   },
+   {
+    "path": "dev02-four-seats/speed-fixed-defense.mjs",
+    "bytes": 683,
+    "sha256": "40363e823660475fe80272e2ab17606a1c95b2a624e24734ad84ca4abd68e7ff"
+   },
+   {
+    "path": "dev02-four-seats/speed-offers.mjs",
+    "bytes": 1635,
+    "sha256": "1cc66e8feecdac93a8a7d7a77d2dd02c26532f9d27c17d21dd2672284dfd4d13"
+   },
+   {
+    "path": "dev02-four-seats/speed-scarab-refill.mjs",
+    "bytes": 1268,
+    "sha256": "271aaa76649d66fd32350b99697212242e46810a9f51a02276bc928d8e21de70"
+   },
+   {
+    "path": "dev02-four-seats/surfaces.js",
+    "bytes": 9291,
+    "sha256": "e2b2a8a1b8f186eaadfb55c5eef3bcfeb685609b504285e7733e19c60ae58058"
+   },
+   {
+    "path": "dev02-four-seats/terran-polish.js",
+    "bytes": 16285,
+    "sha256": "ebd5b9797da98b5c9afa822b49618c230b54c577d5913f5dc6b583e4e2dd22ac"
+   },
+   {
+    "path": "dev02-four-seats/unit-art-refresh.js",
+    "bytes": 12074,
+    "sha256": "aeb7d939271b73c25cb53f453519ac73737860e8e622cf63815660635e22a329"
+   },
+   {
+    "path": "dev02-four-seats/unit-models.js",
+    "bytes": 15494,
+    "sha256": "63391efed7f4897eac409f3a228b6bf67a3c4f737509ba7a10cbd7214176b33d"
+   },
+   {
+    "path": "dev02-four-seats/v615-unit-models.js",
+    "bytes": 9856,
+    "sha256": "92811d698fb9d85c52d1cb07bc084b64c1a24b50d4d8c422702c9e3d2373107e"
+   },
+   {
+    "path": "dev02-four-seats/v64-unit-models.js",
+    "bytes": 8637,
+    "sha256": "d067a22bf453c37f0fd716b8f9921e3db5bc67e175d8bd28d67ac01d1f98bc37"
+   },
+   {
+    "path": "dev02-four-seats/v643-unit-art.js",
+    "bytes": 5970,
+    "sha256": "b293d4fe6c9a041ebfb8de9b5be1dddade578881110f6015c758929c98620384"
+   },
+   {
+    "path": "dev02-four-seats/visual-polish.mjs",
+    "bytes": 2424,
+    "sha256": "3be54f8285f6b37c5f222d9c54439b68ee0b1da52bd99870c20a76445eee127b"
+   },
+   {
+    "path": "dev02-four-seats/warbringer-art-budget.mjs",
+    "bytes": 661,
+    "sha256": "7db8d5819f594e9f6d673efd0bc26f04fe3a0ea8954157cec3d6536343c0028a"
+   },
+   {
+    "path": "dev02-four-seats/weapon-delivery.mjs",
+    "bytes": 13379,
+    "sha256": "a2164519b97f52cfd40ed3aa3d60799b895a336791e46295337deffd4b0989a1"
+   },
+   {
+    "path": "dev02-four-seats/web-props.mjs",
+    "bytes": 247,
+    "sha256": "c34a58fd71f8ca007e993a95768f5cc028b77bc8d029f52013ae6d3e2a77c461"
+   },
+   {
+    "path": "dev02-four-seats/web-surfaces.mjs",
+    "bytes": 802,
+    "sha256": "f1cc750c597cd9b75c064dfceb28ae7603c526e2a74e52a4bdabb7dd927b62f2"
+   },
+   {
+    "path": "dev02-four-seats/zerg-polish.js",
+    "bytes": 16439,
+    "sha256": "6be12501f096ce279d677e588bd7b3638eae2cd4243dd40c80d450621545459e"
+   },
+   {
+    "path": "dev05-layout/clip-platform.mjs",
+    "bytes": 1870,
+    "sha256": "40a38d539fe340540b40512ec09046af3529aab0860e550164ae52b789aae5c2"
+   },
+   {
+    "path": "dev05-layout/core-edge-trim.mjs",
+    "bytes": 1243,
+    "sha256": "69b5a0e863f534ee65478b89a730034e082b030b1b73eab8549bd4db11911169"
+   },
+   {
+    "path": "dev05-layout/junction-cross.mjs",
+    "bytes": 510,
+    "sha256": "dc37abfe1251e46eaf712a1dd56c85e50bbf6803b7c378a1474a62a5e1392dd8"
+   },
+   {
+    "path": "dev05-layout/junction-trim.mjs",
+    "bytes": 874,
+    "sha256": "421775a5377e9566cf3eaba7cfe6fae02c24da056787f87bedfcd53ee8d3b402"
+   },
+   {
+    "path": "dev05-layout/layout.mjs",
+    "bytes": 9907,
+    "sha256": "502071f5e3a5a78b72f702336c401cd16f6f6846a74b1cce123ae75be0afc9e0"
+   },
+   {
+    "path": "dev05-layout/pylon-field-art.js",
+    "bytes": 3190,
+    "sha256": "8e34fa45fa56889396663462663e38f6e38507fcc14141ea81acba53451dc086"
+   },
+   {
+    "path": "dev05-layout/pylon-mesh.generated.js",
+    "bytes": 11029,
+    "sha256": "a8d4cbbec2e3ac327821855467f672d4af73c785c8223965dd2e03db6f583816"
+   },
+   {
+    "path": "dev05-layout/world.js",
+    "bytes": 30086,
+    "sha256": "00a379343d3a794ef4ca8272baf3b55f3f2e838524c6e9ea256f17cb9d1acf91"
+   },
+   {
+    "path": "vendor/addons/loaders/DRACOLoader.js",
+    "bytes": 19046,
+    "sha256": "692798b027be4fe279c4a67eb67574f7b77d1a6ecba2e43b74a99845434b095c"
+   },
+   {
+    "path": "vendor/addons/loaders/GLTFLoader.js",
+    "bytes": 117586,
+    "sha256": "03952cb129d558f92b8e6c757fbf7c1f718b3126c4d34f264d574b40ea36054f"
+   },
+   {
+    "path": "vendor/addons/utils/BufferGeometryUtils.js",
+    "bytes": 37728,
+    "sha256": "259085a7dac89e0840393a9347c77123fbc4206ec2146bf0c29ffc72e14a2800"
+   },
+   {
+    "path": "vendor/addons/utils/SkeletonUtils.js",
+    "bytes": 11551,
+    "sha256": "28017bf37d0ecb0c4be6048db759ff14df729a562464830b064d4cc239c5af17"
+   },
+   {
+    "path": "vendor/three.core.js",
+    "bytes": 1458113,
+    "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+   },
+   {
+    "path": "vendor/three.module.js",
+    "bytes": 662772,
+    "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+   }
+  ]
+ },
+ "htmlSHA": [
+  "5cbce33fbcd1e80aa2e9e3b7af42ba75c80afe3f1f63593b4e8b91552972b72f",
+  "2296941528faa7c4338f1d2e5cfadbbcab90fcc1df659b98d488ed3a512c687f"
+ ],
+ "settings": {
+  "width": 800,
+  "height": 600,
+  "dpr": 1,
+  "quality": "std",
+  "view": "seat:W",
+  "overview": false,
+  "gait": "full",
+  "orbit": "earth",
+  "warmFrames": 30,
+  "prefixSteps": 120
+ },
+ "readyGate": {
+  "ok": true,
+  "steps": 120,
+  "orderedEvents": 824,
+  "initialDigest": "a0cbb9af",
+  "assetManifestSHA": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e",
+  "requiredByteVerifiedResources": 101,
+  "simPins": [
+   {
+    "path": "dev02-four-seats/combat.mjs",
+    "old": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c",
+    "new": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac"
+   },
+   {
+    "path": "dev02-four-seats/combat-reach.mjs",
+    "old": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39",
+    "new": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+   },
+   {
+    "path": "dev02-four-seats/ground-occupancy.mjs",
+    "old": "256fec3697decf34fe08d62d2bae53ecd0f763df67657eb966376fd58489439c",
+    "new": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b"
+   }
+  ],
+  "generatedResourceCount": 0,
+  "policy": "pre-capture gate only; compare dynamic actual workload and receipt validity after capture"
+ },
+ "reloadedGate": {
+  "ok": true,
+  "steps": 120,
+  "orderedEvents": 824,
+  "initialDigest": "a0cbb9af",
+  "assetManifestSHA": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e",
+  "requiredByteVerifiedResources": 101,
+  "simPins": [
+   {
+    "path": "dev02-four-seats/combat.mjs",
+    "old": "93fdd413031b48f06eaee9c90273e980db0f38412c11c550f21868ac271c615c",
+    "new": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac"
+   },
+   {
+    "path": "dev02-four-seats/combat-reach.mjs",
+    "old": "f40dee48237102041408466aa51245f4e2079809abfe293c5941d83f27b7be39",
+    "new": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f"
+   },
+   {
+    "path": "dev02-four-seats/ground-occupancy.mjs",
+    "old": "256fec3697decf34fe08d62d2bae53ecd0f763df67657eb966376fd58489439c",
+    "new": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b"
+   }
+  ],
+  "generatedResourceCount": 0,
+  "policy": "pre-capture gate only; compare dynamic actual workload and receipt validity after capture"
+ },
+ "canonicalProof": {
+  "schema": "F79-fixed-prefix-v1",
+  "fixtureId": "325",
+  "sourceSHA": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+  "seed": 20270101,
+  "tick0": 6000,
+  "initialUnits": 325,
+  "n": 120,
+  "events": 824,
+  "peak": 329,
+  "final": "50048480",
+  "marks": [
+   "a0cbb9af",
+   "798854fb",
+   "4de7674e",
+   "3832f8fb",
+   "0f024fc7",
+   "2016e7d0",
+   "fe1556ee",
+   "25700907",
+   "1a3ebd8d",
+   "2534176f",
+   "31075438",
+   "c2f7148a",
+   "1d15e017",
+   "f8d93d20",
+   "a603cc01",
+   "71ebed10",
+   "5c4d5f2a",
+   "d0dea34d",
+   "c24743df",
+   "ac124848",
+   "b4e407cf",
+   "8722ab20",
+   "b4401c64",
+   "d1fbe1db",
+   "a4ee4ade",
+   "ed0cc134",
+   "54123967",
+   "b8c46281",
+   "c80d09d7",
+   "773fa42b",
+   "de1aa0ee",
+   "d955310d",
+   "f1b29169",
+   "2865ce04",
+   "1f6c1d6b",
+   "c90e5309",
+   "641c8225",
+   "daf867d5",
+   "4fc7f6e2",
+   "39b7ea90",
+   "f896ef0d",
+   "5ead97f8",
+   "c5d1a031",
+   "98819554",
+   "4d675fad",
+   "1ed08dd5",
+   "5ecee775",
+   "f6ee313b",
+   "6e8f54fb",
+   "ffcc7838",
+   "ddee21dc",
+   "529931a7",
+   "1fc04ae3",
+   "6c87b11d",
+   "5366f7a9",
+   "ccd2a9c3",
+   "673c3df3",
+   "8144d490",
+   "4295644a",
+   "9e119b74",
+   "a853b366",
+   "d8e27b10",
+   "779b9355",
+   "9025b6bf",
+   "8ed36090",
+   "443b9a66",
+   "3d913672",
+   "064dbad2",
+   "bf339bbb",
+   "f7d589d8",
+   "b45260ad",
+   "e8e2a3c6",
+   "48c6b9a0",
+   "c8a98d15",
+   "28698914",
+   "289a0892",
+   "6172b208",
+   "5f7e44a0",
+   "bc0695bc",
+   "a153757d",
+   "68a83886",
+   "41dbe726",
+   "8ebbe24e",
+   "2679d664",
+   "8cf25364",
+   "5d532c75",
+   "e0dd8f11",
+   "fb8b473d",
+   "336a6243",
+   "be9d3231",
+   "9e27ba7e",
+   "93656b38",
+   "3f486f93",
+   "ff4c6c56",
+   "d7c0c6f1",
+   "ad7cc0af",
+   "000deb70",
+   "2c576174",
+   "9317990c",
+   "94a694dc",
+   "01caa06e",
+   "df0f1d5b",
+   "8db04ada",
+   "bacfe16d",
+   "34b49686",
+   "2c9f628a",
+   "d473b934",
+   "c072e5e9",
+   "6f91ea06",
+   "9671d218",
+   "0c0f0533",
+   "f717d0d7",
+   "9545780f",
+   "1012b6bc",
+   "7a881368",
+   "c6495929",
+   "1483efa7",
+   "eea55e0a",
+   "71253a5a",
+   "f8df46d5",
+   "50048480"
+  ],
+  "counts": [
+   0,
+   1,
+   5,
+   10,
+   14,
+   14,
+   19,
+   27,
+   31,
+   36,
+   36,
+   46,
+   59,
+   63,
+   72,
+   72,
+   80,
+   83,
+   90,
+   90,
+   96,
+   103,
+   111,
+   119,
+   119,
+   125,
+   133,
+   144,
+   159,
+   161,
+   169,
+   175,
+   184,
+   197,
+   197,
+   208,
+   215,
+   224,
+   240,
+   241,
+   252,
+   264,
+   275,
+   281,
+   281,
+   288,
+   298,
+   305,
+   313,
+   313,
+   317,
+   334,
+   344,
+   344,
+   360,
+   370,
+   377,
+   388,
+   388,
+   394,
+   407,
+   421,
+   427,
+   427,
+   439,
+   447,
+   458,
+   471,
+   471,
+   483,
+   501,
+   507,
+   514,
+   514,
+   522,
+   530,
+   546,
+   561,
+   561,
+   570,
+   572,
+   578,
+   578,
+   586,
+   589,
+   596,
+   604,
+   604,
+   614,
+   622,
+   639,
+   653,
+   653,
+   657,
+   664,
+   669,
+   678,
+   678,
+   684,
+   691,
+   702,
+   711,
+   713,
+   720,
+   725,
+   731,
+   735,
+   735,
+   744,
+   751,
+   757,
+   763,
+   763,
+   769,
+   778,
+   786,
+   786,
+   798,
+   807,
+   813,
+   824
+  ],
+  "strongSeal": true,
+  "stateSHA": [
+   "90a222ba03ea12ee833d941474c00b9b773289937269177490d1c5e68955d7f4",
+   "a58b36738d93745879d01c4d0dc98138eca37920b184984fdad1e8ac34b817e1",
+   "4fe54292ae012a6d1a90bdb9536fd54a71ce2c3cd82659e75b3c5c1601918faf",
+   "5e878d850e8f9aca32eb6d4069a6f71c21a49e518d7c83e069b9fbae2081c38c",
+   "8bee6dded91d5d778b29f54186a766c8274d3f74dfe0bd6024d6c831dabe70ce",
+   "b223bfa0cae2d83fdfa6bad38e9d855aa604a651087a52ca2d1a54032a90b1a9",
+   "5672784e9e8c5c988fe87c039879e6de85adf1475583db707e80396c54a10f4a",
+   "e39e5461df00d422754b87720ed14b6a40de37b88b231375617c3e31d77b2f31",
+   "b04978af36097cba86550091f782964ed1adfb170a6e69da24a8f2371ad6b35e",
+   "35520c72b1631510c15b1c396814b8c59ae69e58159b932d547961e47cd96887",
+   "1eb648b117050f8e73241c38ed055f5fbe9e4be8cd8b6473aaeaab34f6f43c78",
+   "0255032fa37ca752bfb8a415acbf02028a52f5c29e7ea93650553c1bc598ad22",
+   "e8caab9443e03b2b6758520450d2f2eb5035c7782aeb3ff8ce9d765a8e703de3",
+   "5bdfee14a578085dd2544cf42dc1432f6784a6b3964a1468d85ba398f28e655a",
+   "527a954371c0f605256f07e90de97bdfd19d37bb25f37cbe74460a7b445b286c",
+   "1de427587fa89f16871811ee20ded2ba2403496c48cc09a081156b065d73eb16",
+   "190ce43a8011f3a6b8841de1a6e2bb4c2ce6de1233a174d7ff15b04e81638f74",
+   "4f8da02c7759acbd437b97347664e71f9ae7f57eaa19c510bbeb1dc930539388",
+   "f938cc098bfb957cde7aec5efe5466cb2260c0c7cacdd360ef3dc949a8872be7",
+   "e06a72c732f5339039afef93b0a67d93a60bea9b2e63646fa6d5d0e423aaa77f",
+   "4e00ccac3f066c4863e1c57d2b54456801cd02dcddc529b53ab1931b6d377bfa",
+   "74281a3555db01ad086ef693b0a42ccd13659f83a6844b22c8cb0f37fe6f4a2c",
+   "2aadf6845c2307dd09d4758016e01441911dc0c362bb653ee5f30a39bc9bdb96",
+   "772c8d02cf3c37b7c093e1944f5f925750b7b3de07f20aa8f27cc7e42796ad8f",
+   "87dc4f8f6ce52d9c8a59a54de0a00142cf319b9e20eb9011663f02696c96fa36",
+   "ce60fbed71dcace63ab75b2a9c7d027a3235e9e2769744d09e3e31fa26b0cdfd",
+   "6e022f3bdf60cc6ef6b86a264ab0f98a0e2899cdd0addc48cd6470f566d89792",
+   "962e35ca34d2dfd549e9bb78269d087d65dd7f6a02b48517fcd24796cc8f5173",
+   "91694c9ac81e45aedb001c3adb4d22e2d3f30373c515e5df4d60088f97e431b5",
+   "5529367cd4b1d059c2748e59fc135ab4be5730760b09ac9e7fa167665e7d6305",
+   "9afb5069c8ed9b482a82ed1dbc5f90ad75427d5a81a0c00d9d17e67cade66c79",
+   "c5899332ef8a6e44bf15113ef325d9675e5d561f4a21f854f78c08c52356d646",
+   "cbab73094dc4a2c2f895c08f1905c48f768b3f6c958b7088347eeadf25654629",
+   "22bf8744299840f474c975b4d8378a2607c5731622d729fc88a78a141fa6a2c5",
+   "22160a6692147db8474bf4bdc7cc8878f33913b8bef77065e345ed544019aa1b",
+   "d1425dd832ec03d9f8c8fe8056f7b2a8a7dd36bb3d5fed13e4d0727ce0751763",
+   "cc707ac811150d9b6e54377b96b1c2968d536f5e9d481a8c3d09d9297943bc30",
+   "751d0c73e42bbef5322b5880f1841a8aae24fffc1bde409546710f54058e40bd",
+   "3494d28179ec9cc7f82529e9e444b6a04f25eb654b831b41d1ab1c6c4bc36f9c",
+   "6723ce6d565871d593c3c05c7d4c496f53562a5d181e639105bbbea8ab4a3712",
+   "bdfc8b0600b26594ad53b0dbb1958fe8ac71c281c4e24eb7c35b36f250dfb345",
+   "fbe56301d21626467b7bd1a991a1d5b19c0e3dc9920de70a881fe12350288d4d",
+   "4cc01683a81d35802b74691b4f38291956b7c3497e0eafa7744367967bc5cf03",
+   "d4baf8a949af4408d2363d7e7ce0103eaf07b43b8a9642d3954986f2c5b5e927",
+   "db9817d77d0a1010a0f11307cde92fb6a1a298e6dca7f486c82269eea3515d9e",
+   "388c1a10be6d597e04a449308296cb35e1d982cfc3fb7c6e1dbdc66f84981338",
+   "73a22261587aca29e059fde62f16ce9ec07281e745553e5dac818acd04a70d5a",
+   "b4f36a92d94e84cec6781f0654a792d271e9217e233b093a7824ebbf5a2cb3d5",
+   "d789318793b0da9250386f9a96b5b49ae67526664e2890d8ee68ccb796505f3c",
+   "b0335ad99919032def78ab6a9e1622b51b65986a1f9413ba9add6007e2766128",
+   "953f04989bba2d3426c07572bd02c5d9cafaa7e434bca8b83b47bbb9f3fb28df",
+   "3d6c4fbe4cc0e6910bec0e34a1f2008a04551c2bf044e4b7e842cf6b4e3e6c5a",
+   "c0bb5df530cc1757ad3caff811edea414263f113ef160587e1f60f01c49db25a",
+   "2c5809fd79d006da690a09a5bc83f1e687520b20e2c0844e31e9deab652ecf87",
+   "d17d1be0a3f4834df15aef692a28d234f4c6f292cf99e919309555a296a95c77",
+   "2a216f4ef57c8f4570bf08ea3ca5de967450d1f1202bd24ffa61289569f31f0c",
+   "b56c4cdfe6018a11e2ba08d8482770e6f1e7a09a236fc4d0da470de861d2ac71",
+   "f777e6da4c0640e3b0a16a457c015994e1f9c0091dc98ea29607f41b9b3a7262",
+   "bcfa39c1a57a241f67c7126cd81a44e3de1b0d41c48fcfeb7b0010f0c09b8d20",
+   "3647aaee0756e47e9422e02bcf7c2fca6472fc10e719f9eac234d4ef57b9e680",
+   "9b63810ba82b3e60083ba373edf9cd1fb73577ac002b23476964ea44174b9c4f",
+   "bafcb13d8845cf84a82ec36e44c0d435de03be76c6837d717b74398cdc2016d8",
+   "dcc6f3be13a03affd071b0f7897def0a80f97d89060453afcd96d7374aa4ea6e",
+   "c0222f08623b4e1b58cb24bb1bb67c7f947f97eb49cd1a0f8011a745669153ab",
+   "cb93f13f9ee206ae2c65f60e88b88bea171020ca1e252e312c8daeac548d161f",
+   "006084b858cd0d2c63081d332390e5401b01925f1cb351d6b10fdf2b8a33d4f7",
+   "5b8fe5c9b175d382b33a09c3526822a32e124b771f53d293e169069edd358b7b",
+   "1d84c040a179d3dbb7582675deccb345d44827dc5fce14e31de9925cf6d2b28d",
+   "9d25fd7ef6efbbe5a2abac8cbc5143948376a336ab29a0e21c30e37b7c1b45f5",
+   "096759997f4fbd00f2a5394dfe3c15fe96676f02fc60c0526df86de7b8f5d37d",
+   "4f41d094421de88b2757f336470f82feb06e463f8546ecabbf27e1facfa225e4",
+   "1e3db238dffd1d3b8cf60df22bda81d4421fa8a27f7bba908844b4abe293db82",
+   "8515bb611cba1a162bd194cbea4d96d94ef149d499c92e22f25f1ad38b0a9a4a",
+   "0e922f45894ac9be573693ead29b6a9d01966d42ddcb60a1855c65f6ebfcbabf",
+   "f372ab816205bf97dfb043465f05a38e12d8f3caf9652d43431f9eb25eae07ad",
+   "768de99f73204499316ec74e52508ad7058a41a91798e3e9a232b798c8aae2e1",
+   "469e451110a3a5db54671b4cd817bc26f0e38b72257ec6994617df8887cf144d",
+   "256d3880a4058d547c340775b00aba258531ef6de5eea0e998bbf3af2ec78181",
+   "b98863e8bb24f56dedba76db565ec0c1e2131983090e90a848204b80d7b98636",
+   "3ce9dac7a170faa3579d028f292386a677d66466f099d4554218c5feefc7f3b9",
+   "3a51d3207f1ed900f429954231507048f80fe7c3912e9f76aa6e4834f42b7418",
+   "c8b8cf753d640ce54647d332e7710571d0023fee1630b203867df3afe18ffa55",
+   "dd6a9c2fc528e1b5e949ea42e37583c5b0237cf2cf48e7516eebda96ada9e29b",
+   "3023c25d4c83381592c15e29916d2db3dc9a2b62083c5edd62ec9fa1aaa30474",
+   "faba0bdd160897eab141e0a91423264b076bc3b2489cde652163fcd44e5b4190",
+   "8d8547061ca6a6753f507d00976f812f3d947555cb15b30146e9cbbe81944c50",
+   "aadac3861a10b9ac4114310cebe7769e8122cfd715866da35b1e6ffd15a09621",
+   "7f9c2791429cea67c399a0f72ac28caccf45db15b48cc38b8faf0f82f7cce46a",
+   "b2f22af5661787d7e319c15dd6797d5e0b46e2ea569e428c4cb431c4d1d5814b",
+   "2ff192a842f40dce16351d34095fa1fe0be7f308c7f289d29d7dec20171a6a6d",
+   "8bd0aab043f2c5a640c8d7931683e61a1da115f18ed03199f06b7df8cd355ae0",
+   "ed0227ee14a5e8480042ca9e4a8962b6d114ec58f39b3589304dcaea08a22a43",
+   "c7d6791effa3139d6a9556c0ec39857cf61a664b2cce0690d7609c6703616998",
+   "2d72062268e81723f1ddef0b3996312b8a35b3f7f1c567ca79ec9465aae7f02b",
+   "cd1e7e0b7667e5aa0f95b647421eafb317bfd41da8111e0cb9f4c91a1f32da6d",
+   "b590926af9fb80406690cdafbc97a2c1881270345e7783febc253f52dbfb0150",
+   "14466b9c838f929535050c2472b875afa5a0a06bc3d36ca4004b7d55679b1685",
+   "da09ef92c4ccd7140751827a8db852d3552703395efc800c648ba7cf2c877ec5",
+   "8f1fb98cb90a33b020db59029711599d905a9b5986abcea529014b27eb345e89",
+   "290d6477d2f644fa7d25e4a6ddcc1d7ee9bdffc48b255e6402103874a3a7f975",
+   "187a5a36da5d9a1ffbf83430e4128bc8970183c57efbe1365b3758314f0a7636",
+   "051695c4189f102bd8d0036ebf74682b78d24366813485946486dcbf1ab3ac8b",
+   "8113e2e1e09f83dba8fdb8fe15c3fb6f52f3dc0ff95956acde6c7268ea6df427",
+   "e3452b7e4a1ca62643d48ddc39ea14c85cc0cb28399b410f60a4d9acdb790c1a",
+   "b24462a60b25e942c27aa4abc3490f55f3b91be0ed6446e4b2e5928d864e8d95",
+   "5447628fac647e9893e626977245f0edfd2bbeddbee523aa9da8006b221f3319",
+   "cc08228af5ea9180494c12fee6e37de3f8676e60580813b4f7930aa379b87d9a",
+   "6dd50fefd04dd4dd0a12d0f494873b7ecbe35de8c5154f7750bb08ab48f7b235",
+   "b0ec1559d4de7abe6b6501d1e75f7207cade70e19f8cad5b0d3db3de572eae7b",
+   "f09342809f90ad4161776d3f8e5db08e50b921b1bf680fc910b3ca9e2f3e383b",
+   "10398e540777702625ee3e1b523ce12c7dd852c043b5971880f86f96d8a4675e",
+   "76c8d321b757cdff18685a0b391af5b8d02182ee3f223157d5568eabd85859dd",
+   "2576c3cdefa7681ff4f7bea9de98ea6a6bbd3a557a1acb85b60752c63738f9a7",
+   "d49857d884009343cdb83f14a6c6b7cd36031001b0377a3066c7dda5b9341dfa",
+   "27e33f748498f650d5148392b61156254f77609795feeede5b544b60f2ed72be",
+   "6c8bfd3fffd0eda3b57b59adfb072ce45f950276747dd45465ad74aa379ed521",
+   "4970cc68a2fc898bbe94be7edb22cc86bc2defc3f7d9b8dca48cb00582897b90",
+   "45205f62b571b24ca0e596b53f0e7cdee6dcff2d095f1a460045f977793b5b61",
+   "78148939f5d704cfa6d8b6953d740d40910878f2fdec4801ff511828d96eb28c",
+   "09c8312f276c961aa896666120d6c96c8a52ddfd1ab7ad31017a29c55a7f537d",
+   "bf06a2531c5bd06115fb86daef0529a9ffcb9495de1b9cf85aa8f09c2091a729"
+  ],
+  "eventSHA": [
+   "ad50baa3e9727e0da152b643b6c89499c47ecd87463d1caaf5c01f53c0d0e3fd",
+   "d8841411603555822cdcfdfcdb98bf3d1703271f9a8f2aeb2fc7fc1c6ca9d3f1",
+   "f01a0e7d7f70fd9c8968d81393d43ae7a36c8339d0c5f9ef47c60715044f91de",
+   "355b2c2aa718152add66483bf4612003389cba9134fd8609007a6f09b6d5e751",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "719dfb4513ed152157c51f32227600b0521e346a655837da609aa9dcd4a0414a",
+   "cf6153fe91b834a5b4745656ddfe2cb677a841b04cb377e2859d6a88f95a4ad3",
+   "1223ac52f2c6760c9d2ffd2f152c2bff96a7b1259b9f11f11e928ab65c3f9396",
+   "47e64dbada8a2a47c2edfea2c5c549d586700a4697fea441e4a9d51b16d7329c",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "042c5056a12bf90b66e209ec6369cbde988dd6eb719c1b8a9fb8b401f675f35d",
+   "397ca7d3fdae5a61dfddbc3bf73382a0404180c67037880638ae56aa4aaf5171",
+   "88b86ca43df7cffd982be0c4ffc148ea3ffff223686ea13c4fab2c2010208efd",
+   "07b61f612f85b5163da25f47b9b2dabc0760c89b98bcd6ae22e932e8b7af2639",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "6648257bb3e03d04053be2e367eb279c04c051e8e04d95521285a4bbe02ce694",
+   "b9b1e560b1d2ecc260e37205f9219f2825c01ed1fd025068afdb9ebf836056bb",
+   "e622dd66b944040bc99199e37e814f35ae4bc42e06a5da388c219eb1f563a8a9",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "7efe26cd19ca1061710e29c56657470a0fa6fb4e2ebd739b2ee5370507877159",
+   "0f8cecc9dbafdb332daec45812218b5773c5c9f2a7857ab913adfe0c9f89d50a",
+   "684db005886694787f33348122f9b5be03477130aa5ff8fc77245ae1a3ca035c",
+   "f4c7cae0e35c1b9c8288cf3605516a739ee85834563437144499fb034e277ba6",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "533fc7ffd0c1e1bf4bb8e0083e3705e8d19c6450383117c3d1b9600438a67b6f",
+   "43843e2be36af4d3938d1764fec0830f2618e5c5f4f813d6616f0f9c04f188fd",
+   "3f8ece6666f834a12e8daabdc6c17161a0f106935c6514c4b5948ba21e164e4a",
+   "e614c250e12f6a3c693f3950c4277d0d6b1fd607966722344a49b04f557c4a1f",
+   "aecc33874cda4d1f58e2a44d6c0d03cef1d7865e7b3ec40fda7b75763a2c5bb7",
+   "6e065b07e4afa04e648e18e552c80bda077b495da8a2f7b6e48fbb6281af4327",
+   "b3481702ab9d308009491d4373859e363eeceef71d4648bf7e9966da9bd4ea3b",
+   "7330e5184bf1ded302302ce8af8193c3fb5f81d1292146b84fadf9202f17850a",
+   "3ef78c9ff66fd8b2ef13b2d4f8b17bcb56d79096c10f36e86f8e3b904e4fe081",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "2d00ea473f1ddf50607a124af752573522cc66f05250cc004b935b61528d6d88",
+   "9f87838c7f6a11ed2c603965df56c0c5a6e468bf7fd02d95123ff1307cf97d41",
+   "2a7b94ce56ef24d0ec5252a64a1bf12dcda5cc2d0c0801dae30e1fb91fccf40b",
+   "d27e0d900bad044b9281f6adc49083da296611699b28a59133301ce2469d0782",
+   "27b89f4a5e5d4cbee9e9dc83403d2003026cef7815621141f3d542ef3d5f3df4",
+   "b57daa9b85e557af162d1ca5fbcbd73713fff84668441652078e3de0bf5d9301",
+   "22cd55efcab5a0b278f7f31a39e62478f33ada9bd97a45f68119c0b4288ee10d",
+   "be9a671f5d31498db8fe69a9e79ba4abf8458fc99b3be5095d8945022aba6b45",
+   "da60638a9ed266ff01af4c773b53c51eb9a09084b119b667bf9a18f3dd6ce00b",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "6a4ca1ed104e35cb9f597c074304cd8620562f4cec087136db07b40ff321fbd5",
+   "2ee24a88d0661d7263f764a3bc576d4e9b440acabf26e67fba2d8860a23a052d",
+   "f34859a147fc9918895eb47ce71d59e1fdb7601a2a9cc9f3a13730c714d012c6",
+   "f3d25d098e024d5b7d29a8b8748ae59726693b6a96193f4f4b77342ba3b1b309",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "3e7250b76685dccb31ad45ff2aa133b35265da2f3036232be9a0c0202275b2f3",
+   "6116b07054333f5badedb1b6c809c4d3e197cf4835a9749f539d4efa45a03c8c",
+   "389fffce213d8632a7567dd523ceb39285ad99ba2dfb8cd637fe56aef7f57a76",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "e888e0dea1d0bbd03d91d998a86be864efb0261d3f15a648dd042c6024e1f70d",
+   "1a454df82cd6ccf800b4b86eaf2e148ac91ade7cac3c4d5cdaa73705d2823b80",
+   "5e60d1bdfab77a3a121f1b9f27b2831bab04c1104fc562094e99932739af9af4",
+   "d05a5be4fc6fae42cf240873530b592b737a2cada37cc18707fde2cb9750753d",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "be39e79d91ebdf54e9794053cf69c031fd1c50c629e5b80638c09fa4e09c056d",
+   "fbace65b25bbf5ea0e89e0e640de4aab90374478834cebc0a68b3158436046f2",
+   "6e3393b9ec721ee53d3e6648929e8b4f1b06ef2eaedb1d80d3312eaaf02f0365",
+   "20ab01582f97b7ea1c535eaa849928bc6a1af9784df64f0176c07c33a6a734f5",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "a63c989ffb66222f01dbcd5ddad5794eb1b0a106ac797628c497f5b15f83cc22",
+   "97b6bb9e8156458bb1eccecffaa7c15b28f2ee6a736e655bd9e4552b677230c4",
+   "35bf3480b4e504cf2b65dbef6a35c631052fc7831a025f809b751d2e54886bd9",
+   "3a8df1c325513f46c470dda72e9c95119d435833e87322747a99936b54be78ec",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "47b4e2bfaaa59df1056bebc266fb2a31ab61af3f600ac9691f506ed242e3f063",
+   "c0180077397dbbde95272f5f19fff2043358bba20f338e9037bc377fd96ebd6d",
+   "6284a4e9d8ee78d157da7736d6efec86ca40043f03a44c800f4bfb8d155abc49",
+   "afb80a1183ecf2661529cb64e2e7afd89fd48c039d04a088c1ae158a0325bae2",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "3fe90850f5970482c9764a527ddf269eacaea28f8342e10a30cc4f54d844b0a7",
+   "ab97bebbac75838834211ad4938279b6cf12f4634dbd3f32165a8428cdab226b",
+   "610fb8a1c2197e1792920080f8e233067c4d5b433a3815214e36c26d7427e013",
+   "b6d40aa6e628169ddb7b0bb6f79611c88c45a3d8a96b10fe59ca555fe23e18da",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "4daae7c9f9e557bcf77eb898ece797ae4fd719b12e77f6cd591a23ebdae8258b",
+   "dc0f14890e7bcd23d85fdb17fe576f285cb04e365bc2978527eb33d776190a23",
+   "0bb956c13f31079066d1b1c8e125e647b0190cfd7c805ebac337218b823fe61a",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "c213a4588092838dd76efefe0327f8ea9cb0b936e93f9751a60bf8400ae6fdb5",
+   "d50d60fabe67caf0bece4244724aa0e9f2bbb477d5b8916587d93a5f6820cd49",
+   "0ec540059e1b7d29f812c936c611b3f04b0bfcd6fd81d075f149e33b817e3643",
+   "319200a973edc18896a6d798b46f8de171b257833a743b19f92f2c00d843ff52",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "1b4992f0b73aa212ba2e076e706c855bcaf66da77d540ddab6418752c0af7dbe",
+   "bbe7baaa119584ee860e947e30e0b87477bbf3d7266b7263fa9bcd8c54e77dd4",
+   "7b178c66d08e6be0047656b2d020fc14c38c0d4591b46a59828d0a98e4005832",
+   "5f6662755d9990104d898045e990e8ba682a2eb513595fcbbeed3923d278a1fb",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "5c9d55d26fd0525373af791da5e1494c070776c39770233000b0a55e9b7b00bb",
+   "68b00a686de2850b34b02f8d461cdac01b29dccf3edcadaf7efc0945bf7cb5b0",
+   "ff7db87dbe6fe974c016bbb6565db6b811267c1f5bca9caf3a3e535006a58d97",
+   "3af9d01265371edf964eeab116429323d0e8e996973de3672525f0ba8091d136",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "5a39455829f7ea26ba605c26c41ebae372fadd4ec91de91f650d287f1d5e2bf1",
+   "5abf4b1667471ca16be941f30e363950de75daad93b64729d1e45c6f771a5377",
+   "d0655e9d53f3b8372ac6d6936e7c2df8cfc038b5373c99697cc51af1ee295645",
+   "ef4cc39f46f1ad9307c486e952905155b628a1ecbf46a14630d8894d77a0301d",
+   "64777516cb411bf180b947f4c7d1c498bdb4d8463cffba6841832b5a124cf779",
+   "3bb06475fbbc54d47f0d74b65bc6bcbfed9e7e349cd4af500b912272e2fc8b0a",
+   "9eb06efb7f2b270e27d181fe44c8658a96718b62ef786a8a6efa786d38fac108",
+   "4ff23cb064f564f11bf24b2f7ad57df630b528ec73c88c18bfa5ff9fc47fb23f",
+   "1399a3de054ced06e5775133be8f1515839b4de27c797d3958e246a220be74b0",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "859a21e76df1dfb4a52d4239c7598981488a0597724b9248402c1e9b226d273f",
+   "c60152bbb3b9c30a843935c50d39b2fa6437e9b63ca56e27df82db569ae7d515",
+   "9e3b911d5abb2d0bd6e6d97a1cd6dcb90baa4d436f141fac4b9da0feeb57f29e",
+   "a60bc04a53bd29e1d50143bd78cc09bb8f40724397366b73ade54054431fd942",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "22794425c6987c6c73adcc987b578fa14ac4de3d12fcc954d4e72c7cdb2dbc62",
+   "731f45005bf440553cf36187984893a845391a7535f7c3def41dc9c8693f2727",
+   "9b43f055d55fe8ca3beb2443d6c4a241343aefe5f544064a75942c0cd8766fcc",
+   "28daa2b2523e068f42fb2c17d7cfce182d882ae74fd4182a5262159cf0f00cf1",
+   "c84348c3e5b1a99426da932a1021fb680c2cd4b217155925641d421bf5652ba7",
+   "d9f84e4d376b79bc4c2e69770d9045d7fae84d26e13c2126cc3f392d3faa3f85",
+   "a98153bf8af5b32035c1584219363cf9051498948f611ca2f813dfc0c5c652f0",
+   "f92d49214935dd6cb616d1805c2a7b4840628e7b8a6ecb6724bcc0013000cefd"
+  ]
+ },
+ "screens": [
+  {
+   "tag": "B_ready",
+   "sha256": "917be3563686b67d0f493b6ae70e202131986949b3b186e57745a4954558629f",
+   "bytes": 54215
+  }
+ ],
+ "ok": true,
+ "stages": {
+  "A_preflight": {
+   "proof": {
+    "n": 120,
+    "events": 824,
+    "initialDigest": "a0cbb9af",
+    "final": "50048480",
+    "strongSeal": true
+   },
+   "visual": {
+    "quality": "std",
+    "bars": true,
+    "log": false,
+    "engineering": false,
+    "view": "seat:W",
+    "overview": false,
+    "geometryTier": "std",
+    "portraitAtlas": 0,
+    "warbringerStatic": false,
+    "viewport": [
+     800,
+     600
+    ],
+    "canvas": [
+     800,
+     600
+    ],
+    "pixelRatio": 1,
+    "camera": {
+     "position": [
+      -72.20238468838225,
+      85.83040434767564,
+      4.4211209649716595e-15
+     ],
+     "quaternion": [
+      -0.3265055756219769,
+      -0.6272113751262499,
+      -0.3265055756219769,
+      0.62721137512625
+     ],
+     "projection": [
+      1.655700504125266,
+      0,
+      0,
+      0,
+      0,
+      2.2076006721670214,
+      0,
+      0,
+      -0.2625,
+      -0.39625000000000005,
+      -1.0253164556962024,
+      -1,
+      0,
+      0,
+      -10.126582278481013,
+      0
+     ]
+    },
+    "surface": "std",
+    "surfaceBusy": false,
+    "props": {
+     "status": "idle",
+     "count": 0
+    },
+    "sceneHigh": false,
+    "orbit": {
+     "id": "earth",
+     "wanted": "earth",
+     "tier": "std",
+     "width": 2048,
+     "busy": false,
+     "failed": false
+    }
+   },
+   "initialRender": {
+    "calls": 997,
+    "triangles": 833506,
+    "drawnUnits": 325
+   },
+   "resourceCount": 104,
+   "proofSHA": "287a52c23ea0d5fe83531ba9e536b31fc72a8daa281e5ab4e21cd5cf13e6cfe3",
+   "declaredAssetManifestSHA": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e"
+  },
+  "B_preflight": {
+   "proof": {
+    "n": 120,
+    "events": 824,
+    "initialDigest": "a0cbb9af",
+    "final": "50048480",
+    "strongSeal": true
+   },
+   "visual": {
+    "quality": "std",
+    "bars": true,
+    "log": false,
+    "engineering": false,
+    "view": "seat:W",
+    "overview": false,
+    "geometryTier": "std",
+    "portraitAtlas": 0,
+    "warbringerStatic": false,
+    "viewport": [
+     800,
+     600
+    ],
+    "canvas": [
+     800,
+     600
+    ],
+    "pixelRatio": 1,
+    "camera": {
+     "position": [
+      -72.20238468838225,
+      85.83040434767564,
+      4.4211209649716595e-15
+     ],
+     "quaternion": [
+      -0.3265055756219769,
+      -0.6272113751262499,
+      -0.3265055756219769,
+      0.62721137512625
+     ],
+     "projection": [
+      1.655700504125266,
+      0,
+      0,
+      0,
+      0,
+      2.2076006721670214,
+      0,
+      0,
+      -0.2625,
+      -0.39625000000000005,
+      -1.0253164556962024,
+      -1,
+      0,
+      0,
+      -10.126582278481013,
+      0
+     ]
+    },
+    "surface": "std",
+    "surfaceBusy": false,
+    "props": {
+     "status": "idle",
+     "count": 0
+    },
+    "sceneHigh": false,
+    "orbit": {
+     "id": "earth",
+     "wanted": "earth",
+     "tier": "std",
+     "width": 2048,
+     "busy": false,
+     "failed": false
+    }
+   },
+   "initialRender": {
+    "calls": 997,
+    "triangles": 833506,
+    "drawnUnits": 325
+   },
+   "resourceCount": 104,
+   "proofSHA": "287a52c23ea0d5fe83531ba9e536b31fc72a8daa281e5ab4e21cd5cf13e6cfe3",
+   "declaredAssetManifestSHA": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e"
+  },
+  "A_capture_reload": {
+   "proof": {
+    "n": 120,
+    "events": 824,
+    "initialDigest": "a0cbb9af",
+    "final": "50048480",
+    "strongSeal": true
+   },
+   "visual": {
+    "quality": "std",
+    "bars": true,
+    "log": false,
+    "engineering": false,
+    "view": "seat:W",
+    "overview": false,
+    "geometryTier": "std",
+    "portraitAtlas": 0,
+    "warbringerStatic": false,
+    "viewport": [
+     800,
+     600
+    ],
+    "canvas": [
+     800,
+     600
+    ],
+    "pixelRatio": 1,
+    "camera": {
+     "position": [
+      -72.20238468838225,
+      85.83040434767564,
+      4.4211209649716595e-15
+     ],
+     "quaternion": [
+      -0.3265055756219769,
+      -0.6272113751262499,
+      -0.3265055756219769,
+      0.62721137512625
+     ],
+     "projection": [
+      1.655700504125266,
+      0,
+      0,
+      0,
+      0,
+      2.2076006721670214,
+      0,
+      0,
+      -0.2625,
+      -0.39625000000000005,
+      -1.0253164556962024,
+      -1,
+      0,
+      0,
+      -10.126582278481013,
+      0
+     ]
+    },
+    "surface": "std",
+    "surfaceBusy": false,
+    "props": {
+     "status": "idle",
+     "count": 0
+    },
+    "sceneHigh": false,
+    "orbit": {
+     "id": "earth",
+     "wanted": "earth",
+     "tier": "std",
+     "width": 2048,
+     "busy": false,
+     "failed": false
+    }
+   },
+   "initialRender": {
+    "calls": 997,
+    "triangles": 833506,
+    "drawnUnits": 325
+   },
+   "resourceCount": 104,
+   "proofSHA": "287a52c23ea0d5fe83531ba9e536b31fc72a8daa281e5ab4e21cd5cf13e6cfe3",
+   "declaredAssetManifestSHA": "c8a1914ce25f42a00e2904a5a85c66e0d44c7cef73db04f3cb2166552464a68e"
+  }
+ },
+ "captures": {
+  "B_render": {
+   "valid": true,
+   "captureKind": "render-only",
+   "reason": "time-limit",
+   "checks": {
+    "prefix": {
+     "ok": true,
+     "steps": 0,
+     "expectedDigest": "a0cbb9af",
+     "actualDigest": "a0cbb9af",
+     "expectedEvents": 0,
+     "actualEvents": 0
+    },
+    "sameBeginEnd": true,
+    "rowMismatch": false,
+    "partialDraw": false,
+    "noMusic": true,
+    "modeMismatch": false,
+    "controlledStop": true
+   },
+   "exportProof": {
+    "filename": "BattleCraft_3D_FixedLab_Receipt.json",
+    "valid": true,
+    "steps": 0,
+    "rows": 5
+   }
+  },
+  "B_combined": {
+   "valid": true,
+   "captureKind": "combined",
+   "reason": "time-limit",
+   "checks": {
+    "prefix": {
+     "ok": true,
+     "steps": 8,
+     "expectedDigest": "1a3ebd8d",
+     "actualDigest": "1a3ebd8d",
+     "expectedEvents": 31,
+     "actualEvents": 31
+    },
+    "sameBeginEnd": true,
+    "rowMismatch": false,
+    "partialDraw": false,
+    "noMusic": true,
+    "modeMismatch": false,
+    "controlledStop": true
+   },
+   "exportProof": {
+    "filename": "BattleCraft_3D_FixedLab_Receipt.json",
+    "valid": true,
+    "steps": 8,
+    "rows": 3
+   }
+  },
+  "A_render": {
+   "valid": true,
+   "captureKind": "render-only",
+   "reason": "time-limit",
+   "checks": {
+    "prefix": {
+     "ok": true,
+     "steps": 0,
+     "expectedDigest": "a0cbb9af",
+     "actualDigest": "a0cbb9af",
+     "expectedEvents": 0,
+     "actualEvents": 0
+    },
+    "sameBeginEnd": true,
+    "rowMismatch": false,
+    "partialDraw": false,
+    "noMusic": true,
+    "modeMismatch": false,
+    "controlledStop": true
+   },
+   "exportProof": {
+    "filename": "BattleCraft_3D_FixedLab_Receipt.json",
+    "valid": true,
+    "steps": 0,
+    "rows": 2
+   }
+  },
+  "A_combined": {
+   "valid": true,
+   "captureKind": "combined",
+   "reason": "time-limit",
+   "checks": {
+    "prefix": {
+     "ok": true,
+     "steps": 3,
+     "expectedDigest": "3832f8fb",
+     "actualDigest": "3832f8fb",
+     "expectedEvents": 10,
+     "actualEvents": 10
+    },
+    "sameBeginEnd": true,
+    "rowMismatch": false,
+    "partialDraw": false,
+    "noMusic": true,
+    "modeMismatch": false,
+    "controlledStop": true
+   },
+   "exportProof": {
+    "filename": "BattleCraft_3D_FixedLab_Receipt.json",
+    "valid": true,
+    "steps": 3,
+    "rows": 2
+   }
+  }
+ },
+ "http": {
+  "httpA": {
+   "count": 210,
+   "denied": [],
+   "errors": []
+  },
+  "httpB": {
+   "count": 105,
+   "denied": [],
+   "errors": []
+  }
+ },
+ "fullReceiptSHA": "2d1aa8176ea8a0e99240db13216269122bc2dcc92505457cd159fb014caf23cd"
+}
