@@ -1,0 +1,18 @@
+{
+  contexts: 10000,
+  candidateComparisons: 50000,
+  kinds: [
+    'marine',        'dragoon',
+    'mutalisk',      'hydralisk',
+    'archon',        'wraith',
+    'battlecruiser', 'scout',
+    'scourge',       'zealot',
+    'firebat',       'ultralisk',
+    'guardian',      'valkyrie',
+    'warbringer',    'corsair',
+    'goliath',       'zergling'
+  ],
+  version: 79,
+  seed: '0x91ca73b',
+  mismatch: 0
+}

@@ -1,0 +1,27 @@
+{
+  "pin": "5a210bf5866ee7dc105c2c84ca8c7e11dcc1bf9b",
+  "matchedSourceModules": 38,
+  "node": "20.18.0",
+  "directContexts": 10000,
+  "directComparisons": 50000,
+  "directMismatch": 0,
+  "fixtures": 11,
+  "steps": 1320,
+  "events": 5979,
+  "candidatesEach": [
+    "enemyblock8",
+    "enemyblock32",
+    "enemyblock8_gated",
+    "enemyblock32_gated"
+  ],
+  "historicalSealsByGatedCandidate": [
+    {
+      "candidate": "enemyblock8_gated",
+      "passed": 57
+    },
+    {
+      "candidate": "enemyblock32_gated",
+      "passed": 57
+    }
+  ]
+}
