@@ -1,0 +1,326 @@
+{
+ "sourcePin": "9e79e3a779573577c837c25bc279733fe95959f6",
+ "node": "20.18.0",
+ "simGraph": [
+  {
+   "path": "dev02-four-seats/air-reroute.mjs",
+   "oid": "f2e8c51ee8b58e7cee911a849edaa2a25db2a1f3",
+   "sha256": "c0ca7e4f75cbbde7b3ae767c4ac454714202e8bdd5a1aeb429ef0fbfe8b576c4",
+   "bytes": 1493
+  },
+  {
+   "path": "dev02-four-seats/air-spacing.mjs",
+   "oid": "75cf4b411a98bd3c7fc6ac58a1bb79eeafb79b5e",
+   "sha256": "d9c203f059ea198a7bf0f243a442db8b94bc27fe93d6ba18eb8af6eacd4a6370",
+   "bytes": 3987
+  },
+  {
+   "path": "dev02-four-seats/air-spawn.mjs",
+   "oid": "fa0852faa55eff992a262eab6f537853c392cd29",
+   "sha256": "8bdaf791d4127d99870e5fefb94c82b2a50998163435eb9b2c4d9c41f5048d54",
+   "bytes": 5872
+  },
+  {
+   "path": "dev02-four-seats/arena.mjs",
+   "oid": "d71827f7980a9ead761a3c8b129748c645e2469a",
+   "sha256": "c9e03729c5e2b8fed21a690662503faef5d60d565716265324863fb66b1cd3d9",
+   "bytes": 3159
+  },
+  {
+   "path": "dev02-four-seats/bot-defense.mjs",
+   "oid": "8f0edfb0bd5041be673a2545362bcdeaa82499f6",
+   "sha256": "0a337f7de5e5a739652bd738884085ccfef250950d88b97f421ca6aeace0e289",
+   "bytes": 11087
+  },
+  {
+   "path": "dev02-four-seats/bot-special.mjs",
+   "oid": "93f2995aa3f500ad0836069a22d837fbd32896dd",
+   "sha256": "4e65f185f2f795fa6ac8f8f23584072944ee7a568f4fceb3b95973e842dce8bd",
+   "bytes": 2230
+  },
+  {
+   "path": "dev02-four-seats/building-repair.mjs",
+   "oid": "82e83d827c3eefab8d57a753afc006203e08e090",
+   "sha256": "af7fb80508a7ac29b01cc77127251f0a75a97f8673d8a6d8dca229fd3c63d843",
+   "bytes": 1447
+  },
+  {
+   "path": "dev02-four-seats/combat-phases.mjs",
+   "oid": "5c137bdc1506e4c19c3be3701d50f0469dc0fd20",
+   "sha256": "8314cafe532dd8bf97ee7baa126bb26c7e1fa42cf20f003b69c2acb72061eae5",
+   "bytes": 4056
+  },
+  {
+   "path": "dev02-four-seats/combat-reach.mjs",
+   "oid": "fef3f48f802764de4fd4e717231b2f07d7947518",
+   "sha256": "912a438ec2a48b57c52a79d45dc51497d788abd141750c9a62674b8f2ab77b2f",
+   "bytes": 11448
+  },
+  {
+   "path": "dev02-four-seats/combat.mjs",
+   "oid": "eb5fc080b9dbd183e488900c0e758e3c670c2cc7",
+   "sha256": "2654e2e42601bc454805f9ea3ac20700affccd7e3a55c534c91b1c61819d7cac",
+   "bytes": 54701
+  },
+  {
+   "path": "dev02-four-seats/defense-tower.mjs",
+   "oid": "fb2352e035d4867b1985a9025cdbe90e93821f9d",
+   "sha256": "be8d6afac7089886e545f693fcd860dea8adf4542cb7da7ea9a143d6a61aeef6",
+   "bytes": 13727
+  },
+  {
+   "path": "dev02-four-seats/expansion-weapons.mjs",
+   "oid": "b6c7d42d7253fa43ffa1ab3229099191dd39e88a",
+   "sha256": "80c7a22b858b6ce6ed527cb2612a607fdcc6f7e15009fb361084456c992cbde4",
+   "bytes": 4610
+  },
+  {
+   "path": "dev02-four-seats/ground-occupancy.mjs",
+   "oid": "1a36e823615563e47786595910e383e9b14644d1",
+   "sha256": "3ca87caa2f39e902aafe997dc10ba539d2e399413468a4914bde52521353e72b",
+   "bytes": 20796
+  },
+  {
+   "path": "dev02-four-seats/halo-air-finder.mjs",
+   "oid": "2e0612914e25cc9251386dabf52f7b989ccd6863",
+   "sha256": "fba1b99d139b382895457ed12692a0dc18589736225523822114e449f8e41347",
+   "bytes": 537
+  },
+  {
+   "path": "dev02-four-seats/halo-cap.mjs",
+   "oid": "21d548a0329488d14e92b11f0a25b5705e0a1887",
+   "sha256": "fa32a771f0f31acc19a5961fb31ec17e2020acafb079e7acf681dd2986e22401",
+   "bytes": 2363
+  },
+  {
+   "path": "dev02-four-seats/motion.mjs",
+   "oid": "1dec39eb0cc68b6f7994d7eb77cfecce183d933f",
+   "sha256": "4ec30376486f083397992ab0928da3129efb042a64a8c6819bd3bfd87becc446",
+   "bytes": 5160
+  },
+  {
+   "path": "dev02-four-seats/new-shop-trio-stats.mjs",
+   "oid": "df57a71d8da6480bcc78f753921eee3caeeb3630",
+   "sha256": "6401388f41cc3d4905e5b56e70c7908437cbe6ed612a84df52564115999fcdbf",
+   "bytes": 2140
+  },
+  {
+   "path": "dev02-four-seats/pixel-coherence.mjs",
+   "oid": "de23a05badd1b89f1c0c1285afa56721c63ef628",
+   "sha256": "110cd3ae66c1f3cc7eb0defe5a9adcf11abafe973e3d31e151dcc5cab10c4088",
+   "bytes": 126
+  },
+  {
+   "path": "dev02-four-seats/probe-income-curve.mjs",
+   "oid": "f0fbab020fc444eaad442393ef20806548fcd0ea",
+   "sha256": "07cd797f59d10e92a9db41ca2f770e1234d6dee10ec216408c979ed311e26251",
+   "bytes": 11270
+  },
+  {
+   "path": "dev02-four-seats/roster.mjs",
+   "oid": "465618cf8b2c235769b09194607e00fc3033c5de",
+   "sha256": "fcf16b3fff26613470f4ea411828a81bf91ce4bb8d1723653c538407ab8fbb59",
+   "bytes": 11413
+  },
+  {
+   "path": "dev02-four-seats/scarab-contact.mjs",
+   "oid": "8d7c4fa8d0c80c3231e571e67b602957549ee13b",
+   "sha256": "3f12ab100e53b1fed9c62c07eab418522936e9da6518e5915905889aec2f8eee",
+   "bytes": 1469
+  },
+  {
+   "path": "dev02-four-seats/scarab-prediction.mjs",
+   "oid": "6be7b7401aa38fae379f45814d1adbf683537b50",
+   "sha256": "35fa7b4be2570ea99b0bd4b2d1cffac0e3fd588066c640e046ae89904d472b09",
+   "bytes": 3091
+  },
+  {
+   "path": "dev02-four-seats/scarab-routing.mjs",
+   "oid": "80594f5b59357bac8c846d797a6321dacea6b9fd",
+   "sha256": "02c41f45d8a242a978e95a1174e104dfdfc44aed18ed34112024743208602e1b",
+   "bytes": 5137
+  },
+  {
+   "path": "dev02-four-seats/scourge-pursuit.mjs",
+   "oid": "ffa17fee5669dc3020bac6a96b1d5ee27b2ae97e",
+   "sha256": "3a519d78e431016369a7bc99412c0c2ebc682a84bb47bc6302360fe968d11be7",
+   "bytes": 4477
+  },
+  {
+   "path": "dev02-four-seats/shop-retreat.mjs",
+   "oid": "c3c4fd24765703001cdfd251ddaaf655c8e53103",
+   "sha256": "5c7159d597f3c987bbd5b48075e60740cdac3234209e6a673c9f874f6fb0b63c",
+   "bytes": 2526
+  },
+  {
+   "path": "dev02-four-seats/shop-trio-layout.mjs",
+   "oid": "e65ff29ccf7922ecccd300d489492913e8ef6e9c",
+   "sha256": "f315e7caee2b772d54dac13551d1cc0b3ced059b991467a3c5a1aa42caa2e496",
+   "bytes": 2026
+  },
+  {
+   "path": "dev02-four-seats/sim.mjs",
+   "oid": "1c3678100e16bf15b87aa0cf27fb89fd27ee98ff",
+   "sha256": "49a2194999dcf34d7e3ec4383305c0fcd5c724162d592bdeb8b5c3e8626f04c7",
+   "bytes": 59567
+  },
+  {
+   "path": "dev02-four-seats/source-attack-cadence.mjs",
+   "oid": "c46b93cfef91bb3ea9fbb4327b417943831bef05",
+   "sha256": "297275a4746cbb7b698b5c0aa5c652a1829df9f74a9856b3add419d62e20d392",
+   "bytes": 1909
+  },
+  {
+   "path": "dev02-four-seats/source-regeneration.mjs",
+   "oid": "7ba327c578019d99ce304c46f41af3ca4f0fdb6a",
+   "sha256": "28937f4b2b9e53300de181c364e7c8e198d9072277211169d4e65300a5ed6a64",
+   "bytes": 645
+  },
+  {
+   "path": "dev02-four-seats/source-rocket-motion.mjs",
+   "oid": "e525fce63d47522310d463dbbeb9b77aed8b65b2",
+   "sha256": "328c4e329484a1ac827d14d20a5618c58379a4b276d2b8e765f97eb81fd57986",
+   "bytes": 2951
+  },
+  {
+   "path": "dev02-four-seats/special-powers.mjs",
+   "oid": "1c0ed6c28e2e07c750c64f5f3d57df0aaf8c247f",
+   "sha256": "61f2ce3f906b04acf740b973a9f1c08a4a7c7a7fc6b979a9b07849a4046c9cbb",
+   "bytes": 4433
+  },
+  {
+   "path": "dev02-four-seats/speed-base-layout.mjs",
+   "oid": "60064f831f974e3013f2fac73c152bc35d471ae1",
+   "sha256": "213abfec1410904017f6ebe5806e2829931c868725dc94761079dfec9ca83591",
+   "bytes": 1334
+  },
+  {
+   "path": "dev02-four-seats/speed-combat-stats.mjs",
+   "oid": "e24465ccc32c71f809687ef71cb3b5d69f5aff20",
+   "sha256": "adecea92126858f4fa4617fd6aa8eed44090656269c15fa4ce785912598355c6",
+   "bytes": 4314
+  },
+  {
+   "path": "dev02-four-seats/speed-fixed-defense.mjs",
+   "oid": "e531875e04fc95ee59d49bf71d9d25c25b7038f1",
+   "sha256": "40363e823660475fe80272e2ab17606a1c95b2a624e24734ad84ca4abd68e7ff",
+   "bytes": 683
+  },
+  {
+   "path": "dev02-four-seats/speed-offers.mjs",
+   "oid": "b370b19e273f3b6079212de2da7f51a913a9794e",
+   "sha256": "1cc66e8feecdac93a8a7d7a77d2dd02c26532f9d27c17d21dd2672284dfd4d13",
+   "bytes": 1635
+  },
+  {
+   "path": "dev02-four-seats/speed-scarab-refill.mjs",
+   "oid": "3a7d69672d7aab8e42bc6673ffd8783a889fd5d1",
+   "sha256": "271aaa76649d66fd32350b99697212242e46810a9f51a02276bc928d8e21de70",
+   "bytes": 1268
+  },
+  {
+   "path": "dev02-four-seats/weapon-delivery.mjs",
+   "oid": "534a962609071aee4583bffe823612b384200afa",
+   "sha256": "a2164519b97f52cfd40ed3aa3d60799b895a336791e46295337deffd4b0989a1",
+   "bytes": 13379
+  },
+  {
+   "path": "dev05-layout/layout.mjs",
+   "oid": "d937ea52e87e3e3ed3a6740a2bc9bbeddfc2fd21",
+   "sha256": "502071f5e3a5a78b72f702336c401cd16f6f6846a74b1cce123ae75be0afc9e0",
+   "bytes": 9907
+  }
+ ],
+ "fixtures": [
+  {
+   "file": "F79_seed193_natural_26146_live1500.v8.gz",
+   "sha256_gzip": "8e11c3e9bd2594dee03c9d5ddb28e0c746d7355fe7d81bde5ea19937d9f36959",
+   "bytes": 95860
+  },
+  {
+   "file": "holdout-seed20270101.v8.gz",
+   "sha256_gzip": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+   "bytes": 24168
+  },
+  {
+   "file": "v678_legal300.v8.gz",
+   "sha256_gzip": "826687373ef78f3fe0189815550ad5b89ef8bb1b9f10316c3f2d7771b03d1a1b",
+   "bytes": 16534
+  },
+  {
+   "file": "v678_legal600.v8.gz",
+   "sha256_gzip": "1cc57db9656b78e96811522b941a6c93759f6f41811bd77e426e6948c1b55daa",
+   "bytes": 33659
+  },
+  {
+   "file": "v678_legal900.v8.gz",
+   "sha256_gzip": "fa6fab7a857b475318b25ffb7c99d412869c3e95cce82dd54c8dab602cf9677b",
+   "bytes": 51763
+  },
+  {
+   "file": "v678_mixedLegal1200.v8.gz",
+   "sha256_gzip": "d79059825048da26a6146fcc03cf19b24d5cbac42226938facea8ee065402c8e",
+   "bytes": 70406
+  },
+  {
+   "file": "v678_mixedLegal300.v8.gz",
+   "sha256_gzip": "276b5a6ba310395319a4b2ed6ccddc0c5d27a480293fce1d2593158b39c7bb17",
+   "bytes": 15974
+  },
+  {
+   "file": "v678_mixedLegal600.v8.gz",
+   "sha256_gzip": "526c88ea63e079df0faf92bbb824d012b00964f1054f52a5c09b8069e585c0be",
+   "bytes": 32270
+  },
+  {
+   "file": "v678_mixedLegal900.v8.gz",
+   "sha256_gzip": "60fa243d86f15c6f838c9a61dd9587b380a88b74801c7acef9ce4938d9569645",
+   "bytes": 51758
+  },
+  {
+   "file": "v678_natural1200.v8.gz",
+   "sha256_gzip": "c8cb8ee48d87adbe9b68128af6423375c8adb27bd955fa805a93f07f57dafe27",
+   "bytes": 19254
+  },
+  {
+   "file": "v678_natural250.v8.gz",
+   "sha256_gzip": "778e89c6398a45713c4ba9dd2ed086e4e3b1da01cfee3c4a82bb6828fc479e6a",
+   "bytes": 3287
+  },
+  {
+   "file": "v678_natural4000.v8.gz",
+   "sha256_gzip": "0900df07c39c1cf62608f2c6f5b847a9c31b9ee71c06da7c224f333294b118cc",
+   "bytes": 21285
+  },
+  {
+   "file": "v678_natural6100.v8.gz",
+   "sha256_gzip": "c2381e12baad02e52343629118e71817f14f5ebd45a7033c7f3f564452068a76",
+   "bytes": 32182
+  },
+  {
+   "file": "v678_natural97late25000.v8.gz",
+   "sha256_gzip": "fee2945830b7990082baca99f6bf83220ed96a91a3d526cb54b17894e668ae24",
+   "bytes": 75084
+  },
+  {
+   "file": "v678_priorLegal300.v8.gz",
+   "sha256_gzip": "b00222be7384d34e000f8db7b36a293fad09738fb98eb2faf50d727234904f33",
+   "bytes": 17060
+  },
+  {
+   "file": "v678_priorLegal400.v8.gz",
+   "sha256_gzip": "549f01af93aab3d5806cd19e4d5b55c47df99600be80a70b68c76caf6e68fc77",
+   "bytes": 23062
+  },
+  {
+   "file": "v678_priorLegal600.v8.gz",
+   "sha256_gzip": "b7398e16cf11d3c214c8b3f134e9b29a204f8d551dfe8c93533f5778a161d3c9",
+   "bytes": 34954
+  },
+  {
+   "file": "v678_priorLegal900.v8.gz",
+   "sha256_gzip": "3830e8a8c00bb021d586d464626bfcb6413cee868287adb671229bec86430a2a",
+   "bytes": 51499
+  }
+ ]
+}

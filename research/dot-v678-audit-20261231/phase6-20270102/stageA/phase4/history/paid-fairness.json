@@ -1,0 +1,291 @@
+{
+  "node": "v20.18.0",
+  "engine": "phase4/witness",
+  "checks": "Initial + each step: per-seat conservation, seat pending = wave member count, global uniqueness among active and pending",
+  "rows": [
+    {
+      "fixture": "F79_seed193_natural_26146_live1500",
+      "startTick": 26146,
+      "endTick": 26266,
+      "timesteps": 120,
+      "initialUnits": 1500,
+      "finalUnits": 1506,
+      "start": {
+        "N": {
+          "paid": 4869,
+          "deployed": 4869,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 4083,
+          "deployed": 4083,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 2422,
+          "deployed": 2411,
+          "pending": 11,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 2469,
+          "deployed": 2469,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "end": {
+        "N": {
+          "paid": 4881,
+          "deployed": 4881,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 4095,
+          "deployed": 4095,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 2422,
+          "deployed": 2412,
+          "pending": 10,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 2481,
+          "deployed": 2481,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "peakPending": 11,
+      "maxPendingBySeat": {
+        "N": 0,
+        "W": 0,
+        "S": 11,
+        "E": 0
+      },
+      "seatLedgerChecks": 484,
+      "failed": 0,
+      "events": 330,
+      "finalDigest": "af30b71b"
+    },
+    {
+      "fixture": "v678_mixedLegal1200",
+      "startTick": 2908,
+      "endTick": 3028,
+      "timesteps": 120,
+      "initialUnits": 1201,
+      "finalUnits": 1050,
+      "start": {
+        "N": {
+          "paid": 384,
+          "deployed": 384,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 348,
+          "deployed": 348,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 384,
+          "deployed": 384,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 280,
+          "deployed": 280,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "end": {
+        "N": {
+          "paid": 384,
+          "deployed": 384,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 348,
+          "deployed": 348,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 384,
+          "deployed": 384,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 280,
+          "deployed": 280,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "peakPending": 0,
+      "maxPendingBySeat": {
+        "N": 0,
+        "W": 0,
+        "S": 0,
+        "E": 0
+      },
+      "seatLedgerChecks": 484,
+      "failed": 0,
+      "events": 1203,
+      "finalDigest": "2da650fe"
+    },
+    {
+      "fixture": "v678_legal900",
+      "startTick": 5696,
+      "endTick": 5816,
+      "timesteps": 120,
+      "initialUnits": 929,
+      "finalUnits": 837,
+      "start": {
+        "N": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "end": {
+        "N": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 240,
+          "deployed": 240,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "peakPending": 0,
+      "maxPendingBySeat": {
+        "N": 0,
+        "W": 0,
+        "S": 0,
+        "E": 0
+      },
+      "seatLedgerChecks": 484,
+      "failed": 0,
+      "events": 766,
+      "finalDigest": "7a90c9f4"
+    },
+    {
+      "fixture": "v678_natural97late25000",
+      "startTick": 25000,
+      "endTick": 25120,
+      "timesteps": 120,
+      "initialUnits": 1169,
+      "finalUnits": 1165,
+      "start": {
+        "N": {
+          "paid": 2191,
+          "deployed": 2191,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 2541,
+          "deployed": 2541,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 3477,
+          "deployed": 3477,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 2046,
+          "deployed": 2046,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "end": {
+        "N": {
+          "paid": 2191,
+          "deployed": 2191,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "W": {
+          "paid": 2553,
+          "deployed": 2553,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "S": {
+          "paid": 3489,
+          "deployed": 3489,
+          "pending": 0,
+          "forfeit": 0
+        },
+        "E": {
+          "paid": 2046,
+          "deployed": 2046,
+          "pending": 0,
+          "forfeit": 0
+        }
+      },
+      "peakPending": 0,
+      "maxPendingBySeat": {
+        "N": 0,
+        "W": 0,
+        "S": 0,
+        "E": 0
+      },
+      "seatLedgerChecks": 484,
+      "failed": 0,
+      "events": 345,
+      "finalDigest": "107fc75d"
+    }
+  ]
+}

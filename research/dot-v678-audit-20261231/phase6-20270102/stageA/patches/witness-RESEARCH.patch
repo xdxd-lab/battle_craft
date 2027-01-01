@@ -1,0 +1,97 @@
+--- a/dev02-four-seats/combat.mjs
++++ b/dev02-four-seats/combat.mjs
+@@ -808,7 +808,7 @@
+   const units = state.units;
+   const groundIntents = [];
+   const escapeGrid=frames && state.version>=TOWER_ESCAPE_VERSION && units.some(u=>u.hp>0&&!KINDS[u.kind].air)
+-    ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:true,escapePurchased:true})) : null;
++    ? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:true,escapePurchased:true}),state.version===79) : null;
+   units.forEach((u, i) => {
+     const p = plan[i];
+     let x = u.x, z = u.z; const n = dist(p.mx, p.mz, 0, 0);
+@@ -861,7 +861,7 @@
+     // all web ticks, and the historical <=7 branch does not gain motion state.
+     if (frames && u.motion && (Math.abs(p.to[0] - x) > 1e-8 || Math.abs(p.to[1] - z) > 1e-8)) u.motion.speed = 0;
+   });
+-  const ground = groundIntents.length ? (escapeGrid ?? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM}))).resolve(groundIntents,frame) : null;
++  const ground = groundIntents.length ? (escapeGrid ?? createGroundOccupancy(units,dim,R,fixedGroundBuildings(state,dim,{includePurchased:state.version>=PAID_TOWER_GROUND_SOLID_FROM}),state.version===79)).resolve(groundIntents,frame) : null;
+   units.forEach((u, i) => {
+     const q = ground?.get(u.id);
+     if (!q) { [u.x, u.z] = plan[i].to; }
+--- a/dev02-four-seats/sim.mjs
++++ b/dev02-four-seats/sim.mjs
+@@ -506,7 +506,7 @@
+     return drafts.map(()=>null);
+   // In legacy formats do not spend, increment serials or start the cooldown when the whole wave
+   // cannot fit. Since seats are visited in order, earlier successful waves reserve their own space.
+-  const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}));
++  const occupancy = createGroundOccupancy(blockers,dim,RULES,fixedGroundBuildings(state,dim,{includePurchased:state.version>=SHOP_TRIO_CALIBRATION_VERSION}),state.version===79);
+   let spots = partial ? null : occupancy.reserveWave(drafts);
+   if (!spots && state.version>=RESERVE_SPAWN_VERSION) {
+     // Only after normal placement fails: try a short strip toward this
+--- a/dev02-four-seats/ground-occupancy.mjs
++++ b/dev02-four-seats/ground-occupancy.mjs
+@@ -133,10 +133,12 @@
+ ];
+ // New positions are private. Callers choose which actually apply; for simultaneous
+ // resolution they must apply the whole returned batch, not just winners.
+-export function createGroundOccupancy(units, dim, rules, buildings=[]) {
++export function createGroundOccupancy(units, dim, rules, buildings=[], reuseWitness=false) {
+   const terrain = createGroundTerrain(dim,rules), cells = new Map(), bodies = new Map();
+   const local=!!dim.sourceLocalCollision;
+-  let moving=null;
++  let moving=null, witnessFor=null, witness=null;
++  let witnessCX=0,witnessCZ=0;
++
+   const usedShape = u => u.shape ?? movementExtents(u.kind,dim);
+   const unitMax = dim.speedRoadRatio ? (dim.meleeTrio ? 19.5*SPEED_WEB_PX : MAX_RATIO_EXTENT) : dim.dragoonLaneClearance ? Math.max(MAX_EXTENT,...movementExtents('dragoon',dim)) : MAX_EXTENT;
+   const maxExtent = buildings.reduce((max,b)=>Math.max(max,...b.shape),unitMax);
+@@ -146,6 +148,7 @@
+     ? (cx + 256) * 512 + (cz + 256) : `${cx},${cz}`;
+   const at = (x,z) => key(Math.floor(x/CELL),Math.floor(z/CELL));
+   function put(u) {
++    witness=null;
+     const body = { id:u.id, x:u.x, z:u.z, kind:u.kind, shape:usedShape(u) };
+     if(local && u.team!=null && !u.shape) {body.team=u.team; body.wait=u.motion?.localWait;}
+     if (bodies.has(body.id)) throw new RangeError(`Duplicate ground id: ${body.id}`);
+@@ -157,26 +160,37 @@
+     return body;
+   }
+   function leaveCell(u) {
++    witness=null;
+     const index = at(u.x,u.z), cell = cells.get(index);
+     cell.delete(u); if (!cell.size) cells.delete(index);
+   }
+   function insertCell(u,x,z) {
++    witness=null;
+     const index = at(x,z);
+     if (!cells.has(index)) cells.set(index,new Set());
+     cells.get(index).add(u);
+   }
+   function change(u,x,z) {
++    witness=null;
+     if (at(u.x,u.z) !== at(x,z)) { leaveCell(u); insertCell(u,x,z); }
+     u.x=x; u.z=z;
+   }
+   function blocked(m,x,z,dx,dz,envelope,identify=false,ignore=null) {
+     let hit=null;
+     const [l,t,r,b] = envelope;
+-    for (let cx=Math.floor((l-maxExtent)/CELL); cx<=Math.floor((r+maxExtent)/CELL); cx++)
+-      for (let cz=Math.floor((t-maxExtent)/CELL); cz<=Math.floor((b+maxExtent)/CELL); cz++) {
++    const x0=Math.floor((l-maxExtent)/CELL), x1=Math.floor((r+maxExtent)/CELL);
++    const z0=Math.floor((t-maxExtent)/CELL), z1=Math.floor((b+maxExtent)/CELL);
++    if(reuseWitness&&!identify&&witness&&witnessFor===m&&witness!==ignore&&
++       witnessCX>=x0&&witnessCX<=x1&&witnessCZ>=z0&&witnessCZ<=z1&&crosses(m,x,z,dx,dz,witness))
++      return true;
++    for (let cx=x0; cx<=x1; cx++)
++      for (let cz=z0; cz<=z1; cz++) {
+         const cell = cells.get(key(cx,cz));
+         if (cell) for (const u of cell) if (u !== m && u !== ignore && crosses(m,x,z,dx,dz,u)) {
+-          if(!identify || hit)return true; // ambiguous pile-up: keep established steering
++          if(!identify || hit){
++            if(reuseWitness&&!identify){witness=u;witnessFor=m;witnessCX=cx;witnessCZ=cz;}
++            return true;
++          } // ambiguous pile-up: keep established steering
+           hit=u;
+         }
+       }
