@@ -1,0 +1,60 @@
+{
+  "node": "v20.18.0",
+  "htmlSHA256": "7875c3236fc33845b72e0ddd2b0bf25617f364b5c9636e6ea110cb9a295b76c4",
+  "workerSHA256": [
+    "12d0d65de396bdd313452f101e386bc6d91bbb83606236ff456dd04c94bea716",
+    "8247fe82941e2a6dde1348004b98567ee1767bce3856e7e110c1c12502c2bfd9"
+  ],
+  "receipts": [
+    {
+      "v": 18,
+      "digest": "fec3bf70",
+      "old": {
+        "ok": true,
+        "version": 18,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "fec3bf70",
+        "actual": "fec3bf70",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 18,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "fec3bf70",
+        "actual": "fec3bf70",
+        "winner": null
+      }
+    },
+    {
+      "v": 79,
+      "digest": "4b0fdb31",
+      "old": {
+        "ok": true,
+        "version": 79,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "4b0fdb31",
+        "actual": "4b0fdb31",
+        "winner": null
+      },
+      "new": {
+        "ok": true,
+        "version": 79,
+        "seed": 17,
+        "ticks": 901,
+        "expected": "4b0fdb31",
+        "actual": "4b0fdb31",
+        "winner": null
+      }
+    },
+    {
+      "reject": "json"
+    },
+    {
+      "reject": "ticks"
+    }
+  ]
+}

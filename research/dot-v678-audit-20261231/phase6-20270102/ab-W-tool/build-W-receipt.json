@@ -1,0 +1,38 @@
+{
+  "toolSHA256": "7875c3236fc33845b72e0ddd2b0bf25617f364b5c9636e6ea110cb9a295b76c4",
+  "bytes": 1720769,
+  "fixtures": [
+    {
+      "id": "929",
+      "file": "v678_legal900.v8.gz",
+      "sourceSHA": "fa6fab7a857b475318b25ffb7c99d412869c3e95cce82dd54c8dab602cf9677b",
+      "portableSHA": "c7af44022c876e6d7e00b78b29e690d600c33e325b013156c01b6d6de240c9f2",
+      "initialDigest": "57c65f7a",
+      "commands": 4
+    },
+    {
+      "id": "1201",
+      "file": "v678_mixedLegal1200.v8.gz",
+      "sourceSHA": "d79059825048da26a6146fcc03cf19b24d5cbac42226938facea8ee065402c8e",
+      "portableSHA": "f37d318bb0df62c3d2efb8e14307f3bbb0eaa03ef76e9ecda8386aecc6eeccb2",
+      "initialDigest": "ee3fc75b",
+      "commands": 4
+    },
+    {
+      "id": "1500",
+      "file": "F79_seed193_natural_26146_live1500.v8.gz",
+      "sourceSHA": "8e11c3e9bd2594dee03c9d5ddb28e0c746d7355fe7d81bde5ea19937d9f36959",
+      "portableSHA": "ea31ff23717a67120df0c9580d34f7bc1651b54c9e48ccde371a53c16096b179",
+      "initialDigest": "82ce1060",
+      "commands": 0
+    },
+    {
+      "id": "325",
+      "file": "holdout-seed20270101.v8.gz",
+      "sourceSHA": "b5001ca516264f056a52a0c0376a28fc8ec03ba2cb2f9db03a0ddd4f0b792bec",
+      "portableSHA": "6fcb7e941661922c7c1448df750fdb4cfe19e23efd0b587047b6f3bbedc1d33a",
+      "initialDigest": "a0cbb9af",
+      "commands": 0
+    }
+  ]
+}

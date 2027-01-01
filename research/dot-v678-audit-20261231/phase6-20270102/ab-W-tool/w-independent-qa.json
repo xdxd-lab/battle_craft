@@ -1,0 +1,218 @@
+{
+  "tool": "BC-pinned-AB-W-1.0",
+  "scope": "Original W witness (not G4), unreleased research diagnostic only",
+  "finalHTML": {
+    "name": "BattleCraft_679_vs_W_研究診斷.html",
+    "bytes": 1720769,
+    "sha256": "7875c3236fc33845b72e0ddd2b0bf25617f364b5c9636e6ea110cb9a295b76c4"
+  },
+  "sourceAudit": {
+    "unchangedFiles": 100,
+    "changedOnly": {
+      "ground-occupancy.mjs": "d0439f5114d0f8f605ae1d1226946701d2568b18295bf38f1afdde7ba159fd44",
+      "sim.mjs": "239af79d70320fc9171fd9a9c30ab052b079fd47cecc4ad8a314acfb08bd9163",
+      "combat.mjs": "dc59ac6841a998107afd113cfff79761c6bb317956dd59d7a8d95dca5b2965a8"
+    },
+    "equalToOriginalWSource": true,
+    "stockWorkerSha256": "12d0d65de396bdd313452f101e386bc6d91bbb83606236ff456dd04c94bea716",
+    "wWorkerSha256": "8247fe82941e2a6dde1348004b98567ee1767bce3856e7e110c1c12502c2bfd9",
+    "checkedOriginalWPatchSha256": "f7863a8f41c39fe3b194f3f135d32c387cfdb96f9af1c250585a4bd3b2bb61b2",
+    "originalPin": "9e79e3a779573577c837c25bc279733fe95959f6"
+  },
+  "node20": {
+    "toolSHA256": "7875c3236fc33845b72e0ddd2b0bf25617f364b5c9636e6ea110cb9a295b76c4",
+    "engine": "v20.18.0",
+    "pins": {
+      "baseline": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "candidate": "W research (not deployed)",
+      "candidateBase": "9e79e3a779573577c837c25bc279733fe95959f6",
+      "candidatePatchSHA256": "f7863a8f41c39fe3b194f3f135d32c387cfdb96f9af1c250585a4bd3b2bb61b2",
+      "format": 79,
+      "buildNode": "v20.18.0"
+    },
+    "results": [
+      {
+        "id": "929",
+        "ticks": 120,
+        "events": 766,
+        "start": 5696,
+        "end": 5816,
+        "final": "7a90c9f4",
+        "units": 837,
+        "stateSHA": "3a6bb6eb6bc9dec551020ad123d7cd5d11797599eeda35d13000f71328921a26",
+        "wall": 8582.517527
+      },
+      {
+        "id": "1201",
+        "ticks": 120,
+        "events": 1203,
+        "start": 2908,
+        "end": 3028,
+        "final": "2da650fe",
+        "units": 1050,
+        "stateSHA": "a612996068c26524c145e906d98b960db7251ffc868a31f65b51817c95387af8",
+        "wall": 21458.131759
+      },
+      {
+        "id": "1500",
+        "ticks": 120,
+        "events": 330,
+        "start": 26146,
+        "end": 26266,
+        "final": "af30b71b",
+        "units": 1506,
+        "stateSHA": "962f9784629f97982572d9919005da2a2681832f58dd52b3a340e836fdeefecd",
+        "wall": 24468.633411
+      },
+      {
+        "id": "325",
+        "ticks": 120,
+        "events": 824,
+        "start": 6000,
+        "end": 6120,
+        "final": "ece34a56",
+        "units": 322,
+        "stateSHA": "936cb6e8d30d5a3ba28a8b2595c190db258eccf1466b8c8a8cd2749307ebb107",
+        "wall": 5071.037644000004
+      }
+    ],
+    "verified480Steps3123OrderedEvents": true,
+    "checks": [
+      "worker and fixture SHA integrity",
+      "complete state and ordered events deep strict and JSON equality",
+      "every step digest equality"
+    ]
+  },
+  "chrome159": {
+    "init": {
+      "loaded": true,
+      "fixtureInfo": [
+        [
+          "929",
+          5696,
+          929,
+          "57c65f7a"
+        ],
+        [
+          "1201",
+          2908,
+          1201,
+          "ee3fc75b"
+        ],
+        [
+          "1500",
+          26146,
+          1500,
+          "82ce1060"
+        ],
+        [
+          "325",
+          6000,
+          325,
+          "a0cbb9af"
+        ]
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "extent": 390,
+      "resources": []
+    },
+    "low": {
+      "integrity": "embedded SHA256 matched",
+      "parity": {
+        "n": 120,
+        "events": 824,
+        "final": "50048480",
+        "eventStreamFNV": "f9c47073",
+        "prefixParity": "full deep state + JSON + ordered events"
+      },
+      "summary": [
+        {
+          "fixture": "325 兵・低負載留出",
+          "mode": "micro",
+          "completedRounds": 1,
+          "framePrefixComparable": true,
+          "stepGain": -32.77238403458303,
+          "stepAA": 13.613807982572856,
+          "positiveRounds": 0,
+          "clear": false,
+          "fpsGain": null,
+          "fpsAA": null,
+          "missingImprovement": null,
+          "A": {
+            "step": 7.724999999992239,
+            "p95": 16.850000000093132,
+            "p99": 24.799999999813735,
+            "fps": null,
+            "frame95": null,
+            "frame99": null,
+            "slow": null,
+            "draw": null,
+            "missing": null,
+            "maxDebt": null
+          },
+          "B": {
+            "step": 10.256666666661234,
+            "p95": 21.399999999906868,
+            "p99": 38.200000000186265,
+            "fps": null,
+            "frame95": null,
+            "frame99": null,
+            "slow": null,
+            "draw": null,
+            "missing": null,
+            "maxDebt": null
+          }
+        }
+      ]
+    },
+    "directParity": {
+      "929": {
+        "n": 120,
+        "events": 766,
+        "final": "56a9a583",
+        "eventStreamFNV": "46c8a6f0",
+        "prefixParity": "full deep state + JSON + ordered events"
+      },
+      "1201": {
+        "n": 120,
+        "events": 1203,
+        "final": "e4076408",
+        "eventStreamFNV": "035ac131",
+        "prefixParity": "full deep state + JSON + ordered events"
+      },
+      "1500": {
+        "n": 120,
+        "events": 330,
+        "final": "c88b38d9",
+        "eventStreamFNV": "91b3104a",
+        "prefixParity": "full deep state + JSON + ordered events"
+      }
+    },
+    "export": {
+      "schema": "BC-pinned-AB-W-1.0",
+      "trials": 3,
+      "complete": true
+    },
+    "copyHead": "BattleCraft v6-79 vs W（未發布）本機診斷結果（非正式 3D FPS）",
+    "cancel": {
+      "complete": false,
+      "error": "使用者取消"
+    },
+    "errors": [],
+    "resources": [],
+    "version": "159.0.8154.112",
+    "environment": "Linux headless file://; viewport emulation only, not handset",
+    "verified480Steps3123OrderedEvents": true,
+    "cleanExit": true,
+    "checks": "325 UI micro trial and direct full state/events equality for three high-unit fixtures, plus export, copy, cancel. No high-pressure timing."
+  },
+  "knownLimits": [
+    "Same engine parity only; cross-engine issue #76 persists.",
+    "No formal game modification, no private replay embedded, no network request or commercial assets/music.",
+    "One 325-unit micro UI trial not performance evidence; apparent -32.8% step saving is exploratory only. Original W prior 1500-unit controlled four-pair result median 11.0% CPU saving, other loads unstable, not generalized, not game FPS.",
+    "No Q or G4 combined; W is original witness only."
+  ]
+}
