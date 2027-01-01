@@ -1,0 +1,193 @@
+{
+  "engine": "node v24.24.0 V8 13.6.233.17-node.66 linux x64",
+  "bundleSha256": "1355a29af4014e353ffef4ad255cf83cb3be2f419e62c974b26747d8fdefba9b",
+  "tests": [
+    {
+      "name": "zero",
+      "ticks": 0,
+      "digest": "eba1a593",
+      "eventDigest": "741638a5",
+      "count": 0,
+      "marks": 0,
+      "progress": [],
+      "types": {}
+    },
+    {
+      "name": "one",
+      "ticks": 1,
+      "digest": "669b9cc8",
+      "eventDigest": "720cc6c3",
+      "count": 1,
+      "marks": 0,
+      "progress": [],
+      "types": {
+        "start": 1
+      }
+    },
+    {
+      "name": "legacy",
+      "ticks": 65,
+      "digest": "8e96b191",
+      "eventDigest": "720cc6c3",
+      "count": 1,
+      "marks": 2,
+      "progress": [
+        32,
+        64
+      ],
+      "types": {
+        "start": 1
+      }
+    },
+    {
+      "name": "paid-and-combat",
+      "ticks": 901,
+      "digest": "22c4bc99",
+      "eventDigest": "ad974428",
+      "count": 192,
+      "marks": 30,
+      "progress": [
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        224,
+        256,
+        288,
+        320,
+        352,
+        384,
+        416,
+        448,
+        480,
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        800,
+        832,
+        864,
+        896
+      ],
+      "types": {
+        "start": 1,
+        "enter": 16,
+        "wait": 25,
+        "buy": 24,
+        "leave": 14,
+        "death": 112
+      }
+    },
+    {
+      "name": "same-tick-toggle",
+      "ticks": 300,
+      "digest": "1ceb17ce",
+      "eventDigest": "720cc6c3",
+      "count": 1,
+      "marks": 10,
+      "progress": [
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        224,
+        256,
+        288
+      ],
+      "types": {
+        "start": 1
+      }
+    },
+    {
+      "name": "long-idle",
+      "ticks": 54001,
+      "digest": "d26e8047",
+      "eventDigest": "720cc6c3",
+      "count": 1,
+      "marks": 1800,
+      "progress": [
+        4096,
+        8192,
+        12288,
+        16384,
+        20480,
+        24576,
+        28672,
+        32768,
+        36864,
+        40960,
+        45056,
+        49152,
+        53248
+      ],
+      "types": {
+        "start": 1
+      }
+    }
+  ],
+  "boundary": [
+    {
+      "ticks": 54001,
+      "stock": "ticks",
+      "noOpt": "ticks",
+      "explicit": "d26e8047",
+      "engineMismatch": "engine"
+    },
+    {
+      "ticks": 54000,
+      "stock": "bc39c050"
+    }
+  ],
+  "errors": [
+    [
+      "malformed",
+      "json"
+    ],
+    [
+      "unknown-key",
+      "format"
+    ],
+    [
+      "bad-command",
+      "command"
+    ],
+    [
+      "extended-ceiling",
+      "ticks"
+    ],
+    [
+      "old-extended",
+      "version"
+    ],
+    [
+      "digest-change",
+      "mismatch"
+    ]
+  ],
+  "cancel": {
+    "cooperative": {
+      "type": "cancelled",
+      "tick": 64,
+      "progress": [
+        64
+      ]
+    },
+    "terminated": {
+      "type": "hard-stop",
+      "progress": [
+        64
+      ]
+    },
+    "restarted": "669b9cc8"
+  },
+  "sessions": 24
+}

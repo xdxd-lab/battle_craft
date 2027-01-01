@@ -1,0 +1,81 @@
+{
+  "scope": "Archived native paired command observations, preset 0, forward finder; no rerun of OpenBW, not shots, no proof that memory alone determines whole state",
+  "seeds": [
+    509,
+    9533
+  ],
+  "uniqueWindows": 48,
+  "roleLegend": [
+    "direct victim",
+    "same seat neighbor",
+    "other allied seat"
+  ],
+  "comparisons": {
+    "0": {
+      "pairs": 48,
+      "sameSearchResult": 48,
+      "differentBodyMemory": 31,
+      "differentBodyOrder": 7,
+      "bothDifferentSameSearch": 7,
+      "goliathPairs": 2,
+      "gunMemoryDiffersFromBody_AB": 0
+    },
+    "1": {
+      "pairs": 482,
+      "sameSearchResult": 482,
+      "differentBodyMemory": 471,
+      "differentBodyOrder": 116,
+      "bothDifferentSameSearch": 116,
+      "goliathPairs": 23,
+      "gunMemoryDiffersFromBody_AB": 0
+    },
+    "2": {
+      "pairs": 13,
+      "sameSearchResult": 13,
+      "differentBodyMemory": 0,
+      "differentBodyOrder": 0,
+      "bothDifferentSameSearch": 0,
+      "goliathPairs": 1,
+      "gunMemoryDiffersFromBody_AB": 0
+    }
+  },
+  "preservedMemoryPairs": 1086,
+  "witness": {
+    "1": {
+      "seed": 509,
+      "tick": 438,
+      "observer": 34,
+      "kind": 88,
+      "AB": [
+        38,
+        38,
+        0
+      ],
+      "BA": [
+        39,
+        39,
+        0
+      ]
+    },
+    "0": {
+      "seed": 509,
+      "tick": 838,
+      "observer": 178,
+      "kind": 10,
+      "AB": [
+        139,
+        139,
+        0
+      ],
+      "BA": [
+        140,
+        140,
+        0
+      ]
+    }
+  },
+  "sourceDigests": {
+    "raw/h3/finder/joint-native-509-0.csv.gz": "39d61bcc804fe4f728293019da11473725a5f80b7a00f115ce9e2b8172c2dc6f",
+    "raw/h3/finder/joint-native-9533-0.csv.gz": "f6fa973648508c18395ce2e28e813ffb46b0433c096fc163ccf8e0cdb60dedd7"
+  }
+}

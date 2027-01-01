@@ -1,0 +1,34 @@
+"""F79 endpoint-history research. Usage: python history.py /path/to/archives. Reads only."""
+import csv,io,gzip,glob,pathlib,zipfile,collections,zlib
+import ctypes as c,sys,json,subprocess,hashlib
+P=c.c_void_p; C=c.c_char_p; S=c.c_size_t
+l=c.CDLL('libjavascriptcoregtk-4.1.so.0')
+def fn(n,args,r):
+ f=getattr(l,n);f.argtypes=args;f.restype=r;return f
+ctx=fn('JSGlobalContextCreate',[P],P)(None);strnew=fn('JSStringCreateWithUTF8CString',[C],P);tostr=fn('JSValueToStringCopy',[P,P,c.POINTER(P)],P);run=fn('JSEvaluateScript',[P,P,P,P,c.c_int,c.POINTER(P)],P)
+def jscore(src):
+ err=P();v=run(ctx,strnew(src.encode()),None,None,1,c.byref(err));s=tostr(ctx,err.value or v,None);size=fn('JSStringGetMaximumUTF8CStringSize',[P],S)(s);buf=c.create_string_buffer(size);fn('JSStringGetUTF8CString',[P,P,S],S)(s,buf,size)
+ if err.value: raise ValueError(buf.value.decode())
+ return buf.value.decode()
+
+def pack(x): return json.dumps(x,ensure_ascii=True,separators=(',',':'),allow_nan=False)
+root=pathlib.Path(sys.argv[1]); A=zipfile.ZipFile(next(root.glob('00_*.zip'))); B=zipfile.ZipFile(next(root.glob('06_*.zip')))
+def sha(x):return hashlib.sha256(x).hexdigest()
+def get(z,p):return json.loads(z.read(p))
+dataset=gzip.decompress(B.read('raw/tie-runtime-fixture.json.gz'));F=json.loads(dataset)
+for f in F:f['anchor']=sha(pack(f['state']).encode())
+kernel="(function run(F,caps,mem){\nconst ext={mutalisk:[22,21],wraith:[19,18],battlecruiser:[37,37],scout:[18,17],scourge:[12,11],guardian:[22,21],valkyrie:[24,24],corsair:[18,17]};\nconst J=JSON.stringify,eq=(a,b)=>J(a)===J(b),ok=(g,msg)=>{if(!g)throw Error(msg)},asc=(a,b)=>a-b;\nconst now=s=>s.units.filter(u=>u.hp>0&&ext[u.kind]).map(u=>{const px=Math.floor(u.x/(9.5/320)+1e-10);return [u.id,px-ext[u.kind][0],px+ext[u.kind][1]]});\nfunction cold(edges){const q=new SparseTie;for(const e of edges)q.add(...e);return q}\nfunction capture(f){const base=now(f.state),a=new Map(base.map(e=>[e[0],e])),prev=f.index.edges,known=new Set(prev.map(e=>e[0])),drop=base.filter(e=>!known.has(e[0])).map(e=>e[0]),shift=[],extra=[];for(const [i,l,r] of prev){const b=a.get(i);if(!b||r-l!==b[2]-b[1])extra.push([i,l,r]);else if(l!==b[1])shift.push([i,l-b[1]])}const c=cold(prev);return [2,'pre-plan-x/post-step-world',f.seed,f.t,f.anchor,drop,shift,extra,f.index.ties.filter(([x,...v])=>!eq(c.byX.get(x),v))]}\nfunction restore(f,cap){let [v,p,seed,t,id,drop,shift,extra,ties]=cap;ok(v===2&&p==='pre-plan-x/post-step-world'&&seed===f.seed&&t===f.t&&id===f.anchor,'wrong base');let b=new Map(now(f.state).map(e=>[e[0],e]));for(let i of drop)b.delete(i);for(let [i,d] of shift){let e=b.get(i);b.set(i,[i,e[1]+d,e[2]+d])}for(const e of extra)b.set(e[0],e);let q=cold([...b.values()].sort((a,b)=>a[0]-b[0]));for(const [x,...vs] of ties){ok(eq([...q.byX.get(x)].sort(asc),[...vs].sort(asc)),'tie membership');q.byX.set(x,vs)}return q;}\nfunction advance(q,live){let set=new Set(live.map(e=>e[0]));for(const id of q.byId.keys())if(!set.has(id))q.del(id);for(const [id,l,r] of live){const old=q.byId.get(id);if(!old)q.add(id,l,r);else if(old[0]!==l||old[1]!==r)q.move(id,l,r)}return q}\nconst result=[];for(const f of F){let base=now(f.state),c=capture(f),x=restore(f,JSON.parse(J(c))),d=x.dump();ok(eq(d,f.index),'index roundtrip');let a=SparseTie.load(f.index),out={seed:f.seed,t:f.t,units:base.length,previousAir:d.edges.length,sharedMoved:c[6].length,previousOnlyOrShapeChanged:c[7],newOnly:c[5],nonDefaultTies:c[8].length,totalTies:d.ties.length,capsule:J(c),full:J(f.index)};const before=J(f.state);advance(a,base);advance(x,base);ok(eq(a.dump(),x.dump()),'advance');\nlet groups=a.dump().ties, pairwise=0;for(let [xx,...ids] of groups){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){let p=[ids[i],ids[j]],ord=a.order(p,xx,xx+1);ok(eq(ord,x.order(p,xx,xx+1)),'lookup');pairwise++}}\nout.pairedLookup=pairwise;out.reject=0;for(let k=0;k<5;k++){const z=JSON.parse(J(c));z[k]='wrong';try{restore(f,z)}catch(e){out.reject++}}ok(out.reject===5,'wrong metadata');ok(J(f.state)===before,'base changed');if(f.seed===9719){let cx=base.find(e=>e[0]===738)[1]+ext.scourge[0],order=q=>q.order([691,700],cx-160,cx+160);let coldNow=cold([...base].sort((a,b)=>a[0]-b[0])),edgesOnly=advance(cold(d.edges),base),partial=cold([...base].sort((a,b)=>a[0]-b[0]).map(e=>e[0]===700?d.edges.find(v=>v[0]===700):e));advance(partial,base);out.sameGeometry={complete:order(a),coldNow:order(coldNow),previousEdgesColdTies:order(edgesOnly),restorePrevious700Alone:order(partial)};ok(out.sameGeometry.complete[0]===691&&out.sameGeometry.coldNow[0]===700&&out.sameGeometry.restorePrevious700Alone[0]===691,'causal')};result.push(out)}\nlet capTests=[];for(let c of caps){let candidates=new Map(c.xy.map(r=>[r[0],r]));let pick=(ids)=>{let best=Infinity,id=0;for(let i of ids){let r=candidates.get(i),h=Math.max(Math.abs(r[2]),Math.abs(r[3])),l=Math.min(Math.abs(r[2]),Math.abs(r[3])),d=Math.floor(h/4)<l?h-Math.floor(h/16)+Math.floor(3*l/8)-Math.floor(h/64)+Math.floor(3*l/256):h;if(d<best){id=i;best=d}}return [id,best]};let first=pick(c.ordered.slice(0,16)),all=pick(c.ordered);ok(first[0]===c.capped&&all[0]===c.full,'cap');capTests.push([c.spec,c.tick,c.actor,...first,...all])}\nreturn J({result,capTests})})"
+sparse=A.read('scripts/sparse-tie.mjs').decode().replace('export class SparseTie','class SparseTie')
+caps=[dict(w,spec=sp) for sp in ['18041','2099','39989','9719'] for w in get(B,'raw/cap/'+sp+'.json')['witness']]
+inp='(()=>{'+sparse+';return '+kernel+'('+pack(F)+','+pack(caps)+',null)})()'
+def node(path):return subprocess.check_output([path],input=('process.stdout.write('+inp+')').encode()).decode()
+rows={'node':node('node'),'jsc':jscore(inp)}
+if len(sys.argv)>2:rows['node20']=node(sys.argv[2])
+assert len(set(rows.values()))==1; data=json.loads(rows['node'])
+for r in data['result']:
+ c=r.pop('capsule').encode();v=r.pop('full').encode();r.update(capsuleBytes=len(c),oldBytes=len(v),capsuleGzip=len(gzip.compress(c,mtime=0)),oldGzip=len(gzip.compress(v,mtime=0)),capsuleSha=sha(c))
+C=data.pop('capTests');raw=list(csv.DictReader(io.StringIO(B.read('raw/cap/source.csv').decode())));saved=[x for x in raw if int(x['arm'])==0]
+assert len(saved)==len(C) and all([int(row['selected']),int(row['center'])]==r[3:5] for row,r in zip(saved,C))
+data.update(rawEnginesDigest=sha(rows['node'].encode()),fixtureDigest=sha(dataset),engines={'node':subprocess.check_output(['node','-v']).decode().strip(),'jsc':'.'.join(str(getattr(l,'jsc_get_'+n+'_version')()) for n in ['major','minor','micro'])},historicalCapReference={'samples':len(C),'archivedNativeMatch':len(saved),'farther':sum(v[4]>v[6] for v in C),'firstFarther':next(x for x in C if x[4]>x[6])})
+if 'node20' in rows:data['engines']['node20']=subprocess.check_output([sys.argv[2],'-v']).decode().strip()
+print(json.dumps(data,indent=2))

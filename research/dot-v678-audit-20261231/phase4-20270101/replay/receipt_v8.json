@@ -1,0 +1,68 @@
+{
+  "node": "v24.24.0",
+  "results": [
+    {
+      "name": "long-idle",
+      "tick": 54001,
+      "final": "d26e8047",
+      "events": "720cc6c3",
+      "eventCount": 1,
+      "markCount": 1800,
+      "marksSHA256": "0a2fa8bcc07172ede1674cea65a7ee8d3e916e666db87ebc7cbe2281427e6476"
+    },
+    {
+      "name": "combat",
+      "tick": 901,
+      "final": "22c4bc99",
+      "events": "ad974428",
+      "eventCount": 192,
+      "markCount": 30,
+      "marksSHA256": "63b0810923038ffe5e36348c0329877b6a2e23984c3d4928157fd97ebe1ec5c2"
+    },
+    {
+      "name": "four-AI-127",
+      "tick": 127,
+      "final": "40fc3597",
+      "events": "77830784",
+      "eventCount": 5,
+      "markCount": 4,
+      "marksSHA256": "36159f161764e682e887592e89dc1266a4c5d48706ce444d0016de5190a62f5c"
+    },
+    {
+      "name": "four-AI-128",
+      "tick": 128,
+      "final": "3be5ebf1",
+      "events": "5a780847",
+      "eventCount": 6,
+      "markCount": 4,
+      "marksSHA256": "36159f161764e682e887592e89dc1266a4c5d48706ce444d0016de5190a62f5c"
+    },
+    {
+      "name": "four-AI-129",
+      "tick": 129,
+      "final": "912b1856",
+      "events": "5a780847",
+      "eventCount": 6,
+      "markCount": 4,
+      "marksSHA256": "36159f161764e682e887592e89dc1266a4c5d48706ce444d0016de5190a62f5c"
+    },
+    {
+      "name": "four-AI-300",
+      "tick": 300,
+      "final": "7d073f82",
+      "events": "03248e22",
+      "eventCount": 29,
+      "markCount": 10,
+      "marksSHA256": "e9b9986e85185c3a141b2e77a574adc023544a03a1c77f2822c7af3c0f5bc61f"
+    },
+    {
+      "name": "four-AI-900",
+      "tick": 900,
+      "final": "0e4cd914",
+      "events": "0c7c9370",
+      "eventCount": 276,
+      "markCount": 30,
+      "marksSHA256": "a3406746da3603cf4c1dba8e8d978f72a3413eefcd87792723ae96bfb27df2d3"
+    }
+  ]
+}

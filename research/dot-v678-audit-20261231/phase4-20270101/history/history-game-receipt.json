@@ -1,0 +1,274 @@
+{
+  "runtime": "v24.24.0",
+  "shaFixture": "a9515d1e3aaf6955614428d4faf03c6226d4c6fe45c91388be998fa36a1abe1d",
+  "rows": [
+    {
+      "seed": 2099,
+      "t": 1059,
+      "steps": 90,
+      "end": {
+        "history": {
+          "state": "0b99465bb62807696ef565694b07d50cc87bf6bfc1e175096533a6dc1ad71bcf",
+          "orderedHashes": [
+            "f823f7bcec41cfdd4b559dbe056c0c6b6d3b797c7dba15b3a476dca6fea0c6f5",
+            "bda9d5fa4a6035692ba025446ead6d207674d6701e303e8e72ddc50778757e4e"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              1060,
+              297,
+              350,
+              351,
+              41,
+              9
+            ]
+          ]
+        },
+        "capsule": {
+          "state": "0b99465bb62807696ef565694b07d50cc87bf6bfc1e175096533a6dc1ad71bcf",
+          "orderedHashes": [
+            "f823f7bcec41cfdd4b559dbe056c0c6b6d3b797c7dba15b3a476dca6fea0c6f5",
+            "bda9d5fa4a6035692ba025446ead6d207674d6701e303e8e72ddc50778757e4e"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              1060,
+              297,
+              350,
+              351,
+              41,
+              9
+            ]
+          ]
+        },
+        "cold": {
+          "state": "0b99465bb62807696ef565694b07d50cc87bf6bfc1e175096533a6dc1ad71bcf",
+          "orderedHashes": [
+            "f823f7bcec41cfdd4b559dbe056c0c6b6d3b797c7dba15b3a476dca6fea0c6f5",
+            "bda9d5fa4a6035692ba025446ead6d207674d6701e303e8e72ddc50778757e4e"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              1060,
+              297,
+              350,
+              351,
+              41,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 9719,
+      "t": 2353,
+      "steps": 90,
+      "end": {
+        "history": {
+          "state": "459270544a60daf8db21dff54d630a3827ed38d50f14a1a2442f320891b83ba5",
+          "orderedHashes": [
+            "f6ceb17e8d0236e0c6cdb03d4a562ee00a7371e45bb8ecc93abbfc8bb5c1abb0",
+            "52317c6f77cba2da184a2f6b1d798af4c43feaa291eca427565926d137379d5a"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        },
+        "capsule": {
+          "state": "459270544a60daf8db21dff54d630a3827ed38d50f14a1a2442f320891b83ba5",
+          "orderedHashes": [
+            "f6ceb17e8d0236e0c6cdb03d4a562ee00a7371e45bb8ecc93abbfc8bb5c1abb0",
+            "52317c6f77cba2da184a2f6b1d798af4c43feaa291eca427565926d137379d5a"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        },
+        "cold": {
+          "state": "5db3a28f752f4857ff10b21c5385e3a738e0b01f4b79361c25be8b381e2d0ec5",
+          "orderedHashes": [
+            "0d765b96f5f2e578727a9c630b3598547bb63307527f6a00484987647f5bf1f2",
+            "1c047065454f003fce0a8807b49f0e16bf3b7d9bf206828ed6423a7b941cb763"
+          ],
+          "firstDifference": [
+            2354,
+            2363
+          ],
+          "firstInterventions": [
+            [
+              2354,
+              738,
+              691,
+              700,
+              100,
+              8
+            ]
+          ]
+        },
+        "edgesOnly": {
+          "state": "459270544a60daf8db21dff54d630a3827ed38d50f14a1a2442f320891b83ba5",
+          "orderedHashes": [
+            "f6ceb17e8d0236e0c6cdb03d4a562ee00a7371e45bb8ecc93abbfc8bb5c1abb0",
+            "52317c6f77cba2da184a2f6b1d798af4c43feaa291eca427565926d137379d5a"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        },
+        "oneUnit": {
+          "state": "459270544a60daf8db21dff54d630a3827ed38d50f14a1a2442f320891b83ba5",
+          "orderedHashes": [
+            "f6ceb17e8d0236e0c6cdb03d4a562ee00a7371e45bb8ecc93abbfc8bb5c1abb0",
+            "52317c6f77cba2da184a2f6b1d798af4c43feaa291eca427565926d137379d5a"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        }
+      }
+    },
+    {
+      "seed": 18041,
+      "t": 1898,
+      "steps": 90,
+      "end": {
+        "history": {
+          "state": "76362fdd1eef086fd815c6933b900e787148a02fe9e78fe57f2b2f57a396f10d",
+          "orderedHashes": [
+            "fd72bf4716c76c455c740a1d668de74d89a6ef7dbdec15dd5195fa5320ace9bb",
+            "f5854be808b78a2eccebee1c6437632958d7b01f46665ed3e23f02189cfb0127"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        },
+        "capsule": {
+          "state": "76362fdd1eef086fd815c6933b900e787148a02fe9e78fe57f2b2f57a396f10d",
+          "orderedHashes": [
+            "fd72bf4716c76c455c740a1d668de74d89a6ef7dbdec15dd5195fa5320ace9bb",
+            "f5854be808b78a2eccebee1c6437632958d7b01f46665ed3e23f02189cfb0127"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": []
+        },
+        "cold": {
+          "state": "76362fdd1eef086fd815c6933b900e787148a02fe9e78fe57f2b2f57a396f10d",
+          "orderedHashes": [
+            "3d56b8bf3b5b3c4dec126664a04441e7d9d31bee9a0f5541df1f86aca212d168",
+            "4a395147b31d71b5c695a7c9f19ef7c4d104ebe8895319eaec1a955df0883b39"
+          ],
+          "firstDifference": [
+            1899,
+            1903
+          ],
+          "firstInterventions": [
+            [
+              1899,
+              499,
+              545,
+              550,
+              42,
+              5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 39989,
+      "t": 607,
+      "steps": 90,
+      "end": {
+        "history": {
+          "state": "06ed494bab8516e310f2b0ed0d44bf1389694362f3ae8259f25f3639334ed327",
+          "orderedHashes": [
+            "498a35671f811773e66967b4cda4a59c46d524195e83502cc052f3aa09df4010",
+            "48e89487cb9c8baf12b4ca760e58cf5eeecc723f82dfa35467ed2529d82da1a6"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              608,
+              35,
+              65,
+              66,
+              106,
+              3
+            ]
+          ]
+        },
+        "capsule": {
+          "state": "06ed494bab8516e310f2b0ed0d44bf1389694362f3ae8259f25f3639334ed327",
+          "orderedHashes": [
+            "498a35671f811773e66967b4cda4a59c46d524195e83502cc052f3aa09df4010",
+            "48e89487cb9c8baf12b4ca760e58cf5eeecc723f82dfa35467ed2529d82da1a6"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              608,
+              35,
+              65,
+              66,
+              106,
+              3
+            ]
+          ]
+        },
+        "cold": {
+          "state": "06ed494bab8516e310f2b0ed0d44bf1389694362f3ae8259f25f3639334ed327",
+          "orderedHashes": [
+            "498a35671f811773e66967b4cda4a59c46d524195e83502cc052f3aa09df4010",
+            "48e89487cb9c8baf12b4ca760e58cf5eeecc723f82dfa35467ed2529d82da1a6"
+          ],
+          "firstDifference": [
+            null,
+            null
+          ],
+          "firstInterventions": [
+            [
+              608,
+              35,
+              65,
+              66,
+              106,
+              3
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

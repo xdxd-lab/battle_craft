@@ -1,0 +1,120 @@
+{
+  "result": [
+    {
+      "seed": 2099,
+      "t": 1059,
+      "units": 69,
+      "previousAir": 69,
+      "sharedMoved": 35,
+      "previousOnlyOrShapeChanged": [],
+      "newOnly": [],
+      "nonDefaultTies": 14,
+      "totalTies": 29,
+      "pairedLookup": 50,
+      "reject": 5,
+      "capsuleBytes": 638,
+      "oldBytes": 1373,
+      "capsuleGzip": 317,
+      "oldGzip": 595,
+      "capsuleSha": "9893102bc83f5c485853a9823171831522ede4b54aa661081cdd19c1014468fc"
+    },
+    {
+      "seed": 9719,
+      "t": 2353,
+      "units": 71,
+      "previousAir": 72,
+      "sharedMoved": 45,
+      "previousOnlyOrShapeChanged": [
+        [
+          698,
+          -91,
+          -56
+        ]
+      ],
+      "newOnly": [],
+      "nonDefaultTies": 5,
+      "totalTies": 22,
+      "pairedLookup": 21,
+      "reject": 5,
+      "sameGeometry": {
+        "complete": [
+          691,
+          700
+        ],
+        "coldNow": [
+          700,
+          691
+        ],
+        "previousEdgesColdTies": [
+          691,
+          700
+        ],
+        "restorePrevious700Alone": [
+          691,
+          700
+        ]
+      },
+      "capsuleBytes": 593,
+      "oldBytes": 1392,
+      "capsuleGzip": 272,
+      "oldGzip": 591,
+      "capsuleSha": "0193a4001d06b6ef59f9ab45089e261d76944e0ea41e48c15a7f9aa73fb78bba"
+    },
+    {
+      "seed": 18041,
+      "t": 1898,
+      "units": 65,
+      "previousAir": 65,
+      "sharedMoved": 14,
+      "previousOnlyOrShapeChanged": [],
+      "newOnly": [],
+      "nonDefaultTies": 16,
+      "totalTies": 26,
+      "pairedLookup": 62,
+      "reject": 5,
+      "capsuleBytes": 494,
+      "oldBytes": 1254,
+      "capsuleGzip": 265,
+      "oldGzip": 539,
+      "capsuleSha": "64b23c92cd2bf0ef7da83679a731942eb1f375c306d84c0da530c2b4b5cfae18"
+    },
+    {
+      "seed": 39989,
+      "t": 607,
+      "units": 64,
+      "previousAir": 64,
+      "sharedMoved": 20,
+      "previousOnlyOrShapeChanged": [],
+      "newOnly": [],
+      "nonDefaultTies": 14,
+      "totalTies": 26,
+      "pairedLookup": 44,
+      "reject": 5,
+      "capsuleBytes": 458,
+      "oldBytes": 1146,
+      "capsuleGzip": 249,
+      "oldGzip": 511,
+      "capsuleSha": "8956dace0212f4d37cf886fbb5c1fcbde899cbf97fe02984ac944e5abd487080"
+    }
+  ],
+  "rawEnginesDigest": "d71dd3bece47d26567412443b57a7e16c359d10fed60db443bb980665f3890c6",
+  "fixtureDigest": "97ebc099c385a7f690fc17123fdb035aaa441fa4c63b4173ef34a7f06e829acd",
+  "engines": {
+    "node": "v24.24.0",
+    "jsc": "2.54.3"
+  },
+  "historicalCapReference": {
+    "samples": 33,
+    "archivedNativeMatch": 33,
+    "farther": 9,
+    "firstFarther": [
+      "2099",
+      3057,
+      1146,
+      1272,
+      52,
+      1287,
+      17
+    ]
+  }
+}
