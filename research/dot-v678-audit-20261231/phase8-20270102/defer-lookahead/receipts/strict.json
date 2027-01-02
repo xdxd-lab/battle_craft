@@ -1,0 +1,128 @@
+[
+  {
+    "label": "325",
+    "steps": 120,
+    "events": 824,
+    "tick": 6120,
+    "final": "ece34a56",
+    "fullStepSequenceSHA256": "fc109856aa60f040b34fba3d8d13c926390204887eca1b8c844efce133f928f3",
+    "paidSeatArmChecks": 1452,
+    "lookahead": {
+      "total": 61991,
+      "before": 16087,
+      "blockedDirect": 3763,
+      "resume": 0,
+      "needed": 12324
+    },
+    "endLedger": {
+      "N": [
+        724,
+        724,
+        0,
+        0
+      ],
+      "W": [
+        657,
+        657,
+        0,
+        0
+      ],
+      "S": [
+        611,
+        611,
+        0,
+        0
+      ],
+      "E": [
+        607,
+        607,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "912",
+    "steps": 120,
+    "events": 825,
+    "tick": 2566,
+    "final": "d39885cb",
+    "fullStepSequenceSHA256": "844f90e544c86d374ce6ac61b7283b4cf963f8ff624ebe189a924f577c7439d8",
+    "paidSeatArmChecks": 1452,
+    "lookahead": {
+      "total": 797536,
+      "before": 82243,
+      "blockedDirect": 57654,
+      "resume": 0,
+      "needed": 24589
+    },
+    "endLedger": {
+      "N": [
+        696,
+        696,
+        0,
+        0
+      ],
+      "W": [
+        696,
+        696,
+        0,
+        0
+      ],
+      "S": [
+        684,
+        684,
+        0,
+        0
+      ],
+      "E": [
+        684,
+        684,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "1500",
+    "steps": 120,
+    "events": 330,
+    "tick": 26266,
+    "final": "af30b71b",
+    "fullStepSequenceSHA256": "032dc5cf38b1c6f9c846812ad9add666cd170fd5c1056ac49900873f4174e61d",
+    "paidSeatArmChecks": 1452,
+    "lookahead": {
+      "total": 1624352,
+      "before": 115085,
+      "blockedDirect": 112799,
+      "resume": 0,
+      "needed": 2286
+    },
+    "endLedger": {
+      "N": [
+        4881,
+        4881,
+        0,
+        0
+      ],
+      "W": [
+        4095,
+        4095,
+        0,
+        0
+      ],
+      "S": [
+        2422,
+        2412,
+        10,
+        0
+      ],
+      "E": [
+        2481,
+        2481,
+        0,
+        0
+      ]
+    }
+  }
+]

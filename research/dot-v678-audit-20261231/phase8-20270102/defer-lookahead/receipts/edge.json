@@ -1,0 +1,111 @@
+{
+ "tests": 2160,
+ "mutantDifferent": 56,
+ "discardedResume": 128,
+ "discardedHit": 120,
+ "necessaryLook": 112,
+ "modes": {
+  "blocked": 312,
+  "sidestep": 188,
+  "short": 180,
+  "straight": 1384,
+  "wait-free": 96
+ },
+ "examples": {
+  "necessaryLookChangesMove": {
+   "ver": 63,
+   "axis": 0,
+   "sign": -1,
+   "wait": null,
+   "gap": 0.12,
+   "allowSidestep": true,
+   "lookAhead": 0.62,
+   "base": {
+    "x": -0.04104241719908026,
+    "z": -0.112763114494309,
+    "dx": -0.04104241719908026,
+    "dz": -0.112763114494309,
+    "side": 1,
+    "blocked": true,
+    "mode": "sidestep"
+   },
+   "negative": {
+    "x": -0.12,
+    "z": 0,
+    "dx": -0.12,
+    "dz": 0,
+    "side": 0,
+    "blocked": false,
+    "mode": "straight"
+   }
+  },
+  "waitWithinCounter": {
+   "ver": 63,
+   "axis": 0,
+   "sign": -1,
+   "wait": {
+    "id": 2,
+    "count": 1
+   },
+   "gap": -0.02,
+   "allowSidestep": true,
+   "lookAhead": 0.62,
+   "base": {
+    "x": 0,
+    "z": 0,
+    "dx": 0,
+    "dz": 0,
+    "side": 0,
+    "blocked": true,
+    "mode": "wait-free",
+    "localWait": {
+     "id": 2,
+     "count": 2
+    }
+   },
+   "negative": {
+    "x": 0,
+    "z": 0,
+    "dx": 0,
+    "dz": 0,
+    "side": 0,
+    "blocked": true,
+    "mode": "wait-free",
+    "localWait": {
+     "id": 2,
+     "count": 2
+    }
+   }
+  },
+  "staleWaitResumes": {
+   "ver": 63,
+   "axis": 0,
+   "sign": -1,
+   "wait": {
+    "id": 2,
+    "count": 1
+   },
+   "gap": 0.12,
+   "allowSidestep": true,
+   "lookAhead": 0.62,
+   "base": {
+    "x": -0.12,
+    "z": 0,
+    "dx": -0.12,
+    "dz": 0,
+    "side": 0,
+    "blocked": false,
+    "mode": "straight"
+   },
+   "negative": {
+    "x": -0.12,
+    "z": 0,
+    "dx": -0.12,
+    "dz": 0,
+    "side": 0,
+    "blocked": false,
+    "mode": "straight"
+   }
+  }
+ }
+}

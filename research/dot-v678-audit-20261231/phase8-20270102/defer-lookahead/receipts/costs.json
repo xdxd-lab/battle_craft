@@ -1,0 +1,65 @@
+[
+ {
+  "label": "325",
+  "kept": {
+   "queries": 58228,
+   "cells": 1140589,
+   "geometry": 164971
+  },
+  "unused": {
+   "queries": 3763,
+   "cells": 52471,
+   "geometry": 11184
+  },
+  "shares": {
+   "queries": 0.060702360020002906,
+   "cells": 0.043980185405595694,
+   "geometry": 0.06348954046152536
+  },
+  "steps": 120,
+  "events": 824,
+  "fullSequenceExact": true
+ },
+ {
+  "label": "912",
+  "kept": {
+   "queries": 739882,
+   "cells": 7676187,
+   "geometry": 5174787
+  },
+  "unused": {
+   "queries": 57654,
+   "cells": 587730,
+   "geometry": 421779
+  },
+  "shares": {
+   "queries": 0.0722901536733138,
+   "cells": 0.07112002697994184,
+   "geometry": 0.07536389278711267
+  },
+  "steps": 120,
+  "events": 825,
+  "fullSequenceExact": true
+ },
+ {
+  "label": "1500",
+  "kept": {
+   "queries": 1511553,
+   "cells": 15504178,
+   "geometry": 6356537
+  },
+  "unused": {
+   "queries": 112799,
+   "cells": 1078446,
+   "geometry": 447888
+  },
+  "shares": {
+   "queries": 0.0694424607474242,
+   "cells": 0.06503470138380994,
+   "geometry": 0.06582304897180878
+  },
+  "steps": 120,
+  "events": 330,
+  "fullSequenceExact": true
+ }
+]
