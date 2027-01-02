@@ -1,0 +1,611 @@
+[
+  {
+    "mode": "waiting",
+    "seed": 901,
+    "marks": {
+      "reconnectRequested": 0,
+      "helloAck": 14.3,
+      "firstCoherentBoardHud": 276.3,
+      "inputEnabled": 312.8,
+      "newInputClick": 365.6,
+      "newInputAck": 377.6,
+      "newInputVisible": 426.2
+    },
+    "packetSizes": [
+      1828,
+      5202,
+      1827,
+      343,
+      1479,
+      1487,
+      347
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "waiting",
+      "seed": 901,
+      "ticks": 620,
+      "allOrderedEvents": 526,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 901,
+        "ticks": 620,
+        "expected": "1f584e18",
+        "actual": "1f584e18",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 0,
+      "peerEventsAfterDrop": {
+        "death": 16,
+        "buy": 1,
+        "wait": 1,
+        "deploy": 1
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 46,
+          "deployed": 46,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 72,
+          "deployed": 72,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  },
+  {
+    "mode": "peer",
+    "seed": 901,
+    "marks": {
+      "reconnectRequested": 0,
+      "helloAck": 20.8,
+      "firstCoherentBoardHud": 210.9,
+      "inputEnabled": 264,
+      "newInputClick": 315.7,
+      "newInputAck": 328.5,
+      "newInputVisible": 377.5
+    },
+    "packetSizes": [
+      1822,
+      5189,
+      1822,
+      341,
+      1476,
+      1484,
+      344
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "peer",
+      "seed": 901,
+      "ticks": 620,
+      "allOrderedEvents": 531,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 901,
+        "ticks": 620,
+        "expected": "5f228781",
+        "actual": "5f228781",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 3,
+      "peerEventsAfterDrop": {
+        "leave": 1,
+        "death": 16,
+        "enter": 1,
+        "buy": 2,
+        "wait": 2
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 72,
+          "deployed": 72,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 46,
+          "deployed": 46,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 72,
+          "deployed": 72,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  },
+  {
+    "mode": "peer",
+    "seed": 902,
+    "marks": {
+      "reconnectRequested": 0,
+      "helloAck": 21.5,
+      "firstCoherentBoardHud": 261.5,
+      "inputEnabled": 298.9,
+      "newInputClick": 349.2,
+      "newInputAck": 362.2,
+      "newInputVisible": 411.6
+    },
+    "packetSizes": [
+      1815,
+      5200,
+      1815,
+      336,
+      1472,
+      1480,
+      340
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "peer",
+      "seed": 902,
+      "ticks": 620,
+      "allOrderedEvents": 474,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 902,
+        "ticks": 620,
+        "expected": "8419e64f",
+        "actual": "8419e64f",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 3,
+      "peerEventsAfterDrop": {
+        "leave": 1,
+        "death": 20,
+        "enter": 1,
+        "buy": 2,
+        "wait": 2
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 72,
+          "deployed": 72,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 36,
+          "deployed": 36,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  },
+  {
+    "mode": "waiting",
+    "seed": 902,
+    "marks": {
+      "reconnectRequested": 0.1,
+      "helloAck": 19.6,
+      "firstCoherentBoardHud": 209.8,
+      "inputEnabled": 247.4,
+      "newInputClick": 299.4,
+      "newInputAck": 312.4,
+      "newInputVisible": 376.5
+    },
+    "packetSizes": [
+      1821,
+      5213,
+      1820,
+      338,
+      1475,
+      1483,
+      342
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "waiting",
+      "seed": 902,
+      "ticks": 620,
+      "allOrderedEvents": 471,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 902,
+        "ticks": 620,
+        "expected": "b39574d3",
+        "actual": "b39574d3",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 0,
+      "peerEventsAfterDrop": {
+        "death": 20,
+        "buy": 1,
+        "wait": 1,
+        "deploy": 1
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 36,
+          "deployed": 36,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  },
+  {
+    "mode": "waiting",
+    "seed": 903,
+    "marks": {
+      "reconnectRequested": 0,
+      "helloAck": 21.5,
+      "firstCoherentBoardHud": 194.7,
+      "inputEnabled": 231,
+      "newInputClick": 281.2,
+      "newInputAck": 295.9,
+      "newInputVisible": 344.6
+    },
+    "packetSizes": [
+      1830,
+      5196,
+      1835,
+      343,
+      1475,
+      1488,
+      347
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "waiting",
+      "seed": 903,
+      "ticks": 620,
+      "allOrderedEvents": 589,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 903,
+        "ticks": 620,
+        "expected": "845881a2",
+        "actual": "845881a2",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 0,
+      "peerEventsAfterDrop": {
+        "death": 14,
+        "buy": 1,
+        "wait": 1,
+        "deploy": 1
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 34,
+          "deployed": 34,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 46,
+          "deployed": 46,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  },
+  {
+    "mode": "peer",
+    "seed": 903,
+    "marks": {
+      "reconnectRequested": 0,
+      "helloAck": 20.4,
+      "firstCoherentBoardHud": 178.7,
+      "inputEnabled": 232,
+      "newInputClick": 283.1,
+      "newInputAck": 296.9,
+      "newInputVisible": 345.5
+    },
+    "packetSizes": [
+      1824,
+      5183,
+      1830,
+      341,
+      1472,
+      1485,
+      345
+    ],
+    "negative": [
+      "pre-ready intent rejected",
+      "same command retry de-duplicated",
+      "changed payload rejected",
+      "wrong generation rejected",
+      "wrong nonce rejected"
+    ],
+    "naiveMixed": 6,
+    "naivePremature": 1,
+    "haveReady": true,
+    "disabledOnAck": true,
+    "inputEnabled": true,
+    "rejectedPackets": 5,
+    "notVisibleAtAck": true,
+    "actualSVGandHUDmatchAllViews": [
+      520,
+      530,
+      531
+    ],
+    "ownUnitsDrawn": [
+      24,
+      24,
+      24
+    ],
+    "sim": {
+      "mode": "peer",
+      "seed": 903,
+      "ticks": 620,
+      "allOrderedEvents": 592,
+      "record": {
+        "ok": true,
+        "version": 79,
+        "seed": 903,
+        "ticks": 620,
+        "expected": "6ccfbc4f",
+        "actual": "6ccfbc4f",
+        "winner": null
+      },
+      "ledgerChecks": 2480,
+      "maxPendingOneSeat": 12,
+      "peerCommandsAfterDrop": 3,
+      "peerEventsAfterDrop": {
+        "leave": 1,
+        "death": 14,
+        "enter": 1,
+        "buy": 2,
+        "wait": 2
+      },
+      "nNewCommands": 1,
+      "currentPaid": {
+        "N": {
+          "paidUnits": 60,
+          "deployed": 60,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "W": {
+          "paidUnits": 72,
+          "deployed": 72,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "S": {
+          "paidUnits": 34,
+          "deployed": 34,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        },
+        "E": {
+          "paidUnits": 46,
+          "deployed": 46,
+          "pendingDeployment": 0,
+          "forfeitedDeployment": 0
+        }
+      },
+      "authorityRecoveryReads": 0
+    },
+    "localOnlyRequests": 15,
+    "pageErrors": [],
+    "browser": "159.0.8154.112"
+  }
+]

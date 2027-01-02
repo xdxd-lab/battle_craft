@@ -1,0 +1,11 @@
+{
+  "scope": "private loopback only; no production edits; no private records",
+  "generatedInputs": "901/902/903 4-seat synthetic controls",
+  "officialCommit": "9e79e3a779573577c837c25bc279733fe95959f6",
+  "researchBase": "8e171f4936a7b904aa7807a2b454446b07a03ef2",
+  "sourceBlobCount": 41,
+  "node": "v24.24.0",
+  "browser": "Google Chrome for Testing 159.0.8154.112",
+  "affinity": "0-2",
+  "origin": "127.0.0.1 only"
+}
